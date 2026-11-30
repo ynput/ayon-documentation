@@ -20,7 +20,7 @@ The settings of the [Timers Manager addon](index.md) are in **Studio settings > 
 
 ## Timers
 
-<SettingLocation uri="ayon+settings://timers_manager" scope="Studio only" />
+<SettingLocation uri="ayon+settings://timers_manager" scope="studio" />
 
 When running timers stop on their own because the user is idle, and whether publishing counts as working time.
 

@@ -20,7 +20,7 @@ The settings of the [Deadline addon](index.md) are in **Studio settings > Deadli
 
 ## System Deadline Webservice Info
 
-<SettingLocation uri="ayon+settings://deadline/deadline_urls" scope="Studio only" />
+<SettingLocation uri="ayon+settings://deadline/deadline_urls" scope="studio" />
 
 The Deadline servers the studio can submit to, each under a unique name. Projects pick one of them by name in [Selected Deadline server name](#selected-deadline-server-name). If no server is defined, the addon disables itself.
 
@@ -67,7 +67,7 @@ Password of the default user. Needs **Require authentication**.
 
 ## Selected Deadline server name
 
-<SettingLocation uri="ayon+settings://deadline/deadline_server" scope="Project, with site overrides" />
+<SettingLocation uri="ayon+settings://deadline/deadline_server?project=<project_name>&site=<site_id>" scope="project site" />
 
 The server, by its **Name** in [System Deadline Webservice Info](#system-deadline-webservice-info), that the project submits to. It is not shown in the studio settings: it is set in the project settings, and a site can override it.
 
@@ -83,7 +83,7 @@ One of the server names defined in the studio settings.
 
 ## Publish Plugins
 
-<SettingLocation uri="ayon+settings://deadline/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish" scope="studio project" />
 
 Job parameters of the submissions, host-specific options and the validators of the addon. The plugins are described in [Collectors and other publish plugins](index.md#collectors-and-other-publish-plugins) and [Validators](index.md#validators).
 
@@ -97,7 +97,7 @@ The validators share three switches:
 
 ### Render Job Settings
 
-<SettingLocation uri="ayon+settings://deadline/publish/CollectJobInfo" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/CollectJobInfo" scope="studio project" />
 
 Profiles with the default Deadline job parameters, such as pools, groups and priority, so that different hosts or task types can use different values. They apply to the render jobs of all hosts, not to the AYON publish jobs or extra jobs such as the Houdini export job. A profile is selected by **Host names**, **Task types**, **Task names** and **Product base types**; an empty filter matches everything. If no profile matches a farm instance, the publish fails and asks an administrator to fill the profiles. The parameters listed in **Exposed Overrides** can be changed by the artist, see [Job parameters in the Publisher](index.md#job-parameters-in-the-publisher).
 
@@ -231,7 +231,7 @@ Parameters the artist can change in the Publisher. The options are **Department*
 
 ### Publish Job Settings
 
-<SettingLocation uri="ayon+settings://deadline/publish/ProcessSubmittedJobOnFarm" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/ProcessSubmittedJobOnFarm" scope="studio project" />
 
 Parameters of the AYON publish job that follows the render job and publishes the rendered files.
 
@@ -295,7 +295,7 @@ Adds all expected rendered files as job dependencies, so that the publish job st
 
 ### Fusion
 
-<SettingLocation uri="ayon+settings://deadline/publish/FusionSubmitDeadline" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/FusionSubmitDeadline" scope="studio project" />
 
 Options of the Fusion render jobs. This group starts the **Host specific** section of the editor.
 
@@ -311,7 +311,7 @@ The Deadline plugin that renders Fusion jobs: **Fusion** or **FusionCmd**.
 
 ### Houdini Export Job Settings
 
-<SettingLocation uri="ayon+settings://deadline/publish/HoudiniSubmitDeadline" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/HoudiniSubmitDeadline" scope="studio project" />
 
 Parameters of the Houdini export job, which first exports a renderable scene file (such as `usd`, `ifd` or `ass`) instead of rendering directly from the Houdini file.
 
@@ -347,7 +347,7 @@ Most machines that run the export job at the same time. 0 means unlimited.
 
 ### Houdini Cache Publish Job Settings
 
-<SettingLocation uri="ayon+settings://deadline/publish/ProcessSubmittedCacheJobOnFarm" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/ProcessSubmittedCacheJobOnFarm" scope="studio project" />
 
 Parameters of the publish jobs of caches exported on the farm from Houdini, such as Alembic or VDB products.
 
@@ -378,7 +378,7 @@ Department of the job.
 
 ### Houdini Validate Frame Token (USD Render)
 
-<SettingLocation uri="ayon+settings://deadline/publish/ValidateFrameTokenUSDRender" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/ValidateFrameTokenUSDRender" scope="studio project" />
 
 Checks the frame token of the output paths of USD renders submitted from Houdini.
 
@@ -388,7 +388,7 @@ Checks the frame token of the output paths of USD renders submitted from Houdini
 
 ### Maya
 
-<SettingLocation uri="ayon+settings://deadline/publish/MayaSubmitDeadline" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/MayaSubmitDeadline" scope="studio project" />
 
 Options of the Maya render jobs. Tile jobs use the job parameters of the matching [render job profile](#render-job-settings), with **Tile Priority** as the priority.
 
@@ -438,7 +438,7 @@ Default of the Maya strict error checking option of the job, passed to Deadline 
 
 ### Nuke
 
-<SettingLocation uri="ayon+settings://deadline/publish/NukeSubmitDeadline" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/NukeSubmitDeadline" scope="studio project" />
 
 Options of the Nuke render jobs.
 
@@ -477,7 +477,7 @@ Nuke node classes that add the group, for example `OFX.absoft.neatvideo5_v5`.
 
 ### Add AYON server to farm job
 
-<SettingLocation uri="ayon+settings://deadline/publish/CollectAYONServerToFarmJob" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/CollectAYONServerToFarmJob" scope="studio project" />
 
 Sends the current `AYON_SERVER_URL` with the job, so that Workers use the same AYON server as the artist. The API key for such servers is set in the Deadline `AYON` plug-in. This group starts the **Others** section of the editor.
 
@@ -493,7 +493,7 @@ Adds the server URL to the job.
 
 ### Validate Expected Files
 
-<SettingLocation uri="ayon+settings://deadline/publish/ValidateExpectedFiles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline/publish/ValidateExpectedFiles" scope="studio project" />
 
 Compares the rendered files with the files the job expected, in the publish job on the farm. It has no **Optional** switch.
 
@@ -543,7 +543,7 @@ Checks that the priority is between 0 and 100, and that custom frames are inside
 
 ## Site settings
 
-<SettingLocation uri="ayon+settings://deadline/local_settings" scope="Site" />
+<SettingLocation scope="studio-site" />
 
 Credentials for the Deadline servers, set on each machine. They replace the **Default user name** and **Default password** of a server that has **Require authentication** enabled.
 

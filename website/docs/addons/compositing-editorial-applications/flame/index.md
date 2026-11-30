@@ -1,5 +1,6 @@
 ---
 title: Flame addon
+icon: flame
 sidebar_label: Overview
 description: "The AYON integration for Autodesk Flame: the AYON menus, editorial publishing of clips as shots and plates, batch render and batch workfile publishing, loading clips into reels and batch groups, and its requirements."
 addon: flame
@@ -28,7 +29,8 @@ The Flame addon connects Autodesk Flame to AYON. It adds AYON menus to several F
 |---|---|
 | AYON server | 1.1.2 or newer |
 | AYON core addon | 1.8.0 or newer |
-| Applications addon | Defines the Flame executable and the variant environment variables |
+| Applications | <Icon name="flame" /> Flame, <Icon name="flame-assist" /> Flame Assist and <Icon name="flare" /> Flare (Applications addon 1.4.10 or newer for Flame Assist and Flare), all as the `flame` host |
+| Applications addon | Defines the Flame executables and the variant environment variables |
 
 The addon has no services. It launches Flame only locally. The Flame application variant uses these environment variables:
 

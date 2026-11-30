@@ -1,5 +1,6 @@
 ---
 title: TVPaint addon
+icon: tvpaint
 sidebar_label: Overview
 description: "The AYON integration for TVPaint Animation: the AYON Tools panel, workfile handling, the products TVPaint can create, publish and load, its validators and extractors, and its requirements."
 addon: tvpaint

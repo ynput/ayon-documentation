@@ -1,5 +1,6 @@
 ---
 title: Premiere Pro addon
+icon: premiere-pro
 sidebar_label: Overview
 description: "The AYON integration for Adobe Premiere Pro: the AYON extension panel, the workfile product it creates, publishing, loading footage and After Effects compositions, and its requirements."
 addon: premiere

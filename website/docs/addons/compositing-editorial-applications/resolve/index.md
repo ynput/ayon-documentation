@@ -1,5 +1,6 @@
 ---
 title: DaVinci Resolve addon
+icon: resolve
 sidebar_label: Overview
 description: "The AYON integration for DaVinci Resolve: the AYON menu, editorial products it creates (shots, plates, audio, editorial packages, workfiles), publishing, loading media and timelines, launch hooks and requirements."
 addon: resolve

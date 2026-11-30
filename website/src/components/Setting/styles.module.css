@@ -76,3 +76,60 @@
 .description > :last-child {
     margin-bottom: 0;
 }
+
+/* scope chips, in the override colors of the web app's settings editor (--color-hl-studio,
+   -project, -site of ayon-react-components; on the light theme the darker override label shades
+   of the editor). A light tint, not a solid fill, so they don't read as the license badges. The word is always
+   on the chip; the color only helps to tell them apart. */
+.scopes {
+    display: inline-flex;
+    gap: 0.25rem;
+    vertical-align: baseline;
+}
+
+.chip {
+    padding: 0 0.45em;
+    /* GitHub label style: a tinted fill and a faint border in the scope color */
+    border: 1px solid color-mix(in srgb, var(--scope-color) 40%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--scope-color) 18%, transparent);
+    color: var(--scope-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    cursor: help;
+}
+
+.studio {
+    --scope-color: #25d15f;
+}
+
+.project {
+    --scope-color: #ff9e3d;
+}
+
+.site {
+    --scope-color: #ff99aa;
+}
+
+/* the addon's site settings are a separate tree, not an override level: a color of its own */
+.studio_site {
+    --scope-color: #b39dff;
+}
+
+:global([data-theme="light"]) .studio {
+    --scope-color: #006b2b;
+}
+
+:global([data-theme="light"]) .project {
+    --scope-color: #8a4d00;
+}
+
+:global([data-theme="light"]) .site {
+    --scope-color: #9b3f53;
+}
+
+:global([data-theme="light"]) .studio_site {
+    --scope-color: #5b3fb0;
+}

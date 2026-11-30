@@ -1,5 +1,6 @@
 ---
 title: Cinema4D addon
+icon: cinema4d
 sidebar_label: Overview
 description: "The AYON integration for Cinema4D: the AYON menu, the products Cinema4D can create, publish and load, the validators and extractors it provides, render takes, color management and its requirements."
 addon: cinema4d

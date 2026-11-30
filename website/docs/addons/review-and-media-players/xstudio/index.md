@@ -1,5 +1,6 @@
 ---
 title: xStudio addon
+icon: xstudio
 sidebar_label: Overview
 description: "The AYON integration for the xStudio media player: the Open in xStudio action of the Loader, its requirements and the executable paths it uses. The addon has not been released yet."
 addon: xstudio

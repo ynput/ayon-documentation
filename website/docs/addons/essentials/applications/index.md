@@ -1,5 +1,6 @@
 ---
 title: Applications addon
+icon: ayon
 sidebar_label: Overview
 description: "The AYON Applications addon: how applications and tools are defined, filtered per task and launched from the AYON web UI, the launcher and the command line."
 addon: applications

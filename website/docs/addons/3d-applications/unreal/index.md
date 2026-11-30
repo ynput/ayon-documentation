@@ -1,5 +1,6 @@
 ---
 title: Unreal addon
+icon: unreal
 sidebar_label: Overview
 description: "The AYON integration for Unreal Engine: the AYON tools, the products Unreal can create, publish and load, the validators and extractors it provides, rendering, project preparation and its requirements."
 addon: unreal

@@ -1,5 +1,6 @@
 ---
 title: Zbrush addon
+icon: zbrush
 sidebar_label: Overview
 description: "The AYON integration for Zbrush: the AYON menu, the workfile and model products Zbrush can create and publish, the model loader, workfile metadata and its requirements."
 addon: zbrush

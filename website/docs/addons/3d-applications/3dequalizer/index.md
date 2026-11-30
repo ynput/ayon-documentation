@@ -1,5 +1,6 @@
 ---
 title: 3DEqualizer addon
+icon: 3dequalizer
 sidebar_label: Overview
 description: "The AYON integration for 3DEqualizer: the AYON menu, the match move and lens distortion products it publishes for Maya and Nuke, the loaders for plates and models, launch hooks and requirements."
 addon: equalizer

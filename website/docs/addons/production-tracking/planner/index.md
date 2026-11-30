@@ -1,5 +1,6 @@
 ---
 title: Planner addon
+icon: planner
 sidebar_label: Overview
 description: "The AYON Planner addon: what it provides, with screenshots: the studio Plan of bookings with capacity, workload, time off, recurring events and scenarios, the Resources page with attributes, resource types and statuses, the project Schedule of tasks and subtasks with the studio plan above it, timeline controls, requirements, permissions, and for developers the stored data, server events and REST API."
 addon: planner

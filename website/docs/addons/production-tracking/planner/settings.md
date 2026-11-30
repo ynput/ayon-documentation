@@ -19,7 +19,7 @@ The settings of the [Planner addon](index.md) are in **Studio settings > Planner
 
 ## Event access
 
-<SettingLocation uri="ayon+settings://planner/event_access" scope="Studio only" />
+<SettingLocation uri="ayon+settings://planner/event_access" scope="studio" />
 
 Who can see and edit the events of the Plan. Without rules, every user can see and edit every event; admins and managers always have full access. How this fits with the other permissions of the Planner is described in [Access and permissions](index.md#access-and-permissions).
 
@@ -50,7 +50,7 @@ Access to single attributes, such as a day rate, is set on each attribute on the
 
 ## Default durations
 
-<SettingLocation uri="ayon+settings://planner/default_durations" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://planner/default_durations" scope="studio project" />
 
 The hours that new capacity and booking events start with, which the workload counts. A new event takes the first value that applies: the `duration` attribute of the booked resource, the duration of its resource type, the duration of its event type, then the global duration. The resource-based values apply only when all booked resources give the same value. Hours are between 0 and 168.
 
@@ -102,7 +102,7 @@ Duration of new events booking resources of this type.
 
 ## Color Presets
 
-<SettingLocation uri="ayon+settings://planner/color_presets" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://planner/color_presets" scope="studio project" />
 
 Six colors offered as color tags next to the [tags](#tags) of Schedule events.
 
@@ -130,7 +130,7 @@ For developers: the tags endpoint returns the presets with the tags, under the r
 
 ## Tags
 
-<SettingLocation uri="ayon+settings://planner/tags" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://planner/tags" scope="studio project" />
 
 The tags that task events on the [Schedule](index.md#schedule) can carry, for example to mark retakes or client notes.
 

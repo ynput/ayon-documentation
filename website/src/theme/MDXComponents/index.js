@@ -9,6 +9,8 @@ import Gallery from "@site/src/components/Gallery";
 import TableFilter from "@site/src/components/TableFilter";
 import TemplateExplorer from "@site/src/components/TemplateExplorer";
 import ZoomableImage from "@site/src/components/ZoomableImage";
+import Icon from "@site/src/components/Icon";
+import { useDoc } from "@docusaurus/theme-common/internal";
 import { Column, Columns } from "@site/src/components/Columns";
 import { Setting, SettingLocation, Settings } from "@site/src/components/Setting";
 import { Swatches, TypeScale } from "@site/src/components/ThemeSwatches";
@@ -24,10 +26,28 @@ function Anchor(props) {
     );
 }
 
+// The page title draws the icon of the page's `icon:` front matter (see README > Icons),
+// the same icon the sidebar shows. Outside the docs (no doc context) it draws none.
+function H1({ children, ...props }) {
+    let icon;
+    try {
+        icon = useDoc().frontMatter.icon;
+    } catch {
+        icon = undefined;
+    }
+    return (
+        <MDXComponents.h1 {...props}>
+            {icon && <Icon name={icon} />}
+            {children}
+        </MDXComponents.h1>
+    );
+}
+
 // Components available in every .md page without an import.
 export default {
     ...MDXComponents,
     a: Anchor,
+    h1: H1,
     img: ZoomableImage,
     AddonInfo,
     Card,
@@ -37,6 +57,7 @@ export default {
     Embed,
     FlowTrace,
     Gallery,
+    Icon,
     PageInfo,
     Setting,
     SettingLocation,

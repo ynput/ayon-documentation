@@ -98,7 +98,7 @@ Filter rules: several values in one filter match any of them; several filters mu
 
 The read restrictions of the user's access group limit which folders and tasks are listed.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

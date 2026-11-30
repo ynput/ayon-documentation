@@ -1,5 +1,6 @@
 ---
 title: Version Control addon
+icon: version-control
 sidebar_label: Version Control (archived)
 sidebar_class_name: addon-archived
 description: "The archived AYON Version Control addon, replaced by the Perforce addon: what it did (committing publishes to Perforce and Unreal changelist sync)."

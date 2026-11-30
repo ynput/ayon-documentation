@@ -20,7 +20,7 @@ The settings of the [SyncSketch addon](index.md) are in **Studio settings > Sync
 
 ## SyncSketch server config
 
-<SettingLocation uri="ayon+settings://syncsketch/config" scope="Studio; project overrides are ignored" />
+<SettingLocation uri="ayon+settings://syncsketch/config" scope="studio" />
 
 The SyncSketch server and the credentials the processor service uses. The service reads them from the studio settings of the addon version it runs for, and checks them against the SyncSketch API before it processes jobs; see [Services](index.md#services).
 
@@ -46,7 +46,7 @@ Address of the SyncSketch server. When empty, `https://www.syncsketch.com` is us
 
 ## Sync options
 
-<SettingLocation uri="ayon+settings://syncsketch/sync" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://syncsketch/sync" scope="studio project" />
 
 How the **Push to SyncSketch** action chooses the SyncSketch project when a list of the AYON project is pushed for the first time. The action reads these options from the project settings.
 

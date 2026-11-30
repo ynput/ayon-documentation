@@ -19,7 +19,7 @@ The settings of the [Web Publisher addon](index.md) are in **Studio settings > W
 
 ## General
 
-<SettingLocation uri="ayon+settings://webpublisher" scope="Studio only, except the maintenance settings" />
+<SettingLocation uri="ayon+settings://webpublisher" scope="studio" />
 
 Storage of uploads and logs, and maintenance mode.
 
@@ -28,25 +28,25 @@ Storage of uploads and logs, and maintenance mode.
 <Settings>
 <Setting name="Upload directory" default="/storage/addons/webpublisher/uploads">
 
-Directory where the AYON server stores uploaded files and where the service keeps downloaded batches. Studio only.
+Directory where the AYON server stores uploaded files and where the service keeps downloaded batches.
 
 </Setting>
 <Setting name="Copy failed logs to studio drive" default="Empty">
 
-Path on the studio drive where the logs of failed publishes are copied, such as `{root[work]}/webpublisher_logs`. Anatomy placeholders such as `{root[work]}/{project[name]}` are supported. Empty disables the copy. Studio only.
+Path on the studio drive where the logs of failed publishes are copied, such as `{root[work]}/webpublisher_logs`. Anatomy placeholders such as `{root[work]}/{project[name]}` are supported. Empty disables the copy.
 
 </Setting>
 <Setting name="Retention time (days)" default="7.0">
 
-How long uploaded files are kept for re-processing. Studio only.
+How long uploaded files are kept for re-processing.
 
 </Setting>
-<Setting name="Maintenance mode" default="Disabled">
+<Setting name="Maintenance mode" default="Disabled" scope="studio project">
 
 Limits the page, the uploads and the processing to administrators.
 
 </Setting>
-<Setting name="Maintenance message" default="Empty">
+<Setting name="Maintenance message" default="Empty" scope="studio project">
 
 Message shown to users who are not administrators during maintenance. When empty, a default maintenance text is shown.
 
@@ -55,7 +55,7 @@ Message shown to users who are not administrators during maintenance. When empty
 
 ## OCIO config
 
-<SettingLocation uri="ayon+settings://webpublisher/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://webpublisher/imageio" scope="studio project" />
 
 The standard image I/O settings of the AYON server. The addon itself does not use these values.
 
@@ -98,7 +98,7 @@ Each rule has a name, a regex pattern, a colorspace name and a file extension.
 
 ## Timeout profiles
 
-<SettingLocation uri="ayon+settings://webpublisher/timeout_profiles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://webpublisher/timeout_profiles" scope="studio project" />
 
 Meant to limit how long a publish may run per host and task type. In version 1.2.5 the profiles have no effect, because no publish path reads them.
 
@@ -118,7 +118,7 @@ Meant to limit how long a publish may run per host and task type. In version 1.2
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://webpublisher/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://webpublisher/publish" scope="studio project" />
 
 How uploaded files become products, and how TVPaint layers are split. The plugins are described in [Publish plugins](index.md#publish-plugins) of the addon page.
 
@@ -126,7 +126,7 @@ How uploaded files become products, and how TVPaint layers are split. The plugin
 
 ### Collect published files
 
-<SettingLocation uri="ayon+settings://webpublisher/publish/CollectPublishedFiles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://webpublisher/publish/CollectPublishedFiles" scope="studio project" />
 
 Configures the plugin **Collect uploaded files** and the upload boxes of the web form: which files a task type accepts, the product base type they are published as, and the tags of their representation. For example, a `.png` upload can create a `render` product whose representation has the `review` tag, so a review is created from it.
 
@@ -225,7 +225,7 @@ The workfile boxes are green (`#4d7650`), the sequence boxes red (`#764d4d`) and
 
 ### Collect TVPaint instances
 
-<SettingLocation uri="ayon+settings://webpublisher/publish/CollectTVPaintInstances" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://webpublisher/publish/CollectTVPaintInstances" scope="studio project" />
 
 <Settings prefix="collect-tvpaint-instances">
 <Setting name="Layer name regex" default="(?P<layer>L[0-9]{3}_\w+)_(?P<pass>.+)">

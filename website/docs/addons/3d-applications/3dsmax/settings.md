@@ -22,7 +22,7 @@ Some behavior that people look for here is set in other addons: the OCIO config 
 
 ## Set Unit Scale
 
-<SettingLocation uri="ayon+settings://max/unit_scale_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/unit_scale_settings" scope="studio project" />
 
 The metric unit of the scene. See [Scene setup](index.md#scene-setup).
 
@@ -43,7 +43,7 @@ When a workfile is opened, check the scene unit against **Scene Unit Scale** and
 
 ## Auto Key Default Value
 
-<SettingLocation uri="ayon+settings://max/auto_key_default" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/auto_key_default" scope="studio project" />
 
 <!-- screenshot: settings editor, Auto Key Default Value -->
 
@@ -57,7 +57,7 @@ The frame at which a key is created when Auto Key is used. It is set with the fr
 
 ## Max Workspace
 
-<SettingLocation uri="ayon+settings://max/mxp_workspace" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/mxp_workspace" scope="studio project" />
 
 A `workspace.mxp` project file written to the work directory at launch, so that 3ds Max saves renders, previews and other files inside the work directory.
 
@@ -78,7 +78,7 @@ The content written to `workspace.mxp`. The default has a `[Directories]` sectio
 
 ## Color Management (ImageIO)
 
-<SettingLocation uri="ayon+settings://max/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/imageio" scope="studio project" />
 
 Whether 3ds Max follows the global color management of the core addon, with file rules. How these settings are applied at launch is described in [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -131,7 +131,7 @@ Extension of the files the rule applies to.
 
 ## Templated Workfile Build
 
-<SettingLocation uri="ayon+settings://max/templated_workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/templated_workfile_build" scope="studio project" />
 
 Profiles that pick a template workfile for the context. How templates and placeholders work is described in [Templated workfile builder](../../../pipeline/template-builder.md).
 
@@ -179,7 +179,7 @@ Save the first workfile version after the build.
 
 ## Render Settings
 
-<SettingLocation uri="ayon+settings://max/RenderSettings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/RenderSettings" scope="studio project" />
 
 The render output that the **Render** creator sets up, and that the render validators check.
 
@@ -227,7 +227,7 @@ Write Redshift AOVs as separate files.
 
 ## Create Review
 
-<SettingLocation uri="ayon+settings://max/CreateReview" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/CreateReview" scope="studio project" />
 
 Defaults of the attributes of the **Review** creator, which makes a preview animation of the viewport. Artists can change them per instance in the Publisher.
 
@@ -275,7 +275,7 @@ Show textures in the viewport.
 
 ## Point Cloud
 
-<SettingLocation uri="ayon+settings://max/PointCloud" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/PointCloud" scope="studio project" />
 
 The tyFlow channels that a point cloud (`.prt`) export can write. The point cloud validator checks the export against this list.
 
@@ -304,7 +304,7 @@ The tyFlow attribute exported for it.
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://max/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/create" scope="studio project" />
 
 Every creator has a **Product type items** list: optional product types that the creator can make, each with a **Product type** name and a **Label** shown in the UI. The list is empty by default, so each creator makes its own product type.
 
@@ -335,7 +335,7 @@ Remove the material library from the scene when its instance is removed.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://max/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://max/publish" scope="studio project" />
 
 Most plugins share three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is turned on by default in the Publisher). The defaults below list them in that order. What each plugin does is described in [Publishing](index.md#publishing).
 

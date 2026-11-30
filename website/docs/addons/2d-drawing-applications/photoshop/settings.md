@@ -20,7 +20,7 @@ The settings of the [Photoshop addon](index.md) are in **Studio settings > Photo
 
 ## General
 
-<SettingLocation uri="ayon+settings://photoshop" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://photoshop" scope="studio project" />
 
 How the AYON extension is installed when Photoshop starts from the launcher, and the format of new workfiles.
 
@@ -41,7 +41,7 @@ The extension used first when saving workfiles: **psd** or **psb**.
 
 ## OCIO config
 
-<SettingLocation uri="ayon+settings://photoshop/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://photoshop/imageio" scope="studio project" />
 
 Whether Photoshop follows the global color management, how Photoshop color profile names map to OCIO colorspaces, and file rules that assign a colorspace to files by name.
 
@@ -104,7 +104,7 @@ Colorspace assigned to matching files.
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://photoshop/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://photoshop/create" scope="studio project" />
 
 The creators share **Enabled** (the creator is available or, for automatic creators, creates its instance), **Active by default** (new instances are selected for publishing) and a default variant. Create Image makes instances from layers; the other three create one instance each, automatically.
 
@@ -191,7 +191,7 @@ The variant used for the instance (a single value).
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://photoshop/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://photoshop/publish" scope="studio project" />
 
 Plugins with the full set of switches have **Enabled** (the plugin runs), **Optional** (the artist can skip it in the Publisher) and **Active** (it is selected by default in the Publisher). The plugins are listed below by kind, in the order of the settings editor.
 
@@ -353,7 +353,7 @@ Merges all layersets within the instance set.
 
 ## Workfile Builder
 
-<SettingLocation uri="ayon+settings://photoshop/workfile_builder" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://photoshop/workfile_builder" scope="studio project" />
 
 A workfile template chosen by task type, used to build new workfiles.
 

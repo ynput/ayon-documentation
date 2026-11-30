@@ -43,7 +43,7 @@ When a session has to reach people whose email addresses are not known, for exam
 <Columns widths="60 40">
 <Column>
 
-Guests comment only when they are given a comment category, per guest or per open link; without one they can watch but not comment. Comment categories are a feature of the [Power Pack](../addons/production-tracking/power-pack/index.md#comment-categories). The category does two things:
+Guests comment only when they are given a comment category, per guest or per open link; without one they can watch but not comment. Comment categories are a feature of the [Power Pack](../addons/production-tracking/power-pack/index.md), see [Comment categories](../ayon/web-ui/details-panel.md#comment-categories). The category does two things:
 
 - **What the team sees:** every guest comment carries the category, so client notes stand out in the feed in the category color, and the category's access rule decides which users see them.
 - **What the guest sees:** a guest sees the comments made in the session in categories they may access, and comments without a category. Notes in a category guests cannot access, such as an internal **Director** or **Private** category, stay hidden from them.

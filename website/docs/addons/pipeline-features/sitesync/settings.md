@@ -20,7 +20,7 @@ The settings of the [SiteSync addon](index.md) are in **Studio settings > SiteSy
 
 ## Enabled
 
-<SettingLocation uri="ayon+settings://sitesync" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://sitesync" scope="studio project" />
 
 The main switch of the addon, shown next to its name.
 
@@ -36,7 +36,7 @@ The switch next to the addon name. Turns Site Sync on, for the studio or for a p
 
 ## Config
 
-<SettingLocation uri="ayon+settings://sitesync/config" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://sitesync/config" scope="studio project" />
 
 How often the sync runs, how failures are retried, and the default sites of users.
 
@@ -72,7 +72,7 @@ Remote site for users who did not choose one. When the active and the remote sit
 
 ## Local setting
 
-<SettingLocation uri="ayon+settings://sitesync/local_setting" scope="Site" />
+<SettingLocation uri="ayon+settings://sitesync/local_setting?project=<project_name>&site=<site_id>" scope="site" />
 
 The choice of an individual user on a workstation, in the **Site settings** of a project.
 
@@ -102,7 +102,7 @@ Remove roots that do not exist on the machine: missing paths can slow down loadi
 
 ## Sites
 
-<SettingLocation uri="ayon+settings://sitesync/sites" scope="Studio, with project overrides; some fields also Site" />
+<SettingLocation uri="ayon+settings://sitesync/sites" scope="studio project site" />
 
 Additional sites, empty by default; `studio` and `local` are built in. Each site uses a provider, the type of storage, and several sites can use the same provider with different settings, such as two mounted disks.
 
@@ -114,17 +114,17 @@ Additional sites, empty by default; `studio` and `local` are built in. Each site
 <Settings>
 <Setting name="Site name">
 
-Required, unique name of the site. Also settable per site.
+Required, unique name of the site.
 
 </Setting>
-<Setting name="Provider" default="Empty">
+<Setting name="Provider" default="Empty" scope="studio project">
 
 **Google Drive**, **Local Drive**, **Dropbox**, **SFTP** or **Rclone**. The fields of the chosen provider are shown, described below.
 
 </Setting>
-<Setting name="Alternative sites" default="Empty list">
+<Setting name="Alternative sites" default="Empty list" scope="studio project">
 
-For special cases: sites where the files of this site are physically present as well. A change of file state on one is a change on the other, so no sync is needed between them. For example, an SFTP server that exposes the `studio` disk to external artists: files published to `studio` are available on the SFTP site right away, and files synced to the SFTP site are available on `studio`. Studio and project only.
+For special cases: sites where the files of this site are physically present as well. A change of file state on one is a change on the other, so no sync is needed between them. For example, an SFTP server that exposes the `studio` disk to external artists: files published to `studio` are available on the SFTP site right away, and files synced to the SFTP site are available on `studio`.
 
 </Setting>
 </Settings>
@@ -154,9 +154,9 @@ Files on Google Drive through its API. The connection needs a Google Cloud proje
 Path of the service account `.json` file, per platform (Windows, Linux, Darwin), on a disk reachable from every machine. Also settable per site.
 
 </Setting>
-<Setting name="GDrive root folder" default="Empty">
+<Setting name="GDrive root folder" default="Empty" scope="studio project">
 
-Root folder on Google Drive. A personal Drive needs the `/My Drive` prefix; business accounts and shared drives do not. Studio and project only.
+Root folder on Google Drive. A personal Drive needs the `/My Drive` prefix; business accounts and shared drives do not.
 
 </Setting>
 </Settings>
@@ -169,9 +169,9 @@ Root folder on Google Drive. A personal Drive needs the `/My Drive` prefix; busi
 Dropbox API access token. Also settable per site.
 
 </Setting>
-<Setting name="Team Folder Name" default="Empty">
+<Setting name="Team Folder Name" default="Empty" scope="studio project">
 
-Name of the team folder. Studio and project only.
+Name of the team folder.
 
 </Setting>
 <Setting name="Acting As Member" default="Empty">
@@ -191,14 +191,14 @@ Root folder on Dropbox. Also settable per site.
 Authenticate with a password or with an SSH key and its password, not both. The key must be in OpenSSH format (`.pem`), not PuTTY format (`.ppk`). A client such as FileZilla or WinSCP is a quick way to test the connection.
 
 <Settings prefix="sftp">
-<Setting name="SFTP host name" default="Empty">
+<Setting name="SFTP host name" default="Empty" scope="studio project">
 
-Domain name or IP address of the server. Studio and project only.
+Domain name or IP address of the server.
 
 </Setting>
-<Setting name="SFTP port" default="0">
+<Setting name="SFTP port" default="0" scope="studio project">
 
-Port of the server. Studio and project only.
+Port of the server.
 
 </Setting>
 <Setting name="SFTP user name" default="Empty">
@@ -221,9 +221,9 @@ Path of the key file per platform (Windows, Linux, Darwin), on a disk reachable 
 Passphrase of the key, when it has one. Also settable per site.
 
 </Setting>
-<Setting name="SFTP root folder" default="Empty">
+<Setting name="SFTP root folder" default="Empty" scope="studio project">
 
-Root folder on the server, such as `/upload`. Studio and project only.
+Root folder on the server, such as `/upload`.
 
 </Setting>
 </Settings>
@@ -233,34 +233,34 @@ Root folder on the server, such as `/upload`. Studio and project only.
 Any storage that rclone supports, such as WebDAV or S3.
 
 <Settings prefix="rclone">
-<Setting name="RClone Executable Path" default="Empty">
+<Setting name="RClone Executable Path" default="Empty" scope="studio project">
 
-Path of the `rclone` executable for Windows, Linux and MacOS. `rclone` is enough when it is on `PATH`. Environment variables can be written as `{LOCALAPPDATA}/path`. Studio and project only.
+Path of the `rclone` executable for Windows, Linux and MacOS. `rclone` is enough when it is on `PATH`. Environment variables can be written as `{LOCALAPPDATA}/path`.
 
 </Setting>
-<Setting name="Config Type" default="Use Web Config">
+<Setting name="Config Type" default="Use Web Config" scope="studio project">
 
 **Use File Config** (an existing `rclone.conf`) or **Use Web Config** (the remote defined inline, so no file needs to be distributed).
 
 </Setting>
-<Setting name="RClone File Config">
+<Setting name="RClone File Config" scope="studio project">
 
 Used with **Use File Config**: **Remote Name from the rclone config**, the name of the remote in `rclone.conf`, and **RClone Config Path (.conf)** per platform. Environment variables can be used in the path.
 
 </Setting>
-<Setting name="RClone Web Config">
+<Setting name="RClone Web Config" scope="studio project">
 
 Used with **Use Web Config**: the **Type** of the remote (for example `webdav` or `S3`) and a list of **Config Parameters**, each a **Key** and a **Value**.
 
 </Setting>
-<Setting name="Root Folder" default="Empty">
+<Setting name="Root Folder" default="Empty" scope="studio project">
 
-Root folder on the remote storage. Studio and project only.
+Root folder on the remote storage.
 
 </Setting>
-<Setting name="Additional Arguments" default="Empty list">
+<Setting name="Additional Arguments" default="Empty list" scope="studio project">
 
-Extra flags passed to rclone, for example `--checkers=16`. Studio and project only.
+Extra flags passed to rclone, for example `--checkers=16`.
 
 </Setting>
 </Settings>

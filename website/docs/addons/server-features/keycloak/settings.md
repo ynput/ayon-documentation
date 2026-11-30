@@ -19,7 +19,7 @@ The settings of the [Keycloak addon](index.md) are in **Studio settings > Keyclo
 
 ## Connection
 
-<SettingLocation uri="ayon+settings://keycloak" scope="Studio only" />
+<SettingLocation uri="ayon+settings://keycloak" scope="studio" />
 
 Where the Keycloak server is and which secrets hold the credentials of the Keycloak client. The sign-in button is shown only when all four values are set and the secrets exist.
 
@@ -50,7 +50,7 @@ Name of the AYON secret that holds the client secret of the Keycloak client.
 
 ## Login button
 
-<SettingLocation uri="ayon+settings://keycloak" scope="Studio only" />
+<SettingLocation uri="ayon+settings://keycloak" scope="studio" />
 
 How the Keycloak sign-in button looks on the AYON login page.
 
@@ -73,7 +73,7 @@ URL of an icon for the button.
 
 ## Default role
 
-<SettingLocation uri="ayon+settings://keycloak/default_role" scope="Studio only" />
+<SettingLocation uri="ayon+settings://keycloak/default_role" scope="studio" />
 
 What happens to users that have none of the Keycloak roles listed in the [role mappings](#role-mappings): either they get a default role, or they are denied access.
 
@@ -112,7 +112,7 @@ Marks the user as a guest.
 
 ## Role mappings
 
-<SettingLocation uri="ayon+settings://keycloak/role_mappings" scope="Studio only" />
+<SettingLocation uri="ayon+settings://keycloak/role_mappings" scope="studio" />
 
 The mapping of Keycloak client roles to AYON access levels and access groups. At each login, the first entry whose **Keycloak role** is among the roles of the user in the Keycloak client is applied, and its values replace the access level, guest flag and default access groups of the user. When no entry matches, the [default role](#default-role) decides.
 

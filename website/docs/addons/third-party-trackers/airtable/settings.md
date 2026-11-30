@@ -22,7 +22,7 @@ The leecher and processor services read the studio settings only; project overri
 
 ## Airtable <-> AYON Attributes Mapping
 
-<SettingLocation uri="ayon+settings://airtable/attribute_maps" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://airtable/attribute_maps" scope="studio project" />
 
 Which Airtable field holds each value. Each setting is the name of a field in the Airtable table, and the fields must exist there with these names. An empty value means the data is not written.
 
@@ -68,9 +68,9 @@ Field with the id of the AYON version.
 
 ## Service settings
 
-<SettingLocation uri="ayon+settings://airtable/service_settings" scope="Studio, with project overrides (the services read the studio values)" />
+<SettingLocation uri="ayon+settings://airtable/service_settings" scope="studio" />
 
-The Airtable base and table to synchronize with, the access token and how often the services check for changes. The services do not start until **Base Name** and **Airtable's Script api key** are set.
+The Airtable base and table to synchronize with, the access token and how often the services check for changes. Project overrides have no effect here, since the services read the studio values. The services do not start until **Base Name** and **Airtable's Script api key** are set.
 
 <!-- screenshot: settings editor, Service settings -->
 

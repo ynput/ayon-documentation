@@ -1,5 +1,6 @@
 ---
 title: SyncSketch addon
+icon: syncsketch
 sidebar_label: Overview
 description: "The AYON integration for SyncSketch: pushing version lists to SyncSketch review sessions, pulling comments and drawings back as activities, the processor service and the requirements."
 addon: syncsketch

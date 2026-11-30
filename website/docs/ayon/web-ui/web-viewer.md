@@ -211,7 +211,7 @@ The close button at the top right, or `Esc`, closes the viewer and returns to th
 
 The **+** button below the reviewable cards, or dropping files on a version without reviewables, uploads more reviewables to the version. It needs the **Upload reviewables** activity permission of the user's access group (see [Users](studio/users.md)). To add a new version instead, use [Upload version](dialogs/upload-version.md).
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 

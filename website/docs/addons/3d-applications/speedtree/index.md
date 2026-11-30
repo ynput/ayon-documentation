@@ -1,5 +1,6 @@
 ---
 title: SpeedTree addon
+icon: speedtree
 sidebar_label: Overview
 description: "The AYON integration for SpeedTree: the floating AYON tools window, the model and workfile products, FBX and XML publishing, workfile loading, launch hooks and requirements."
 addon: speedtree
@@ -19,7 +20,7 @@ sources:
 
 <AddonInfo />
 
-The SpeedTree addon connects SpeedTree to AYON. SpeedTree has no menu API for AYON, so the addon starts SpeedTree through a launcher script that talks to it over the SpeedTree Pipeline SDK Python bindings, and shows the AYON tools in a separate floating window. It publishes models as FBX plus XML, and loads published workfiles. Its settings are described on the [settings page](settings.md).
+The SpeedTree addon connects SpeedTree to AYON. SpeedTree has no menu API for AYON, so the addon starts SpeedTree through a launcher script that talks to it over the SpeedTree Pipeline SDK Python bindings, and shows the AYON tools in a separate floating window. It publishes models as FBX plus XML, and loads published workfiles. The current addon versions require the SpeedTree Pipeline SDK v10, which is no longer available from SpeedTree, so only studios that already have it can use them. Moving the addon to the SpeedTree command line, without the SDK, is on the roadmap. Its settings are described on the [settings page](settings.md).
 
 ## Requirements
 
@@ -28,7 +29,7 @@ The SpeedTree addon connects SpeedTree to AYON. SpeedTree has no menu API for AY
 | AYON server | 1.1.2 or newer |
 | AYON core addon | 1.8.0 or newer |
 | Applications addon | Defines the SpeedTree executables that the AYON Launcher starts (application group `speedtree`) |
-| SpeedTree Pipeline SDK | Its Python bindings folder must be set in the [settings](settings.md) |
+| SpeedTree Pipeline SDK | Version 10, no longer available from SpeedTree. Its Python bindings folder must be set in the [settings](settings.md) |
 
 ## AYON tools window
 

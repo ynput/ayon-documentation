@@ -1,27 +1,26 @@
 ---
-title: Power Features addon settings
+title: Power Pack addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON Power Features addon with their default values: comment categories, calculated attributes, hierarchy templates, status sync, pinned project settings and personal API keys."
+description: "Reference of the settings of the AYON Power Pack addon with their default values: comment categories, calculated attributes, hierarchy templates, status sync, pinned project settings and personal API keys."
 addon: powerpack
 addon_repo: ayon-power-pack
 addon_version: 1.8.3
-addon_scope: server
 addon_flags: [licensed, power-feature]
 addon_private: true
 verified: 2026-11-24
 ---
 
-# Power Features addon settings
+# Power Pack addon settings
 
 <AddonInfo />
 
-The settings of the [Power Features addon](index.md) are in **Studio settings > Power Pack**, and most of them can be overridden in **Project settings > Power Pack**; the exceptions are noted per group. Pasting a location below into the URI bar of the web app opens that setting. The statuses, folder types and product types offered in the status sync settings are not addon settings: they come from the [anatomy](../../../ayon/web-ui/studio/anatomy-presets.md) of the project. Views, list attributes and list access are set in the web app where they are used, not here.
+The settings of the [Power Pack addon](index.md) are in **Studio settings > Power Pack**, and most of them can be overridden in **Project settings > Power Pack**. The **Scope** of each group shows where its settings are set: **Studio** in the studio settings, **Project** with overrides per project; a setting whose scope differs shows it next to its name. Pasting a location below into the URI bar of the web app opens that setting. The statuses, folder types and product types offered in the status sync settings are not addon settings: they come from the [anatomy](../../../ayon/web-ui/studio/anatomy-presets.md) of the project. Views, list attributes and list access are set in the web app where they are used, not here.
 
 ## Comment categories
 
-<SettingLocation uri="ayon+settings://powerpack/activity_categories" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://powerpack/activity_categories" scope="studio project" />
 
-Categories for comments in the activity feed, each with a highlight color and an access rule; see [Comment categories](index.md#comment-categories). Guests can comment only in a category given to them, so the categories also decide what clients see in a review; see [Client review](../../../production-tracking/client-review.md).
+Categories for comments in the activity feed, each with a highlight color and an access rule; see [Comment categories](../../../ayon/web-ui/details-panel.md#comment-categories). Guests can comment only in a category given to them, so the categories also decide what clients see in a review; see [Client review](../../../production-tracking/client-review.md).
 
 <!-- screenshot: settings editor, Activity Categories -->
 
@@ -57,7 +56,7 @@ The three default categories:
 
 ## Calculated attributes
 
-<SettingLocation uri="ayon+settings://powerpack/calculated_attributes" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://powerpack/calculated_attributes" scope="studio project" />
 
 Formulas that compute attribute values from other data of the entity, its children or its tasks. How formulas are written and evaluated is described in [Calculated attributes](calculated-attributes.md).
 
@@ -98,21 +97,21 @@ Jinja2 template, validated when the settings are saved. The variables are listed
 
 ## Hierarchy templates
 
-<SettingLocation uri="ayon+settings://powerpack/hierarchy_templates" scope="Studio templates at studio level, project templates per project" />
+<SettingLocation uri="ayon+settings://powerpack/hierarchy_templates" scope="studio project" />
 
-Folder and task structures that can be created in a project in one step. The JSON structure of a template is described in [Hierarchy templates](index.md#hierarchy-templates).
+Folder and task structures that can be created in a project in one step. The templates are not written here by hand: the **Create template** web action saves them, see [Hierarchy templates](../../../ayon/web-ui/production-tracking/overview.md#hierarchy-templates).
 
 <!-- screenshot: settings editor, Hierarchy Templates -->
 
 <Settings>
-<Setting name="Sort alphabetically" default="Disabled">
+<Setting name="Sort alphabetically" default="Disabled" scope="studio">
 
-Studio only. Ignores the positions of the templates in the lists and always sorts them alphabetically.
+Ignores the positions of the templates in the lists and always sorts them alphabetically.
 
 </Setting>
-<Setting name="Studio Templates" default="Empty list">
+<Setting name="Studio Templates" default="Empty list" scope="studio">
 
-Studio only. Templates available in every project.
+Templates available in every project.
 
 <Settings prefix="studio-templates">
 <Setting name="Name" default="Empty">
@@ -128,16 +127,16 @@ The template as JSON. It is checked against the template structure and reformatt
 </Settings>
 
 </Setting>
-<Setting name="Project Templates" default="Empty list">
+<Setting name="Project Templates" default="Empty list" scope="project">
 
-Project only. Templates available in one project, with the same fields as **Studio Templates**.
+Templates available in one project, with the same fields as **Studio Templates**.
 
 </Setting>
 </Settings>
 
 ## Status sync
 
-<SettingLocation uri="ayon+settings://powerpack/sync_statuses" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://powerpack/sync_statuses" scope="studio project" />
 
 Rules that change statuses automatically when a related entity changes status. Each of the four rules has its own **Enabled** switch, disabled by default. The status, folder type and product type choices come from the anatomy.
 
@@ -145,7 +144,7 @@ Rules that change statuses automatically when a related entity changes status. E
 
 ### Sync status from Task to parent Folder
 
-<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_task_to_folder" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_task_to_folder" scope="studio project" />
 
 <Settings prefix="task-to-folder">
 <Setting name="Enabled" default="Disabled" />
@@ -188,7 +187,7 @@ Sets the folder status when any of its tasks changes to one of the listed status
 
 ### Sync status from Task to Version
 
-<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_task_to_version" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_task_to_version" scope="studio project" />
 
 <Settings prefix="task-to-version">
 <Setting name="Enabled" default="Disabled" />
@@ -216,7 +215,7 @@ Each task status can appear once.
 
 ### Sync status from Folder to Task
 
-<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_folder_to_task" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_folder_to_task" scope="studio project" />
 
 <Settings prefix="folder-to-task">
 <Setting name="Enabled" default="Disabled" />
@@ -249,7 +248,7 @@ Each folder status can appear once.
 
 ### Sync status from Version to Task
 
-<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_version_to_task" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://powerpack/sync_statuses/status_version_to_task" scope="studio project" />
 
 <Settings prefix="version-to-task">
 <Setting name="Enabled" default="Disabled" />
@@ -282,7 +281,7 @@ Each version status can appear once.
 
 ## Pin project settings
 
-<SettingLocation uri="ayon+settings://powerpack/settings_overrides" scope="Studio only" />
+<SettingLocation uri="ayon+settings://powerpack/settings_overrides" scope="studio" />
 
 Settings that are written to each new project as project overrides, so that later changes to the studio settings do not change them in that project.
 
@@ -298,7 +297,7 @@ One settings path per line, such as `ayon+settings://core/imageio`. Each listed 
 
 ## Personal API keys
 
-<SettingLocation uri="ayon+settings://powerpack/personal_api_keys" scope="Studio only" />
+<SettingLocation uri="ayon+settings://powerpack/personal_api_keys" scope="studio" />
 
 Whether users can create API keys for themselves on their [Profile page](../../../ayon/web-ui/account/profile.md#personal-api-keys), and how long such a key can live.
 
@@ -317,7 +316,7 @@ Every personal API key expires within this many days, from 1 to 3650. The **Expi
 
 ## Related
 
-- [Power Features addon](index.md)
+- [Power Pack addon](index.md)
 - [Calculated attributes](calculated-attributes.md)
 - [Client review](../../../production-tracking/client-review.md)
 - [Settings and scopes](../../../ayon/how-ayon-works/settings.md)

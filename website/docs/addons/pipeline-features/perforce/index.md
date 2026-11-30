@@ -1,5 +1,6 @@
 ---
 title: Perforce addon
+icon: perforce
 sidebar_label: Overview
 description: "The AYON Perforce addon: Perforce workspace creation and changelist sync for Unreal Engine projects, a changelist viewer, and publish plugins that record the Perforce state for farm renders. The addon has not been released yet."
 addon: perforce

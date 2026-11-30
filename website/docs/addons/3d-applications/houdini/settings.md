@@ -22,7 +22,7 @@ Some behavior that people look for here is set in other addons: the OCIO config 
 
 ## General
 
-<SettingLocation uri="ayon+settings://houdini/general" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://houdini/general" scope="studio project" />
 
 The publish button on created ROPs, and the Houdini variables that follow the current context.
 
@@ -74,7 +74,7 @@ The value is a folder: it is created if it does not exist.
 
 ## Color Management (ImageIO)
 
-<SettingLocation uri="ayon+settings://houdini/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://houdini/imageio" scope="studio project" />
 
 Whether Houdini follows the global color management of the core addon, with file rules and the display and view settings of the workfile. How these settings are applied at launch is described in [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -155,7 +155,7 @@ Sets the OCIO colorspace parameter of OpenGL nodes. When empty, it is worked out
 
 ## Shelves Manager
 
-<SettingLocation uri="ayon+settings://houdini/shelves" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://houdini/shelves" scope="studio project" />
 
 Shelves that the addon adds to Houdini, either from an existing `.shelf` file or defined here tool by tool. The list is empty by default.
 
@@ -222,7 +222,7 @@ Python script the tool runs.
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://houdini/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://houdini/create" scope="studio project" />
 
 The creators that make publish instances (ROP nodes), and the defaults of the ROPs they create. The products themselves are described in [Products Houdini can create](index.md#products-houdini-can-create).
 
@@ -378,7 +378,7 @@ The artist cannot disable the workfile instance in the Publisher. Requires core 
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://houdini/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://houdini/publish" scope="studio project" />
 
 The collectors, validators and extractors that run when publishing from Houdini. What each plugin checks or writes is described in [Publishing](index.md#publishing) on the addon page.
 
@@ -562,7 +562,7 @@ Remaps explicit save layers to AYON entity URIs on publish, instead of the resol
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://houdini/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://houdini/load" scope="studio project" />
 
 Options of the loaders. The loaders themselves are listed in [Loading](index.md#loading) on the addon page.
 
@@ -612,7 +612,7 @@ Loads the AYON entity URI instead of the resolved file path, so that the [AYON U
 
 ## Templated Workfile Build
 
-<SettingLocation uri="ayon+settings://houdini/templated_workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://houdini/templated_workfile_build" scope="studio project" />
 
 Profiles that pick a workfile template for the context and decide when it is applied. How templates and placeholders work is described in [Template builder](../../../pipeline/template-builder.md).
 

@@ -117,7 +117,7 @@ A default view is the standard layout of a page. The **Default view** section of
 
 Columns are stored with their visibility, pinning and width.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 

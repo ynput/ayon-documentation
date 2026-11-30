@@ -22,7 +22,7 @@ The launch settings are lists of named profiles; the **ComfyUI profile** dialog 
 
 ## ComfyUI local launch options
 
-<SettingLocation uri="ayon+settings://comfyui/local_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://comfyui/local_settings" scope="studio project" />
 
 Profiles for a ComfyUI that AYON starts on the artist's machine. The three ports at the top are shared by all local profiles.
 
@@ -180,7 +180,7 @@ Directories on macOS.
 
 ## ComfyUI remote launch options
 
-<SettingLocation uri="ayon+settings://comfyui/remote_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://comfyui/remote_settings" scope="studio project" />
 
 Profiles for connecting to a ComfyUI server that is already running.
 
@@ -229,7 +229,7 @@ Opens the browser when the connection is made.
 
 ## Creators
 
-<SettingLocation uri="ayon+settings://comfyui/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://comfyui/create" scope="studio project" />
 
 The creators of the Publisher. What they publish is described in the [ComfyUI addon](index.md) page.
 

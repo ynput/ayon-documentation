@@ -57,7 +57,7 @@ At launch the values are merged in this order, a later value replacing an earlie
 
 ## Applications Definitions
 
-<SettingLocation uri="ayon+settings://applications/applications" scope="Studio only" />
+<SettingLocation uri="ayon+settings://applications/applications" scope="studio" />
 
 The applications AYON can launch: one group per application, each with its versions (variants), their executables, launch arguments and environment. Each group can be opened directly, for example `ayon+settings://applications/applications/maya`. Change it to point the executables at the installations of the studio, to add or remove versions, or to disable applications the studio does not use.
 
@@ -334,7 +334,7 @@ Key `terminal`, no host name. Variant Main (name `main`), which opens a terminal
 
 ### Additional Applications
 
-<SettingLocation uri="ayon+settings://applications/applications/additional_apps" scope="Studio only" />
+<SettingLocation uri="ayon+settings://applications/applications/additional_apps" scope="studio" />
 
 Application groups that are not in the settings model, typically software without an AYON integration, launched with the task environment.
 
@@ -386,7 +386,7 @@ The versions of the application, each with the fields of a [variant](#variant).
 
 ## Tools Definitions
 
-<SettingLocation uri="ayon+settings://applications/tool_groups" scope="Studio only" />
+<SettingLocation uri="ayon+settings://applications/tool_groups" scope="studio" />
 
 Tools are renderers, plugins and other software that are set up through environment variables. The environment of the tools selected by the [Tool Filters](#tool-filters) is added to the environment of the launched application. Group names must be unique.
 
@@ -457,7 +457,7 @@ The default tool groups are examples whose paths start with a `{STUDIO_SW}` vari
 
 ## Applications Filters
 
-<SettingLocation uri="ayon+settings://applications/project_applications" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
 The applications offered for a task, in the launcher and in the web app actions. The addon selects applications only through these profiles; the older `applications` project attribute is not read.
 
@@ -491,7 +491,7 @@ The application variants offered when **Allow** is **Selected**, in a sortable l
 
 ## Tool Filters
 
-<SettingLocation uri="ayon+settings://applications/project_tools" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://applications/project_tools" scope="studio project" />
 
 The tools added to the environment of applications launched in a context. The addon selects tools only through these profiles; the older `tools` attribute of folders and tasks is not read. Tools are resolved when the application starts, so switching task inside an open application does not change the loaded tools.
 

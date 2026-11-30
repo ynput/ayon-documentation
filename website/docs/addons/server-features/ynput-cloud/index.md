@@ -1,5 +1,6 @@
 ---
 title: Ynput Cloud addon
+icon: ynput
 sidebar_label: Overview
 description: "The AYON Ynput Cloud addon: sign-in to an AYON server with a Ynput Cloud account, how users are created and mapped to roles, the remote support access and its two settings."
 addon: ynputcloud

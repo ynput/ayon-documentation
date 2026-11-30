@@ -1,5 +1,6 @@
 ---
 title: AWS Deadline Cloud addon
+icon: deadline-cloud
 sidebar_label: Overview
 description: "The AYON integration for AWS Deadline Cloud: how it submits Maya, Houdini, Nuke and Blender renders through the Deadline Cloud submitters, how the publishing step runs AYON on a worker, Conda packages, and how to set up the farm, the workers and the workstations. The addon has not been released yet."
 addon: deadline_cloud

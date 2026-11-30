@@ -20,7 +20,7 @@ The settings of the [SpeedTree addon](index.md) are in **Studio settings > Speed
 
 ## General
 
-<SettingLocation uri="ayon+settings://speedtree/sdk_directory" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://speedtree/sdk_directory" scope="studio project" />
 
 The two paths that the launch hooks use when the AYON Launcher starts SpeedTree. The custom template is at `ayon+settings://speedtree/template_path`.
 
@@ -43,7 +43,7 @@ An `.spm` file copied as the new project when SpeedTree is launched without a wo
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://speedtree/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://speedtree/create" scope="studio project" />
 
 Settings of the creators.
 

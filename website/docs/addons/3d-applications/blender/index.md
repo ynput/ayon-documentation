@@ -1,5 +1,6 @@
 ---
 title: Blender addon
+icon: blender
 sidebar_label: Overview
 description: "The AYON integration for Blender: the AYON menu, the products Blender can create, publish and load, the validators and extractors it provides, render setup, templated workfile building and its requirements."
 addon: blender

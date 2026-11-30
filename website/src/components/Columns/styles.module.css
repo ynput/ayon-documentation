@@ -32,9 +32,11 @@
     cursor: zoom-in;
 }
 
+/* Fill the column, but never enlarge a screenshot smaller than the column: it would look pixelated. */
 .thumb img {
     display: block;
-    width: 100%;
+    max-width: 100%;
+    height: auto;
     border-radius: var(--ayon-radius);
 }
 

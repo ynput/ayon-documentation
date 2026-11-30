@@ -1,3 +1,36 @@
+const fs = require("fs");
+const path = require("path");
+
+// The `icon:` front matter of a page (see README > Icons), or undefined.
+function pageIcon(id) {
+    for (const ext of [".md", ".mdx"]) {
+        const file = path.join(__dirname, "docs", id + ext);
+        if (fs.existsSync(file)) {
+            const front = fs.readFileSync(file, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+            const icon = front && front[1].match(/^icon:\s*["']?([\w-]+)/m);
+            return icon ? icon[1] : undefined;
+        }
+    }
+    return undefined;
+}
+
+// Gives each sidebar item the icon of its page: a doc item its own, a category the
+// icon of the page it links to. The sidebar items draw it (src/theme/DocSidebarItem).
+function withIcons(items) {
+    return items.map((item) => {
+        const id = typeof item == "string" ? item : item.type == "doc" ? item.id : item.link?.type == "doc" ? item.link.id : undefined;
+        const icon = id && pageIcon(id);
+        if (typeof item == "string") {
+            return icon ? { type: "doc", id: item, customProps: { icon } } : item;
+        }
+        const out = item.items ? { ...item, items: withIcons(item.items) } : { ...item };
+        if (icon) {
+            out.customProps = { ...out.customProps, icon };
+        }
+        return out;
+    });
+}
+
 function sorted(a, b) {
     const nameA = typeof a == "string" ? a : a.items[0] || a.label;
     const nameB = typeof b == "string" ? b : b.items[0] || b.label;
@@ -7,7 +40,7 @@ function sorted(a, b) {
 // One sidebar per group. Each group is also a top-level folder in docs/ and an
 // item in the navbar, so a page's folder, sidebar and navbar item agree and
 // URLs stay clean: /docs/<group>/<topic>/...
-module.exports = {
+const sidebars = {
     Ayon: [
         "ayon/introduction",
         "ayon/plans",
@@ -224,6 +257,7 @@ module.exports = {
             link: { type: "doc", id: "pipeline/launcher" },
             items: ["pipeline/launcher-command-line"],
         },
+        "pipeline/ayon-menu",
         {
             type: "category",
             label: "Pipeline tools",
@@ -305,7 +339,16 @@ module.exports = {
                         "addons/production-tracking/power-pack/settings",
                     ],
                 },
-                "addons/production-tracking/reports/index",
+                {
+                    type: "category",
+                    label: "Reports",
+                    collapsed: true,
+                    link: { type: "doc", id: "addons/production-tracking/reports/index" },
+                    items: [
+                        "addons/production-tracking/reports/reports-tab",
+                        "addons/production-tracking/reports/settings",
+                    ],
+                },
                 "addons/production-tracking/review/index",
                 {
                     type: "category",
@@ -401,6 +444,7 @@ module.exports = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/essentials/core/index" },
                             items: [
+                                "addons/essentials/core/pipeline",
                                 "addons/essentials/core/settings",
                             ],
                         },
@@ -772,6 +816,7 @@ module.exports = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/nuke/index" },
                             items: [
+                                "addons/compositing-editorial-applications/nuke/pipeline",
                                 "addons/compositing-editorial-applications/nuke/settings",
                             ],
                         },
@@ -990,6 +1035,7 @@ module.exports = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/third-party-trackers/kitsu/index" },
                             items: [
+                                "addons/third-party-trackers/kitsu/kitsu-tab",
                                 "addons/third-party-trackers/kitsu/settings",
                             ],
                         },
@@ -1120,3 +1166,5 @@ module.exports = {
         },
     ],
 };
+
+module.exports = Object.fromEntries(Object.entries(sidebars).map(([name, items]) => [name, withIcons(items)]));

@@ -1,5 +1,6 @@
 ---
 title: Clockify addon
+icon: clockify
 sidebar_label: Overview
 description: "The AYON Clockify addon: it starts and stops Clockify time entries for AYON tasks, adds launcher actions to start a timer and sync projects, and connects to the Timers Manager addon."
 addon: clockify

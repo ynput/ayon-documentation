@@ -122,7 +122,7 @@ The Market needs the server to be connected to a Ynput Cloud account, but no pai
 
 The menu entry is shown to admins, and the server returns the catalog only to admins. See [Ynput Cloud](../../ynput-cloud/index.md).
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 

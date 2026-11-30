@@ -19,7 +19,7 @@ The settings of the [Review Desktop addon](index.md) are in **Studio settings > 
 
 ## General
 
-<SettingLocation uri="ayon+settings://review_desktop/enabled" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://review_desktop/enabled" scope="studio project" />
 
 <!-- screenshot: settings editor, Enabled -->
 
@@ -33,7 +33,7 @@ Turns the addon on or off.
 
 ## Actions
 
-<SettingLocation uri="ayon+settings://review_desktop/actions" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://review_desktop/actions" scope="studio project" />
 
 The **Open session on desktop app** action, which opens a list as a session in the player; see [Opening a list as a session](index.md#opening-a-list-as-a-session).
 
@@ -49,7 +49,7 @@ Regular expression matched against application variants written as `<app>/<varia
 
 ### Open Review Session
 
-<SettingLocation uri="ayon+settings://review_desktop/actions/open_review_session" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://review_desktop/actions/open_review_session" scope="studio project" />
 
 <Settings prefix="open-review-session">
 <Setting name="Enabled" default="Enabled">

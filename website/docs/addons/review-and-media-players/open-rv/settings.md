@@ -20,7 +20,7 @@ The settings of the [Open RV addon](index.md) are in **Studio settings > OpenRV*
 
 ## General
 
-<SettingLocation uri="ayon+settings://openrv/enabled" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://openrv/enabled" scope="studio project" />
 
 <!-- screenshot: settings editor, Enabled -->
 
@@ -34,7 +34,7 @@ Turns the addon on or off.
 
 ## Network Settings
 
-<SettingLocation uri="ayon+settings://openrv/network" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://openrv/network" scope="studio project" />
 
 The connection used by the **Open in RV** and **Open in Existing RV** loaders to talk to a running Open RV on the local machine; see [From other applications and the tray](index.md#from-other-applications-and-the-tray).
 
@@ -60,7 +60,7 @@ How long the connection is retried before it fails.
 
 ## Color Management (imageio)
 
-<SettingLocation uri="ayon+settings://openrv/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://openrv/imageio" scope="studio project" />
 
 Whether color management is applied for Open RV. How AYON resolves the OCIO config when a host starts is described in [Color management on launch](../../../pipeline/color-management-on-launch.md).
 

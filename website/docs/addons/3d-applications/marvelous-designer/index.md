@@ -1,5 +1,6 @@
 ---
 title: Marvelous Designer addon
+icon: marvelous-designer
 sidebar_label: Overview
 description: "The AYON integration for Marvelous Designer: the AYON plugin entry, the garment and fabric products it can create, publish and load, launch hooks, export options and requirements."
 addon: marvelous_designer
@@ -26,6 +27,7 @@ The Marvelous Designer addon (addon name `marvelous_designer`, application group
 | Requirement | Version |
 |---|---|
 | AYON core addon | 1.8.0 or newer (compatible addon; not strictly required) |
+| Applications | <Icon name="marvelous-designer" /> Marvelous Designer and <Icon name="clo" /> CLO 3D, both as the `marvelousdesigner` host |
 | Applications addon | Defines the Marvelous Designer executables that the AYON Launcher starts |
 | Qt binding | PySide6 in the Marvelous Designer Python environment, in the directory set in the [prelaunch settings](settings.md#prelaunch-settings) |
 

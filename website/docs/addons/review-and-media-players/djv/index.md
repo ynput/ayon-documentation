@@ -1,5 +1,6 @@
 ---
 title: DJV player addon
+icon: djv
 sidebar_label: Overview
 description: "The AYON integration for the DJV media player: the Open in DJV action of the Loader, the ftrack action, its requirements and the executable paths it uses."
 addon: djv

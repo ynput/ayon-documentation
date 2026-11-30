@@ -20,7 +20,7 @@ The settings of the [Mocha Pro addon](index.md) are in **Studio settings > Mocha
 
 ## Create Tracking Points
 
-<SettingLocation uri="ayon+settings://mocha/create/CreateTrackingPoints" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://mocha/create/CreateTrackingPoints" scope="studio project" />
 
 The creator of `trackpoints` products, and the tracking exporters it preselects. Each Mocha version has its own list, because the exporters differ between versions. When the running Mocha version has no list of its own, the creator reads the **Mocha Pro 2024** list.
 
@@ -76,7 +76,7 @@ Label shown in the UI for the product type.
 
 ## Create Shapes
 
-<SettingLocation uri="ayon+settings://mocha/create/CreateShapeData" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://mocha/create/CreateShapeData" scope="studio project" />
 
 The creator of `matteshapes` products, and the shape exporters it preselects, with the same per-version lists and fallback as [Create Tracking Points](#create-tracking-points).
 

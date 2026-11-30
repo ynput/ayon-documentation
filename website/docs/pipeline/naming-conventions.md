@@ -109,7 +109,7 @@ A folder or task renamed during production gets the new name in new files. Files
 
 ## Product naming
 
-<SettingLocation uri="ayon+settings://core/tools/creator/product_name_profiles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools/creator/product_name_profiles" scope="studio project" />
 
 A product is named when an artist creates it in the [Publisher](publisher.md): the creator fills a template with the variant the artist typed (`Main` by default) and the context. The template comes from **Product name profiles** in the Core addon settings, under [Tools > Creator](../addons/essentials/core/settings.md#creator). Each profile has filters (**Product base types**, **Product types**, **Host names**, **Task types**, **Task names**) and a **Template**; the profile that matches the most filters wins, and an empty filter matches anything. Without a matching profile the name is `{family}{Variant}`. The **product base type** is the generic kind a creator defines, such as `model` or `render`; the **product type** equals it unless the creator sets another, and profiles can filter on either.
 

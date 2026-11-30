@@ -1,5 +1,6 @@
 ---
 title: USD addon
+icon: openusd
 sidebar_label: Overview
 description: "The AYON USD addon: distribution of the AYON USD asset resolver for Maya, Houdini and Unreal, the launch hooks that set it up, the USD publish plugins and the requirements."
 addon: usd

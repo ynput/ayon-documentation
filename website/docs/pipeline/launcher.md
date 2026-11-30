@@ -76,9 +76,9 @@ The launcher runs in one of three modes. The mode decides which bundle it uses a
 
 | Mode | What it is for | Started with | Tray icon |
 |---|---|---|---|
-| Production | Everyday work. Every workstation and farm machine uses it unless told otherwise. | Default | ![Production tray icon: green triangle](/img/AYON_icon.png) Green triangle |
-| Staging | Testing a new bundle, for example new addon versions or settings, on a few machines before it becomes the production bundle. | `--use-staging` or `AYON_USE_STAGING=1` | ![Staging tray icon: orange triangle](/img/AYON_icon_staging.png) Orange triangle |
-| Development | Addon development: each developer runs their own dev bundle, which can load addon code from a local folder. | `--use-dev`, `AYON_USE_DEV=1`, or the name of a dev bundle | ![Development tray icon: white triangle](/img/AYON_icon_dev.png) White triangle |
+| Production | Everyday work. Every workstation and farm machine uses it unless told otherwise. | Default | <Icon name="ayon" label="Production tray icon" /> Green triangle |
+| Staging | Testing a new bundle, for example new addon versions or settings, on a few machines before it becomes the production bundle. | `--use-staging` or `AYON_USE_STAGING=1` | <Icon name="ayon-staging" label="Staging tray icon" /> Orange triangle |
+| Development | Addon development: each developer runs their own dev bundle, which can load addon code from a local folder. | `--use-dev`, `AYON_USE_DEV=1`, or the name of a dev bundle | <Icon name="ayon-dev" label="Development tray icon" /> White triangle |
 
 Staging is never derived from a bundle name; it must be requested on each machine, for example with a separate desktop shortcut. The usual roll-out of a change through staging is described in [Adding an addon to production](../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production), the bundle that each mode uses in [Bundle modes](../ayon/how-ayon-works/bundles.md#bundle-modes), and dev bundles in [Developer mode](../developer/developer-mode.md). The arguments are listed in [Launcher command line](launcher-command-line.md#arguments), the environment variables in [AYON launcher development](../developer/launcher/index.md#environment-variables).
 

@@ -22,7 +22,7 @@ Actions share a **Roles for action** list: the ftrack security roles that may se
 
 ## General
 
-<SettingLocation uri="ayon+settings://ftrack/ftrack_server" scope="Studio only" />
+<SettingLocation uri="ayon+settings://ftrack/ftrack_server" scope="studio" />
 
 The ftrack server the addon, its services and the artists' machines connect to.
 
@@ -43,7 +43,7 @@ URL of the ftrack server, such as `https://studio.ftrackapp.com`.
 
 ## Service settings
 
-<SettingLocation uri="ayon+settings://ftrack/service_settings" scope="Studio only" />
+<SettingLocation uri="ayon+settings://ftrack/service_settings" scope="studio" />
 
 The ftrack user the `leecher`, `processor` and `transmitter` services log in with. A dedicated ftrack user makes the changes done by the services easy to tell apart. Both fields offer the AYON secrets of the server, which the services resolve.
 
@@ -64,7 +64,7 @@ ftrack API key of that user, or an AYON secret that holds it.
 
 ## Server actions and events
 
-<SettingLocation uri="ayon+settings://ftrack/service_event_handlers" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://ftrack/service_event_handlers" scope="studio project" />
 
 Actions and event handlers that run in the `processor` service, without AYON running on the user's machine. What each of them does is described in [Server actions](index.md#server-actions) and [Status automation](index.md#status-automation). Most of them have **Enabled** (turns the handler on) and **Roles for action**.
 
@@ -320,14 +320,14 @@ Creates ftrack lists of asset versions by filter, when the action is run and on 
 
 <Settings prefix="create-daily-lists">
 <Setting name="Enabled" default="Disabled" />
-<Setting name="Create daily lists at" default="00:00:00">
+<Setting name="Create daily lists at" default="00:00:00" scope="studio">
 
-Studio only. Time of day of the scheduled run. A change can take effect on the next day.
+Time of day of the scheduled run. A change can take effect on the next day.
 
 </Setting>
-<Setting name="Days of week" default="Monday to Friday">
+<Setting name="Days of week" default="Monday to Friday" scope="studio">
 
-Studio only. Days of the scheduled run: **Monday** to **Sunday**.
+Days of the scheduled run: **Monday** to **Sunday**.
 
 </Setting>
 <Setting name="Lists" default="One list">
@@ -393,9 +393,9 @@ One field that matches the type: a boolean (default enabled), a string, an integ
 <SettingLocation uri="ayon+settings://ftrack/service_event_handlers/project_components_sizes" />
 
 <Settings prefix="component-sizes">
-<Setting name="Enabled" default="Enabled">
+<Setting name="Enabled" default="Enabled" scope="studio">
 
-Studio only: it cannot be turned off per project.
+It cannot be turned off per project.
 
 </Setting>
 <Setting name="Roles for action" default="Administrator, Project Manager" />
@@ -403,7 +403,7 @@ Studio only: it cannot be turned off per project.
 
 ## Status change on application launch
 
-<SettingLocation uri="ayon+settings://ftrack/post_launch_hook" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://ftrack/post_launch_hook" scope="studio project" />
 
 Changes the status of a task when an application is launched for it through AYON. See [Launch hook](index.md#launch-hook).
 
@@ -439,7 +439,7 @@ The default mapping:
 
 ## User actions and events
 
-<SettingLocation uri="ayon+settings://ftrack/user_handlers" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://ftrack/user_handlers" scope="studio project" />
 
 Actions that run in the action server of the tray, on the artist's machine. See [User actions](index.md#user-actions). Each has **Enabled** and **Roles for action** unless noted.
 
@@ -489,7 +489,7 @@ The release does not load the handler of this action.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://ftrack/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://ftrack/publish" scope="studio project" />
 
 Publish plugins that send published versions, statuses and notes to ftrack. An instance is sent to ftrack when it has the `ftrack` family. What every publish plugin does is listed in [Publishing](index.md#publishing).
 
@@ -775,7 +775,7 @@ Applies the collected task statuses after the versions are integrated instead of
 
 ## Custom attributes
 
-<SettingLocation uri="ayon+settings://ftrack/custom_attributes" scope="Studio only" />
+<SettingLocation uri="ayon+settings://ftrack/custom_attributes" scope="studio" />
 
 The custom attributes AYON uses in ftrack: the security roles of the mandatory attributes, and which ftrack attributes AYON attributes are synchronized with. See [Custom attributes](index.md#custom-attributes).
 

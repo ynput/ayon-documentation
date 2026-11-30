@@ -140,7 +140,7 @@ A paste that would link an entity to itself is refused with **You can't link an 
 
 Addons and the REST API create links as well. The API takes the `input` and `output` entity ids and a `linkType`; many links can be created in one request.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 

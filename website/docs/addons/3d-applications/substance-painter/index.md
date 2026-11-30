@@ -1,5 +1,6 @@
 ---
 title: Substance Painter addon
+icon: substance-painter
 sidebar_label: Overview
 description: "The AYON integration for Substance Painter: the AYON menu, loading the project mesh, publishing texture sets with their options and validator, shelves, color management and requirements."
 addon: substancepainter

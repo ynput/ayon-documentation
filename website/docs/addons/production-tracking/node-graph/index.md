@@ -1,5 +1,6 @@
 ---
 title: Node Graph addon
+icon: node-graph
 sidebar_label: Node Graph
 description: "The AYON Node Graph addon: a project page that draws the folder hierarchy and the entity links of a project as a node graph, and creates and deletes links between entities."
 addon: nodegraph

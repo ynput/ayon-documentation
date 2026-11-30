@@ -1,5 +1,6 @@
 ---
 title: 3rd party binaries addon
+icon: ayon
 sidebar_label: Overview
 description: "The 3rd party binaries addon (ayon_third_party): it distributes ffmpeg and OpenImageIO command-line tools from the AYON server to workstations, or points AYON at tools installed by the studio."
 addon: ayon_third_party
@@ -65,7 +66,7 @@ The addon runs in the AYON tray. When the tray starts and ffmpeg or OpenImageIO 
 
 ## Used by other addons
 
-The core addon does not declare this addon as required, but the helpers that give the FFmpeg and OpenImageIO command lines import it first. See [dependencies that are not declared](../core/index.md#dependencies-that-are-not-declared). The Batch Delivery addon declares it as required.
+The core addon does not declare this addon as required, but the helpers that give the FFmpeg and OpenImageIO command lines import it first. See [dependencies that are not declared](../core/index.md#requirements). The Batch Delivery addon declares it as required.
 
 ## Related
 

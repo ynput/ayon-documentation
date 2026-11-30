@@ -1,5 +1,6 @@
 ---
 title: Photoshop addon
+icon: photoshop
 sidebar_label: Overview
 description: "The AYON integration for Adobe Photoshop: the AYON panel, the image, review and workfile products it creates, publishing, validators, loaders, remote publishing and requirements."
 addon: photoshop

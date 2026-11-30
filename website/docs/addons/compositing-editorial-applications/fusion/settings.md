@@ -20,7 +20,7 @@ The settings of the [Fusion addon](index.md) are in **Studio settings > Fusion**
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://fusion/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://fusion/imageio" scope="studio project" />
 
 Whether AYON's color management applies in Fusion, and file rules that assign a colorspace to files by name. The OCIO config itself is set in the core addon; see [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -67,7 +67,7 @@ Colorspace assigned to matching files.
 
 ## Local Fusion profile settings
 
-<SettingLocation uri="ayon+settings://fusion/copy_fusion_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://fusion/copy_fusion_settings" scope="studio project" />
 
 A local copy of the Fusion profile that AYON launches use, so the pipeline preferences do not change the artist's own profile.
 
@@ -93,7 +93,7 @@ Copies the profile again on every launch, even when the folder already exists.
 
 ## Hooks
 
-<SettingLocation uri="ayon+settings://fusion/hooks" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://fusion/hooks" scope="studio project" />
 
 Pre-launch hooks that prepare Fusion for AYON.
 
@@ -126,7 +126,7 @@ With **Enabled** on, opens the AYON menu when Fusion starts. Supported for Fusio
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://fusion/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://fusion/create" scope="studio project" />
 
 The two Saver creators. They share most fields.
 
@@ -197,7 +197,7 @@ The frame that new image instances render. It replaces **Default frame range sou
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://fusion/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://fusion/publish" scope="studio project" />
 
 ### Render Local
 

@@ -19,7 +19,7 @@ The settings of the [BatchIngest addon](index.md) are in **Studio settings > Bat
 
 ## Presets
 
-<SettingLocation uri="ayon+settings://batchingest/presets" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://batchingest/presets" scope="studio project" />
 
 Named rule sets offered in the **Preset** field of the **Batch Ingest** creator of the Tray Publisher. Each preset holds its own product rules, so different kinds of deliveries can use different presets. The default list has one preset named `default`.
 

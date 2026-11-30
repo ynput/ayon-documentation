@@ -82,7 +82,7 @@ The current password is not asked for. By default the server requires at least 8
 
 Switching **Desktop notifications** on and saving asks the browser for permission to show notifications. When the browser blocks notifications for the server, or the request is denied, the switch is turned off again. The **Enable notifications** button of the inbox does the same in one click. See [Real-time notifications](../inbox/index.md#real-time-notifications).
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

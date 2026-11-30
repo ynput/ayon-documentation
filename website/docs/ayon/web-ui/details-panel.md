@@ -312,7 +312,7 @@ Opening an entity from inside the panel, such as a published version in the feed
 
 **Picture in picture** keeps the panel open in a small window while moving to other pages. Where the browser supports it, this is a separate always-on-top window; otherwise a floating panel on the right of the page. It shows the thumbnail, title, status, assignees and the feed.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 
@@ -321,7 +321,8 @@ These features need the [Power Pack](../../addons/production-tracking/power-pack
 A comment category limits who can see a comment. The **Category** selector in the editor lists **No category** and the categories the user may write in. A categorized comment is highlighted in the category color, and users without access to the category do not see it at all.
 
 - The selector is shown to admins and to users who may write in at least one category. Guests never see it.
-- Categories and their access lists are set in the Power Pack settings. Without the Power Pack, the selector is shown disabled with the tooltip **Comment categories is a Powerpack feature**.
+- Each category gives an access level to everyone, guests, a user, an access group or a team: read to see its comments, update to also comment in it. Managers always have access, and guests also need guest access to the project.
+- Three categories ship by default: **Guest**, **Director** and **Private**. Categories and their access lists are set in the [Power Pack settings](../../addons/production-tracking/power-pack/settings.md#comment-categories). Without the Power Pack, the selector is shown disabled with the tooltip **Comment categories is a Powerpack feature**.
 
 ## Related
 

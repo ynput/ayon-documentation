@@ -20,7 +20,7 @@ The settings of the [Unreal addon](index.md) are in **Studio settings > Unreal**
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://unreal/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://unreal/imageio" scope="studio project" />
 
 Whether Unreal follows the color management of AYON, with an optional OCIO configuration of its own and file rules. How these switches combine with the global ones is described in [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -83,7 +83,7 @@ Colorspace assigned to matching files.
 
 ## Prelaunch settings
 
-<SettingLocation uri="ayon+settings://unreal/prelaunch_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://unreal/prelaunch_settings" scope="studio project" />
 
 The launch hook that installs the PySide Qt binding into the Python of Unreal, which the AYON tools need. Studios without internet access on workstations can install it from a local source.
 
@@ -114,7 +114,7 @@ Install into a dedicated folder in the launcher local data folder (`AYON_LAUNCHE
 
 ## Import settings
 
-<SettingLocation uri="ayon+settings://unreal/import_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://unreal/import_settings" scope="studio project" />
 
 Where loaded products are stored in the Unreal project and how they are named, and how Alembic files and layouts are loaded. The folder and name fields are templates filled with the data of the loaded product.
 
@@ -211,7 +211,7 @@ When **Load Layout on Existing Scene** runs, remove the assets of the current la
 
 ## Render setup
 
-<SettingLocation uri="ayon+settings://unreal/render_setup" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://unreal/render_setup" scope="studio project" />
 
 The Movie Render Queue assets and output used when rendering, see [Rendering](index.md#rendering). The assets must exist in the Unreal project.
 
@@ -242,7 +242,7 @@ Output format of renders: **PNG**, **EXR**, **JPG** or **BMP**.
 
 ## Project setup
 
-<SettingLocation uri="ayon+settings://unreal/project_setup" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://unreal/project_setup" scope="studio project" />
 
 What the launch hook does when the Unreal project of the task does not exist yet.
 
@@ -273,7 +273,7 @@ Generate the Unreal project in the C++ style.
 
 ## Creators
 
-<SettingLocation uri="ayon+settings://unreal/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://unreal/create" scope="studio project" />
 
 The creators offered in the Publisher. Each creator has the same fields. The Level creator has no settings.
 

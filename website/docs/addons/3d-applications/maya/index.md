@@ -1,5 +1,6 @@
 ---
 title: Maya addon
+icon: maya
 sidebar_label: Overview
 description: "The AYON integration for Autodesk Maya: the AYON menu, the products Maya can create, publish and load, validators and extractors, inventory actions, workfile building and its requirements."
 addon: maya

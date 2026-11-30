@@ -20,7 +20,7 @@ The settings of the [Slack addon](index.md) are in **Studio settings > Slack**, 
 
 ## Authentication
 
-<SettingLocation uri="ayon+settings://slack/token" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://slack/token" scope="studio project" />
 
 The token the publish plugins use to post to Slack.
 
@@ -41,7 +41,7 @@ Bot token of the Slack app. It is stored as plain text in the settings.
 
 ## Notification to Slack
 
-<SettingLocation uri="ayon+settings://slack/publish/CollectSlackFamilies" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://slack/publish/CollectSlackFamilies" scope="studio project" />
 
 Settings of the **Collect Slack family** publish plugin, under **Publish plugins**. It picks a profile for each published instance and, when one matches, marks the instance for the Slack integrator with the profile's channel messages.
 

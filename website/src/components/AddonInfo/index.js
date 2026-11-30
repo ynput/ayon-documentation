@@ -15,6 +15,15 @@ import apiDocs from "@site/src/data/addon-api-docs.json";
  *                               power-feature, beta, cloud-only; unreleased
  *                               shows no license unless licensed or studio-only is set
  *   verified: 2026-10-15        date the page was last checked against the code
+ *   addon_surfaces: [frontend, pipeline, services, server, settings]
+ *                               what the addon adds, one chip per part; each chip
+ *                               links to the page section of the same name
+ *   addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}
+ *                               copied as is from package.py: ayon_server_version
+ *                               (server), ayon_launcher_version (launcher) and
+ *                               ayon_required_addons
+ *   addon_compatible: {deadline: ">=0.7.0"}
+ *                               ayon_compatible_addons from package.py
  *
  * Comparing addon_version with the latest release tells how far a page is
  * behind (see scripts/addon_docs_status.py).
@@ -66,6 +75,59 @@ const TYPES = {
     },
 };
 
+// The parts an addon can add, in the order of the page sections.
+const SURFACES = {
+    frontend: "Frontend",
+    pipeline: "Pipeline",
+    services: "Services",
+    server: "Server",
+    settings: "Settings",
+};
+
+const NAMES = {
+    server: "AYON server",
+    launcher: "AYON launcher",
+    core: "Core",
+    applications: "Applications",
+    ayon_third_party: "Third party",
+    ayon_ocio: "OCIO",
+    openrv: "Open RV",
+    traypublisher: "Tray Publisher",
+};
+
+// Package names to labels: a known name, else "review_desktop" -> "Review desktop".
+function addonName(name) {
+    if (NAMES[name]) return NAMES[name];
+    const text = name.replace(/^ayon_/, "").replace(/_/g, " ");
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+// ">=1.1.2" -> "1.1.2+", ">=1.14.0,<2.0.0" -> "1.14.0+, below 2.0.0", "==1.0.0" -> "1.0.0".
+export function formatSpec(spec) {
+    return String(spec)
+        .split(",")
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .map((part) => {
+            const m = part.match(/^(>=|<=|==|>|<|~=)?\s*(.+)$/);
+            const [, op, ver] = m;
+            if (op === ">=") return `${ver}+`;
+            if (op === "<") return `below ${ver}`;
+            if (op === "<=") return `up to ${ver}`;
+            if (op === ">") return `above ${ver}`;
+            return ver;
+        })
+        .join(", ");
+}
+
+function requirementChips(map, cls) {
+    return Object.entries(map).map(([name, spec]) => (
+        <span key={name} className={`${styles.chip} ${cls}`}>
+            {addonName(name)} {formatSpec(spec)}
+        </span>
+    ));
+}
+
 export default function AddonInfo() {
     const { frontMatter } = useDoc();
     const {
@@ -78,6 +140,9 @@ export default function AddonInfo() {
         addon_private: isPrivate,
         addon_archived: archived,
         addon_last_push: lastPush,
+        addon_surfaces: surfaces,
+        addon_requires: requires,
+        addon_compatible: compatible,
     } = frontMatter;
     if (!version) {
         return null;
@@ -90,13 +155,36 @@ export default function AddonInfo() {
             ? `https://docs.ayon.dev/${repo}/latest/`
             : null);
     const extras = flags.filter((f) => EXTRA[f]);
+    // package.py marks an incompatible addon with "<0.0.0": no version matches it.
+    const worksWith = {};
+    const conflicts = {};
+    Object.entries(compatible || {}).forEach(([name, spec]) => {
+        (/^\s*<\s*0\.0\.0\s*$/.test(String(spec)) ? conflicts : worksWith)[name] = spec;
+    });
     return (
         <dl className={styles.info} data-archived={archived ? "true" : undefined}>
             <div>
                 <dt>Documented version</dt>
                 <dd>v{version}</dd>
             </div>
-            {scope ? (
+            {surfaces ? (
+                <div>
+                    <dt>Adds</dt>
+                    <dd>
+                        {Object.keys(SURFACES)
+                            .filter((key) => surfaces.includes(key))
+                            .map((key) => (
+                                <a
+                                    key={key}
+                                    href={`#${key}`}
+                                    className={`${styles.chip} ${styles.surface}`}
+                                >
+                                    {SURFACES[key]}
+                                </a>
+                            ))}
+                    </dd>
+                </div>
+            ) : scope ? (
                 <div>
                     <dt>Type</dt>
                     <dd>
@@ -131,6 +219,30 @@ export default function AddonInfo() {
                     ))}
                 </dd>
             </div>
+            {requires && Object.keys(requires).length ? (
+                <div>
+                    <dt>Requires</dt>
+                    <dd>{requirementChips(requires, styles.requirement)}</dd>
+                </div>
+            ) : null}
+            {Object.keys(worksWith).length ? (
+                <div>
+                    <dt>Works with</dt>
+                    <dd>{requirementChips(worksWith, styles.requirement)}</dd>
+                </div>
+            ) : null}
+            {Object.keys(conflicts).length ? (
+                <div>
+                    <dt>Not compatible with</dt>
+                    <dd>
+                        {Object.keys(conflicts).map((name) => (
+                            <span key={name} className={`${styles.chip} ${styles.flag}`}>
+                                {addonName(name)}
+                            </span>
+                        ))}
+                    </dd>
+                </div>
+            ) : null}
             {repo && repo !== "-" && !unverified && !isPrivate ? (
                 <div>
                     <dt>Source</dt>
@@ -165,7 +277,7 @@ export default function AddonInfo() {
                     </dd>
                 </div>
             ) : null}
-            {scope ? (
+            {scope && !surfaces ? (
                 <div className={styles.grow}>
                     <dt>Note</dt>
                     <dd className={styles.hint}>{TYPES[scope].hint}</dd>

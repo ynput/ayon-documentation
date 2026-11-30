@@ -1,5 +1,6 @@
 ---
 title: SiteSync addon
+icon: ayon
 sidebar_label: Overview
 description: "The AYON SiteSync addon: what a site is, how published files are kept in step between sites, the storage providers, the sync page, the background sync service, the launch hook and its requirements."
 addon: sitesync

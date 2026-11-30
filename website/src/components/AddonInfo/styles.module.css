@@ -112,3 +112,23 @@
     flex: 1 1 100%;
     min-width: 0;
 }
+
+/* What the addon adds (addon_surfaces): each chip links to its page section. */
+a.surface {
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--ayon-brand-mint);
+    text-decoration: none;
+}
+
+a.surface:hover {
+    background: var(--md-sys-color-surface-container-highest);
+    text-decoration: none;
+}
+
+/* Requirements from package.py. */
+.requirement {
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+}

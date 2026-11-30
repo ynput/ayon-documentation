@@ -13,7 +13,7 @@ A new project in AYON starts empty: no folders, no tasks and nothing on disk. Be
 
 :::tip Project Template
 
-With the [Power Pack](../addons/production-tracking/power-pack/index.md), a project does not have to start empty: a [hierarchy template](../addons/production-tracking/power-pack/index.md#hierarchy-templates) saved from an earlier project, such as a sequence with its shots and tasks, can be applied to the new project. See [Break down the work](breaking-down-the-work.md).
+With the [Power Pack](../addons/production-tracking/power-pack/index.md), a project does not have to start empty: a [hierarchy template](../ayon/web-ui/production-tracking/overview.md#hierarchy-templates) saved from an earlier project, such as a sequence with its shots and tasks, can be applied to the new project. See [Break down the work](breaking-down-the-work.md).
 
 :::
 

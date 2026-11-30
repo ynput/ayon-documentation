@@ -1,5 +1,6 @@
 ---
 title: Airtable addon
+icon: airtable
 sidebar_label: Overview
 description: "The AYON integration for Airtable: the version status synchronization between AYON and an Airtable base, the Leecher, Processor and Transmitter services, the tray status entry and the editorial return publish plugins."
 addon: airtable

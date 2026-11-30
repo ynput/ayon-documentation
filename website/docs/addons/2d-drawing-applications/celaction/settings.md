@@ -20,7 +20,7 @@ The settings of the [CelAction addon](index.md) are in **Studio settings > CelAc
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://celaction/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://celaction/imageio" scope="studio project" />
 
 Whether AYON's color management applies in CelAction, and file rules that assign a colorspace to files by name.
 
@@ -67,7 +67,7 @@ Colorspace assigned to matching files.
 
 ## Workfile
 
-<SettingLocation uri="ayon+settings://celaction/workfile" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://celaction/workfile" scope="studio project" />
 
 Which values of the CelAction scene the submit command passes on to the publish, instead of the values of the folder.
 
@@ -83,7 +83,7 @@ The options are **Pass chunk size**, **Pass frame range** and **Pass resolution*
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://celaction/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://celaction/publish" scope="studio project" />
 
 ### Collect Render Path
 

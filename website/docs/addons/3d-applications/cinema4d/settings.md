@@ -20,7 +20,7 @@ The settings of the [Cinema4D addon](index.md) are in **Studio settings > Cinema
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://cinema4d/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://cinema4d/imageio" scope="studio project" />
 
 How Cinema 4D follows the AYON color management. **Reset Colorspace** in the AYON menu switches the document to OCIO with the config from the core addon and, when **Workfile color management** is enabled, applies its values to the document and to the Redshift render settings.
 
@@ -102,7 +102,7 @@ Colorspace of the thumbnails in the document.
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://cinema4d/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://cinema4d/create" scope="studio project" />
 
 Turns creators on or off and limits the product types they offer. Every creator has the same two fields:
 
@@ -123,7 +123,7 @@ The Workfile creator has no settings.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://cinema4d/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://cinema4d/publish" scope="studio project" />
 
 The validators that can be configured. Each has three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is on by default in the Publisher). Validate Render Relative Paths and the other publish plugins have no settings.
 

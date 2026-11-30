@@ -22,7 +22,7 @@ The settings of the [Slater addon](index.md) are in **Studio settings > Slater**
 
 ## Fonts
 
-<SettingLocation uri="ayon+settings://slater/fonts" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://slater/fonts" scope="studio project" />
 
 Fonts the slate renderer looks for in these paths when they are not installed on the system.
 
@@ -49,7 +49,7 @@ Path to the font file for Windows, Linux and MacOS. It can be rootless, for exam
 
 ## Slate working space
 
-<SettingLocation uri="ayon+settings://slater/slate_source_colorspace" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://slater/slate_source_colorspace" scope="studio project" />
 
 How the image drawn by the Qt renderer of the slate is interpreted before it is converted to the output colorspace. It should name the colorspace of the OCIO config that represents the usual sRGB look of that image.
 
@@ -75,7 +75,7 @@ Colorspace used with **Use Colorspace**.
 
 ## Extract Slates
 
-<SettingLocation uri="ayon+settings://slater/publish/ExtractGeneratedSlates" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://slater/publish/ExtractGeneratedSlates" scope="studio project" />
 
 Settings of the publish plugin **Generate slates** (`ExtractGeneratedSlates`), which renders slates and adds them to the representations tagged `slate-frame`. The plugin is always optional in the Publisher. What it produces is described in [Publishing](index.md#publishing).
 

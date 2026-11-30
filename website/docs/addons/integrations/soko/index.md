@@ -1,5 +1,6 @@
 ---
 title: Soko Sync addon
+icon: soko
 sidebar_label: Soko Sync
 description: "The AYON Soko Sync addon, which synchronizes projects and their data between AYON and Soko."
 addon: soko

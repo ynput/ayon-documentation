@@ -20,7 +20,7 @@ The setting of the [Clockify addon](index.md) is in **Studio settings > Clockify
 
 ## Workspace
 
-<SettingLocation uri="ayon+settings://clockify/workspace_name" scope="Studio only" />
+<SettingLocation uri="ayon+settings://clockify/workspace_name" scope="studio" />
 
 The Clockify workspace the addon tracks time in.
 

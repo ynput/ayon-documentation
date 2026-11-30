@@ -22,7 +22,7 @@ The sync service reads the studio settings. The ftrack action reads the settings
 
 ## Service Credentials
 
-<SettingLocation uri="ayon+settings://hibob/service_credentials" scope="Studio only" />
+<SettingLocation uri="ayon+settings://hibob/service_credentials" scope="studio" />
 
 Which AYON secrets hold the credentials of the HiBob service user. Both fields hold the name of a secret, chosen from the secrets of the server, and not the value itself. The service and the ftrack action resolve the names to the secret values, and do nothing while either is empty.
 
@@ -43,7 +43,7 @@ Secret that holds the API token of that service user.
 
 ## Sync Configuration
 
-<SettingLocation uri="ayon+settings://hibob/sync_config" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hibob/sync_config" scope="studio project" />
 
 Which HiBob time off is left out of the synchronization.
 
@@ -61,7 +61,7 @@ Versions before 1.1.0 stored this list in the ftrack action settings. The addon 
 
 ## Ftrack actions
 
-<SettingLocation uri="ayon+settings://hibob/ftrack_event_handlers" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hibob/ftrack_event_handlers" scope="studio project" />
 
 The ftrack action the addon adds through the [ftrack addon](../../third-party-trackers/ftrack/index.md) services.
 
@@ -69,7 +69,7 @@ The ftrack action the addon adds through the [ftrack addon](../../third-party-tr
 
 ### Sync HiBob Holidays
 
-<SettingLocation uri="ayon+settings://hibob/ftrack_event_handlers/SyncHiBobHolidaysAction" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hibob/ftrack_event_handlers/SyncHiBobHolidaysAction" scope="studio project" />
 
 <Settings prefix="sync-hibob-holidays">
 <Setting name="Enabled" default="Enabled">

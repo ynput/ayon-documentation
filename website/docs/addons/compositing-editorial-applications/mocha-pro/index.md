@@ -1,5 +1,6 @@
 ---
 title: Mocha Pro addon
+icon: mocha-pro
 sidebar_label: Overview
 description: "The AYON integration for the Mocha Pro standalone application: the AYON menu, the products it can create and publish (tracking points, shapes, workfiles), its loaders and its requirements."
 addon: mocha

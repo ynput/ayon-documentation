@@ -84,7 +84,26 @@ The launcher sets environment variables from these arguments, such as `AYON_USE_
 
 ### Commands
 
-The commands of the Core addon. `--help` after a command lists its options.
+A command follows the executable, with its options after it, for example to open the Browser:
+
+<Tabs groupId="os">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+ayon_console.exe browser
+```
+
+</TabItem>
+<TabItem value="unix" label="Linux & macOS">
+
+```bash
+ayon browser
+```
+
+</TabItem>
+</Tabs>
+
+These commands come from the [Core addon](../addons/essentials/core/index.md), not from the launcher itself: the launcher loads them from the Core version in the bundle, so they can change with Core releases. `--help` after a command lists its options.
 
 | Command | Options | What it does |
 |---|---|---|
@@ -101,7 +120,7 @@ The commands of the Core addon. `--help` after a command lists its options.
 
 ### Addon commands
 
-Addons can add commands of their own, reached with the `addon` command and the name of the addon:
+Other addons can add commands of their own. These need `addon` and the name of the addon before the command:
 
 <Tabs groupId="os">
 <TabItem value="windows" label="Windows" default>

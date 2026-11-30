@@ -1,5 +1,6 @@
 ---
 title: Hiero addon
+icon: hiero
 sidebar_label: Overview
 description: "The AYON integration for Hiero and Nuke Studio: the AYON menu, editorial publishing of shots, plates, audio, effects and editorial packages from a timeline, loaders and requirements."
 addon: hiero
@@ -27,6 +28,7 @@ The Hiero addon connects [Hiero](https://www.foundry.com/products/nuke-family/hi
 |---|---|
 | AYON server | 1.1.2 or newer |
 | AYON core addon | Newer than 1.0.10 |
+| Applications | <Icon name="hiero" /> Hiero and <Icon name="nuke-studio" /> Nuke Studio, both as the `hiero` host |
 | Applications addon | Defines the Hiero executables that the AYON Launcher starts |
 
 Hiero and Nuke Studio 11.0 and newer are supported. The **Editorial Package** creator is only available in Hiero 16.0 or newer, because it relies on the quick export feature of that version. The workfile extension is `.hrox`.

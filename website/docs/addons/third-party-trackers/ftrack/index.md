@@ -1,5 +1,6 @@
 ---
 title: ftrack addon
+icon: ftrack
 sidebar_label: Overview
 description: "The AYON integration for ftrack: what it connects, the synchronization between ftrack and AYON, the actions and launcher entries it adds, the publish plugins that write to ftrack, its three services and its requirements."
 addon: ftrack

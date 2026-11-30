@@ -20,7 +20,7 @@ The addon has not been released yet: this page documents version 0.0.1 on its de
 
 ## General
 
-<SettingLocation uri="ayon+settings://xstudio/enabled" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://xstudio/enabled" scope="studio project" />
 
 <!-- screenshot: settings editor, Enabled -->
 
@@ -34,7 +34,7 @@ Turns the addon on or off.
 
 ## xStudio paths
 
-<SettingLocation uri="ayon+settings://xstudio/xstudio_path" scope="Studio only" />
+<SettingLocation uri="ayon+settings://xstudio/xstudio_path" scope="studio" />
 
 Paths of the xStudio executable, as a list for each platform. The addon uses the first path of the list for the current platform that exists on the machine. When none exists, the **Open in xStudio** action is not offered. See [Executable lookup](index.md#executable-lookup).
 

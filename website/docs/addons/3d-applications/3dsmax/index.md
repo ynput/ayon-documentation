@@ -1,5 +1,6 @@
 ---
 title: 3ds Max addon
+icon: 3dsmax
 sidebar_label: Overview
 description: "The AYON integration for Autodesk 3ds Max: the AYON menu, the products 3ds Max can create, publish and load, validators, render targets, tyFlow and Redshift support, templated workfile building and requirements."
 addon: max

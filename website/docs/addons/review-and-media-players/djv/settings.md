@@ -20,7 +20,7 @@ The settings of the [DJV player addon](index.md) are in **Studio settings > DJV*
 
 ## General
 
-<SettingLocation uri="ayon+settings://djv/enabled" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://djv/enabled" scope="studio project" />
 
 <!-- screenshot: settings editor, Enabled -->
 
@@ -34,7 +34,7 @@ Turns the addon on or off.
 
 ## DJV paths
 
-<SettingLocation uri="ayon+settings://djv/djv_path" scope="Studio only" />
+<SettingLocation uri="ayon+settings://djv/djv_path" scope="studio" />
 
 Paths of the DJV executable, as a list for each platform. The addon uses the first path of the list for the current platform that exists on the machine. When none exists, the **Open in DJV** action is not offered. See [Executable lookup](index.md#executable-lookup).
 

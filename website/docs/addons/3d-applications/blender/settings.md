@@ -22,7 +22,7 @@ Some behavior that people look for here is set elsewhere: the OCIO config and th
 
 ## Unit scale
 
-<SettingLocation uri="ayon+settings://blender/unit_scale_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/unit_scale_settings" scope="studio project" />
 
 The preferred world scale of the scene, mostly useful when importing from other applications. The settings editor shows this group as **Set Unit Scale**. See [Scene setup](index.md#scene-setup).
 
@@ -48,9 +48,9 @@ The unit scale, typically in tenths, such as 0.1, 0.01 or 100.
 
 ## Startup
 
-<SettingLocation uri="ayon+settings://blender/set_resolution_startup" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/set_resolution_startup" scope="studio project" />
 
-<SettingLocation uri="ayon+settings://blender/set_frames_startup" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/set_frames_startup" scope="studio project" />
 
 Two switches at the top level of the settings that apply the values of the context when Blender starts.
 
@@ -71,7 +71,7 @@ Set the frame range and frame rate of the scene from the context.
 
 ## Handles
 
-<SettingLocation uri="ayon+settings://blender/include_handles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/include_handles" scope="studio project" />
 
 Whether the frame handles extend the default playback and render range. Handles can be left out here while they stay set in the folder and task attributes. The settings editor shows this group as **Include/Exclude Handles in default playback & render range**.
 
@@ -102,7 +102,7 @@ Whether the matching tasks include the handles.
 
 ## Hooks
 
-<SettingLocation uri="ayon+settings://blender/hooks" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/hooks" scope="studio project" />
 
 <!-- screenshot: settings editor, Hooks -->
 
@@ -121,7 +121,7 @@ Launch Blender with the `--python-use-system-env` argument, so that it uses the 
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://blender/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/imageio" scope="studio project" />
 
 Whether Blender follows the global color management of the core addon, with file rules. How these settings are applied at launch is described in [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -174,7 +174,7 @@ Extension of the files the rule applies to.
 
 ## Render settings
 
-<SettingLocation uri="ayon+settings://blender/RenderSettings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/RenderSettings" scope="studio project" />
 
 The render output that **Create Render Setup** and the **Render** creator build. See [Render setup](index.md#render-setup).
 
@@ -238,7 +238,7 @@ Name of the attribute written to the pass.
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://blender/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/create" scope="studio project" />
 
 Every creator has the same three fields:
 
@@ -265,7 +265,7 @@ Every creator has the same three fields:
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://blender/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/load" scope="studio project" />
 
 Options of the loaders. See [Loading](index.md#loading).
 
@@ -335,7 +335,7 @@ Prefix the loaded objects and data with a namespace.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://blender/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/publish" scope="studio project" />
 
 Most plugins share three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is turned on by default in the Publisher). The defaults below list them in that order. Plugins that are not listed have no settings. What each plugin does is described in [Publishing](index.md#publishing).
 
@@ -572,7 +572,7 @@ The options that artists can change per instance in the Publisher: **Convert Ori
 
 ## Templated workfile build
 
-<SettingLocation uri="ayon+settings://blender/templated_workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://blender/templated_workfile_build" scope="studio project" />
 
 Profiles that pick a template workfile for the context. How templates and placeholders work is described in [Templated workfile builder](../../../pipeline/template-builder.md).
 

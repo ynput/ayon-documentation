@@ -20,7 +20,7 @@ The settings of the [Flame addon](index.md) are in **Studio settings > Flame**, 
 
 ## Project bookmarks
 
-<SettingLocation uri="ayon+settings://flame/bookmarks" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://flame/bookmarks" scope="studio project" />
 
 After Flame launches, the addon writes bookmarks into the Flame project, so that the project folders of AYON appear in the Media Hub.
 
@@ -82,7 +82,7 @@ Folder of the bookmark. Required.
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://flame/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://flame/imageio" scope="studio project" />
 
 How Flame follows the color management of AYON, and the color settings of new Flame projects. See [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -171,7 +171,7 @@ Field dominance of the new project.
 
 ## Hooks
 
-<SettingLocation uri="ayon+settings://flame/hooks" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://flame/hooks" scope="studio project" />
 
 Launch hooks that prepare Flame before it starts.
 
@@ -193,7 +193,7 @@ Install OpenTimelineIO into the Python environment of Flame before launch. Disab
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://flame/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://flame/create" scope="studio project" />
 
 Defaults of the creators that mark timeline segments as shots and that create Batch renders.
 
@@ -391,7 +391,7 @@ File path pattern of the output.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://flame/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://flame/publish" scope="studio project" />
 
 <!-- screenshot: settings editor, Publish plugins -->
 
@@ -631,7 +631,7 @@ After publishing, points the Write File node of a batch render to the custom sta
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://flame/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://flame/load" scope="studio project" />
 
 Where the loaders put loaded clips and how they name them. Templates in angle brackets, such as `<_{output}>`, are left out when their key has no value.
 
@@ -723,7 +723,7 @@ Layer names that are renamed with the layer name template.
 
 ## Custom menu
 
-<SettingLocation uri="ayon+settings://flame/custom_menu" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://flame/custom_menu" scope="studio project" />
 
 A script menu added to the AYON menus of Flame.
 

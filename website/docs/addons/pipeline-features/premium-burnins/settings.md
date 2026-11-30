@@ -19,7 +19,7 @@ The settings of the [Premium burnins addon](index.md) are in **Studio settings >
 
 ## Premium Extract Burnin
 
-<SettingLocation uri="ayon+settings://premium_burnins/publish/PremiumExtractBurnin" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://premium_burnins/publish/PremiumExtractBurnin" scope="studio project" />
 
 Burnins rendered onto the review representations tagged `burnin`: a top and a bottom bar with text, images and spacers, with control over opacity and size. When and on what the plugin runs is described in [Publish plugin](index.md#publish-plugin).
 

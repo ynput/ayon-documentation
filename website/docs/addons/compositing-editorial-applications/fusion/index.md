@@ -1,5 +1,6 @@
 ---
 title: Fusion addon
+icon: fusion
 sidebar_label: Overview
 description: "The AYON integration for Blackmagic Fusion: the AYON menu, the Saver based render and image products, publishing, the validators it provides, loading and its requirements."
 addon: fusion

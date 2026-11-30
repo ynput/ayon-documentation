@@ -1,5 +1,6 @@
 ---
 title: Houdini addon
+icon: houdini
 sidebar_label: Overview
 description: "The AYON integration for SideFX Houdini: the AYON menu, the products Houdini can create, publish and load, validators and extractors, the loader HDAs, USD support, templated workfile building and requirements."
 addon: houdini

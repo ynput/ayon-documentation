@@ -1,5 +1,6 @@
 ---
 title: HiBob addon
+icon: hibob
 sidebar_label: Overview
 description: "The AYON HiBob addon: synchronizes time off from the HiBob HR system into the AYON Planner addon with a background service, and into ftrack calendars with an ftrack action, with its requirements and settings areas."
 addon: hibob

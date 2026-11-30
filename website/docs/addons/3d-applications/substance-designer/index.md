@@ -1,5 +1,6 @@
 ---
 title: Substance Designer addon
+icon: substance-designer
 sidebar_label: Overview
 description: "The AYON integration for Substance Designer: the AYON menu, project templates, the texture set and SBSAR products, publishing, texture loading, color management and requirements."
 addon: substancedesigner

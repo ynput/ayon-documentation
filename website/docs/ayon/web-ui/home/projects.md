@@ -140,7 +140,7 @@ Entries that do not apply to the selection are hidden.
 </Column>
 </Columns>
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

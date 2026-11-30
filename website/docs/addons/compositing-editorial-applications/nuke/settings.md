@@ -20,7 +20,7 @@ The settings of the [Nuke addon](index.md) are in **Studio settings > Nuke**, an
 
 ## General
 
-<SettingLocation uri="ayon+settings://nuke/general" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/general" scope="studio project" />
 
 Keyboard shortcuts of the entries of the AYON menu in Nuke.
 
@@ -43,7 +43,7 @@ Keyboard shortcuts of the entries of the AYON menu in Nuke.
 
 ## Workfile callbacks
 
-<SettingLocation uri="ayon+settings://nuke/workfile_callbacks" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/workfile_callbacks" scope="studio project" />
 
 Which values of the AYON context are applied to the Nuke script when a workfile is created or opened.
 
@@ -76,7 +76,7 @@ Applied to a workfile that is opened.
 
 ## Color management (imageio)
 
-<SettingLocation uri="ayon+settings://nuke/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/imageio" scope="studio project" />
 
 How Nuke follows the color management of AYON: viewer and monitor processes, the baking target of review outputs, the colorspaces of the script root, the knobs of the nodes that creators build, and the rules that assign a colorspace to read nodes. See [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -343,7 +343,7 @@ A Nuke expression, such as `parent.first`.
 
 ## Nuke directory mapping
 
-<SettingLocation uri="ayon+settings://nuke/dirmap" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/dirmap" scope="studio project" />
 
 Rewrites file paths in the script from source paths to destination paths, for example between studio sites.
 
@@ -369,7 +369,7 @@ The source and destination paths, matched by their position in the lists.
 
 ## Scripts menu definition
 
-<SettingLocation uri="ayon+settings://nuke/scriptsmenu" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/scriptsmenu" scope="studio project" />
 
 A custom menu in the menu bar of Nuke.
 
@@ -410,7 +410,7 @@ Such as `python` or `file`.
 
 ## Gizmo menu
 
-<SettingLocation uri="ayon+settings://nuke/gizmo" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/gizmo" scope="studio project" />
 
 Toolbar menus of gizmos, from gizmo folders or from a list of commands.
 
@@ -475,7 +475,7 @@ Such as `python`.
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://nuke/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/create" scope="studio project" />
 
 The creators of the Publisher in Nuke. Every creator has these fields:
 
@@ -678,7 +678,7 @@ The artist cannot disable the workfile instance in the Publisher. Requires core 
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://nuke/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/publish" scope="studio project" />
 
 The publish plugins of Nuke. Plugins that can be skipped share three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is on by default in the Publisher). How validators and the Publisher work is described in [Publishing](../../../pipeline/publishing.md).
 
@@ -793,7 +793,7 @@ Templates of the slate fields, each with an **enabled** switch and a **Template*
 
 ### Extract Review Intermediates
 
-<SettingLocation uri="ayon+settings://nuke/publish/ExtractReviewIntermediates" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/publish/ExtractReviewIntermediates" scope="studio project" />
 
 Bakes review videos or image sequences from rendered frames, with a thumbnail, for review and transcoding. Each baking stream is one output, so a studio can produce, for example, a ProRes for editorial and an H.264 for the client from the same render.
 
@@ -952,7 +952,7 @@ Updates the version in the write node path with the workfile version, to have ve
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://nuke/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/load" scope="studio project" />
 
 Every loader has an **Enabled** switch, enabled by default, that makes it available.
 
@@ -1075,7 +1075,7 @@ Template of the name of the Read node.
 
 ## Workfile builder
 
-<SettingLocation uri="ayon+settings://nuke/workfile_builder" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/workfile_builder" scope="studio project" />
 
 Deprecated; replaced by the [templated workfile build](#templated-workfile-build).
 
@@ -1126,7 +1126,7 @@ The same, for the linked folders.
 
 ## Templated workfile build
 
-<SettingLocation uri="ayon+settings://nuke/templated_workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://nuke/templated_workfile_build" scope="studio project" />
 
 Profiles that build a workfile from a template script. See [Template builder](../../../pipeline/template-builder.md).
 

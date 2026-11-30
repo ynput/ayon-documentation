@@ -1,5 +1,6 @@
 ---
 title: Batch delivery addon
+icon: batch-delivery
 sidebar_label: Overview
 description: "The AYON Batch delivery addon: server actions that submit delivery and transcoding jobs to Deadline, the Deadline submitter service, the publish plugins it adds, its ftrack action and its requirements."
 addon: batchdelivery

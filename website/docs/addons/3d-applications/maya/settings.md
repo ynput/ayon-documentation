@@ -20,7 +20,7 @@ The settings of the [Maya addon](index.md) are in **Studio settings > Maya**, an
 
 ## General
 
-<SettingLocation uri="ayon+settings://maya" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya" scope="studio project" />
 
 The fields at the top of the Maya settings: node identifiers, how the workfile is opened at launch, the Maya workspace and the file format per product type.
 
@@ -64,7 +64,7 @@ The Maya file format used when a product type is saved as a Maya scene. Each pro
 
 ## Explicit plugin loading
 
-<SettingLocation uri="ayon+settings://maya/explicit_plugins_loading" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/explicit_plugins_loading" scope="studio project" />
 
 Loads only a chosen set of Maya plugins at startup, instead of the plugins set to auto-load in the Maya Plug-in Manager. This keeps the environment of every artist the same. When it is enabled, Maya is started with `-noAutoloadPlugins`, the enabled plugins are loaded on startup, and the workfile is opened after that.
 
@@ -101,7 +101,7 @@ The plugin name as Maya knows it, such as `mtoa` or `redshift4maya`.
 
 ## Color management
 
-<SettingLocation uri="ayon+settings://maya/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/imageio" scope="studio project" />
 
 Settings group **Color Management (imageio)**. How Maya follows the color management of the project, which is set in the core addon. See [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -160,7 +160,7 @@ Set the values below in Maya's color management preferences.
 
 ## Scene units
 
-<SettingLocation uri="ayon+settings://maya/scene_units" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/scene_units" scope="studio project" />
 
 The preferred Maya scene units. The **Validate Maya Units** validator in the [publish plugins](#validators) checks the scene against them.
 
@@ -181,7 +181,7 @@ The preferred Maya scene units. The **Validate Maya Units** validator in the [pu
 
 ## Dirmap
 
-<SettingLocation uri="ayon+settings://maya/dirmap" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/dirmap" scope="studio project" />
 
 Settings group **Maya dirmap Settings**. Maya directory mapping replaces path prefixes when files are opened and referenced, for example to work with scenes made on another platform or at another site.
 
@@ -218,7 +218,7 @@ The replacements. A source path is replaced by the destination path at the same 
 
 ## Include handles
 
-<SettingLocation uri="ayon+settings://maya/include_handles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/include_handles" scope="studio project" />
 
 Settings group **Include/Exclude Handles in default playback & render range**: whether the frame handles of the task are added to the playback and render range when the scene's frame range is set.
 
@@ -244,7 +244,7 @@ Overrides of the default for some task types.
 
 ## Scripts menu
 
-<SettingLocation uri="ayon+settings://maya/scriptsmenu" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/scriptsmenu" scope="studio project" />
 
 Settings group **Scriptsmenu Settings**. It adds a menu with the studio's own tools to the Maya menu bar; see [AYON menu](index.md#ayon-menu).
 
@@ -300,7 +300,7 @@ The whole menu as a JSON list, in the configuration format of the `scriptsmenu` 
 
 ## Render settings
 
-<SettingLocation uri="ayon+settings://maya/render_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/render_settings" scope="studio project" />
 
 The render settings applied to the scene when a Render instance is created (if **Apply Render Settings on creation** is enabled) and by **Set workfile attributes > Render Settings** in the AYON menu. How renders are published is described in [Rendering](rendering.md).
 
@@ -456,7 +456,7 @@ Sample filters to create, such as `PxrCryptomatte` or `PxrWatermarkFilter`.
 
 ## Creators
 
-<SettingLocation uri="ayon+settings://maya/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/create" scope="studio project" />
 
 The creators of the Publisher. The products they make are described in [Products Maya can create](index.md#products-maya-can-create). Every creator has these fields, unless noted:
 
@@ -679,7 +679,7 @@ Artists cannot turn the workfile instance off in the Publisher. Requires core ad
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://maya/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/publish" scope="studio project" />
 
 Settings group **Publishers**: the collectors, validators and extractors of the Maya publish. What each plugin checks or writes is described in [Publishing](index.md#publishing). Most plugins share three switches:
 
@@ -1403,7 +1403,7 @@ A JSON mapping of Maya attributes to USD attributes, in the structure of the `US
 
 ### Extract Playblast Settings
 
-<SettingLocation uri="ayon+settings://maya/publish/ExtractPlayblast" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/publish/ExtractPlayblast" scope="studio project" />
 
 The playblast of review instances. The capture preset of the first profile that matches the task and product is used. When no profile matches, the deprecated **Capture Preset** is used. Default: enabled, not optional, active.
 
@@ -1600,7 +1600,7 @@ Display filters of plugin object types, such as `gpuCacheDisplayFilter`.
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://maya/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/load" scope="studio project" />
 
 Settings group **Loaders**: the Outliner colors of loaded content, the namespace and group of referenced and imported products, and a switch per loader. Loading is described in [Loading](index.md#loading).
 
@@ -1608,7 +1608,7 @@ Settings group **Loaders**: the Outliner colors of loaded content, the namespace
 
 ### Outliner colors
 
-<SettingLocation uri="ayon+settings://maya/load/colors" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/load/colors" scope="studio project" />
 
 Settings group **Loaded Products Outliner Colors**: the color of loaded content in the Outliner per product type, as RGBA (0 to 255, alpha 1.0). The labels end with a colon in the settings editor.
 
@@ -1755,7 +1755,7 @@ Create an Ornatrix cache instance when an Ornatrix rig is loaded, ready to publi
 
 ## Workfile actions
 
-<SettingLocation uri="ayon+settings://maya/workfile_actions" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/workfile_actions" scope="studio project" />
 
 Settings group **Workfile Actions**: extra actions of the Workfiles tool.
 
@@ -1771,7 +1771,7 @@ Open the selected workfile from the Workfiles tool with all references unloaded.
 
 ## Workfile build settings
 
-<SettingLocation uri="ayon+settings://maya/workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/workfile_build" scope="studio project" />
 
 Settings group **Workfile Build Settings**, used by **Build Workfile (Legacy)** in the AYON menu: which products are loaded into the scene, per task. See [Workfiles and workfile build](index.md#workfiles-and-workfile-build).
 
@@ -1835,7 +1835,7 @@ It also loads `rendersetup` products (`json`) with the `RenderSetupLoader`. From
 
 ## Templated workfile build settings
 
-<SettingLocation uri="ayon+settings://maya/templated_workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://maya/templated_workfile_build" scope="studio project" />
 
 Settings group **Templated Workfile Build Settings**, used by **Build Workfile (Templates)** in the AYON menu. Templates are described in [Template builder](../../../pipeline/template-builder.md).
 

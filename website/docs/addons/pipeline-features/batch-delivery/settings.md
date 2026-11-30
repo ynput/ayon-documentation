@@ -22,7 +22,7 @@ The settings of the [Batch delivery addon](index.md) are in **Studio settings > 
 
 ## Transcoding presets
 
-<SettingLocation uri="ayon+settings://batchdelivery/transcoding_presets" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://batchdelivery/transcoding_presets" scope="studio project" />
 
 How files are converted: color transforms, resizes, file formats. A preset is used by the **Batch Transcode Submit** action, and by delivery presets and the **Integrate Enroll Offloaded Transcoding** plugin through their **Linked transcoding preset** fields. The default list has one preset named `default`.
 
@@ -245,7 +245,7 @@ Working colorspace of the Nuke script.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://batchdelivery/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://batchdelivery/publish" scope="studio project" />
 
 Plugins that run in publishing: the OCIO config publishing of effect products, the transcoding in the publish run on the farm, and the submission of a transcode request from a local publish. What each plugin does is described in [Publish plugins](index.md#publish-plugins) of the addon page.
 
@@ -416,7 +416,7 @@ Extension of the source representation. When empty, the extension of the represe
 
 ## Delivery presets
 
-<SettingLocation uri="ayon+settings://batchdelivery/delivery_presets" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://batchdelivery/delivery_presets" scope="studio project" />
 
 What a delivery picks from the selected versions, where the result is published and which transcoding preset is applied. Presets are offered by the **Batch Delivery Submit** action. The default list has one preset named `Default`; its **Anatomy template name** must match a delivery template of the project anatomy, and its product name `renderCompositingMain` can be widened, for example to `render.*`.
 
@@ -594,7 +594,7 @@ Extension of the representations to process.
 
 ## Ftrack delivery action
 
-<SettingLocation uri="ayon+settings://batchdelivery/ftrack_delivery_action" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://batchdelivery/ftrack_delivery_action" scope="studio project" />
 
 How the **Batch Delivery Submit** action in ftrack reads the notes of the selected versions. A version is processed only when it has a note with the client comment label; a second label sets the intent.
 
@@ -622,7 +622,7 @@ The value fills the `{intent}` key for the current job, for burnins or file name
 
 ## Deadline submitter
 
-<SettingLocation uri="ayon+settings://batchdelivery/deadline_submitter" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://batchdelivery/deadline_submitter" scope="studio project" />
 
 Parameters of the Deadline jobs that the `DeadlineSubmitter` service submits, for both delivery and transcoding. If no job appears in Deadline, see [Services](index.md#services).
 

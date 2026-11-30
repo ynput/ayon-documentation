@@ -1,5 +1,6 @@
 ---
 title: Slack addon
+icon: slack
 sidebar_label: Overview
 description: "The AYON Slack addon: it posts notifications to Slack channels when products are published, with profile-based filtering, message templates, user mentions and optional thumbnail and review uploads."
 addon: slack

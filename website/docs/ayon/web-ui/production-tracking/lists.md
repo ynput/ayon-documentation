@@ -108,7 +108,7 @@ A list, in the lists table:
 
 An item, in the items table: **Copy** (`Ctrl`+`C`), **Paste** (`Ctrl`+`V`), **Show details** (double-click), **Open in viewer** (`Spacebar`), **Export**, **Add to list**, **Review**, **Replace** (folder, task or version: swaps the item for another entity of the same type), **View data** and **Remove from list** (`Ctrl`+`Backspace`, can be undone).
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

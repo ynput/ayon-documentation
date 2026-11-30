@@ -1,5 +1,6 @@
 ---
 title: Motionbuilder addon
+icon: motionbuilder
 sidebar_label: Overview
 description: "The AYON integration for Autodesk MotionBuilder: the AYON menu, the animation and workfile products, the FBX publish and load plugins, launch hooks and requirements."
 addon: motionbuilder

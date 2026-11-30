@@ -1,5 +1,6 @@
 ---
 title: Workflow addon
+icon: workflow
 sidebar_label: Overview
 description: "The AYON Workflow addon: node-based automation with a browser editor, local, farm and event-triggered execution, simple actions in the AYON web app, the event processor service and its requirements, and the demo workflows and scripts that ship with it."
 addon: workflow

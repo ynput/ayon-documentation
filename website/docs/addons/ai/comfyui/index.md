@@ -1,5 +1,6 @@
 ---
 title: ComfyUI addon
+icon: comfyui
 sidebar_label: Overview
 description: "The AYON ComfyUI integration: how ComfyUI is launched locally or connected remotely, the AYON menu and nodes inside ComfyUI, and the products it can create, publish and load."
 addon: comfyui

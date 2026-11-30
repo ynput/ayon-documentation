@@ -20,7 +20,7 @@ The settings of the [Royal Render addon](index.md) are in **Studio settings > Ro
 
 ## Enable addon
 
-<SettingLocation uri="ayon+settings://royalrender/enabled" scope="Studio; project overrides are ignored" />
+<SettingLocation uri="ayon+settings://royalrender/enabled" scope="studio" />
 
 Turns the addon on or off. The addon reads this switch from the studio settings when it starts, so a project override has no effect.
 
@@ -36,7 +36,7 @@ The addon ships disabled: turn it on before submitting to Royal Render.
 
 ## Royal Render Root Paths
 
-<SettingLocation uri="ayon+settings://royalrender/rr_paths" scope="Studio only" />
+<SettingLocation uri="ayon+settings://royalrender/rr_paths" scope="studio" />
 
 Named RR root folders, one path per operating system. Projects choose among them by name in [Selected Royal Render Paths](#selected-royal-render-paths).
 
@@ -61,7 +61,7 @@ Name that the selection refers to.
 
 ## Selected Royal Render Paths
 
-<SettingLocation uri="ayon+settings://royalrender/selected_rr_paths" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://royalrender/selected_rr_paths" scope="studio project" />
 
 The root paths a project submits through.
 
@@ -77,7 +77,7 @@ Names of entries of [Royal Render Root Paths](#royal-render-root-paths). For eac
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://royalrender/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://royalrender/publish" scope="studio project" />
 
 Options of the publish plugins of the addon.
 

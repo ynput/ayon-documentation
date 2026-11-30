@@ -140,7 +140,7 @@ The mouse and keyboard interactions with the tasks on this page.
 </Column>
 </Columns>
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

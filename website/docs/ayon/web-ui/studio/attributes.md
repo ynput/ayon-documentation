@@ -117,7 +117,7 @@ Addons can add more dynamic enums to the same list. With a dynamic enum chosen, 
 
 Saved changes take effect at once, without a server restart. Only admins can save; managers can open the tab, and through the API they can change only the descriptive parts of an attribute, such as its title and description.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

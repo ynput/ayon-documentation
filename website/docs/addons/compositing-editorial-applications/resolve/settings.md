@@ -20,7 +20,7 @@ The settings of the [DaVinci Resolve addon](index.md) are in **Studio settings >
 
 ## General
 
-<SettingLocation uri="ayon+settings://resolve" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://resolve" scope="studio project" />
 
 What the addon does when Resolve starts and when a workfile is opened or incremented.
 
@@ -51,7 +51,7 @@ When a workfile is incremented, rename the loaded database project to match. Whe
 
 ## Project database override
 
-<SettingLocation uri="ayon+settings://resolve/project_db" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://resolve/project_db" scope="studio project" />
 
 Selects the Resolve project database that workfiles are imported into, instead of the one that is active in Resolve. When the requested database is not found, no workfile is opened and a warning is shown.
 
@@ -83,7 +83,7 @@ Store the workfiles in database folders named after the AYON project.
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://resolve/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://resolve/imageio" scope="studio project" />
 
 How Resolve follows the color management of AYON. See [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -142,7 +142,7 @@ Unique in the list.
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://resolve/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://resolve/create" scope="studio project" />
 
 <!-- screenshot: settings editor, Creator plugins -->
 
@@ -256,7 +256,7 @@ Product types offered for audio products.
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://resolve/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://resolve/load" scope="studio project" />
 
 <!-- screenshot: settings editor, Loader plugins -->
 
@@ -311,7 +311,7 @@ The default entries:
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://resolve/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://resolve/publish" scope="studio project" />
 
 <!-- screenshot: settings editor, Publish plugins -->
 

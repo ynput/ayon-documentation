@@ -120,7 +120,7 @@ The entries depend on the cell and the selection:
 </Column>
 </Columns>
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 
@@ -165,11 +165,32 @@ Columns that cannot be exported, such as thumbnails, are listed as **Not exporte
 </Column>
 </Columns>
 
+### Hierarchy templates
+
+A hierarchy template is a stored tree of folders and tasks, with their types and names and, optionally, their status, attributes and assignees. A folder entry can repeat a number of times, with the counter in its name, for example `sh{iter:02d}0` for `sh010`, `sh020` and so on. Templates are kept for the studio or for one project.
+
+<Columns widths="50 50">
+<Column>
+
+Two web actions in the **Server** group of the actions menu make and use them: in the toolbar for the project, and in the [details panel](../details-panel.md) for the selected folders.
+
+- **Apply template** (project, folders): creates the template's folders and tasks. The form chooses the **Template**, the **Fields to apply** (Status, Attributes, Task assignees) and **On conflict** (Skip, Merge, Replace); counts such as the number of shots can be changed before applying.
+- **Create template** (folders): saves the selected folders as a template, with **Template name**, **Template scope** (Project or Studio), **Overwrite existing** and **Children only**.
+
+Templates are not written by hand: **Create template** saves them in the **Studio Templates** or **Project Templates** of the [Power Pack settings](../../../addons/production-tracking/power-pack/settings.md#hierarchy-templates), where they can be renamed, reordered or removed.
+
+</Column>
+<Column>
+
+![The actions menu of the project overview toolbar, with Recalculate attributes and Apply template in its Server group](../../assets/web-ui/overview/apply-template-menu.png "Server actions")
+
+</Column>
+</Columns>
+
 ### Other Power features
 
 - **Slicer:** slice types other than **Hierarchy**, and split panels, see [Slicer](../slicer.md#power-features).
 - **Saved and shared views**, see [Views](../views.md#power-features).
-- **Entity templates:** stored hierarchies reused to create folders and tasks, see [hierarchy templates](../../../addons/production-tracking/power-pack/index.md#hierarchy-templates).
 - **[Calculated attributes](../../../addons/production-tracking/power-pack/calculated-attributes.md):** attributes computed from a formula on the server.
 
 ## Related

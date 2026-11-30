@@ -43,7 +43,7 @@ Shots are usually numbered in steps, such as `sh010`, `sh020`, `sh030`, so that 
 </Column>
 </Columns>
 
-With the [Power Pack](../addons/production-tracking/power-pack/index.md), [hierarchy templates](../addons/production-tracking/power-pack/index.md#hierarchy-templates) store templates with a set of folders and tasks, such as a sequence with its shots or an asset with all its tasks, and apply it for every new sequence or asset once created.
+With the [Power Pack](../addons/production-tracking/power-pack/index.md), [hierarchy templates](../ayon/web-ui/production-tracking/overview.md#hierarchy-templates) store templates with a set of folders and tasks, such as a sequence with its shots or an asset with all its tasks, and apply it for every new sequence or asset once created.
 
 ## Import a shot list
 

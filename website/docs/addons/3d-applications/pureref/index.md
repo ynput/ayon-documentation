@@ -1,5 +1,6 @@
 ---
 title: PureRef addon
+icon: pureref
 sidebar_label: Overview
 description: "The AYON integration for PureRef: how PureRef is launched, the AYON tools window, the image and workfile products it can create and publish, the loaders and its requirements."
 addon: pureref

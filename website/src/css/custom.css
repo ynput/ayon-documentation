@@ -98,3 +98,34 @@ h6 {
     display: inline-block;
     position: absolute;
 }
+
+/* Icons of <Icon /> in table of contents entries (src/components/Icon) */
+.toc-icon {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.3em;
+    vertical-align: -0.1em;
+    object-fit: contain;
+}
+
+/* A black or white icon is inverted on the theme it would disappear on; the hue
+   rotation keeps the hue of its other colors (src/components/Icon/icons.js, invert). */
+[data-theme="dark"] .icon-invert-dark,
+[data-theme="light"] .icon-invert-light {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* An icon whose color matters gets a thin outline instead (icons.js, outline). */
+[data-theme="dark"] .icon-outline-dark {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 70%));
+}
+[data-theme="light"] .icon-outline-light {
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 70%));
+}
+
+/* An icon with a file per theme shows only the one of the current theme (icons.js, dark). */
+[data-theme="dark"] .icon-only-light,
+[data-theme="light"] .icon-only-dark {
+    display: none;
+}

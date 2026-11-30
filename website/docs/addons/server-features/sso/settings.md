@@ -21,7 +21,7 @@ The settings editor asks for a server restart after a change: the providers and 
 
 ## Authentik
 
-<SettingLocation uri="ayon+settings://sso/authentik" scope="Studio only" />
+<SettingLocation uri="ayon+settings://sso/authentik" scope="studio" />
 
 Sign-in through an Authentik application, with OpenID Connect. Users are matched by email address, and their access level and access groups can follow their Authentik groups.
 
@@ -116,7 +116,7 @@ Marks the user as a guest.
 
 ## Discord
 
-<SettingLocation uri="ayon+settings://sso/discord" scope="Studio only" />
+<SettingLocation uri="ayon+settings://sso/discord" scope="studio" />
 
 Sign-in with a Discord account. Only users that already exist in AYON with the same email address can sign in, and their access is not changed.
 
@@ -142,7 +142,7 @@ Secret with the client secret.
 
 ## Microsoft Entra
 
-<SettingLocation uri="ayon+settings://sso/entra" scope="Studio only" />
+<SettingLocation uri="ayon+settings://sso/entra" scope="studio" />
 
 Sign-in with a Microsoft Entra ID account. The access level and access groups can follow the user's Entra groups, read from Microsoft Graph.
 
@@ -222,7 +222,7 @@ Marks the user as a guest.
 
 ## Google
 
-<SettingLocation uri="ayon+settings://sso/google" scope="Studio only" />
+<SettingLocation uri="ayon+settings://sso/google" scope="studio" />
 
 Sign-in with a Google account, limited to email domains. Permissions are not synced; new users get one fixed role.
 
@@ -292,7 +292,7 @@ Marks the user as a guest.
 
 ## Okta
 
-<SettingLocation uri="ayon+settings://sso/okta" scope="Studio only" />
+<SettingLocation uri="ayon+settings://sso/okta" scope="studio" />
 
 Sign-in through an Okta organization. The access level and access groups can follow the user's Okta groups.
 

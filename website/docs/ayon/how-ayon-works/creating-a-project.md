@@ -92,13 +92,13 @@ Addons add [web actions](../../developer/addon-development/server.md#web-actions
 
 A new project works with the studio's Production bundle, and most projects stay on it. A [project bundle](../web-ui/project/project-bundle.md) is a later choice, not a setup step: for example, when a long-running production runs next to smaller ones and the studio is about to update its bundle, locking the long-running project first keeps it on the versions it was tested with.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 
 ### Entity templates
 
-An entity template is a stored tree of folders and tasks, for the studio or for one project, that is applied to build or extend a hierarchy at once. **Apply template** on the project or on folders creates the tree, with options for which fields to apply and what to do with entities that already exist. **Create template** saves selected folders as a new template. See [Hierarchy templates](../../addons/production-tracking/power-pack/index.md#hierarchy-templates).
+An entity template is a stored tree of folders and tasks, for the studio or for one project, that is applied to build or extend a hierarchy at once. **Apply template** on the project or on folders creates the tree, with options for which fields to apply and what to do with entities that already exist. **Create template** saves selected folders as a new template. See [Hierarchy templates](../../ayon/web-ui/production-tracking/overview.md#hierarchy-templates).
 
 ## Where to look
 

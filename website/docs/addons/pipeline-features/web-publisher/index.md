@@ -1,5 +1,6 @@
 ---
 title: Web Publisher addon
+icon: web-publisher
 sidebar_label: Overview
 description: "The AYON Web Publisher addon: publishing uploaded files from the AYON web interface, the studio-side service that processes the uploads, and the plugins that turn them into products."
 addon: webpublisher

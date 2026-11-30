@@ -1,5 +1,6 @@
 ---
 title: Silhouette addon
+icon: silhouette
 sidebar_label: Overview
 description: "The AYON integration for Silhouette: the AYON menu, the matte shapes, track points and render products it creates, their export formats, loading sources, shapes and trackers, templated workfile build and requirements."
 addon: silhouette

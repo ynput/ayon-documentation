@@ -1,5 +1,6 @@
 ---
 title: Slater addon
+icon: slater
 sidebar_label: Overview
 description: "The AYON Slater addon: the Slate Editor desktop tool, the slate templates stored on the AYON server and the publish plugin that adds generated slates to review representations."
 addon: slater

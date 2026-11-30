@@ -18,7 +18,7 @@ The settings of the [Perforce addon](index.md) are in **Studio settings > Perfor
 
 ## General
 
-<SettingLocation uri="ayon+settings://perforce" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://perforce" scope="studio project" />
 
 Turns Perforce on for a project and sets the Perforce server. Perforce is off by default.
 
@@ -44,7 +44,7 @@ Port of the Perforce server. This is not the port of the local web server the tr
 
 ## Workspace Settings
 
-<SettingLocation uri="ayon+settings://perforce/workspace" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://perforce/workspace" scope="studio project" />
 
 How the Perforce workspace (client) of an artist or farm machine is named and set up when Unreal is launched. The names are templates; keys include `{project[code]}`, the folder and task entities, and the workstation info (`{workstation[hostname]}`, `{workstation[system_name]}`).
 
@@ -79,7 +79,7 @@ Unreal needs **allwrite** to write to the project, and **allwrite** needs **clob
 
 ## Stream Settings
 
-<SettingLocation uri="ayon+settings://perforce/stream" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://perforce/stream" scope="studio project" />
 
 Whether the workspace is bound to a stream, and which stream a task uses.
 
@@ -113,7 +113,7 @@ Task types the profile applies to.
 
 ## Auto-submit pipeline data files
 
-<SettingLocation uri="ayon+settings://perforce/auto_submit_data_files" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://perforce/auto_submit_data_files" scope="studio project" />
 
 A single switch for the pipeline data files that host integrations write into the workspace.
 
@@ -129,13 +129,13 @@ Submit the files with pipeline data that host integrations write into the worksp
 
 ## Publish Plugins
 
-<SettingLocation uri="ayon+settings://perforce/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://perforce/publish" scope="studio project" />
 
 The publish plugins of the addon run in Unreal only; see [Publishing](index.md#publishing).
 
 ### Collect Perforce Control
 
-<SettingLocation uri="ayon+settings://perforce/publish/CollectPerforceControl" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://perforce/publish/CollectPerforceControl" scope="studio project" />
 
 Selects which published products are marked for committing to Perforce. Keep it disabled when published files should be versioned only in AYON. No plugin of the addon commits the marked files yet, see [Current limitations](index.md#current-limitations).
 

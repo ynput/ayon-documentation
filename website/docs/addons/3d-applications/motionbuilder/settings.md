@@ -20,7 +20,7 @@ The settings of the [Motionbuilder addon](index.md) are in **Studio settings > M
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://motionbuilder/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://motionbuilder/create" scope="studio project" />
 
 The product types that the creators offer.
 

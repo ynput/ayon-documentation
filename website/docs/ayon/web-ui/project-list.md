@@ -101,7 +101,7 @@ Addons can add entries of their own to both menus.
 
 Archiving keeps all data. Deleting removes the project with all its entities from the server and from every user's access, and cannot be undone; pipeline files on the studio storage are not touched.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 

@@ -194,7 +194,12 @@ def main() -> None:
                     status.append("archived")
                 if status:
                     addon_label += f" ({', '.join(status)})"
-                kind = kinds.get(fm.get("addon_scope"), "Pipeline")
+                surfaces = [v.strip() for v in fm.get("addon_surfaces", "").strip("[]").split(",") if v.strip()]
+                if surfaces:
+                    # Settings are left out: nearly every addon has them.
+                    kind = ", ".join(v.capitalize() for v in surfaces if v != "settings") or "Settings"
+                else:
+                    kind = kinds.get(fm.get("addon_scope"), "Pipeline")
                 what = short(fm.get("description", ""))
                 out.append(f"| [{addon_label}]({link}) | {kind} | {version} | {lic} | {what} |")
             out.append("")

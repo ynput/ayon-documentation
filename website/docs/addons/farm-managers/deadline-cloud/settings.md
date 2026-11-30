@@ -20,7 +20,7 @@ The settings of the [AWS Deadline Cloud addon](index.md) are in **Studio setting
 
 ## Settings
 
-<SettingLocation uri="ayon+settings://deadline_cloud" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://deadline_cloud" scope="studio project" />
 
 Where jobs are sent, which Conda packages the workers install, and which workers may run the render and publish steps.
 

@@ -20,7 +20,7 @@ The settings of the [TrayPublisher addon](index.md) are in **Studio settings > T
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://traypublisher/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/imageio" scope="studio project" />
 
 Color management of the Tray Publisher host, and file rules that assign a colorspace to files by name. The global rules and the OCIO config are set in the [core addon](../core/settings.md#color-management-imageio).
 
@@ -69,7 +69,7 @@ Extension the file must have for the rule to apply.
 
 ## Simple create plugins
 
-<SettingLocation uri="ayon+settings://traypublisher/simple_creators" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/simple_creators" scope="studio project" />
 
 Each item of this list becomes one creator in the Publisher, so creators can be changed, removed or added without code. The default list has 12 items: Workfile, Model, Pointcache, Plate, Render, Camera, Image, VDB Volumes, Matchmove, Rig, Simple UE texture and Audio. Their default variants, extensions and options are listed in [Simple creators](index.md#simple-creators).
 
@@ -161,7 +161,7 @@ Label of the product type in the Publisher. When empty, the creator label follow
 
 ## Editorial creators
 
-<SettingLocation uri="ayon+settings://traypublisher/editorial_creators" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/editorial_creators" scope="studio project" />
 
 The two editorial creators read an edit file, create a shot for each clip and products for each shot. **Editorial simple creator** trims the clips from the media files; **Editorial advanced creator** finds the files of each product in a media folder. Both share the shot settings: clip name tokens, shot renaming, the shot hierarchy and the tasks added to each shot. How the creators work is described in [Editorial workflows](index.md#editorial-workflows).
 
@@ -169,7 +169,7 @@ The two editorial creators read an edit file, create a shot for each clip and pr
 
 ### Editorial simple creator
 
-<SettingLocation uri="ayon+settings://traypublisher/editorial_creators/editorial_simple" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/editorial_creators/editorial_simple" scope="studio project" />
 
 <Settings prefix="editorial-simple">
 <Setting name="Enabled" default="Enabled">
@@ -290,7 +290,7 @@ Task the product is published to. Must be one of **Add tasks to shot**.
 
 ### Editorial advanced creator
 
-<SettingLocation uri="ayon+settings://traypublisher/editorial_creators/editorial_advanced" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/editorial_creators/editorial_advanced" scope="studio project" />
 
 The same shot settings as [Editorial simple creator](#editorial-simple-creator), with other default tokens, and product presets that find files in the media folder.
 
@@ -399,7 +399,7 @@ Extra tags, which output definitions of Extract Review in the core addon can fil
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://traypublisher/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/create" scope="studio project" />
 
 Settings of the creators that are not built from **Simple Create Plugins**.
 
@@ -407,7 +407,7 @@ Settings of the creators that are not built from **Simple Create Plugins**.
 
 ### Batch Movie Creator
 
-<SettingLocation uri="ayon+settings://traypublisher/create/BatchMovieCreator" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/create/BatchMovieCreator" scope="studio project" />
 
 Publishes several movie files at once. The folder of each file is found from its file name, such as `folder.mov`, `folder_v001.mov` or `my_folder_to_publish.mov`.
 
@@ -432,7 +432,7 @@ Product types offered in the creator. When empty, only `render` is offered.
 
 ### PSD Workfile + Image Creator
 
-<SettingLocation uri="ayon+settings://traypublisher/create/PSDWorkfileCreator" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/create/PSDWorkfileCreator" scope="studio project" />
 
 Publishes a `.psd` file both as a workfile and as an image.
 
@@ -457,7 +457,7 @@ Product types offered for the image product. When empty, only `image` is offered
 
 ### Ingest CSV
 
-<SettingLocation uri="ayon+settings://traypublisher/create/IngestCSV" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/create/IngestCSV" scope="studio project" />
 
 Presets that describe how CSV files are read for [CSV ingest](index.md#csv-ingest), in the Publisher and with the headless `ingestcsv` command, whose `--preset` option picks a preset by name.
 
@@ -700,7 +700,7 @@ Columns without a pattern use `^(.*)$`.
 
 ### Texture
 
-<SettingLocation uri="ayon+settings://traypublisher/create/TextureCreator" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/create/TextureCreator" scope="studio project" />
 
 Publishes texture files or UDIM sequences.
 
@@ -725,7 +725,7 @@ Optional product types the creator can make, each with a **Product type** and a 
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://traypublisher/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://traypublisher/publish" scope="studio project" />
 
 Settings of the publish plugins. Most have the same three fields:
 

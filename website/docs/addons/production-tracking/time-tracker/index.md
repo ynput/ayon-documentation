@@ -30,21 +30,21 @@ The Time Tracker addon records the time people spend on a production. It adds a 
 
 The settings are in **Studio settings > Time Tracker**. The timer settings apply to the whole studio, because a running timer is not bound to one project; the time log settings can be overridden in **Project settings > Time Tracker**. Pasting the location below into the URI bar of the web app opens the settings.
 
-<SettingLocation uri="ayon+settings://timetracker" scope="Studio, with project overrides for time logs" />
+<SettingLocation uri="ayon+settings://timetracker" scope="studio project" />
 
 <!-- screenshot: settings editor, Time Tracker -->
 
 ### Timers
 
 <Settings>
-<Setting name="Stale session timeout (minutes)" default="15">
+<Setting name="Stale session timeout (minutes)" default="15" scope="studio">
 
-A running timer that has had no AYON page open for this long is stopped, and its time log ends at the last moment a page was open. Studio only.
+A running timer that has had no AYON page open for this long is stopped, and its time log ends at the last moment a page was open.
 
 </Setting>
-<Setting name="Heartbeat persist interval (seconds)" default="60">
+<Setting name="Heartbeat persist interval (seconds)" default="60" scope="studio">
 
-How often the state of running timers is written to the database; in between it is kept in memory. At least 10, and at most half of the stale session timeout. Studio only.
+How often the state of running timers is written to the database; in between it is kept in memory. At least 10, and at most half of the stale session timeout.
 
 </Setting>
 </Settings>

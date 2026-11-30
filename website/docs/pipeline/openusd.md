@@ -300,7 +300,7 @@ The scheme `ayon+entity://` is accepted as well. The version is a number (`4` or
 
 ### Enabling the resolver
 
-<SettingLocation uri="ayon+settings://usd/distribution" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://usd/distribution" scope="studio project" />
 
 The resolver is off until a studio turns it on. It is compiled per application version, Python version and platform, so it is not part of the addon package: the USD addon downloads or finds the build that matches the launched application and adds it to the launch environment. To enable it:
 

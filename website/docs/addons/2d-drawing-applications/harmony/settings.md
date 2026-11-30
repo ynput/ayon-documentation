@@ -20,7 +20,7 @@ The settings of the [Harmony addon](index.md) are in **Studio settings > Harmony
 
 ## OCIO config
 
-<SettingLocation uri="ayon+settings://harmony/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://harmony/imageio" scope="studio project" />
 
 Whether AYON's color management applies in Harmony, and file rules that assign a colorspace to files by name. The OCIO config itself is set in the core addon; see [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -67,7 +67,7 @@ Colorspace assigned to matching files.
 
 ## Cache conflict resolution
 
-<SettingLocation uri="ayon+settings://harmony/cache_default" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://harmony/cache_default" scope="studio project" />
 
 What happens when a local copy of the scene is newer than or as new as the stored file. By default the artist is asked in a dialog.
 
@@ -88,7 +88,7 @@ Does not show the dialog; always uses the source chosen below.
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://harmony/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://harmony/load" scope="studio project" />
 
 Naming and placement of loaded content, and switches for each loader. Each loader has an **Enabled** switch, on by default.
 
@@ -122,7 +122,7 @@ Only the current frame is exposed, and the other frames are set empty.
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://harmony/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://harmony/create" scope="studio project" />
 
 Most creators share **Enabled**, **Active by default** (the instance is active when created) and **Default Variants**. Farm or local rendering is chosen per instance with the **Render target** attribute of the Render creator.
 
@@ -270,7 +270,7 @@ Template used to parse the variant out of already renamed layers. Keys: `{group_
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://harmony/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://harmony/publish" scope="studio project" />
 
 Validators share three switches: **Enabled** (the plugin runs), **Optional** (the artist can skip it in the Publisher) and **Active** (it is selected by default in the Publisher).
 

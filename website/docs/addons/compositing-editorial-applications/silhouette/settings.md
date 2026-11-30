@@ -20,7 +20,7 @@ The settings of the [Silhouette addon](index.md) are in **Studio settings > Silh
 
 ## AYON menu
 
-<SettingLocation uri="ayon+settings://silhouette/ayon_menu" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://silhouette/ayon_menu" scope="studio project" />
 
 Customizes the AYON menu in Silhouette: which context entries it shows and the keyboard shortcuts of the AYON tools.
 
@@ -56,7 +56,7 @@ Keyboard shortcuts for the AYON tools, as text such as `ctrl+alt+c`. An empty va
 
 ## Session default settings
 
-<SettingLocation uri="ayon+settings://silhouette/session" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://silhouette/session" scope="studio project" />
 
 Defaults applied to the Silhouette session of a workfile.
 
@@ -72,7 +72,7 @@ Default bit depth of the workfile session: **8 Bit**, **Float 16** or **Float 32
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://silhouette/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://silhouette/imageio" scope="studio project" />
 
 Whether color management applies in Silhouette, and file rules that assign a colorspace to files by name.
 
@@ -119,7 +119,7 @@ Colorspace assigned to matching files.
 
 ## Load
 
-<SettingLocation uri="ayon+settings://silhouette/load/SourceLoader" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://silhouette/load/SourceLoader" scope="studio project" />
 
 The **Load Source** loader. Silhouette aligns loaded sources with the start frame of the session, so matching the session to the source can help.
 
@@ -140,7 +140,7 @@ When updating a source, forces the start frame and duration of the session to th
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://silhouette/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://silhouette/create" scope="studio project" />
 
 One entry for each creator: **Matte Shapes** (`CreateMatteShapes`), **Render** (`CreateRender`) and **Track Points** (`CreateTrackPoints`). Each has the same fields and defaults.
 
@@ -166,7 +166,7 @@ Optional product types the creator can make, each with a **Product type** name a
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://silhouette/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://silhouette/publish" scope="studio project" />
 
 The extractors of shapes and trackers share three switches: **Enabled** (the plugin runs), **Optional** (the artist can skip it in the Publisher) and **Active** (it is selected by default in the Publisher). Each enabled extractor adds its format as a representation of the published product.
 
@@ -197,7 +197,7 @@ Adds the `project.sfx` file as a separate `sfx_project` representation.
 
 ## Templated workfile build
 
-<SettingLocation uri="ayon+settings://silhouette/templated_workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://silhouette/templated_workfile_build" scope="studio project" />
 
 Profiles for a workfile template that uses placeholders; see [Template builder](../../../pipeline/template-builder.md). A profile applies when its filters match the current task.
 

@@ -1,5 +1,6 @@
 ---
 title: Premium burnins addon
+icon: premium-burnins
 sidebar_label: Overview
 description: "The Premium burnins addon: a publish plugin that renders configurable top and bottom burnin bars with text, images and spacers onto review videos, its requirements and the template variables it supports."
 addon: premium_burnins

@@ -156,7 +156,7 @@ Right-clicking a user acts on the selected users, or only on the clicked user wh
 
 An active user can sign in and, with license pools, uses a seat. Any number of inactive users can exist, and deactivating a user frees their seat. This allows preparing users, for example freelancers, and assigning them to projects before they need a seat. Activating a user can be refused when the license has no free seat. Users are also created by addons that sync users from production trackers, by single sign-on addons and through the API.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

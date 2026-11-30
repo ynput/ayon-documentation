@@ -35,6 +35,8 @@ const config = {
             ({
                 docs: {
                     sidebarPath: require.resolve("./sidebars.js"),
+                    // headings that start with an <Icon> keep the anchor of their text
+                    beforeDefaultRemarkPlugins: [require("./src/remark/headingIcon")],
                     // Please change this to your repo.
                     // Remove this to remove the "edit this page" links.
                     editUrl:

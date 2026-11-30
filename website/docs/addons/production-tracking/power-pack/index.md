@@ -1,94 +1,125 @@
 ---
-title: Power Features addon
+title: Power Pack addon
+icon: power-pack
 sidebar_label: Overview
-description: "The AYON Power Features addon (powerpack): the licensed features it adds, such as multi-view slicer, annotations, views, comment categories, calculated attributes, hierarchy templates and status sync, and where they appear in the AYON web app."
+description: "The AYON Power Pack addon (powerpack): the Power features it unlocks in the AYON web app and where each is documented, the server automation it adds (comment categories, calculated attributes, hierarchy templates, status sync, pinned project settings, table export) and its settings."
 addon: powerpack
 addon_repo: ayon-power-pack
-addon_version: 1.6.7
-addon_scope: server
+addon_version: 1.8.3
+addon_surfaces: [frontend, server, settings]
+addon_requires: {server: ">=1.17.4"}
+addon_compatible: {automations: "<0.0.0"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-10-15
+verified: 2026-11-30
 sources:
   - https://help.ayon.app/en/articles/7017685-power-features
+  - https://github.com/ynput/ayon-power-pack/tree/1.8.3
 ---
 
-# Power Features addon
+# Power Pack addon
 
 <AddonInfo />
 
-The Power Features addon (addon name `powerpack`, package title "Power Pack") unlocks the licensed, advanced functions of the AYON web app and adds server-side automation to the AYON server. It combines front-end modules (multi-view slicer, annotations, views and table summaries, list attributes and list access) with server features (comment categories, calculated attributes, hierarchy templates, status synchronization and pinned project settings). Features that need a Power license are marked with a lightning symbol in the web app.
+The Power Pack is the addon that makes an AYON server AYON Pro: with a Pro or Studio [plan](../../../ayon/plans.md), it unlocks the Power features of the web app and adds server automation of its own. The paid Pro addons, such as [Planner](../planner/index.md), [Reports](../reports/index.md) and [Review](../review/index.md), need it.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.16.4 or newer |
-| Addon type | Server addon, no launcher client code |
-| Automations addon | Not compatible: its features were merged into this addon |
-
-The server features are activated only when this addon version is part of the production bundle. For other bundle variants the features are uninstalled.
+- An AYON Pro or AYON Studio subscription linked to the server, see [Plans](../../../ayon/plans.md).
 
 ## Features
 
-| Feature | Where it appears | What it does |
-|---|---|---|
-| Multi-view slicer | Project pages that support slicing | Filters a page on the fly by hierarchy, assignees, status and task type, without changing the saved filters. |
-| Annotations | Media viewer | Drawing tools for marking up frames of videos and images, with undo history and export of the drawing. |
-| Views | Table pages | Saves custom page layouts as views. A view can be shared as private or public, with an access level per user, group or team. |
-| Table summaries | Footer of tables | Summary cells per column: sum, average, minimum and maximum for numbers; checked or not checked for booleans; filled or empty for text; a count and breakdown for the name column. |
-| Related tasks | Task panels | Shows tasks related to the selected task. |
-| List attributes and list access | Lists | Adds attributes to entity lists and access control for each list. |
-| Comment categories | Activity feed | Categories for comments, each with a color and an access rule. |
-| Calculated attributes | Entity attributes | Attributes whose value is computed by a formula. |
-| Hierarchy templates | Actions menu | Creates and applies folder and task templates. |
-| Status sync | Server events | Changes statuses between tasks, folders and versions. |
-| Pinned project settings | New projects | Copies chosen studio settings into a new project as overrides. |
-| Personal API keys | Profile page; user details in Users | Users create and revoke API keys of their own, with an expiry date and, with the MCP addon, ready-made configurations for AI assistants. Admins see and revoke the keys of any user. |
+- **Power features in the web app**: additions to existing pages, such as slicer types, shared views, column summaries, advanced filters, export, list tools, annotations and the links dialog, see [Frontend](#frontend).
+- **Server features**: comment categories, access to lists and shared entities, calculated attributes, hierarchy templates, status sync, pinned project settings and table export, see [Server](#server).
+- **Personal API keys**: keys users create on their profile, with ready-made MCP client configurations when the [AYON MCP addon](../mcp/index.md) is in the bundle; admins see and revoke them in Users, see [Personal API keys](../../../ayon/web-ui/account/profile.md#personal-api-keys).
 
-The front-end modules the addon publishes to the web app are `annotations`, `slicer`, `license` and `views`. The web app decides which pages show them; the addon supplies the components.
+## Setting up
 
-## Comment categories
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Turn on what the studio needs in the [settings](settings.md): the comment categories, formulas, hierarchy templates, status sync rules and pinned project settings.
 
-A comment category has a name, a highlight color and an access rule. The rule maps subjects to an access level: everyone (`__everyone__`), guests (`__guests__`), a user, an access group or a team. Managers always pass, and the owner of a rule's entity passes. Guests need guest access to the project. A user can use the categories whose rule grants the requested level. Three categories ship by default: Guest, Director and Private (see [settings](settings.md#comment-categories)).
+## Frontend
 
-The addon also replaces the server's access check for lists and shared entities. Rules written for lists use the same subjects, and guest users can only reach entities that are in a list shared with them.
+Most features are additions to existing pages of the AYON web app, not pages of their own. Each page describes its additions in a **Power features** section, marked with the Power Pack icon <Icon name="power-pack" />:
 
-## Calculated attributes
+- **Slicer:** slice types other than **Hierarchy**, and split panels, see [Slicer](../../../ayon/web-ui/slicer.md#power-features).
+- **Saved and shared views:** views with access levels per user, access group or team, see [Views](../../../ayon/web-ui/views.md#power-features).
+- **Column summaries:** a summary footer for tables, see [Column summaries](../../../ayon/web-ui/production-tracking/overview.md#column-summaries).
+- **Group settings:** grouping fields, empty groups and group order, see [Group settings](../../../ayon/web-ui/production-tracking/overview.md#group-settings).
+- **Advanced filters:** exclude, match all and preset date ranges, see [Advanced filters](../../../ayon/web-ui/production-tracking/overview.md#advanced-filters).
+- **Export:** project tables, lists and users saved as Excel or CSV files, see [Export](../../../ayon/web-ui/production-tracking/overview.md#export) and [Users](../../../ayon/web-ui/studio/users.md#export).
+- **List attributes and list values:** per-list fields, and values stored on list items, see [Lists](../../../ayon/web-ui/production-tracking/lists.md#list-attributes-and-list-values).
+- **Compare:** two lists side by side, with values pulled or pushed between them, see [Compare](../../../ayon/web-ui/production-tracking/lists.md#compare).
+- **List access:** users and access groups with an access level per list, see [List access](../../../ayon/web-ui/production-tracking/lists.md#list-access).
+- **List and project folders:** see [List folders](../../../ayon/web-ui/production-tracking/lists.md#list-folders) and [Project folders](../../../ayon/web-ui/project-list.md#project-folders).
+- **Annotations:** drawing on frames in the reviewable player, see [Annotations](../../../ayon/web-ui/web-viewer.md#annotations).
+- **Related panel:** related tasks next to the selected task in My tasks, see [Related panel](../../../ayon/web-ui/home/tasks.md#related-panel).
+- **Comment categories:** the category selector of the comment editor, see [Comment categories](../../../ayon/web-ui/details-panel.md#comment-categories).
+- **Links dialog:** a graph and columns of an entity's links, see [Links dialog](../../../ayon/web-ui/links-manager.md#links-dialog).
+- **Import presets:** saved and shared column mappings, see [Mapping presets](../../../ayon/web-ui/dialogs/import-csv.md#mapping-presets).
+- **Release history:** installing earlier pipeline releases from the Market, see [Release history](../../../ayon/web-ui/market.md#release-history).
+- **Web actions:** **Recalculate attributes** for calculated attributes, see [Calculated attributes](calculated-attributes.md), and **Apply template** and **Create template** for hierarchy templates, see [Hierarchy templates](../../../ayon/web-ui/production-tracking/overview.md#hierarchy-templates).
 
-A calculated attribute gets its value from a Jinja2 formula instead of being typed in, for example the frame length of a shot from its frame range, or the share of finished tasks below a folder. Formulas are set in the [addon settings](settings.md#calculated-attributes) and recalculated when an entity is saved or by an action. See [Calculated attributes](calculated-attributes.md).
+## Server
 
-## Hierarchy templates
+The server features of the Power Pack, described in the sections below or on the pages where they are used:
 
-A template is a JSON tree of folders and tasks. Each entry has a type, subtype, name and optional label, status, attributes and assignees. A folder entry can carry a sequence that repeats it a number of times, with the counter usable in the name, for example `sh{iter:02d}0`. Templates are stored in settings, for the studio or for one project.
+- **Comment categories:** comments that only the users given access to their category can read or write, see [Comment categories](../../../ayon/web-ui/details-panel.md#comment-categories) in the details panel and the [settings](settings.md#comment-categories).
+- **Access to lists and shared entities:** access lists for lists and shared views, see [Access to lists and shared entities](#access-to-lists-and-shared-entities).
+- **Calculated attributes:** attribute values computed by a formula, see [Calculated attributes](calculated-attributes.md).
+- **Hierarchy templates:** folders and tasks created from a stored template, and templates saved from existing folders, see [Hierarchy templates](../../../ayon/web-ui/production-tracking/overview.md#hierarchy-templates) in the project overview.
+- **Status sync:** statuses of folders, tasks and versions that follow each other, see [Status sync](#status-sync).
+- **Pinned project settings:** chosen settings saved as project overrides in every new project, see [Pinned project settings](#pinned-project-settings).
+- **Table export:** the Excel and CSV files of the Export dialog, see [Table export](#table-export).
 
-| Action | Entity | What it does |
-|---|---|---|
-| **Apply template** | Project, folders | Opens a form with the **Template**, the **Fields to apply** (Status, Attributes, Task assignees) and **On conflict** (Skip, Merge, Replace). Template fields such as sequence counts can be customized before applying. |
-| **Create template** | Folders | Saves the selected folders as a template. The form asks for **Template name**, **Template scope** (Project or Studio), **Overwrite existing** and **Children only**. |
+### Access to lists and shared entities
 
-## Status sync
+The Power Pack replaces the server's access check for lists and shared views. Their access lists use the same subjects as comment categories, and guest users only reach entities that are in a list shared with them.
 
-Status sync listens to entity events and changes the status of related entities according to mappings. The status choices come from the primary anatomy preset at studio level and from the project anatomy at project level. Rules can chain (a task change can change its folder), so circular mappings must be avoided. Events caused by status sync itself are ignored.
+### Status sync
 
-| Rule | What changes | Trigger types setting | Filter |
-|---|---|---|---|
-| Task to parent folder | Folder status, from the statuses of its tasks | On update, On create | Folder types |
-| Task to version | Version status, when a task status changes | None | Product types allow or deny list |
-| Folder to task | Statuses of the tasks of a folder, when the folder status changes or a folder is created | On update, On create | Folder types |
-| Version to task | Task status, when a version status changes or a version is created | On update, On create | Product types allow or deny list |
+Status sync changes the status of related entities when a status changes or an entity is created, following mappings in the settings:
 
-For task to folder, **All tasks match** rules take priority over **Task to folder status mapping**. All four rules are disabled by default. The folder to task rule is new in 1.6.7. See [settings](settings.md#status-sync).
+- **Task to parent folder:** sets the folder status from the statuses of its tasks. Rules that need all tasks to match come before the single task mapping.
+- **Task to version:** sets the version status when a task status changes, filtered by product type.
+- **Folder to task:** sets the statuses of a folder's tasks when the folder status changes or a folder is created.
+- **Version to task:** sets the task status when a version status changes or a version is created, filtered by product type. A task changed this way also updates its folder through the task to folder rule.
 
-## Pinned project settings
+Rules chain, so circular mappings must be avoided. Changes made by status sync itself do not trigger it again.
 
-When a project is created, every settings path listed in the **Settings Paths** setting (form `ayon+settings://addon/path`) is written to the new project as an override, so later studio changes do not reach that value. Only settings available at both studio and project scope can be pinned.
+### Pinned project settings
 
-## Not covered
+When a project is created, every listed setting (`ayon+settings://addon/path`) is saved in the new project as a project override, with the studio value of that moment. The project stops following the studio value for those settings, so a studio can change its studio settings without the change reaching projects that are already running. Only settings available at both studio and project level can be pinned.
 
-Pipeline release access, single sign-on and the reviewables transcoder are delivered by other components and are not part of this addon.
+:::info Pinned settings and project bundles
+Both keep a project apart from studio changes, at different depths. Pinned settings keep the values of a few settings. A [project bundle](../../../ayon/how-ayon-works/bundles.md#project-bundles) goes much deeper: it keeps the launcher version, the dependency packages and the addon versions of the project, and writes the project's settings as overrides when it is frozen.
+:::
+
+### Table export
+
+The server builds the Excel and CSV files of the [Export](../../../ayon/web-ui/production-tracking/overview.md#export) dialog for folders and tasks, products and versions, list items and users. Each user gets only the entities and attributes they can read.
+
+### Endpoints
+
+Under `/api/addons/powerpack/<version>`:
+
+| Endpoint | What it does |
+|---|---|
+| `POST /export-table` | Builds the Excel or CSV file of a project table or list. The file holds only the entities and attributes the user can read. |
+| `POST /export-users` | Builds the Excel or CSV file of the users. For managers. |
+| `POST /views/{view_type}/{view_id}/share` | Shares a view, with its access list. For the owner of the view and administrators. |
+
+The endpoints need a signed-in user. The Power Pack emits no events of its own: status sync and pinned project settings follow the server's `entity.*` events.
+
+## Settings
+
+<SettingLocation uri="ayon+settings://powerpack" scope="studio project" />
+
+Most settings are studio settings with project overrides. **Pin project settings**, **Personal API keys** and the studio part of **Hierarchy templates** are studio only, and the project templates are set per project. They cover comment categories, calculated attributes, hierarchy templates, status sync, pinned project settings and personal API keys; see the [settings page](settings.md).
 
 ## Related
 
-- [Power Features settings](settings.md)
-- [Settings and scopes](../../../ayon/how-ayon-works/settings.md) (planned)
+- [Power Pack settings](settings.md)
+- [Calculated attributes](calculated-attributes.md)
+- [Plans](../../../ayon/plans.md)
+- [Settings and scopes](../../../ayon/how-ayon-works/settings.md)

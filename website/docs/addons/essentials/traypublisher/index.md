@@ -1,5 +1,6 @@
 ---
 title: TrayPublisher addon
+icon: ayon
 sidebar_label: Overview
 description: "The TrayPublisher addon (traypublisher): the standalone Tray Publisher tool that publishes existing files to AYON without a DCC application, with its creators, editorial and CSV ingest workflows, collectors, extractors and validators."
 addon: traypublisher

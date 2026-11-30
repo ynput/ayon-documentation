@@ -20,7 +20,7 @@ The settings of the [Hiero addon](index.md) are in **Studio settings > Hiero**, 
 
 ## Path mappings
 
-<SettingLocation uri="ayon+settings://hiero/path_mapping" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hiero/path_mapping" scope="studio project" />
 
 Cross-platform path mappings that the addon adds to the path remapping of Hiero when a project opens, so that a project made on one platform finds its media on another. Mappings that AYON added before are replaced; mappings added by hand are kept.
 
@@ -41,7 +41,7 @@ The mappings. Each has **Platform paths** with a **Windows**, a **Linux** and a 
 
 ## Color management (imageio)
 
-<SettingLocation uri="ayon+settings://hiero/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hiero/imageio" scope="studio project" />
 
 How Hiero follows the color management of AYON: the colorspaces of the Hiero project and the rules that assign a colorspace to clips. See [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -123,7 +123,7 @@ The default rule has the regex `[^-a-zA-Z0-9](plateRef).*(?=mp4)` and the colors
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://hiero/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hiero/create" scope="studio project" />
 
 Defaults of the creator that marks timeline clips as shots, and of the collection of its instances.
 
@@ -227,7 +227,7 @@ Restrict the collection of instances to the clips selected in the active sequenc
 
 ## Loader plugins
 
-<SettingLocation uri="ayon+settings://hiero/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hiero/load" scope="studio project" />
 
 <!-- screenshot: settings editor, Loader plugins -->
 
@@ -254,7 +254,7 @@ Template of the name of the loaded clip.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://hiero/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hiero/publish" scope="studio project" />
 
 <!-- screenshot: settings editor, Publish plugins -->
 
@@ -299,7 +299,7 @@ Names of the effect tracks that belong to the group.
 
 ## Scripts menu definition
 
-<SettingLocation uri="ayon+settings://hiero/scriptsmenu" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hiero/scriptsmenu" scope="studio project" />
 
 A custom menu in the menu bar of Hiero.
 
@@ -348,7 +348,7 @@ A sub-menu with a **Title** and a list of **Items**. Each item is an **Action**,
 
 ## Filters
 
-<SettingLocation uri="ayon+settings://hiero/filters" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://hiero/filters" scope="studio project" />
 
 <Settings prefix="filters">
 <Setting name="Filters" id="filters-list" default="Empty list">

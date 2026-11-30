@@ -20,7 +20,7 @@ The settings of the [Premiere Pro addon](index.md) are in **Studio settings > Pr
 
 ## Extension installation
 
-<SettingLocation uri="ayon+settings://premiere/auto_install_extension" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://premiere/auto_install_extension" scope="studio project" />
 
 Whether the AYON extension is installed when Premiere Pro starts from the AYON Launcher. Turn it off when the studio deploys the extension another way.
 

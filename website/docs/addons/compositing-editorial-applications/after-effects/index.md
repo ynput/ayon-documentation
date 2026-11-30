@@ -1,5 +1,6 @@
 ---
 title: After Effects addon
+icon: after-effects
 sidebar_label: Overview
 description: "The AYON integration for Adobe After Effects: the AYON panel, the render and workfile products it creates, publishing and farm rendering, loaders, validators, workfile templates, scripts and requirements."
 addon: aftereffects

@@ -1,5 +1,6 @@
 ---
 title: Royal Render addon
+icon: royal-render
 sidebar_label: Overview
 description: "The AYON integration for the Royal Render farm manager: the job creation and submission plugins, the RR_ROOT files it ships, and its requirements."
 addon: royalrender

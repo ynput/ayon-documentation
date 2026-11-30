@@ -1,5 +1,6 @@
 ---
 title: Review addon
+icon: review
 sidebar_label: Review
 description: "The AYON Review addon (review sessions): playlists of versions with a frame-accurate web player, annotations, comparison, synchronized sessions with a presenter, guest and open-link access, approvals, the actions that create sessions, requirements and server endpoints."
 addon: review

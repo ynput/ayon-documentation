@@ -1,5 +1,6 @@
 ---
 title: Flow (ShotGrid) addon
+icon: flow-shotgrid
 sidebar_label: Overview
 description: "The AYON integration for Autodesk Flow Production Tracking (ShotGrid): the project, hierarchy, task, version, note and playlist synchronization, the Leecher, Processor and Transmitter services, the Shotgrid settings page and the movie path publish plugin."
 addon: shotgrid

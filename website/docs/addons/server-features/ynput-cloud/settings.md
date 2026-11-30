@@ -19,7 +19,7 @@ The settings of the [Ynput Cloud addon](index.md) are in **Studio settings > Ynp
 
 ## Allow Ynput Cloud login
 
-<SettingLocation uri="ayon+settings://ynputcloud/ynput_cloud_sso" scope="Studio only" />
+<SettingLocation uri="ayon+settings://ynputcloud/ynput_cloud_sso" scope="studio" />
 
 Whether users can log in to the server with their Ynput Cloud account, as described in [Cloud login](index.md#cloud-login).
 
@@ -35,7 +35,7 @@ Offers the Ynput Cloud account as a login option on the login page and accepts t
 
 ## Allow remote support
 
-<SettingLocation uri="ayon+settings://ynputcloud/remote_support" scope="Studio only" />
+<SettingLocation uri="ayon+settings://ynputcloud/remote_support" scope="studio" />
 
 Whether the Ynput support team can log in to the server, as described in [Remote support](index.md#remote-support).
 

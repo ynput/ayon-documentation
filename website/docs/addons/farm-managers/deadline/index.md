@@ -1,5 +1,6 @@
 ---
 title: Deadline addon
+icon: deadline
 sidebar_label: Overview
 description: "The AYON integration for the Deadline render farm manager: the job and publish plugins it adds to each application, the Deadline repository plugins, authentication, validators and its requirements."
 addon: deadline

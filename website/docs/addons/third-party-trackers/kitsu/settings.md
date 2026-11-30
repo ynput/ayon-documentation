@@ -20,38 +20,38 @@ The settings of the [Kitsu addon](index.md) are in **Studio settings > Kitsu**, 
 
 ## General
 
-<SettingLocation uri="ayon+settings://kitsu" scope="Studio only, except Enabled" />
+<SettingLocation uri="ayon+settings://kitsu" scope="studio" />
 
 The Kitsu server and the account the addon logs in with. These fields are at the top level of the settings.
 
 <!-- screenshot: settings editor, General -->
 
 <Settings>
-<Setting name="Enabled" default="Enabled">
+<Setting name="Enabled" default="Enabled" scope="studio project">
 
 Enables the addon. In project settings, turning it off disables the publish plugins for that project.
 
 </Setting>
 <Setting name="Kitsu Server">
 
-URL of the Kitsu server. The addon adds `https://` when no scheme is given and `/api` to the end. Studio only.
+URL of the Kitsu server. The addon adds `https://` when no scheme is given and `/api` to the end.
 
 </Setting>
 <Setting name="Kitsu user email" default="kitsu_email">
 
-AYON secret that holds the Kitsu login email. The default is a placeholder secret name. Studio only.
+AYON secret that holds the Kitsu login email. The default is a placeholder secret name.
 
 </Setting>
 <Setting name="Kitsu user password" default="kitsu_password">
 
-AYON secret that holds the Kitsu password. The default is a placeholder secret name. Studio only.
+AYON secret that holds the Kitsu password. The default is a placeholder secret name.
 
 </Setting>
 </Settings>
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://kitsu/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/publish" scope="studio project" />
 
 The publish plugins that decide which instances go to Kitsu, what note is posted there and how reviews are uploaded.
 
@@ -59,7 +59,7 @@ The publish plugins that decide which instances go to Kitsu, what note is posted
 
 ### Collect Kitsu Family
 
-<SettingLocation uri="ayon+settings://kitsu/publish/CollectKitsuFamily" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/publish/CollectKitsuFamily" scope="studio project" />
 
 Adds the `kitsu` family to instances so that they are published to Kitsu. The profile that matches the instance most specifically decides; an empty filter matches everything.
 
@@ -124,7 +124,7 @@ The default profiles, by host and families:
 
 ### Integrate Kitsu Note
 
-<SettingLocation uri="ayon+settings://kitsu/publish/IntegrateKitsuNote" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/publish/IntegrateKitsuNote" scope="studio project" />
 
 Posts the publish comment as a note on the Kitsu task of instances that have the `kitsu` family, and can change the task status at the same time.
 
@@ -197,7 +197,7 @@ Template text with `{key}` placeholders, filled from the instance data, such as 
 
 ### Integrate Kitsu Review
 
-<SettingLocation uri="ayon+settings://kitsu/publish/IntegrateKitsuReview" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/publish/IntegrateKitsuReview" scope="studio project" />
 
 Uploads the representations tagged `kitsureview` as previews of the note posted by **Integrate Kitsu Note**.
 
@@ -209,14 +209,14 @@ Kitsu transcodes uploaded movie previews for web playback.
 </Setting>
 <Setting name="Match version number" default="Enabled">
 
-Sets the revision of the Kitsu preview to the AYON version number. When enabled, avoid uploading previews to Kitsu directly, outside AYON: the revisions and versions can get out of step and make publishing fail.
+Sets the revision of the Kitsu preview to the AYON version number; when disabled, Kitsu numbers the previews of a task itself. When enabled, avoid uploading previews to Kitsu directly, outside AYON: the revisions and versions can get out of step and make publishing fail.
 
 </Setting>
 </Settings>
 
 ## Sync settings
 
-<SettingLocation uri="ayon+settings://kitsu/sync_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/sync_settings" scope="studio project" />
 
 What the synchronization between Kitsu and AYON creates: users, casting links, and the names and icons of task types and statuses.
 
@@ -234,7 +234,7 @@ Intended to delete AYON projects when the paired Kitsu project is deleted. In 1.
 
 ### Sync users
 
-<SettingLocation uri="ayon+settings://kitsu/sync_settings/sync_users" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/sync_settings/sync_users" scope="studio project" />
 
 When a Kitsu user is synchronized, the new AYON user gets the default password and should change it in AYON.
 
@@ -272,7 +272,7 @@ The AYON role each Kitsu role gets: **User**, **Manager** or **Admin**, which ma
 
 ### Sync casting
 
-<SettingLocation uri="ayon+settings://kitsu/sync_settings/sync_casting" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/sync_settings/sync_casting" scope="studio project" />
 
 <Settings>
 <Setting name="Sync casting links" default="Disabled">
@@ -289,7 +289,7 @@ Name of the AYON link type used. Casting always links a folder to a folder, so t
 
 ### Default sync info
 
-<SettingLocation uri="ayon+settings://kitsu/sync_settings/default_sync_info" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://kitsu/sync_settings/default_sync_info" scope="studio project" />
 
 The names and icons of task types and statuses that the synchronization creates in AYON. A task type or status that is listed uses the given values; any other gets default names and a default icon.
 

@@ -1,5 +1,6 @@
 ---
 title: Review Desktop addon
+icon: review
 sidebar_label: Overview
 description: "The AYON Review Desktop addon: opens version lists and review sessions in OpenRV with an AYON activity panel for viewing feedback and submitting comments and annotations, with its requirements, actions and behavior."
 addon: review_desktop

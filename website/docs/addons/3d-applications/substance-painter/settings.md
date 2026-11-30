@@ -20,7 +20,7 @@ The settings of the [Substance Painter addon](index.md) are in **Studio settings
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://substancepainter/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancepainter/imageio" scope="studio project" />
 
 Whether Substance Painter follows the global color management, and file rules of this host. The addon has no OCIO config override: the global configuration is used. See [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -67,7 +67,7 @@ Colorspace assigned to matching files.
 
 ## Shelves
 
-<SettingLocation uri="ayon+settings://substancepainter/shelves" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancepainter/shelves" scope="studio project" />
 
 Shelves of resources (brushes, smart materials and so on) added to Substance Painter when AYON starts in it, so that studio libraries are available to every artist.
 
@@ -94,7 +94,7 @@ Folder of the shelf. The path can hold template keys such as `{root[work]}`, `{p
 
 ## Creators
 
-<SettingLocation uri="ayon+settings://substancepainter/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancepainter/create" scope="studio project" />
 
 The creators of the Publisher. What they publish is described in the [Substance Painter addon](index.md) page.
 
@@ -169,7 +169,7 @@ The default channel types are Anisotropy Angle, Anisotropy Level, Base Color, Me
 
 ## Loaders
 
-<SettingLocation uri="ayon+settings://substancepainter/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancepainter/load" scope="studio project" />
 
 <!-- screenshot: settings editor, Loaders -->
 
@@ -231,7 +231,7 @@ The defaults above are those of a new template. The three default templates impo
 
 ## Publishers
 
-<SettingLocation uri="ayon+settings://substancepainter/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancepainter/publish" scope="studio project" />
 
 Each publish plugin has three switches: **Enabled** runs the plugin, **Optional** lets the artist skip it in the Publisher, and **Active** selects it by default. The Validate output maps validator has no settings.
 

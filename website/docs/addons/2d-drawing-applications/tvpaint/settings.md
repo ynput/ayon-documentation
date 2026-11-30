@@ -20,7 +20,7 @@ The settings of the [TVPaint addon](index.md) are in **Studio settings > TVPaint
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://tvpaint/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://tvpaint/imageio" scope="studio project" />
 
 Whether AYON's color management applies in TVPaint, and file rules that assign a colorspace to files by name. The OCIO config itself is set in the core addon; see [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -67,7 +67,7 @@ Colorspace assigned to matching files.
 
 ## General
 
-<SettingLocation uri="ayon+settings://tvpaint/stop_timer_on_application_exit" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://tvpaint/stop_timer_on_application_exit" scope="studio project" />
 
 <!-- screenshot: settings editor, Stop timer on application exit -->
 
@@ -81,7 +81,7 @@ Stops the running timer of the AYON server when TVPaint closes.
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://tvpaint/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://tvpaint/create" scope="studio project" />
 
 The creators of workfile, review, render scene, render layer and render pass instances. Most of them share **Enabled**, **Active by default** (new instances are selected for publishing), **Default variant** and **Default variants** (the variants offered besides the default one).
 
@@ -260,7 +260,7 @@ Number of digits of the group index.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://tvpaint/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://tvpaint/publish" scope="studio project" />
 
 Validators share three switches: **Enabled** (the plugin runs), **Optional** (the artist can skip it in the Publisher) and **Active** (it is selected by default in the Publisher).
 
@@ -343,7 +343,7 @@ Which of these the artist can change in the Publisher: **Create EXR**, **Create 
 
 ## Load plugins
 
-<SettingLocation uri="ayon+settings://tvpaint/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://tvpaint/load" scope="studio project" />
 
 The defaults of the options **Stretch to project size**, **Stretch to timeline length** and **Preload loaded image/s** that the artist can change when loading. **Load Image** and **Import Image** have the same fields, under **Defaults**.
 
@@ -372,7 +372,7 @@ The defaults of the options **Stretch to project size**, **Stretch to timeline l
 
 ## Workfile builder
 
-<SettingLocation uri="ayon+settings://tvpaint/workfile_builder" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://tvpaint/workfile_builder" scope="studio project" />
 
 A workfile template chosen by task type, used to build new workfiles.
 

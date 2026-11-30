@@ -20,7 +20,7 @@ The settings of the [Flow (ShotGrid) addon](index.md) are in **Studio settings >
 
 ## Connection
 
-<SettingLocation uri="ayon+settings://shotgrid" scope="Studio only, except No SSL validation and Anatomy Preset" />
+<SettingLocation uri="ayon+settings://shotgrid" scope="studio" />
 
 The Flow site to connect to and how AYON projects are created from it. These fields are at the top level of the settings.
 
@@ -29,30 +29,30 @@ The Flow site to connect to and how AYON projects are created from it. These fie
 <Settings>
 <Setting name="ShotGrid URL">
 
-URL of the Flow site to synchronize with, such as `https://my-site.shotgrid.autodesk.com`. Studio only.
+URL of the Flow site to synchronize with, such as `https://my-site.shotgrid.autodesk.com`.
 
 </Setting>
-<Setting name="No SSL validation" default="Disabled">
+<Setting name="No SSL validation" default="Disabled" scope="studio project">
 
 Turns off hostname matching validation for SSL certificates.
 
 </Setting>
 <Setting name="ShotGrid Project Code field name" default="code">
 
-Field of the Flow `Project` entity that supplies the project code when AYON projects are created, such as `sg_code`. Studio only.
+Field of the Flow `Project` entity that supplies the project code when AYON projects are created, such as `sg_code`.
 
 </Setting>
 <Setting name="Enable ShotGrid Local Storage." default="Enabled">
 
-Uses the local storage defined in Flow (**Site Preferences > File Management > Local Storage**). Studio only.
+Uses the local storage defined in Flow (**Site Preferences > File Management > Local Storage**).
 
 </Setting>
 <Setting name="ShotGrid Local Storage entry name" default="primary">
 
-The `code` of the Flow local storage entry to use when there are several, such as `ayon_storage`. Studio only.
+The `code` of the Flow local storage entry to use when there are several, such as `ayon_storage`.
 
 </Setting>
-<Setting name="Anatomy Preset" default="_">
+<Setting name="Anatomy Preset" default="_" scope="studio project">
 
 Anatomy preset used for projects synchronized from Flow. `_` is the primary preset.
 
@@ -61,7 +61,7 @@ Anatomy preset used for projects synchronized from Flow. `_` is the primary pres
 
 ## ShotGrid <-> AYON compatibility settings
 
-<SettingLocation uri="ayon+settings://shotgrid/compatibility_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://shotgrid/compatibility_settings" scope="studio project" />
 
 How Flow entities map to AYON: which entity types are synchronized, which fields fill which attributes, and where the folders go in the hierarchy.
 
@@ -82,7 +82,7 @@ Flow entity types that take part in the synchronization; disable the ones the st
 
 ### Folder Attributes Map
 
-<SettingLocation uri="ayon+settings://shotgrid/compatibility_settings/custom_attribs_map" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://shotgrid/compatibility_settings/custom_attribs_map" scope="studio project" />
 
 Maps AYON folder attributes to Flow fields. Rows with an empty **SG** value are ignored. A Flow field and an AYON attribute can each be mapped only once; saving duplicates fails.
 
@@ -119,7 +119,7 @@ The Flow entity types the mapping applies to, from the same options as **ShotGri
 
 ### Folder re-parenting
 
-<SettingLocation uri="ayon+settings://shotgrid/compatibility_settings/folder_parenting" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://shotgrid/compatibility_settings/folder_parenting" scope="studio project" />
 
 Where AYON folders for synchronized Flow entities are placed in the hierarchy. When a group is enabled but has no preset, the default behavior is used.
 
@@ -169,7 +169,7 @@ Folder name of the parent.
 
 ## Service settings
 
-<SettingLocation uri="ayon+settings://shotgrid/service_settings" scope="Studio only" />
+<SettingLocation uri="ayon+settings://shotgrid/service_settings" scope="studio" />
 
 Settings of the [services](index.md#services) (processor, leecher and transmitter): the Flow script they authenticate with and how often they process events.
 
@@ -195,7 +195,7 @@ AYON secret that holds the name of the Flow script.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://shotgrid/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://shotgrid/publish" scope="studio project" />
 
 Settings of the publish plugins of the addon. See [Publishing](index.md#publishing).
 
@@ -203,7 +203,7 @@ Settings of the publish plugins of the addon. See [Publishing](index.md#publishi
 
 ### Synchronize movie path information to Flow(SG)
 
-<SettingLocation uri="ayon+settings://shotgrid/publish/IntegrateMoviePath" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://shotgrid/publish/IntegrateMoviePath" scope="studio project" />
 
 Chooses the representation whose path is written to `Version.sg_path_to_movie`.
 

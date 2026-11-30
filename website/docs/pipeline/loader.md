@@ -301,7 +301,7 @@ The current interface needs AYON server 1.15.0 or newer; older servers get the l
 Tool settings are set in the studio settings and can be overridden per project. The Loader is set up in the Core addon settings under [Tools > Loader](../addons/essentials/core/settings.md#loader):
 
 - **Use legacy loader** switches to the legacy interface.
-- **Actions** hides individual core actions (open file, copy file path, copy file, delete old and selected versions, calculate versions size, create hero version), see [Loader actions](../addons/essentials/core/index.md#loader-actions).
+- **Actions** hides individual core actions (open file, copy file path, copy file, delete old and selected versions, calculate versions size, create hero version), see [Loader actions](../addons/essentials/core/pipeline.md#loader-actions).
 - **Product type filtering** applies to the legacy interface only.
 
 Other settings that change what the Loader offers:

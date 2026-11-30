@@ -24,7 +24,7 @@ The settings editor also offers project overrides, but the addon reads only the 
 
 ## FFmpeg
 
-<SettingLocation uri="ayon+settings://ayon_third_party/ffmpeg" scope="Studio (project overrides are not used)" />
+<SettingLocation uri="ayon+settings://ayon_third_party/ffmpeg" scope="studio" />
 
 Where `ffmpeg` and `ffprobe` come from: the build stored in the addon package, or executables installed by the studio. A studio changes this to use its own ffmpeg build, for example one with other codecs.
 
@@ -63,7 +63,7 @@ Same items as **Tool 'ffmpeg'**.
 
 ## OpenImageIO
 
-<SettingLocation uri="ayon+settings://ayon_third_party/oiio" scope="Studio (project overrides are not used)" />
+<SettingLocation uri="ayon+settings://ayon_third_party/oiio" scope="studio" />
 
 Where the OpenImageIO tools come from: the build stored in the addon package, or executables installed by the studio.
 

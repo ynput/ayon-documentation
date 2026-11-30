@@ -23,7 +23,7 @@ The defaults delete: each list has one profile named `default` that matches ever
 
 ## Publish area configs
 
-<SettingLocation uri="ayon+settings://archival_tool/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://archival_tool/publish" scope="studio project" />
 
 Rules for published versions. Each profile produces its own section in the report. A product is processed when one of the product type patterns and one of the product name patterns match; the patterns are matched from the start of the value.
 
@@ -90,7 +90,7 @@ Directory the kept files are copied to. Nothing is copied while it is empty.
 
 ## Work area configs
 
-<SettingLocation uri="ayon+settings://archival_tool/work" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://archival_tool/work" scope="studio project" />
 
 Rules for the work files of tasks. Each profile produces its own section in the report.
 

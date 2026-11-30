@@ -1,5 +1,6 @@
 ---
 title: OCIO configs addon
+icon: ayon
 sidebar_label: OCIO configs
 description: "The OCIO configs addon (ayon_ocio): it ships the built-in OpenColorIO configs (ACES 2.0, ACES 1.3 and others) with AYON and exposes their location through the BUILTIN_OCIO_ROOT environment variable."
 addon: ayon_ocio
@@ -54,7 +55,7 @@ The AYON core addon lists the built-in configs as `{BUILTIN_OCIO_ROOT}/...` path
 
 ## Used by other addons
 
-The core addon does not declare this addon as required, but its default color management settings use `{BUILTIN_OCIO_ROOT}/...` paths. Without the addon the variable is not set and those paths cannot be solved. See [dependencies that are not declared](../core/index.md#dependencies-that-are-not-declared).
+The core addon does not declare this addon as required, but its default color management settings use `{BUILTIN_OCIO_ROOT}/...` paths. Without the addon the variable is not set and those paths cannot be solved. See [dependencies that are not declared](../core/index.md#requirements).
 
 ## Related
 

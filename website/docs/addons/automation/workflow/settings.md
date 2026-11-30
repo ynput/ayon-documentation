@@ -19,7 +19,7 @@ The settings of the [Workflow addon](index.md) are in **Studio settings > Workfl
 
 ## Dispatch directory
 
-<SettingLocation uri="ayon+settings://workflow/dispatch_directory" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://workflow/dispatch_directory" scope="studio project" />
 
 Where the backend directory of a dispatched workflow is created when the workflow is dispatched without a project context. The location must be reachable from the machine that dispatches and from the farm machines that run the jobs.
 
@@ -46,7 +46,7 @@ The root per platform, so that workers on different operating systems resolve th
 
 ## Simple actions
 
-<SettingLocation uri="ayon+settings://workflow/simple_actions" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://workflow/simple_actions" scope="studio project" />
 
 Exposes registered workflows as actions of the AYON web app, so they can be started on demand; see [Simple actions](index.md#simple-actions) on the addon page. Both lists are empty by default, and their items have the same fields.
 

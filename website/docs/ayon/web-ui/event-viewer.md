@@ -154,7 +154,7 @@ The address of the page holds the filters, the layout and the selected event, fo
 | Timeline | `Shift` + `ArrowLeft` / `ArrowRight` pan; `+` and `-` zoom; `N` or `End` jump to now and follow new events; `Escape` clears the selection. |
 | Details | **Older event** and **Newer event** step through the events in the current order. |
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 

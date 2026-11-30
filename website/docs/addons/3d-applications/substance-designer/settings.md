@@ -20,7 +20,7 @@ The settings of the [Substance Designer addon](index.md) are in **Studio setting
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://substancedesigner/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancedesigner/imageio" scope="studio project" />
 
 Whether Substance Designer follows the global color management, and file rules of this host. The addon has no OCIO config override: the global configuration is used. See [Color management on launch](../../../pipeline/color-management-on-launch.md).
 
@@ -67,7 +67,7 @@ Colorspace assigned to matching files.
 
 ## Project creation
 
-<SettingLocation uri="ayon+settings://substancedesigner/project_creation" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancedesigner/project_creation" scope="studio project" />
 
 Graphs created in a new Substance package when Substance Designer starts without a workfile to open. Each entry adds one graph, built from a Substance template or from a studio `.sbs` file, to a package that is loaded at startup. With the default empty list, no package is created.
 
@@ -142,7 +142,7 @@ Path of the `.sbs` file. It can hold template keys, like **Path to Custom Templa
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://substancedesigner/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://substancedesigner/create" scope="studio project" />
 
 Defaults of the creators of the Publisher.
 

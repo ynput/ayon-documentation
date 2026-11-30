@@ -22,7 +22,7 @@ Most lists are **profile lists**: each profile has filters, such as **Host names
 
 ## General
 
-<SettingLocation uri="ayon+settings://core" scope="Studio only, or studio settings read by the launcher" />
+<SettingLocation uri="ayon+settings://core" scope="studio" />
 
 Identity of the studio, global environment variables and the start-up behavior of the AYON Launcher. Disk mapping and the update check are read from the studio settings when the launcher starts, so project overrides of them have no effect.
 
@@ -31,17 +31,17 @@ Identity of the studio, global environment variables and the start-up behavior o
 <Settings prefix="general">
 <Setting name="Studio name" default="Empty">
 
-Full name of the studio. Studio only. Can be used as a variable in some places.
+Full name of the studio. Can be used as a variable in some places.
 
 </Setting>
 <Setting name="Studio code" default="Empty">
 
-Short code of the studio. Studio only.
+Short code of the studio.
 
 </Setting>
 <Setting name="Global environment variables" default="STUDIO_SW example">
 
-JSON object of environment variables applied to AYON processes. Studio only. A value can be a string or an object with a value per platform (`windows`, `linux`, `darwin`). The default sets `STUDIO_SW` to `P:/REPO_SW` on Windows and `/mnt/REPO_SW` on Linux and macOS, as an example.
+JSON object of environment variables applied to AYON processes. A value can be a string or an object with a value per platform (`windows`, `linux`, `darwin`). The default sets `STUDIO_SW` to `P:/REPO_SW` on Windows and `/mnt/REPO_SW` on Linux and macOS, as an example.
 
 </Setting>
 <Setting name="Update check interval (minutes)" default="5">
@@ -71,7 +71,7 @@ Path under which the source becomes available, for example `P:` on Windows or `/
 
 ## Tools
 
-<SettingLocation uri="ayon+settings://core/tools" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools" scope="studio project" />
 
 Behavior of the artist tools: the AYON menu, the Publisher's creators, the Workfiles tool, the Loader, the templates used when publishing and the Delivery dialog. The tools themselves are described in [Pipeline tools](../../../pipeline/pipeline-tools.md).
 
@@ -79,7 +79,7 @@ Behavior of the artist tools: the AYON menu, the Publisher's creators, the Workf
 
 ### AYON Menu and General
 
-<SettingLocation uri="ayon+settings://core/tools/ayon_menu" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools/ayon_menu" scope="studio project" />
 
 <Settings prefix="tools">
 <Setting name="Version Up Workfile" default="Disabled">
@@ -96,7 +96,7 @@ Sorts tasks in the tools by the order of task types in the project anatomy. Loca
 
 ### Creator
 
-<SettingLocation uri="ayon+settings://core/tools/creator" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools/creator" scope="studio project" />
 
 Product naming and the creators offered in the [Publisher](../../../pipeline/publisher.md). How product names are built is described in [Naming conventions](../../../pipeline/naming-conventions.md).
 
@@ -164,7 +164,7 @@ Creator labels as shown in the Publisher. Regular expressions are supported.
 
 ### Workfiles
 
-<SettingLocation uri="ayon+settings://core/tools/Workfiles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools/Workfiles" scope="studio project" />
 
 Behavior of the [Workfiles tool](../../../pipeline/workfiles.md) and of application launches. The actions of the tool are switched in [Workfile actions](#workfile-actions).
 
@@ -245,7 +245,7 @@ Workfile locking per host. While enabled, an integration that supports locks wri
 
 ### Loader
 
-<SettingLocation uri="ayon+settings://core/tools/loader" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools/loader" scope="studio project" />
 
 The interface of the [Loader](../../../pipeline/loader.md) (also opened from the tray as the Browser), the core loader actions it shows, and the product type filter of its legacy interface.
 
@@ -259,7 +259,7 @@ Uses the legacy Loader interface instead of the Browser.
 </Setting>
 <Setting name="Actions" default="All enabled">
 
-Shows or hides single core loader actions. A hidden action is not listed for any selection. The actions are described in [Loader actions](index.md#loader-actions).
+Shows or hides single core loader actions. A hidden action is not listed for any selection. The actions are described in [Loader actions](pipeline.md#loader-actions).
 
 <Settings>
 <Setting name="Copy file path" default="Enabled">
@@ -324,7 +324,7 @@ Product types picked from a fixed list.
 
 ### Publish tool
 
-<SettingLocation uri="ayon+settings://core/tools/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools/publish" scope="studio project" />
 
 Which anatomy templates publishing uses, staging folders, strict plugin discovery and the comment requirement of the Publisher. The templates and their keys are listed in [Naming conventions](../../../pipeline/naming-conventions.md).
 
@@ -393,7 +393,7 @@ Minimum length of the comment before the Publisher continues.
 
 ### Delivery
 
-<SettingLocation uri="ayon+settings://core/tools/delivery" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/tools/delivery" scope="studio project" />
 
 The templates and recipes offered in the delivery dialog of the [Loader](../../../pipeline/loader.md#delivery). A recipe delivers with its default template, and with another template for representations that match one of its overrides, for example EXRs into a plates folder. The templates are the `delivery` templates of the [project anatomy](../../../ayon/web-ui/project/anatomy.md#delivery).
 
@@ -460,7 +460,7 @@ Delivery template for the matching representations.
 
 ## Version start
 
-<SettingLocation uri="ayon+settings://core/version_start_category" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/version_start_category" scope="studio project" />
 
 The number of the first version of products and workfiles, for example to start at `v000` for some tasks. Without a matching profile, versions start at 1.
 
@@ -487,7 +487,7 @@ First version number, 0 or higher.
 
 ## Default reviewable layers
 
-<SettingLocation uri="ayon+settings://core/reviewable_layers" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/reviewable_layers" scope="studio project" />
 
 Which layer of a multi-layer image, such as an EXR, is used for review media.
 
@@ -503,7 +503,7 @@ Ordered layer names. The first layer in the list that the image has is used. An 
 
 ## Color management (ImageIO)
 
-<SettingLocation uri="ayon+settings://core/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/imageio" scope="studio project" />
 
 The global color management switch, the OCIO config chosen per context and global file rules. How these are used when an application starts is described in [Color management on launch](../../../pipeline/color-management-on-launch.md), and their use while publishing in [Color management in publishing](../../../pipeline/color-management-in-publishing.md).
 
@@ -616,7 +616,7 @@ Extension the file must have, such as `exr`. Empty matches any extension.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://core/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/publish" scope="studio project" />
 
 The publish plugins of the core addon run in every host. How publishing works is described in [Publishing](../../../pipeline/publishing.md). The plugins are listed below in groups, in the order of the settings.
 
@@ -1216,7 +1216,7 @@ Read-only in this version.
 
 ### Extract Review
 
-<SettingLocation uri="ayon+settings://core/publish/ExtractReview" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/publish/ExtractReview" scope="studio project" />
 
 Creates review media, such as an h264 movie, with FFmpeg from representations tagged `review`.
 
@@ -1316,7 +1316,7 @@ The shipped outputs:
 
 ### Extract Burnin
 
-<SettingLocation uri="ayon+settings://core/publish/ExtractBurnin" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/publish/ExtractBurnin" scope="studio project" />
 
 Burns text, such as the version, frame number or artist name, into review outputs tagged `burnin`. Each burnin creates a copy of the review output with the text applied.
 
@@ -1497,7 +1497,7 @@ After a successful farm publish, deletes the staging folders the rendered files 
 
 ## Workfile actions
 
-<SettingLocation uri="ayon+settings://core/workfile_actions" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/workfile_actions" scope="studio project" />
 
 Shows or hides the core actions of the [Workfiles tool](../../../pipeline/workfiles.md#workfile-actions), which appear in the context menu of the file list and as quick action buttons. Each action has one field, **Enabled**. Actions that other addons add are switched in the settings of those addons.
 
@@ -1537,7 +1537,7 @@ Changes the current context of the application to the selected task without open
 
 ## Project folder structure and environments
 
-<SettingLocation uri="ayon+settings://core/project_folder_structure" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/project_folder_structure" scope="studio project" />
 
 Folders created on disk for a project, and environment variables set when applications are launched in it.
 
@@ -1558,7 +1558,7 @@ JSON object of environment variables set when launching applications in the proj
 
 ## Filter farm environment
 
-<SettingLocation uri="ayon+settings://core/filter_env_profiles" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://core/filter_env_profiles" scope="studio project" />
 
 Removes or changes environment variables of publish jobs sent to the render farm, for example to replace a local path with one that is valid on the render nodes. It applies to farm publish launches only. How farm jobs get their environment is described in [Farm](../../../pipeline/farm.md).
 

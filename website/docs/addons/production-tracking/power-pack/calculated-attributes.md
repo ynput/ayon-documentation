@@ -4,11 +4,10 @@ sidebar_label: Calculated attributes
 description: "Calculated attributes of the AYON Power Pack: attributes whose value is computed by a Jinja2 formula, the formula settings and calculation modes, the formula syntax, variables and functions, examples, and the recalculate actions."
 addon: powerpack
 addon_repo: ayon-power-pack
-addon_version: 1.6.7
-addon_scope: server
+addon_version: 1.8.3
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-17
+verified: 2026-11-30
 ---
 
 # Calculated attributes

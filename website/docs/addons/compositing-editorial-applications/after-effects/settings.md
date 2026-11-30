@@ -20,7 +20,7 @@ The settings of the [After Effects addon](index.md) are in **Studio settings > A
 
 ## General
 
-<SettingLocation uri="ayon+settings://aftereffects" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://aftereffects" scope="studio project" />
 
 How the AYON extension is installed and opened when After Effects starts from the launcher.
 
@@ -41,7 +41,7 @@ Opens the AYON panel on every After Effects launch.
 
 ## OCIO config
 
-<SettingLocation uri="ayon+settings://aftereffects/imageio" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://aftereffects/imageio" scope="studio project" />
 
 Whether After Effects follows the global color management, and file rules that assign a colorspace to files by name.
 
@@ -88,7 +88,7 @@ Colorspace assigned to matching files.
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://aftereffects/create/RenderCreator" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://aftereffects/create/RenderCreator" scope="studio project" />
 
 The **Create Render** creator, which makes render instances from compositions.
 
@@ -142,7 +142,7 @@ Label shown in the UI for the product type.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://aftereffects/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://aftereffects/publish" scope="studio project" />
 
 The validators share three switches: **Enabled** (the plugin runs), **Optional** (the artist can skip it in the Publisher) and **Active** (it is selected by default in the Publisher). The other plugins of the addon (for example Validate Footage Items, Validate Rendered Files, Validate Instance in Context, Increment Workfile) have no settings of their own.
 
@@ -181,7 +181,7 @@ Fails when footage is stored outside of the project roots.
 
 ## Workfile Builder
 
-<SettingLocation uri="ayon+settings://aftereffects/workfile_builder" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://aftereffects/workfile_builder" scope="studio project" />
 
 A simpler workfile template, chosen by task type.
 
@@ -213,7 +213,7 @@ Path of the template, with one entry per platform: **Windows**, **Linux** and **
 
 ## Templated Workfile Build Settings
 
-<SettingLocation uri="ayon+settings://aftereffects/templated_workfile_build" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://aftereffects/templated_workfile_build" scope="studio project" />
 
 Profiles for a workfile template that uses placeholders; see [Template builder](../../../pipeline/template-builder.md). A profile applies when its filters match the current task.
 
@@ -265,7 +265,7 @@ Saves the first workfile version automatically.
 
 ## Scripts
 
-<SettingLocation uri="ayon+settings://aftereffects/scripts" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://aftereffects/scripts" scope="studio project" />
 
 Scripts to run in After Effects, automatically when a workfile is opened or by hand from the panel.
 

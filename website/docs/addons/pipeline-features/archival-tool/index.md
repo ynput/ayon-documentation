@@ -1,5 +1,6 @@
 ---
 title: ArchivalTool addon
+icon: archival-tool
 sidebar_label: Overview
 description: "The AYON ArchivalTool addon: analysing folders of a project, reporting which published versions and work files can be removed, and deleting or archiving them."
 addon: archival_tool

@@ -22,7 +22,7 @@ The addon has no publish plugin settings. The options of the Maya script extract
 
 ## General
 
-<SettingLocation uri="ayon+settings://equalizer/heartbeat_interval" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://equalizer/heartbeat_interval" scope="studio project" />
 
 How often 3DE hands control to the AYON tools, which run in Qt inside 3DE. A lower value makes the AYON windows more responsive and costs more processing time.
 
@@ -38,7 +38,7 @@ Interval in milliseconds at which control is passed to the Qt UI: 100 means 10 t
 
 ## Creator plugins
 
-<SettingLocation uri="ayon+settings://equalizer/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://equalizer/create" scope="studio project" />
 
 The creators of the products described in [Products 3DEqualizer can create](index.md#products-3dequalizer-can-create).
 

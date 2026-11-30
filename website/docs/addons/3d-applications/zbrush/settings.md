@@ -20,7 +20,7 @@ The settings of the [Zbrush addon](index.md) are in **Studio settings > Zbrush**
 
 ## General
 
-<SettingLocation uri="ayon+settings://zbrush/stop_timer_on_application_exit" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://zbrush/stop_timer_on_application_exit" scope="studio project" />
 
 A single field at the top of the addon settings.
 
@@ -36,7 +36,7 @@ Stops the running timer of the Timers Manager when Zbrush closes. Has an effect 
 
 ## Create plugins
 
-<SettingLocation uri="ayon+settings://zbrush/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://zbrush/create" scope="studio project" />
 
 The product types that the creators offer.
 

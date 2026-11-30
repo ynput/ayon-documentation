@@ -1,5 +1,6 @@
 ---
 title: Harmony addon
+icon: harmony
 sidebar_label: Overview
 description: "The AYON integration for Toon Boom Harmony: the AYON menu, workfile handling, the products Harmony can create, publish and load, its validators and extractors, and its requirements."
 addon: harmony

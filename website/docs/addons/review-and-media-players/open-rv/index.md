@@ -1,5 +1,6 @@
 ---
 title: Open RV addon
+icon: open-rv
 sidebar_label: Overview
 description: "The AYON integration for Open RV: launching Open RV from AYON, the AYON menu, loaders, the Open in RV actions, workfile publishing, requirements and command line commands."
 addon: openrv

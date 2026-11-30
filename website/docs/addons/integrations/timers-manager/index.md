@@ -1,5 +1,6 @@
 ---
 title: TimersManager addon
+icon: ayon
 sidebar_label: Overview
 description: "The AYON Timers Manager addon: a common interface that starts and stops timers in connected time tracking addons, stops them after user inactivity, and offers a local REST API."
 addon: timers_manager

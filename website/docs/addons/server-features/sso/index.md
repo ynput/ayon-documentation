@@ -1,5 +1,6 @@
 ---
 title: SSO addon
+icon: sso
 sidebar_label: Overview
 description: "The AYON SSO addon: sign-in to AYON with Authentik, Discord, Microsoft Entra, Google or Okta accounts, automatic creation of users and mapping of provider groups to AYON roles."
 addon: sso

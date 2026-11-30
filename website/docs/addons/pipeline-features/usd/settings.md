@@ -20,7 +20,7 @@ The settings of the [USD addon](index.md) are in **Studio settings > USD**, and 
 
 ## Binary distribution
 
-<SettingLocation uri="ayon+settings://usd/distribution" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://usd/distribution" scope="studio project" />
 
 Where the AYON USD resolver comes from. When enabled, the addon sets up a matching resolver build for the launched application, if there is one; see [Resolver distribution](index.md#resolver-distribution).
 
@@ -45,7 +45,7 @@ Set up the resolver when an application is launched.
 
 ### LakeFS Distribution Settings
 
-<SettingLocation uri="ayon+settings://usd/distribution/lake_fs" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://usd/distribution/lake_fs" scope="studio project" />
 
 Used with **Distribute via AYON (LakeFS)**.
 
@@ -123,7 +123,7 @@ Full `lakefs://` URI of the resolver zip, for example `lakefs://ayon-usd/V001/Ay
 
 ### Local Distribution Settings
 
-<SettingLocation uri="ayon+settings://usd/distribution/local" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://usd/distribution/local" scope="studio project" />
 
 Used with **Configure via local path**.
 
@@ -172,7 +172,7 @@ The directory that contains the `ayonUsdResolver` folder.
 
 ## AYON USD Resolver Config
 
-<SettingLocation uri="ayon+settings://usd/ayon_usd_resolver" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://usd/ayon_usd_resolver" scope="studio project" />
 
 Logging of the resolver. The values are passed to the resolver as environment variables when an application starts.
 
@@ -203,7 +203,7 @@ Extra logging of the AYON C++ API: **Off**, **Api Debug**, **Env Debug** or **Al
 
 ## USD Library Config
 
-<SettingLocation uri="ayon+settings://usd/usd" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://usd/usd" scope="studio project" />
 
 Options of the USD library shipped with the addon.
 
@@ -219,7 +219,7 @@ Value of the `TF_DEBUG` environment variable, for debugging USD.
 
 ## Publish plugins
 
-<SettingLocation uri="ayon+settings://usd/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://usd/publish" scope="studio project" />
 
 **Enabled** runs the plugin, **Optional** lets the artist switch it off in the Publisher, and **Active** sets whether it is checked when the Publisher opens. The pinning plugin has only **Enabled**.
 

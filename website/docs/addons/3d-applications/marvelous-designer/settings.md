@@ -20,7 +20,7 @@ The settings of the [Marvelous Designer addon](index.md) are in **Studio setting
 
 ## Prelaunch settings
 
-<SettingLocation uri="ayon+settings://marvelous_designer/prelaunch_settings" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://marvelous_designer/prelaunch_settings" scope="studio project" />
 
 Folders used by the launch hooks that prepare Marvelous Designer when the AYON Launcher starts it. Each setting holds one path, valid on one operating system, so studios with several operating systems override it per project or keep the same path on every machine. When a folder does not exist, the hook logs a warning and skips its step.
 
@@ -41,7 +41,7 @@ The folder that holds `pluginSettings.json`. The hook adds the AYON plugin entry
 
 ## Create
 
-<SettingLocation uri="ayon+settings://marvelous_designer/create" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://marvelous_designer/create" scope="studio project" />
 
 One entry per creator. Each has a **Product type items** list: product types the creator can make on top of its product base type, each shown as its own entry in the Publisher's create list. See [Product type, variant and product name](../../../pipeline/product-types.md#product-type-variant-and-product-name). The workfile creator has no settings.
 
@@ -96,7 +96,7 @@ Same fields as for **Create Model**.
 
 ## Publishers
 
-<SettingLocation uri="ayon+settings://marvelous_designer/publish" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://marvelous_designer/publish" scope="studio project" />
 
 The extractors that write the published files. Each has three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is turned on by default in the Publisher).
 
@@ -110,7 +110,7 @@ The extractors that write the published files. Each has three switches: **Enable
 
 ## Loaders
 
-<SettingLocation uri="ayon+settings://marvelous_designer/load" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://marvelous_designer/load" scope="studio project" />
 
 Options of the loaders.
 

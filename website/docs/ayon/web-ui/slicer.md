@@ -71,7 +71,7 @@ With **Hierarchy**, right-clicking a folder or task offers, depending on the pag
 
 Addons can add entries of their own to the right-click menu and to the `...` menu.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
 

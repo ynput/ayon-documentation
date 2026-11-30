@@ -1,5 +1,6 @@
 ---
 title: CelAction addon
+icon: celaction
 sidebar_label: Overview
 description: "The AYON integration for CelAction2D: how the application is launched with a workfile and farm submission settings, the publish plugins that collect a workfile and a farm render, and its requirements."
 addon: celaction

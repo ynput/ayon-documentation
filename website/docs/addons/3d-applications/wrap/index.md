@@ -1,5 +1,6 @@
 ---
 title: Wrap addon
+icon: wrap
 sidebar_label: Overview
 description: "The AYON integration for Faceform Wrap: template workfiles with placeholders that load AYON products, and semi-manual publishing of Wrap workfiles through the Tray Publisher. The addon has not been released yet."
 addon: wrap

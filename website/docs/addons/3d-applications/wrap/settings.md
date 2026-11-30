@@ -22,7 +22,7 @@ Both groups point to template `.wrap` files. The paths are read on the artist ma
 
 ## Workfile builder
 
-<SettingLocation uri="ayon+settings://wrap/workfile_builder" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://wrap/workfile_builder" scope="studio project" />
 
 Gives artists a prepared first workfile when the work folder of the task has none. The core addon applies these settings with a launch hook: it copies the template of the first matching profile to the path of the first workfile version before Wrap starts.
 
@@ -61,7 +61,7 @@ The template file, with a field per operating system. The path can contain anato
 
 ## Multiple templates per task
 
-<SettingLocation uri="ayon+settings://wrap/multiple_templates_per_tasks" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://wrap/multiple_templates_per_tasks" scope="studio project" />
 
 Lets the artist choose from several templates when a task needs more than one starting workfile. When a profile matches the task, a Workfiles dialog opens before Wrap starts, where the artist picks a template and opens an existing workfile of it or creates a new one from it. For the matching tasks it replaces the [workfile builder](#workfile-builder).
 

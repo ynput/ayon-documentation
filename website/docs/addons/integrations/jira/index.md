@@ -1,5 +1,6 @@
 ---
 title: Jira addon
+icon: jira
 sidebar_label: Jira (archived)
 sidebar_class_name: addon-archived
 description: "The archived AYON Jira addon: what it did (Jira ticket preparation from templates and publish comments on Jira tickets) and its status."

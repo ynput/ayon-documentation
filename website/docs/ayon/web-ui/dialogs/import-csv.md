@@ -232,7 +232,7 @@ With **Update only**, a file needs only the path or name and the columns to chan
 
 The close button at the top right closes the dialog at any stage before the import.
 
-## Power features
+## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
 

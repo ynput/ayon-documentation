@@ -20,7 +20,7 @@ The settings of the [PureRef addon](index.md) are in **Studio settings > PureRef
 
 ## Publish: Extract Image
 
-<SettingLocation uri="ayon+settings://pureref/publish/ExtractImage" scope="Studio, with project overrides" />
+<SettingLocation uri="ayon+settings://pureref/publish/ExtractImage" scope="studio project" />
 
 Defaults of the Extract Image plugin, which exports the board of the workfile as the image of an `image` product (see [Publishing](index.md#publishing)). The Publisher shows the resolution and the three on/off options per instance, starting from these values; the image extension is used as set here.
 

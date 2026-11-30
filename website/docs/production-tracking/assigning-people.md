@@ -41,7 +41,7 @@ Assignees can be set wherever tasks are listed: in the cells of the [Project ove
 - In the Overview, filtering the tasks with no assignee shows the work nobody has yet, and grouping by task type or folder shows where it is.
 - In Task progress, selecting a column of cards, such as every lighting task of a sequence, assigns a lighter to all of them at once. With several tasks selected, adding or removing a person changes only that person on each task; their other assignees stay.
 
-Assignees can also be part of a [hierarchy template](../addons/production-tracking/power-pack/index.md#hierarchy-templates) with the Power Pack, so a standard set of tasks comes with its usual people.
+Assignees can also be part of a [hierarchy template](../ayon/web-ui/production-tracking/overview.md#hierarchy-templates) with the Power Pack, so a standard set of tasks comes with its usual people.
 
 ## How artists see their work
 

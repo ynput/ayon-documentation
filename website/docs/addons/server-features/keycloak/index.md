@@ -1,5 +1,6 @@
 ---
 title: Keycloak addon
+icon: keycloak
 sidebar_label: Overview
 description: "The AYON Keycloak addon: sign-in to AYON through a Keycloak realm using OpenID Connect, with Keycloak client roles mapped to AYON access levels and access groups."
 addon: keycloak
