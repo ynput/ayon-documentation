@@ -84,11 +84,11 @@ A folder attribute that differs from the attribute of an existing folder turns i
 
 The window opens in front of the Tray Publisher, which can't be used until the window is closed. It lists the products found, each with its representations below. All products start disabled, unless their definition is **Default enabled**; with more than 20 products the tree starts collapsed.
 
-<!-- screenshot: Batch Ingest window with products and representations -->
+![The Batch Ingest window after a delivery folder and a single edit clip were dropped: four enabled products, three render products of the shots sq010/sh010, sh020 and sh030 with their exr sequence (frames 1001-1024), review_mov with Reviewable on and review mp4 representations, and a reference product of sq020/sh050 from the dropped clip; the folders /shots/sq010/sh030 and /shots/sq020/sh050 and their tasks are in red text and frame, as they are created on publish](assets/batch-ingest-window.webp)
 
 - **Summary**: counts of products, representations, enabled products and files that no rule matched (hover shows the list), and the number of products with problems.
 - **Product rows**: **Product Base Type**, **Folder**, **Task**, **Version** and **Comment**, an editable name, and a column per editable attribute. Double-clicking **Folder** or **Task** opens the context selector, or lets the path or task name be typed for a cell that is created on publish.
-- **Representation rows**: **Name** (editable), **File** (relative to the dropped folder, or to the folder of a dropped file, hover for the full path), **Frames** and **Reviewable**, a toggle for representations with the `review` tag.
+- **Representation rows**: **Name** (editable), **File** (relative to the dropped folder, or the folder name and file name of a dropped file, hover for the full path), **Frames** and **Reviewable**, a toggle for representations with the `review` tag.
 - **Expand all**, **Collapse all**: expand or collapse every product.
 - **Add to Publisher**: adds the enabled products to the Tray Publisher as instances, after listing the folders and tasks that will be created.
 
