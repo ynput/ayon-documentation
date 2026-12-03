@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Substance Painter addon with
 addon: substancepainter
 addon_repo: ayon-substance-painter
 addon_version: 0.3.6
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-substance-painter/tree/0.3.6/server/settings
 ---
@@ -96,7 +95,7 @@ Folder of the shelf. The path can hold template keys such as `{root[work]}`, `{p
 
 <SettingLocation uri="ayon+settings://substancepainter/create" scope="studio project" />
 
-The creators of the Publisher. What they publish is described in the [Substance Painter addon](index.md) page.
+The creators of the Publisher. What they publish is described in [Products](pipeline.md#products).
 
 <!-- screenshot: settings editor, Creators -->
 
@@ -240,7 +239,7 @@ Each publish plugin has three switches: **Enabled** runs the plugin, **Optional*
 <Settings prefix="publish">
 <Setting name="Extract Make TX" default="Enabled, optional, active">
 
-Adds a `tx` representation to the published images. See [Extractors](index.md#extractors).
+Adds a `tx` representation to the published images. See [Extract TX](pipeline.md#extract-tx).
 
 </Setting>
 </Settings>

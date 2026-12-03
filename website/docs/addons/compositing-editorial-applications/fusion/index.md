@@ -2,126 +2,55 @@
 title: Fusion addon
 icon: fusion
 sidebar_label: Overview
-description: "The AYON integration for Blackmagic Fusion: the AYON menu, the Saver based render and image products, publishing, the validators it provides, loading and its requirements."
+description: "The AYON integration for Blackmagic Fusion: requirements, the AYON menu window, Saver based render and image products, render targets and validators, loading, the Fusion profile, and where its settings are."
 addon: fusion
 addon_repo: ayon-fusion
-addon_version: 0.4.3
-addon_scope: pipeline
+addon_version: 0.4.4
+addon_surfaces: [pipeline, settings]
+addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-fusion/tree/0.4.3
+  - https://github.com/ynput/ayon-fusion/tree/0.4.4
   - https://github.com/ynput/ayon-fusion/releases
-  - https://help.ayon.app/en/articles/9576605-fusion-addon-settings
 ---
 
 # Fusion addon
 
 <AddonInfo />
 
-The Fusion addon connects Blackmagic Fusion to AYON. It adds an AYON window to Fusion with the pipeline tools, turns Saver tools into `render` and `image` publish instances, renders them locally, from existing frames or on a farm, and loads images, meshes, USD files and workfiles into a composition. Its settings are described on the [settings page](settings.md).
+The Fusion addon connects Blackmagic Fusion to AYON, for compositors who work on AYON tasks in Fusion compositions (`.comp`). It adds an AYON menu window to Fusion, turns Saver tools into `render` and `image` products, and loads images, meshes, USD files and compositions.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.1.2 or newer |
-| AYON core addon | 1.8.0 or newer |
-| Applications addon | Defines the Fusion executables that the AYON Launcher starts |
+- Applications: <Icon name="fusion" /> Fusion 9 or 16 to 21, as the `fusion` host of the [Applications addon](../../essentials/applications/index.md).
+- Farm rendering needs a farm manager addon, such as [Deadline](../../farm-managers/deadline/index.md).
 
-The addon supports the Fusion versions 9, 16, 17, 18, 19, 20 and 21. Fusion 21 is supported since 0.4.2, when it was a beta version. When the version cannot be read from the application name, version 19 is used. The workfile extension is `.comp`. Farm rendering needs a farm addon such as Deadline. The addon has no services.
+## Features
 
-## AYON menu
+- **AYON menu**: the pipeline tools and the task's frame range and resolution, in a window inside Fusion, see [AYON menu](pipeline.md#ayon-menu).
+- **Render from Savers**: Saver tools published as image sequences or single images, rendered locally, from existing frames or on the farm, see [Creating products](pipeline.md#creating-products).
+- **Validators**: checks of Savers, frame ranges and resolution, most with a repair action, see [Validators](pipeline.md#validators).
+- **Load products**: image sequences, Alembic, FBX and USD files and published compositions, see [Loading](pipeline.md#loading).
+- **Managed Fusion profile**: a local Fusion profile and AYON MasterPrefs for AYON launches, see [Launch hooks](pipeline.md#launch-hooks).
 
-The addon adds an AYON window to Fusion. It shows the current context and these buttons. The launch hook **Launch AYON Menu on Fusion Start** can open it when Fusion starts (Fusion 18 and newer, off by default).
+## Setting up
 
-| Button | What it does |
-|---|---|
-| **Workfiles...** | Opens the Workfiles tool. |
-| **Create...** | Opens the Creator. |
-| **Load...** | Opens the Loader. |
-| **Publish...** | Opens the Publisher. |
-| **Manage...** | Opens the Scene Inventory. |
-| **Library...** | Opens the Library Loader. |
-| **Set Frame Range** | Sets the composition's frame range from the current task. |
-| **Set Resolution** | Sets the composition's resolution from the current task. |
-| **Duplicate with input connections** | Duplicates the selected tools together with their input connections. |
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Set the Fusion variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters). The variant name should contain the Fusion version, which the addon reads to find the Fusion profile.
+3. For farm rendering, set up a farm manager addon such as [Deadline](../../farm-managers/deadline/index.md).
 
-## Products Fusion can create
+## Pipeline
 
-| Creator | Product base type | What it publishes |
-|---|---|---|
-| Render (saver) | `render` | An image sequence from a Saver tool. |
-| Image (saver) | `image` | A single image from a Saver tool. |
-| Workfile | `workfile` | The composition itself, created automatically. |
+How AYON works in Fusion, from the AYON menu to Saver products, publishing, loading and the launch hooks, is described on [Fusion pipeline](pipeline.md).
 
-The two Saver creators share these instance options.
+## Settings
 
-| Option | Values |
-|---|---|
-| Render target | **Local machine rendering**, **Use existing frames**, and **Farm rendering** when `farm_rendering` is among the creator's instance attributes. |
-| Review | Whether a reviewable is made. On by default when `reviewable` is among the instance attributes. |
-| Output Image Format | `exr`, `tga`, `tif`, `png`, `jpg` or `dpx`. |
-| Frame range source (Render) | **Current context**, **From render in/out**, **From composition timeline** or **Custom frame range**. |
-| Frame (Image) | The frame to render. The default is set in the settings. |
+<SettingLocation uri="ayon+settings://fusion" scope="studio project" />
 
-## Publishing
-
-### Plugins
-
-| Plugin | What it does |
-|---|---|
-| Collect Current Comp, Collect Comp Frame Ranges | Collect the current composition and its global and render frame ranges. |
-| Collect Instances Data, Collect Fusion Render | Collect the Saver instances and prepare them for the chosen render target. Farm instances are marked to be skipped by the integration. |
-| Collect Workfile | Collects the composition file as the workfile representation. |
-| Collect Inputs | Collects the loaded containers that feed a render or image. |
-| Save current file | Saves the composition before extraction. |
-| Render Local | Renders the Savers of the instance in the current Fusion session. All other Savers are set to pass-through during the render and restored afterwards. |
-| Increment workfile version | Saves the workfile as the next version after the publish. Optional. |
-
-### Validators
-
-The validators apply to `render` and `image` instances unless noted. Validators marked optional can be switched off in the Publisher.
-
-| Validator | Checks | Optional | Repair or action |
-|---|---|---|---|
-| Validate Comp Saved | That the composition has been saved to a file that exists. A modified composition only gives a warning. | No | |
-| Validate Create Folder Checked | That the Saver's *Create Folder During Render* option (`CreateDir`) is on. | No | Repair, select |
-| Validate Expected Frames Exists | That every expected file exists, for instances that publish existing frames. | No | Repair (switches the render target to local), select |
-| Validate Filename Has Extension | That the Saver's output path has a file extension. | No | Select |
-| Validate Image Frame | That an `image` instance covers a single frame. | No | |
-| Validate Frame Range | That the instance's frame range, with handles, is inside the composition's global range. | No | |
-| Instance in same Context | That the instance publishes to the folder and task of the current context. | Yes | Repair, select |
-| Validate Saver Has Input | That the Saver has an incoming connection. | No | Select |
-| Validate Saver Passthrough | That the Saver's pass-through state matches the instance's publish state. | No | Select |
-| Validate Folder Resolution | That the resolution of the Saver's input matches the resolution of the folder or task. | Yes | Select |
-| Validate Unique Products | That no two instances publish the same product name in the same folder. | No | Select |
-| Validate Background Depth 32 bit | That all Background tools in the composition are set to float32 depth. Checked once per publish. | Yes | Repair, select |
-
-## Loading
-
-| Loader | Loads | Formats |
-|---|---|---|
-| Load sequence | Product base types `imagesequence`, `review`, `render`, `plate`, `image`, `online` | Image and video extensions |
-| Load alembic mesh | `pointcache`, `model` | `.abc` |
-| Load FBX mesh | Any product | Mesh and animation formats such as `.fbx`, `.obj`, `.dae`, `.3ds` and `.dxf` |
-| Load USD | Any product | `.usd`, `.usda`, `.usdz` |
-| Load Workfile | `workfile` | `.comp` |
-| Set frame range | `animation`, `camera`, `imagesequence`, `render`, `yeticache`, `pointcache` | Sets the composition's range from the version, without handles. |
-| Set frame range (with handles) | The same | Sets the range including handles. |
-
-The Scene Inventory offers two inventory actions on loaded containers: **Select Containers** and **Set Tool Color**.
-
-## Launch hooks
-
-| Hook | What it does |
-|---|---|
-| Fusion prelaunch | Prepares the AYON environment for Fusion, for local, farm render and farm publish launches. |
-| Fusion profile hook | Prepares the local Fusion profile directory, optionally copies an existing Fusion profile, and sets the MasterPrefs variable so that Fusion finds the AYON scripts and uses Python 3. |
-| Install PySide2 | Installs a Qt binding into the Python of Fusion when none is found. |
-| Launch AYON Menu on Fusion Start | Opens the AYON window at startup. Off by default. |
+The Fusion settings cover color management, the local Fusion profile, the launch hooks, the Saver creators and local rendering. They are studio settings with project overrides, described on the [settings page](settings.md).
 
 ## Related
 
-- [Fusion settings](settings.md)
-- [Product types](../../../pipeline/product-types.md) and [publishing](../../../pipeline/publishing.md)
+- [Resolve addon](../resolve/index.md)
+- [Nuke addon](../nuke/index.md)

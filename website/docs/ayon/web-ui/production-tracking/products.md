@@ -9,7 +9,6 @@ ui_url: "/projects/<project>/products"
 ui_shortcut: "T shows the table, C the cards"
 ui_access: "Users with access to the project"
 sources:
-  - https://help.ayon.app/en/articles/1183758-products-and-versions-page
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/VersionsProductsPage/VersionsProductsPage.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/VersionsProductsPage/components/VPToolbar/VPToolbar.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/VersionsProductsPage/components/VPTableSettings/VPTableSettings.tsx

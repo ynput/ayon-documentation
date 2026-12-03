@@ -2,59 +2,73 @@
 title: Ynput Cloud addon
 icon: ynput
 sidebar_label: Overview
-description: "The AYON Ynput Cloud addon: sign-in to an AYON server with a Ynput Cloud account, how users are created and mapped to roles, the remote support access and its two settings."
+description: "The AYON Ynput Cloud addon: sign-in to an AYON server with a Ynput Cloud account, how users are created and given their access level, the remote support access for the Ynput team, its callback endpoint and its settings."
 addon: ynputcloud
 addon_repo: ayon-cloud-addon
 addon_version: 1.1.1
-addon_scope: server
-addon_flags: [licensed, power-feature, cloud-only, cloud-required]
+addon_surfaces: [server, settings]
+addon_flags: [licensed, power-feature, cloud-only]
 addon_private: true
-verified: 2026-10-19
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-cloud-addon/tree/1.1.1
 ---
 
 # Ynput Cloud addon
 
 <AddonInfo />
 
-The Ynput Cloud addon adds a sign-in method to an AYON server that is connected to [Ynput Cloud](https://ynput.cloud/): users log in with their Ynput Cloud account, and AYON creates or updates the matching AYON user from the account data. It can also let the Ynput support team sign in to the server. The addon is a system addon (it has no pipeline part, its settings are hidden from non-administrators) and is a server-side addon only. Its settings are described on the [settings page](settings.md).
+The Ynput Cloud addon lets users sign in to an AYON server with their [Ynput Cloud](../../../ynput-cloud/index.md) account, and can let the Ynput support team sign in to the server. It is for servers connected to Ynput Cloud.
 
 ## Requirements
 
-| Requirement | Value |
+- The server connected to a Ynput Cloud account, with **Connect to Ynput Cloud**, see [Connecting to Ynput Cloud](../../../ayon/web-ui/market.md#connecting-to-ynput-cloud).
+- The addon in the production bundle: it is only active then.
+
+## Features
+
+- **Ynput Cloud sign-in**: a **ynput.cloud** button on the login page that signs users in with their Ynput Cloud account, see [Cloud login](#cloud-login).
+- **Users from Ynput Cloud**: AYON users created on first sign-in, with the access level of their Ynput Cloud role, see [Cloud login](#cloud-login).
+- **Remote support**: sign-in for the Ynput support team without a dedicated support user, see [Remote support](#remote-support).
+
+## Setting up
+
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Optionally, turn on [Allow remote support](settings.md#allow-remote-support), or turn off [Allow Ynput Cloud login](settings.md#allow-ynput-cloud-login).
+
+## Server
+
+### Cloud login
+
+When **Allow Ynput Cloud login** is on, the login page offers a **ynput.cloud** option. Users sign in with their Ynput Cloud account, and AYON matches them to a user by email address:
+
+- **New users**: when no AYON user has that email address, one is created from the Ynput Cloud account, with its name, full name and avatar.
+- **Access level**: the user's role in Ynput Cloud decides whether they are an administrator, a manager or a guest in AYON. It is applied at every sign-in, so changing a role in Ynput Cloud changes it in AYON too.
+
+Whether a user may also log in with a password is not decided by the addon, see [Global settings: Authentication](../../../ayon/web-ui/studio/global.md#authentication).
+
+### Remote support
+
+When **Allow remote support** is on, the Ynput support team can sign in to the server with their Ynput Cloud accounts, so no dedicated support user has to be created. Support users don't appear in the user lists of the web app. Turning the setting off stops support accounts that haven't signed in before, but not a support user that already exists on the server.
+
+### Endpoints
+
+Under `/api/addons/ynputcloud/<version>`:
+
+| Endpoint | What it does |
 |---|---|
-| Plugin for | The AYON server (`plugin_for` is `ayon_server`) |
-| Server connection | The server must be connected to Ynput Cloud: the addon reads the instance id and the public key of Ynput Cloud and fails with "Not connected to Ynput Cloud" otherwise |
-| Bundle | The addon is only active when its version is in the production bundle |
-| Required and compatible addons, services | None |
+| `GET /sso_callback` | Takes the signed token from Ynput Cloud, signs the user in and returns an AYON session. Used by the login page. |
 
-## Cloud login
+The endpoint needs no sign-in, since it is what signs the user in; the token signed by Ynput Cloud is checked instead.
 
-When the addon is active and **Allow Ynput Cloud login** is on, the login page of the AYON server offers a **ynput.cloud** login option. The login runs as follows.
+## Settings
 
-| Step | What the addon does |
-|---|---|
-| Request | Creates a one-time nonce (valid 30 minutes) and sends the browser to the Ynput Cloud authorization URL with the instance id and the nonce. |
-| Callback | Ynput Cloud returns a signed token (RS256) to the addon endpoint `sso_callback`. The token is checked against the public key that the addon fetches from Ynput Cloud (cached for 24 hours) and against the instance id as audience. |
-| Nonce | The nonce in the token must exist, be younger than 30 minutes, and is deleted when used. |
-| User lookup | The AYON user is found by email address (case insensitive). |
-| New user | If no user has that email, one is created with the name, email, full name and avatar from the token. |
-| Roles | The user data is set from the cloud role: `admin` sets `isAdmin`, `manager` sets `isManager`, and the guest flag sets `isGuest`. This is done at every login, so these flags always follow Ynput Cloud. |
-| Session | An AYON session is created and the user is logged in. |
+<SettingLocation uri="ayon+settings://ynputcloud" scope="studio project" />
 
-The server itself decides whether a user may also log in with a password. That setting belongs to the user management of the server and not to this addon.
-
-## Remote support
-
-When **Allow remote support** is on, accounts of the Ynput support team (marked as support users in the token) can log in with the same flow, without a dedicated support user. A support user gets the `isSupport` flag and a support token in its user data. The server hides support users from user lists and strips the support token from user and profile updates. When the setting is off, a support login is refused for an account that does not exist on the server yet.
-
-## Settings areas
-
-| Setting | Effect |
-|---|---|
-| Allow Ynput Cloud login | Shows the Ynput Cloud login option and accepts its callback. |
-| Allow remote support | Accepts logins of Ynput support accounts. |
+The settings turn the Ynput Cloud sign-in and the remote support access on or off. The addon is a system addon: its settings are visible to administrators only. The project settings also offer them, but the addon reads the studio values only. See the [settings page](settings.md).
 
 ## Related
 
-- [Settings](settings.md)
-- [Single sign-on addons](../sso/index.md)
+- [Ynput Cloud](../../../ynput-cloud/index.md)
+- [Cloud hosting](../../../ayon/deployment/cloud.md)
+- [SSO addon](../sso/index.md)

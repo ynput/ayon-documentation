@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Motionbuilder addon, which has one area: the product type items of the Animation creator."
 addon: motionbuilder
 addon_repo: ayon-motionbuilder
-addon_version: 0.2.1
-addon_scope: pipeline
+addon_version: 0.2.2
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-motionbuilder/tree/0.2.1/server/settings
+  - https://github.com/ynput/ayon-motionbuilder/tree/0.2.2/server/settings
 ---
 
 # Motionbuilder addon settings

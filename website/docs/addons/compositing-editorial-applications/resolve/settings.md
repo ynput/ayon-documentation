@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON DaVinci Resolve addon with their default values: startup behavior, project database override, color management, the Create Editorial Package and Create Shot Clip creators, the Load Media loader and the Extract Product Resources profiles."
 addon: resolve
 addon_repo: ayon-resolve
-addon_version: 0.6.7
-addon_scope: pipeline
+addon_version: 0.7.0
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-resolve/tree/0.6.7/server
+  - https://github.com/ynput/ayon-resolve/tree/0.7.0/server
 ---
 
 # DaVinci Resolve addon settings
@@ -156,6 +155,11 @@ Default values of the options of the **Editorial Package** creator.
 <Setting name="Make intermediate media reviewable" default="Enabled">
 
 Default state of the matching option when creating an editorial package. Artists can still change it per instance.
+
+</Setting>
+<Setting name="Clear Marks" default="Enabled">
+
+Default state of the **Clear Marks** option of the creator: the In and Out marks of the timeline are cleared before it is rendered, so the whole timeline is rendered. Artists can still change it per instance.
 
 </Setting>
 </Settings>
@@ -438,7 +442,7 @@ Name of the representation.
 </Setting>
 <Setting name="Tags" default="Empty list">
 
-**Extract review processing**, **Delete - as intermediate**, **Skip Extract Review** or **Upload as reviewable**. The reviewable workflow is only partly supported.
+Tags added to the representation, typed as text, for example `review` (processed by Extract Review), `delete` (removed after publishing, as an intermediate), `passing` (skips Extract Review) or `webreview` (uploaded as reviewable). The reviewable workflow is only partly supported.
 
 </Setting>
 <Setting name="Custom Tags" default="Empty list">

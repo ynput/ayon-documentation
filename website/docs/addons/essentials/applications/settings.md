@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "The Applications addon settings: application and tool definitions, their environment values with the farm and standard groups, and the application and tool filters, with their defaults and scopes."
 addon: applications
 addon_repo: ayon-applications
-addon_version: 1.4.9
-addon_scope: pipeline
+addon_version: 1.4.10
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-applications/tree/1.4.9/server
+  - https://github.com/ynput/ayon-applications/tree/1.4.10/server
 ---
 
 # Applications addon settings
@@ -17,6 +16,24 @@ sources:
 <AddonInfo />
 
 The settings of the [Applications addon](index.md) are in **Studio settings > Applications**, with project overrides for the filters in **Project settings > Applications**. Pasting a location below into the URI bar of the web app opens that setting. The settings have two parts: the **definitions** of applications and tools are studio settings, and the **filters**, which decide the applications and tools available in a context, can be overridden per project. Environment variables for all applications of a project are not set here but in **Project environments** of the [Core settings](../core/settings.md#project-project-environments).
+
+## General
+
+<SettingLocation uri="ayon+settings://applications/only_available" scope="studio project" />
+
+A switch for the application list of the Launcher window.
+
+<Settings prefix="general">
+<Setting name="Show only available applications" default="Enabled">
+
+Shows only the application variants whose executable is found on the machine. It is meant for the Launcher tool only; other tools and integrations are not affected.
+
+:::caution Deprecated
+This setting is deprecated since the addon version 1.2.0 and has no effect: the applications are now listed through web app actions, which can't check the files on the machine.
+:::
+
+</Setting>
+</Settings>
 
 ## Environment values
 
@@ -53,7 +70,17 @@ The environment group decides which value a launch uses:
 
 A variable that is split into groups and has no value for the requested group is left out: in the example, `RENDER_ONLY_SETTING` exists only in farm render jobs. A variable that is not split is used by every group. Other group names work too: `extractenvironments --envgroup <name>` selects them, but no AYON addon requests another group. The same rules apply to **Project environments** in the Core settings.
 
-At launch the values are merged in this order, a later value replacing an earlier one: the application group, the application variant, then for each selected tool group (sorted by name) the tool group and its selected tool variants. A reference such as `{MY_PLUGIN_PATH}` is filled in with the value set before it, or with the environment of the process that launches the application.
+At launch the values are merged in this order, a later value replacing an earlier one: the application group, the application variant, then for each selected tool group (sorted by name) the tool group and its selected tool variants. A reference such as `{MY_PLUGIN_PATH}` is filled in with the value set before it, or with the environment of the process that launches the application. The [Project environments](../core/settings.md#project-project-environments) of the Core settings are applied after all of these, when the context of the launch is set.
+
+A value replaces the variable; it doesn't add to it. To extend a variable such as `PATH` or `PYTHONPATH`, include the variable itself in the list:
+
+| Goal | Value |
+|---|---|
+| Prepend, so the new path comes first | `["P:/pipeline/python", "{PYTHONPATH}"]` |
+| Append, so the new path comes last | `["{PYTHONPATH}", "P:/pipeline/python"]` |
+| Replace | `"P:/pipeline/python"` |
+
+Write several paths as a list, not as one string such as `"A;B"`: a list is joined with the separator of each platform, while `;` works only on Windows.
 
 ## Applications Definitions
 
@@ -91,6 +118,11 @@ The versions of the application, each with the fields of a [variant](#variant). 
 ### Variant
 
 One version of an application. The full name of a variant, used in the filters and in commands, is `<group>/<variant>`, for example `maya/2026`.
+
+A new version of an application is added in one of two ways:
+
+- **A new variant**, for a release that artists choose separately, usually a major version. A version that no AYON release of the integration lists yet may need fixes in the integration.
+- **Another path in the Executables of an existing variant**, for builds that are fully compatible, such as two patch releases. The first path that exists on the machine is launched, so the order of the list sets the priority.
 
 <Settings prefix="variant">
 <Setting name="Name">
@@ -153,6 +185,16 @@ Key `adsk_3dsmax`, host name `max`. Variants 2024 and 2023, each setting `3DSMAX
 <Setting name="Flame">
 
 Key `flame`, host name `flame`. Variants 2021, 2021.1, 2024.2 and 2026, each setting the Python executable, Python path and Wiretap tools of the integration. The group environment sets the script directories and the Wiretap host, volume and group.
+
+</Setting>
+<Setting name="Flame Assist">
+
+Key `flameassist`, host name `flame`. Variant 2026.2, with executables for Linux and macOS only, and the same group and variant environment as Flame.
+
+</Setting>
+<Setting name="Flare">
+
+Key `flare`, host name `flame`. Variant 2026.2, with executables for Linux and macOS only, and the same group and variant environment as Flame.
 
 </Setting>
 <Setting name="Gaffer">
@@ -459,7 +501,7 @@ The default tool groups are examples whose paths start with a `{STUDIO_SW}` vari
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-The applications offered for a task, in the launcher and in the web app actions. The addon selects applications only through these profiles; the older `applications` project attribute is not read.
+The applications offered for a task, in the launcher and in the web app actions. The addon selects applications only through these profiles, see [Legacy application and tool attributes](#legacy-application-and-tool-attributes).
 
 <!-- screenshot: settings editor, Applications Filters -->
 
@@ -493,7 +535,7 @@ The application variants offered when **Allow** is **Selected**, in a sortable l
 
 <SettingLocation uri="ayon+settings://applications/project_tools" scope="studio project" />
 
-The tools added to the environment of applications launched in a context. The addon selects tools only through these profiles; the older `tools` attribute of folders and tasks is not read. Tools are resolved when the application starts, so switching task inside an open application does not change the loaded tools.
+The tools added to the environment of applications launched in a context. The addon selects tools only through these profiles, see [Legacy application and tool attributes](#legacy-application-and-tool-attributes). Tools are resolved when the application starts, so switching task inside an open application does not change the loaded tools.
 
 <!-- screenshot: settings editor, Tool Filters -->
 
@@ -527,6 +569,12 @@ Tool variants added in the matching context. A tool variant is skipped when its 
 
 </Setting>
 </Settings>
+
+## Legacy application and tool attributes
+
+:::danger Deprecated
+The `applications` attribute of projects and the `tools` attribute of projects, folders and tasks are deprecated, and a future version of the addon removes them. They still exist on the entities, but values set in them have no effect: the addon reads the applications and tools only from the [Applications Filters](#applications-filters) and the [Tool Filters](#tool-filters). Before the addon version 1.0.0, these attributes chose the applications and tools of a context; in the current versions the filters can't be turned off to bring that back.
+:::
 
 ## Related
 

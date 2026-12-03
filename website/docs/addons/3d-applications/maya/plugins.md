@@ -4,16 +4,11 @@ sidebar_label: Plugins
 description: "The third-party plugin integrations of the AYON Maya addon: Yeti, XGen, Ornatrix and Multiverse products, their validators, extractors, loaders and inventory actions."
 addon: maya
 addon_repo: ayon-maya
-addon_version: 0.6.13
-addon_scope: pipeline
+addon_version: 0.6.16
 addon_flags: []
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-maya/tree/0.6.13
-  - https://help.ayon.app/en/articles/4740816-working-with-yeti-in-ayon
-  - https://help.ayon.app/en/articles/7485931-working-with-xgen-in-ayon
-  - https://help.ayon.app/en/articles/7811185-working-with-ornatrix-in-ayon
-  - https://help.ayon.app/en/articles/7718098-working-with-multiverse-in-ayon
+  - https://github.com/ynput/ayon-maya/tree/0.6.16
 ---
 
 # Maya hair, fur and USD plugins

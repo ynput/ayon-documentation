@@ -7,7 +7,6 @@ ui_location: "App menu > Projects Settings > Project access"
 ui_url: "/manageProjects/projectAccess"
 ui_access: "Managers and admins; users with Read only or Read & Write on Project access"
 sources:
-  - https://help.ayon.app/en/help/articles/2635883-user-permissions-and-project-access-groups
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/Users/ProjectUserAccess.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/Users/ProjectUserAccessProjectList.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/Users/ProjectUserAccessUserList.tsx

@@ -410,7 +410,7 @@ def get_plugins() -> list[type[WorkflowTaskNode]]:
 
 ## Further Reading
 
-- **User and admin documentation:** [Workflow Addon - AYON Help Center](https://help.ayon.app/en/help/collections/6014460-workflow)
+- **User and admin documentation:** [Workflow addon](../../addons/automation/workflow/index.md)
 - **Event-triggered workflows:** [Event-triggered workflows developer documentation](workflow-events.md)
 - **Node conventions:** [Node Authoring Guide](https://github.com/ynput/ayon-workflow-nodes/blob/develop/docs/node_authoring.md)
 - **API documentation:** [AYON Workflow Addon API Reference](https://docs.ayon.dev/ayon-workflow-docs/latest/)

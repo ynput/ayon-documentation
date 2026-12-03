@@ -8,7 +8,6 @@ ui_location: "Project tab row > Browser, when the legacy browser is enabled on t
 ui_url: "/projects/<project>/browser"
 ui_access: "Users with access to the project; the tab is hidden unless enabled"
 sources:
-  - https://help.ayon.app/en/articles/7648006-browser-page-deprecated
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectPage/ProjectPage.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/BrowserPage/BrowserPage.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/BrowserPage/Products/Products.jsx

@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Houdini addon with their default values: general, color management, shelves, creator, publish and loader plugins, and templated workfile build."
 addon: houdini
 addon_repo: ayon-houdini
-addon_version: 0.10.11
-addon_scope: pipeline
+addon_version: 0.10.12
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-houdini/tree/0.10.11/server/settings
+  - https://github.com/ynput/ayon-houdini/tree/0.10.12/server/settings
 ---
 
 # Houdini addon settings
@@ -224,7 +223,7 @@ Python script the tool runs.
 
 <SettingLocation uri="ayon+settings://houdini/create" scope="studio project" />
 
-The creators that make publish instances (ROP nodes), and the defaults of the ROPs they create. The products themselves are described in [Products Houdini can create](index.md#products-houdini-can-create).
+The creators that make publish instances (ROP nodes), and the defaults of the ROPs they create. The products themselves are described in [Products](pipeline.md#products).
 
 <!-- screenshot: settings editor, Creator Plugins -->
 
@@ -380,7 +379,7 @@ The artist cannot disable the workfile instance in the Publisher. Requires core 
 
 <SettingLocation uri="ayon+settings://houdini/publish" scope="studio project" />
 
-The collectors, validators and extractors that run when publishing from Houdini. What each plugin checks or writes is described in [Publishing](index.md#publishing) on the addon page.
+The collectors, validators and extractors that run when publishing from Houdini. What each plugin checks or writes is described in [Publishing](pipeline.md#publishing) on the pipeline page.
 
 Most plugins share three fields:
 
@@ -463,6 +462,11 @@ Regular expressions matched, from the start, against the file name of the first 
 
 </Setting>
 </Settings>
+
+</Setting>
+<Setting name="Disable CPU (Karma XPU)" default="Enabled, optional, not active">
+
+Adds a **Disable CPU (Karma XPU)** toggle to Karma ROP and USD Render instances. When it is on, farm renders get `KARMA_XPU_DISABLE_EMBREE_DEVICE=1` in their job environment, so Karma XPU renders on GPU devices only. Local renders and other renderers are not affected. **Active** is the default state of the toggle in the Publisher.
 
 </Setting>
 </Settings>
@@ -564,7 +568,7 @@ Remaps explicit save layers to AYON entity URIs on publish, instead of the resol
 
 <SettingLocation uri="ayon+settings://houdini/load" scope="studio project" />
 
-Options of the loaders. The loaders themselves are listed in [Loading](index.md#loading) on the addon page.
+Options of the loaders. The loaders themselves are listed in [Loading](pipeline.md#loading) on the pipeline page.
 
 <!-- screenshot: settings editor, Loader Plugins -->
 

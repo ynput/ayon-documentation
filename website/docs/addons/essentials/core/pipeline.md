@@ -56,17 +56,15 @@ Core holds the publish framework and the plugins that run in every application; 
 
 These validators of Core run in every application, next to the validators of the application's own addon. The addon pages refer to this list instead of repeating it.
 
-| Validator | Fails when | Setting |
-|---|---|---|
-| **Validate File Saved** | The workfile has not been saved, so there is no current file. Its actions save a new version or open the Workfiles tool. | – |
-| **Validate Folder entities** | An instance has no folder to publish to, for example in the Tray Publisher. | – |
-| **Validate Product Uniqueness** | Two instances in the workfile publish to the same folder and product. | – |
-| **Validate Version** | The version to publish is not newer than the latest version in AYON. | [Validate Version](settings.md#validators-validate-version), per host |
-| **Validate Outdated Containers** | A loaded product is not the latest version; integrations can limit the check to the products the published instances use. Its action opens the Scene Inventory. | [Validate Outdated Containers](settings.md#validators-validate-outdated-containers), per host |
-| **Validate Intent** | No intent is set for the publish. Off by default. | [Validate Intent](settings.md#validators-validate-intent) |
-| **Validate publish dir** | Files published in place, with the `source` template, are outside the project's roots. | – |
-| **Resources** | Files linked from the workfile, such as textures or caches, are missing or two of them would publish to the same file. | – |
-| **Validate File Sequences** | A farm publish job collected no file sequences. | – |
+- **Validate File Saved**: fails when the workfile has not been saved, so there is no current file. Its actions save a new version or open the Workfiles tool.
+- **Validate Folder entities**: fails when an instance has no folder to publish to, for example in the Tray Publisher.
+- **Validate Product Uniqueness**: fails when two instances in the workfile publish to the same folder and product.
+- **Validate Version**: fails when the version to publish is not newer than the latest version in AYON. Set per host in [Validate Version](settings.md#validators-validate-version).
+- **Validate Outdated Containers**: fails when a loaded product is not the latest version; integrations can limit the check to the products the published instances use. Its action opens the Scene Inventory. Set per host in [Validate Outdated Containers](settings.md#validators-validate-outdated-containers).
+- **Validate Intent**: fails when no intent is set for the publish. See [Validate Intent](settings.md#validators-validate-intent).
+- **Validate publish dir**: fails when files published in place, with the `source` template, are outside the project's roots.
+- **Resources**: fails when files linked from the workfile, such as textures or caches, are missing, or when two of them would publish to the same file.
+- **Validate File Sequences**: fails when a farm publish job collected no file sequences.
 
 ## Launch hooks
 

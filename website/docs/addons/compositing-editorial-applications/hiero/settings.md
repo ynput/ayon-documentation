@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Hiero addon with their default values: path mappings, color management, the Create Shot Clip creator, loaders, clip effects collection and the scripts menu."
 addon: hiero
 addon_repo: ayon-hiero
-addon_version: 0.6.6
-addon_scope: pipeline
+addon_version: 0.6.7
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-hiero/tree/0.6.5/server/settings
+  - https://github.com/ynput/ayon-hiero/tree/0.6.7/server/settings
 ---
 
 # Hiero addon settings
@@ -353,7 +352,7 @@ A sub-menu with a **Title** and a list of **Items**. Each item is an **Action**,
 <Settings prefix="filters">
 <Setting name="Filters" id="filters-list" default="Empty list">
 
-A list of named filters, each with a **Name** and an **Active** switch (enabled by default). The Hiero addon does not read this setting in version 0.6.5.
+A list of named filters, each with a **Name** and an **Active** switch (enabled by default). The Hiero integration does not read this setting.
 
 </Setting>
 </Settings>

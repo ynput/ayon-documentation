@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON Cinema4D addon with their de
 addon: cinema4d
 addon_repo: ayon-cinema4d
 addon_version: 0.2.2
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-cinema4d/tree/0.2.1/server
+  - https://github.com/ynput/ayon-cinema4d/tree/0.2.2/server
 ---
 
 # Cinema4D addon settings

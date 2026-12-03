@@ -49,7 +49,7 @@ The **Subtasks** column of the [Project overview](../ayon/web-ui/production-trac
 
 <!-- screenshot: Schedule of wing_it with a compositing task split into three dated subtask bars below its parent bar -->
 
-Subtasks with a start and an end date appear as bars in the project's **Schedule**, below the bar of their task. A long task can be split into dated subtasks right on the timeline, and the task bar can stretch to cover its subtasks, so the plan shows when each step happens and who does it. See [Planning](planning.md) and the [Schedule](../addons/production-tracking/planner/index.md#schedule) of the Planner addon.
+Subtasks with a start and an end date appear as bars in the project's **Schedule**, below the bar of their task. A long task can be split into dated subtasks right on the timeline, and the task bar can stretch to cover its subtasks, so the plan shows when each step happens and who does it. See [Planning](planning.md) and the [Schedule](../addons/production-tracking/planner/schedule-tab.md) of the Planner addon.
 
 ## Reuse the same checklist
 

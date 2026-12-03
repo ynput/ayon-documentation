@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON xStudio addon: the enable sw
 addon: xstudio
 addon_repo: ayon-xstudio
 addon_version: 0.0.1
-addon_scope: pipeline
 addon_flags: [unreleased]
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-xstudio
+  - https://github.com/ynput/ayon-xstudio/tree/develop/server
 ---
 
 # xStudio addon settings
@@ -27,7 +26,7 @@ The addon has not been released yet: this page documents version 0.0.1 on its de
 <Settings>
 <Setting name="Enabled" default="Enabled">
 
-Turns the addon on or off.
+The enable switch of the settings. The client part of version 0.0.1 doesn't read it: the action is offered whenever an xStudio executable is found.
 
 </Setting>
 </Settings>

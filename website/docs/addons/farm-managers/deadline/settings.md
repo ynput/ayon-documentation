@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON Deadline addon with their de
 addon: deadline
 addon_repo: ayon-deadline
 addon_version: 0.8.0
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-deadline/tree/0.7.6/server/settings
+  - https://github.com/ynput/ayon-deadline/tree/0.8.0/server/settings
 ---
 
 # Deadline addon settings

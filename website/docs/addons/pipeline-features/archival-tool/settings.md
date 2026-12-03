@@ -5,17 +5,18 @@ description: "Reference of the settings of the AYON ArchivalTool addon with thei
 addon: archival_tool
 addon_repo: ayon-archival-tool
 addon_version: 0.1.2
-addon_scope: pipeline-server
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-18
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-archival-tool/tree/0.1.2/server/settings
 ---
 
 # ArchivalTool addon settings
 
 <AddonInfo />
 
-The settings of the [ArchivalTool addon](index.md) are in **Studio settings > ArchivalTool**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. Both groups are lists of profiles. An analysis copies them into the report it creates, so later changes to the settings do not alter existing reports; the configuration of a single report is edited on its report page, see [Report page](index.md#report-page).
+The settings of the [ArchivalTool addon](index.md) are in **Studio settings > ArchivalTool**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. Both groups are lists of profiles. An analysis copies them into the report it creates, so later changes to the settings do not alter existing reports; the configuration of a single report is edited on its report page, see [Report page](archival-tool-tab.md#report-page).
 
 :::caution
 The defaults delete: each list has one profile named `default` that matches every product or task, and its deleting switches are on. Review the profiles before running an analysis and a delete run.

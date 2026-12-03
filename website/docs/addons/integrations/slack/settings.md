@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Slack addon with their defau
 addon: slack
 addon_repo: ayon-slack
 addon_version: 1.3.1
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-slack/tree/1.3.1/server/settings
 ---

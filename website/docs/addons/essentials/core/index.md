@@ -14,9 +14,6 @@ verified: 2026-11-28
 sources:
   - https://github.com/ynput/ayon-core/tree/1.10.10
   - https://github.com/ynput/ayon-core/releases/tag/1.10.10
-  - https://help.ayon.app/en/help/articles/3005275-core-addon-settings
-  - https://help.ayon.app/en/help/articles/1279384-colorspace-settings
-  - https://help.ayon.app/en/help/articles/3945756-applications-and-tools
 ---
 
 # Core addon

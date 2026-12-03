@@ -2,11 +2,6 @@
 title: Settings
 description: "The four settings scopes of AYON addons (studio, project, studio site, project site), who edits each, how overrides are layered and shown in the editor, why settings belong to an addon version and variant rather than to a bundle, what happens to settings when addon versions change, copying settings, and project bundles."
 verified: 2026-11-15
-sources:
-  - https://help.ayon.app/en/help/articles/8317800-working-with-settings
-  - https://help.ayon.app/en/help/articles/4644998-bundles-and-addons
-  - https://help.ayon.app/en/help/articles/0782429-project-bundles
-  - https://help.ayon.app/en/help/articles/4902206-managing-projects
 ---
 
 # Settings

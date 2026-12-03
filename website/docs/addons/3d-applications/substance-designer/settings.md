@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Substance Designer addon wit
 addon: substancedesigner
 addon_repo: ayon-substance-designer
 addon_version: 0.2.1
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-substance-designer/tree/0.2.1/server/settings
 ---

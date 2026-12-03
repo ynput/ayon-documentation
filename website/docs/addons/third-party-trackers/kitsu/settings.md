@@ -5,7 +5,6 @@ description: "Reference of the settings of the AYON Kitsu addon with their defau
 addon: kitsu
 addon_repo: ayon-kitsu
 addon_version: 1.2.8
-addon_scope: pipeline-server
 addon_flags: []
 verified: 2026-11-24
 sources:

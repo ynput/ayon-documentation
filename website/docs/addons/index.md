@@ -1,197 +1,104 @@
 ---
 title: Addons
 sidebar_position: 0
-description: "A catalogue of AYON addons in two groups: server addons (production management, power features, single sign-on) and pipeline addons (core, 3D, 2D, compositing, trackers, review, farm, automation, integrations). For each addon: what it provides, its type, its license and its settings."
+description: "A catalogue of all AYON addons in one table: for each addon what it adds to AYON (frontend, pipeline, services, server), its documented version, its license and status, and what it is."
 ---
 
 # Addons
 
-AYON is modular: integrations with applications, trackers, render farms and review tools, production management features and many pipeline features are addons. This catalogue lists the 73 addons in three groups by scope. The groups show where an addon works, because server addons and pipeline addons are set up differently.
+AYON is modular: integrations with applications, trackers, render farms and review tools, production management features and many pipeline features are addons. This catalogue lists the official AYON addons in one table. Each row shows the same chips as the box under the title of the addon page: what the addon adds and its license.
 
-| Type | What it is | Where it runs |
-|---|---|---|
-| **Server** | An addon with no pipeline part: web app features, services or sign-in options. | On the AYON server only. |
-| **Pipeline** | An addon with a pipeline part (a `client` folder in its repository) next to its server part, which holds the settings. | On workstations, in the launcher and in applications, plus the server. |
-| **Pipeline + server** | A pipeline addon that also adds substantial server features: services, web app pages or API endpoints. | On workstations and on the AYON server. |
+| Adds | What the addon adds to AYON |
+|---|---|
+| <AddonChips adds="frontend" /> | Pages, tabs, menu entries or web actions in the AYON web app. |
+| <AddonChips adds="pipeline" /> | Client code that runs on workstations: an integration in an application, tools, publish plugins or launcher actions. |
+| <AddonChips adds="services" /> | Services that run next to the AYON server. |
+| <AddonChips adds="server" /> | Server code: endpoints, events, and data it stores or changes. |
 
-**Pipeline addons** are part of a bundle's pipeline side, and their Python dependencies end up in the bundle's dependency package, so they need more care when a bundle is put together, and mixing addon versions needs attention. **Server addons** add no pipeline part and no dependencies to that package. Each addon page states its type in the box under the title.
+Almost every addon also has settings, so the table leaves the Settings chip out.
 
-Every addon page states the addon version it was written and checked for, so a page can be compared with the latest release of the addon. The license column follows the AYON Market: **Free** addons are part of every edition, **Pro, Studio** addons need one of those plans, and **Studio** addons need the Studio plan. Addons marked **archived** are no longer developed and addons marked **alpha** are experimental, and addons marked **unreleased** have no release yet; archived addons are still listed in the AYON Market. See the [plans](../ayon/plans.md).
+An addon that adds a pipeline part is part of a bundle's pipeline side, and its Python dependencies end up in the bundle's dependency package, so it needs more care when a bundle is put together, and mixing addon versions needs attention. An addon without a pipeline part adds nothing to that package.
 
-How addons are installed, activated and configured is described in [how AYON works](../ayon/how-ayon-works/index.md).
+<AddonChips flags="" /> addons are part of every edition, <AddonChips flags="licensed power-feature" /> addons need one of those plans, and <AddonChips flags="studio-only" /> addons need the Studio plan, as in the AYON Market. <AddonChips flags="licensed" only="Paid on Pro" /> addons are bought separately on Pro and are included in Studio. <AddonChips flags="alpha" license={false} /> addons are experimental, <AddonChips flags="unreleased" /> addons have no release yet, and <AddonChips archived license={false} /> addons are no longer developed but still listed in the AYON Market. See the [plans](../ayon/plans.md).
 
-<TableFilter columns={["Type", "License"]} placeholder="Search the addons">
+Every addon page states the addon version it was written and checked for, so a page can be compared with the latest release of the addon. How addons are installed, activated and configured is described in [how AYON works](../ayon/how-ayon-works/index.md).
 
-## Production tracking
+<TableFilter columns={["Adds", "License"]} placeholder="Search the addons">
 
-AYON's own production tracking features: planning, reports, node graphs, review sessions, power features and user access (single sign-on, Ynput Cloud login and support). Most of them are Pro or Studio addons. They run on the AYON server, so AYON is more than a pipeline tool.
-
-| Addon | Type | Version | License | What it is |
+| Addon | Adds | Version | License | What it is |
 |---|---|---|---|---|
-| [AYON MCP server (alpha)](production-tracking/mcp/index.md) | Server | 0.1.0 | Free | The AYON MCP server addon (mcp): the tools it exposes to AI assistants through the Model Context Protocol, its guardrails, transports,... |
-| [Node Graph](production-tracking/node-graph/index.md) | Server | 0.3.0 | Pro, Studio | The AYON Node Graph addon: a project page that draws the folder hierarchy and the entity links of a project as a node graph, and creates and deletes... |
-| [Planner](production-tracking/planner/index.md) | Server | 2.3.6 | Pro, Studio | The AYON Planner addon: what it provides, with screenshots: the studio Plan of bookings with capacity, workload, time off, recurring events and... |
-| [Power Pack](production-tracking/power-pack/index.md) | Server | 1.6.7 | Pro, Studio | The AYON Power Features addon (powerpack): the licensed features it adds, such as multi-view slicer, annotations, views, comment categories,... |
-| [Reports](production-tracking/reports/index.md) | Server | 0.3.13 | Pro, Studio | The AYON Reports addon: a project Reports page with dashboards of charts and cards counting folders, tasks and versions, current-state and... |
-| [Review](production-tracking/review/index.md) | Server | 1.0.3 | Pro, Studio | The AYON Review addon (review sessions): playlists of versions with a frame-accurate web player, annotations, comparison, synchronized sessions with... |
-| [Review Desktop](production-tracking/review-desktop/index.md) | Pipeline | 0.0.5 | Pro, Studio | The AYON Review Desktop addon: opens version lists and review sessions in OpenRV with an AYON activity panel for viewing feedback and submitting... |
-| [Time Tracker (unreleased)](production-tracking/time-tracker/index.md) | Server | 0.1.0-dev | - | The AYON Time Tracker addon, not released yet: a timer in the web app header, time logs on tasks, folders, versions and Planner bookings, a Time tab... |
-
-### Access and support
-
-Server addons for signing in and getting help: single sign-on with an identity provider, Keycloak, and the Ynput Cloud login and remote support. They run on the AYON server only.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [Keycloak](server-features/keycloak/index.md) | Server | 1.0.2 | Pro, Studio | The AYON Keycloak addon: sign-in to AYON through a Keycloak realm using OpenID Connect, with Keycloak client roles mapped to AYON access levels and... |
-| [SSO](server-features/sso/index.md) | Server | 1.1.1 | Pro, Studio | The AYON SSO addon: sign-in to AYON with Authentik, Discord, Microsoft Entra, Google or Okta accounts, automatic creation of users and mapping of... |
-| [Ynput Cloud](server-features/ynput-cloud/index.md) | Server | 1.1.1 | Pro, Studio | The AYON Ynput Cloud addon: sign-in to an AYON server with a Ynput Cloud account, how users are created and mapped to roles, the remote support... |
-
-## Pipeline addons
-
-Everything with a pipeline part that runs on workstations: the core, publishing and delivery features, the integrations with 3D, 2D and compositing applications, review players, render farm managers, automation and AI tooling.
-
-### Essentials
-
-The addons every pipeline bundle starts from. Core is declared as required by 53 other addons and Applications by 8. Core's code also needs 3rd party binaries (FFmpeg and OpenImageIO) and OCIO configs (the built-in color configs), although it lists them only as compatible addons. TrayPublisher completes the base publishing features and is required by Batch Ingest.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [3rd party binaries](essentials/3rd-party-binaries/index.md) | Pipeline | 1.4.1 | Free | The 3rd party binaries addon (ayon_third_party): it distributes ffmpeg and OpenImageIO command-line tools from the AYON server to workstations, or... |
-| [Applications](essentials/applications/index.md) | Pipeline | 1.4.7 | Free | The AYON Applications addon: how applications and tools are defined, filtered per task and launched from the AYON web UI, the launcher and the... |
-| [Core](essentials/core/index.md) | Pipeline | 1.10.1 | Free | The AYON core addon: the base of the AYON pipeline with the artist tools (Launcher, Workfiles, Loader, Publisher, Scene Inventory), the shared... |
-| [OCIO configs](essentials/ocio/index.md) | Pipeline | 1.2.2 | Free | The OCIO configs addon (ayon_ocio): it ships the built-in OpenColorIO configs (ACES 2.0, ACES 1.3 and others) with AYON and exposes their location... |
-| [TrayPublisher](essentials/traypublisher/index.md) | Pipeline | 0.4.8 | Free | The TrayPublisher addon (traypublisher): the standalone Tray Publisher tool that publishes existing files to AYON without a DCC application, with... |
-
-### Pipeline features
-
-Pipeline addons that add publishing, delivery, storage and format features: site sync, USD, burn-ins, slates, batch ingest and delivery, archival and version control.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [ArchivalTool](pipeline-features/archival-tool/index.md) | Pipeline + server | 0.1.2 | Pro, Studio | The AYON ArchivalTool addon: analysing folders of a project, reporting which published versions and work files can be removed, and deleting or... |
-| [Batch delivery](pipeline-features/batch-delivery/index.md) | Pipeline + server | 0.4.5 | Pro, Studio | The AYON Batch delivery addon: server actions that submit delivery and transcoding jobs to Deadline, the Deadline submitter service, the publish... |
-| [BatchIngest](pipeline-features/batch-ingest/index.md) | Pipeline | 0.3.0 | Pro, Studio | The AYON BatchIngest addon: the Batch Ingest creator of the Tray Publisher that groups files from dropped folders into products using presets, its... |
-| [Perforce (unreleased)](pipeline-features/perforce/index.md) | Pipeline | 0.0.1+dev.1 | - | The AYON Perforce addon: Perforce workspace creation and changelist sync for Unreal Engine projects, a changelist viewer, and publish plugins that... |
-| [Premium burnins](pipeline-features/premium-burnins/index.md) | Pipeline | 0.2.4 | Pro, Studio | The Premium burnins addon: a publish plugin that renders configurable top and bottom burnin bars with text, images and spacers onto review videos,... |
-| [SiteSync](pipeline-features/sitesync/index.md) | Pipeline + server | 1.3.2 | Free | The AYON SiteSync addon: what a site is, how published files are kept in step between sites, the storage providers, the sync page, the background... |
-| [Slater](pipeline-features/slater/index.md) | Pipeline | 1.0.6 | Pro, Studio | The AYON Slater addon: the Slate Editor desktop tool, the slate templates stored on the AYON server and the publish plugin that adds generated... |
-| [USD](pipeline-features/usd/index.md) | Pipeline | 0.1.9 | Free | The AYON USD addon: distribution of the AYON USD asset resolver for Maya, Houdini and Unreal, the launch hooks that set it up, the USD publish... |
-| [Version Control (archived)](pipeline-features/version-control/index.md) | Pipeline | 0.1.1 | Free | The archived AYON Version Control addon, replaced by the Perforce addon: what it did (committing publishes to Perforce and Unreal changelist sync). |
-| [Web Publisher](pipeline-features/web-publisher/index.md) | Pipeline + server | 1.2.5 | Pro, Studio | The AYON Web Publisher addon: publishing uploaded files from the AYON web interface, the studio-side service that processes the uploads, and the... |
-
-### 3D applications
-
-AYON addons that integrate 3D applications such as Blender, Houdini and Maya: modeling, animation, rigging, lookdev, FX and game engines.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [3DEqualizer](3d-applications/3dequalizer/index.md) | Pipeline | 0.2.2 | Free | The AYON integration for 3DEqualizer: the AYON menu, the match move and lens distortion products it publishes for Maya and Nuke, the loaders for... |
-| [3ds Max](3d-applications/3dsmax/index.md) | Pipeline | 0.5.3 | Free | The AYON integration for Autodesk 3ds Max: the AYON menu, the products 3ds Max can create, publish and load, validators, render targets, tyFlow and... |
-| [Blender](3d-applications/blender/index.md) | Pipeline | 1.1.11 | Free | The AYON integration for Blender: the AYON menu, the products Blender can create, publish and load, the validators and extractors it provides,... |
-| [Cinema4D](3d-applications/cinema4d/index.md) | Pipeline | 0.2.0 | Free | The AYON integration for Cinema4D: the AYON menu, the products Cinema4D can create, publish and load, the validators and extractors it provides,... |
-| [Houdini](3d-applications/houdini/index.md) | Pipeline | 0.10.10 | Free | The AYON integration for SideFX Houdini: the AYON menu, the products Houdini can create, publish and load, validators and extractors, the loader... |
-| [Marvelous Designer](3d-applications/marvelous-designer/index.md) | Pipeline | 1.1.4 | Free | The AYON integration for Marvelous Designer: the AYON plugin entry, the garment and fabric products it can create, publish and load, launch hooks,... |
-| [Maya](3d-applications/maya/index.md) | Pipeline | 0.6.13 | Free | The AYON integration for Autodesk Maya: the AYON menu, the products Maya can create, publish and load, validators and extractors, inventory actions,... |
-| [Motionbuilder](3d-applications/motionbuilder/index.md) | Pipeline | 0.2.1 | Free | The AYON integration for Autodesk MotionBuilder: the AYON menu, the animation and workfile products, the FBX publish and load plugins, launch hooks... |
-| [PureRef](3d-applications/pureref/index.md) | Pipeline + server | 0.1.0 | Free | The AYON integration for PureRef: how PureRef is launched, the AYON tools window, the image and workfile products it can create and publish, the... |
-| [SpeedTree](3d-applications/speedtree/index.md) | Pipeline | 0.2.1 | Free | The AYON integration for SpeedTree: the floating AYON tools window, the model and workfile products, FBX and XML publishing, workfile loading,... |
-| [Substance Designer](3d-applications/substance-designer/index.md) | Pipeline | 0.2.1 | Free | The AYON integration for Substance Designer: the AYON menu, project templates, the texture set and SBSAR products, publishing, texture loading,... |
-| [Substance Painter](3d-applications/substance-painter/index.md) | Pipeline | 0.3.6 | Free | The AYON integration for Substance Painter: the AYON menu, loading the project mesh, publishing texture sets with their options and validator,... |
-| [Unreal](3d-applications/unreal/index.md) | Pipeline | 0.4.0 | Free | The AYON integration for Unreal Engine: the AYON tools, the products Unreal can create, publish and load, the validators and extractors it provides,... |
-| [Wrap (unreleased)](3d-applications/wrap/index.md) | Pipeline | 0.0.3-dev.1 | - | The AYON integration for Faceform Wrap: template workfiles with placeholders that load AYON products, and semi-manual publishing of Wrap workfiles... |
-| [Zbrush](3d-applications/zbrush/index.md) | Pipeline | 0.4.2 | Free | The AYON integration for Zbrush: the AYON menu, the workfile and model products Zbrush can create and publish, the model loader, workfile metadata... |
-
-### 2D drawing applications
-
-AYON addons that integrate 2D drawing and painting applications such as Photoshop, Harmony and TVPaint.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [CelAction](2d-drawing-applications/celaction/index.md) | Pipeline | 0.2.5 | Free | The AYON integration for CelAction2D: how the application is launched with a workfile and farm submission settings, the publish plugins that collect... |
-| [Harmony](2d-drawing-applications/harmony/index.md) | Pipeline | 0.5.4 | Free | The AYON integration for Toon Boom Harmony: the AYON menu, workfile handling, the products Harmony can create, publish and load, its validators and... |
-| [Photoshop](2d-drawing-applications/photoshop/index.md) | Pipeline | 0.4.8 | Free | The AYON integration for Adobe Photoshop: the AYON panel, the image, review and workfile products it creates, publishing, validators, loaders,... |
-| [TVPaint](2d-drawing-applications/tvpaint/index.md) | Pipeline | 0.4.3 | Free | The AYON integration for TVPaint Animation: the AYON Tools panel, workfile handling, the products TVPaint can create, publish and load, its... |
-
-### Compositing and editorial applications
-
-AYON addons that integrate compositing, editorial and finishing applications such as Nuke, After Effects, Premiere and DaVinci Resolve.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [After Effects](compositing-editorial-applications/after-effects/index.md) | Pipeline | 0.3.7 | Free | The AYON integration for Adobe After Effects: the AYON panel, the render and workfile products it creates, publishing and farm rendering, loaders,... |
-| [Flame](compositing-editorial-applications/flame/index.md) | Pipeline | 1.4.5 | Free | The AYON integration for Autodesk Flame: the AYON menus, editorial publishing of clips as shots and plates, batch render and batch workfile... |
-| [Fusion](compositing-editorial-applications/fusion/index.md) | Pipeline | 0.4.3 | Free | The AYON integration for Blackmagic Fusion: the AYON menu, the Saver based render and image products, publishing, the validators it provides,... |
-| [Hiero](compositing-editorial-applications/hiero/index.md) | Pipeline | 0.6.5 | Free | The AYON integration for Hiero and Nuke Studio: the AYON menu, editorial publishing of shots, plates, audio, effects and editorial packages from a... |
-| [Mocha Pro](compositing-editorial-applications/mocha-pro/index.md) | Pipeline | 1.1.0 | Free | The AYON integration for the Mocha Pro standalone application: the AYON menu, the products it can create and publish (tracking points, shapes,... |
-| [Nuke](compositing-editorial-applications/nuke/index.md) | Pipeline | 0.4.19 | Free | The AYON integration for Nuke: the AYON menu, the write, node and 3D products Nuke can create, publish and load, render targets, review and slate... |
-| [Premiere Pro](compositing-editorial-applications/premiere-pro/index.md) | Pipeline | 0.2.3 | Free | The AYON integration for Adobe Premiere Pro: the AYON extension panel, the workfile product it creates, publishing, loading footage and After... |
-| [DaVinci Resolve](compositing-editorial-applications/resolve/index.md) | Pipeline | 0.6.5 | Free | The AYON integration for DaVinci Resolve: the AYON menu, editorial products it creates (shots, plates, audio, editorial packages, workfiles),... |
-| [Silhouette](compositing-editorial-applications/silhouette/index.md) | Pipeline | 0.2.2 | Free | The AYON integration for Silhouette: the AYON menu, the matte shapes, track points and render products it creates, their export formats, loading... |
-
-### Review and media players
-
-AYON addons for reviewing media: media players and review tools.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [DJV player](review-and-media-players/djv/index.md) | Pipeline | 1.2.0 | Free | The AYON integration for the DJV media player: the Open in DJV action of the Loader, the ftrack action, its requirements and the executable paths it... |
-| [Open RV](review-and-media-players/open-rv/index.md) | Pipeline | 1.2.4 | Free | The AYON integration for Open RV: launching Open RV from AYON, the AYON menu, loaders, the Open in RV actions, workfile publishing, requirements and... |
-| [SyncSketch](review-and-media-players/syncsketch/index.md) | Server | 0.4.1 | Free | The AYON integration for SyncSketch: pushing version lists to SyncSketch review sessions, pulling comments and drawings back as activities, the... |
-| [xStudio (unreleased)](review-and-media-players/xstudio/index.md) | Pipeline | 0.0.1 | - | The AYON integration for the xStudio media player: the Open in xStudio action of the Loader, its requirements and the executable paths it uses. The... |
-
-### Farm managers
-
-AYON addons that submit publish and render jobs to render farm managers.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [Deadline](farm-managers/deadline/index.md) | Pipeline | 0.7.5 | Free | The AYON integration for the Deadline render farm manager: the job and publish plugins it adds to each application, the Deadline repository plugins,... |
-| [Deadline Cloud (unreleased)](farm-managers/deadline-cloud/index.md) | Pipeline | 0.0.1 | - | The AYON integration for AWS Deadline Cloud: how it submits Maya, Houdini, Nuke and Blender renders through the Deadline Cloud submitters, how the... |
-| [Royal Render](farm-managers/royal-render/index.md) | Pipeline | 0.4.1 | Free | The AYON integration for the Royal Render farm manager: the job creation and submission plugins, the RR_ROOT files it ships, and its requirements. |
-
-### Automation
-
-Addons for automating AYON with node-based workflows.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [Workflow](automation/workflow/index.md) | Pipeline + server | 0.4.6 | Studio | The AYON Workflow addon: node-based automation with a browser editor, local, farm and event-triggered execution, simple actions in the AYON web app,... |
-
-### AI
-
-Addons that connect AYON to AI tooling.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [ComfyUI](ai/comfyui/index.md) | Pipeline | 0.0.28 | Free | The AYON ComfyUI integration: how ComfyUI is launched locally or connected remotely, the AYON menu and nodes inside ComfyUI, and the products it can... |
-
-## Third-party project management
-
-Addons that connect AYON to production trackers and other project management tools outside AYON.
-
-### Production trackers
-
-AYON addons that connect AYON to third-party production trackers.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [Airtable](third-party-trackers/airtable/index.md) | Pipeline + server | 0.1.1 | Free | The AYON integration for Airtable: the version status synchronization between AYON and an Airtable base, the Leecher, Processor and Transmitter... |
-| [Flow (ShotGrid)](third-party-trackers/flow-shotgrid/index.md) | Pipeline + server | 0.6.20 | Free | The AYON integration for Autodesk Flow Production Tracking (ShotGrid): the project, hierarchy, task, version, note and playlist synchronization, the... |
-| [ftrack](third-party-trackers/ftrack/index.md) | Pipeline + server | 1.6.8 | Free | The AYON integration for ftrack: what it connects, the synchronization between ftrack and AYON, the actions and launcher entries it adds, the... |
-| [Kitsu](third-party-trackers/kitsu/index.md) | Pipeline + server | 1.2.7 | Free | The AYON integration for Kitsu: what it connects, how projects are paired and synchronized from Kitsu to AYON, the launcher and tray entries it... |
-
-### Other integrations
-
-Addons that connect AYON to other third-party tools (time tracking, chat, issue tracking, HR) and the timers manager.
-
-| Addon | Type | Version | License | What it is |
-|---|---|---|---|---|
-| [Clockify](integrations/clockify/index.md) | Pipeline | 0.2.2 | Free | The AYON Clockify addon: it starts and stops Clockify time entries for AYON tasks, adds launcher actions to start a timer and sync projects, and... |
-| [HiBob](integrations/hibob/index.md) | Server | 1.1.3 | Free | The AYON HiBob addon: synchronizes time off from the HiBob HR system into the AYON Planner addon with a background service, and into ftrack... |
-| [Jira (archived)](integrations/jira/index.md) | Pipeline + server | 0.1.1 | Free | The archived AYON Jira addon: what it did (Jira ticket preparation from templates and publish comments on Jira tickets) and its status. |
-| [Slack](integrations/slack/index.md) | Pipeline | 1.3.1 | Free | The AYON Slack addon: it posts notifications to Slack channels when products are published, with profile-based filtering, message templates, user... |
-| [Soko Sync](integrations/soko/index.md) | Server | 0.1.4 | Free | The AYON Soko Sync addon, which synchronizes projects and their data between AYON and Soko. |
-| [TimersManager](integrations/timers-manager/index.md) | Pipeline | 0.2.0 | Free | The AYON Timers Manager addon: a common interface that starts and stops timers in connected time tracking addons, stops them after user inactivity,... |
+| <Icon name="3dequalizer" /> [3DEqualizer](3d-applications/3dequalizer/index.md) | <AddonChips adds="pipeline" /> | 0.2.3 | <AddonChips flags="" /> | The AYON integration for 3DEqualizer: requirements and setup, the match move and lens distortion products it publishes for Maya and Nuke, loading... |
+| <Icon name="3dsmax" /> [3ds Max](3d-applications/3dsmax/index.md) | <AddonChips adds="pipeline" /> | 0.5.4 | <AddonChips flags="" /> | The AYON integration for Autodesk 3ds Max: requirements and setup, the products 3ds Max can create, publish and load, including tyFlow caches,... |
+| <Icon name="ayon" /> [3rd party binaries](essentials/3rd-party-binaries/index.md) | <AddonChips adds="pipeline server" /> | 1.4.1 | <AddonChips flags="" /> | The 3rd party binaries addon (ayon_third_party): the FFmpeg and OpenImageIO tools it distributes from the AYON server to workstations or takes from... |
+| <Icon name="after-effects" /> [After Effects](compositing-editorial-applications/after-effects/index.md) | <AddonChips adds="pipeline" /> | 0.3.10 | <AddonChips flags="" /> | The AYON integration for Adobe After Effects: requirements, the AYON panel, render products from compositions, publishing locally or on the farm,... |
+| <Icon name="airtable" /> [Airtable](third-party-trackers/airtable/index.md) | <AddonChips adds="pipeline services server" /> | 0.1.1 | <AddonChips flags="" /> | The AYON integration for Airtable: its requirements and setup, the tray entry and the editorial return publish plugins on workstations, the leecher,... |
+| <Icon name="ayon" /> [Applications](essentials/applications/index.md) | <AddonChips adds="frontend pipeline server" /> | 1.4.10 | <AddonChips flags="" /> | The AYON Applications addon: how applications and tools are defined and filtered per task, the launch actions it adds to the web app, launching from... |
+| <Icon name="archival-tool" /> [ArchivalTool](pipeline-features/archival-tool/index.md) | <AddonChips adds="frontend pipeline server" /> | 0.1.2 | <AddonChips flags="licensed power-feature" /> | The AYON ArchivalTool addon: what it needs, the ArchivalTool project tab and the Analyse in Archival Tool web action, how the analysis and the... |
+| [AYON MCP server](production-tracking/mcp/index.md) | <AddonChips adds="services server" /> | 0.3.0 | <AddonChips flags="alpha" /> | The AYON MCP server addon (mcp): what it gives AI assistants through the Model Context Protocol, its requirements, connecting an assistant with an... |
+| <Icon name="batch-delivery" /> [Batch delivery](pipeline-features/batch-delivery/index.md) | <AddonChips adds="frontend pipeline services server" /> | 0.5.0 | <AddonChips flags="licensed power-feature" /> | The AYON Batch delivery addon: what it needs, the Batch Delivery Submit and Batch Transcode Submit web actions, the delivery and transcoding... |
+| [BatchIngest](pipeline-features/batch-ingest/index.md) | <AddonChips adds="pipeline" /> | 0.3.1 | <AddonChips flags="licensed power-feature" /> | The AYON BatchIngest addon: the Batch Ingest creator of the Tray Publisher, how dropped files become products, folders and tasks found from file... |
+| <Icon name="blender" /> [Blender](3d-applications/blender/index.md) | <AddonChips adds="pipeline" /> | 1.1.13 | <AddonChips flags="" /> | The AYON integration for Blender: requirements and setup, the products Blender can create, publish and load, render setup, workfile color management... |
+| <Icon name="celaction" /> [CelAction](2d-drawing-applications/celaction/index.md) | <AddonChips adds="pipeline" /> | 0.2.5 | <AddonChips flags="" /> | The AYON integration for CelAction2D: how the application is launched with a workfile and farm submission values, the publish plugins that collect a... |
+| <Icon name="cinema4d" /> [Cinema4D](3d-applications/cinema4d/index.md) | <AddonChips adds="pipeline" /> | 0.2.2 | <AddonChips flags="" /> | The AYON integration for Cinema 4D: requirements and setup, the products Cinema 4D can create, publish and load, render takes for the farm, color... |
+| <Icon name="clockify" /> [Clockify](integrations/clockify/index.md) | <AddonChips adds="pipeline" /> | 0.2.2 | <AddonChips flags="" /> | The AYON Clockify addon: it starts and stops Clockify time entries for AYON tasks from the tray and the launcher, syncs AYON projects to Clockify,... |
+| <Icon name="comfyui" /> [ComfyUI](ai/comfyui/index.md) | <AddonChips adds="pipeline" /> | 0.0.28 | <AddonChips flags="" /> | The AYON ComfyUI integration: requirements, local and remote ComfyUI profiles, the AYON tools and nodes inside ComfyUI, the image, video and 3D... |
+| <Icon name="ayon-black" /> [Core](essentials/core/index.md) | <AddonChips adds="frontend pipeline server" /> | 1.10.10 | <AddonChips flags="" /> | The AYON core addon, the base of the pipeline: what it needs besides its declared addons, the web actions it adds, a map of the pipeline tools and... |
+| <Icon name="resolve" /> [DaVinci Resolve](compositing-editorial-applications/resolve/index.md) | <AddonChips adds="pipeline" /> | 0.7.0 | <AddonChips flags="" /> | The AYON integration for DaVinci Resolve: requirements, the AYON menu window, editorial publishing of shots, plates and audio, editorial packages,... |
+| <Icon name="deadline" /> [Deadline](farm-managers/deadline/index.md) | <AddonChips adds="pipeline" /> | 0.8.0 | <AddonChips flags="" /> | The AYON integration for the Deadline render farm manager: its requirements and setup, the render and publish jobs it submits from each application,... |
+| <Icon name="deadline-cloud" /> [Deadline Cloud](farm-managers/deadline-cloud/index.md) | <AddonChips adds="pipeline" /> | 0.0.1 | <AddonChips flags="unreleased" /> | The AYON integration for AWS Deadline Cloud, not released yet: its requirements, how to set up the farm, storage profiles, workers and workstations,... |
+| <Icon name="djv" /> [DJV player](review-and-media-players/djv/index.md) | <AddonChips adds="pipeline" /> | 1.2.0 | <AddonChips flags="" /> | The AYON integration for the DJV media player: the Open in DJV action of the Loader, the DJV View action in ftrack, how the DJV executable is found,... |
+| <Icon name="flame" /> [Flame](compositing-editorial-applications/flame/index.md) | <AddonChips adds="pipeline" /> | 1.5.0 | <AddonChips flags="" /> | The AYON integration for Autodesk Flame: requirements, the Flame project made from the AYON project, bookmarks and export presets, editorial... |
+| <Icon name="flow-shotgrid" /> [Flow (ShotGrid)](third-party-trackers/flow-shotgrid/index.md) | <AddonChips adds="frontend pipeline services server" /> | 0.6.22 | <AddonChips flags="" /> | The AYON integration for Autodesk Flow Production Tracking (ShotGrid): its requirements and setup, the Shotgrid tab of the Studio Settings, the... |
+| <Icon name="ftrack" /> [ftrack](third-party-trackers/ftrack/index.md) | <AddonChips adds="pipeline services server" /> | 1.6.10 | <AddonChips flags="" /> | The AYON integration for ftrack: its requirements and setup, the tray, launcher, user actions, publish plugins and launch hook on workstations, the... |
+| <Icon name="fusion" /> [Fusion](compositing-editorial-applications/fusion/index.md) | <AddonChips adds="pipeline" /> | 0.4.4 | <AddonChips flags="" /> | The AYON integration for Blackmagic Fusion: requirements, the AYON menu window, Saver based render and image products, render targets and... |
+| <Icon name="harmony" /> [Harmony](2d-drawing-applications/harmony/index.md) | <AddonChips adds="pipeline" /> | 0.5.4 | <AddonChips flags="" /> | The AYON integration for Toon Boom Harmony: requirements, the AYON menu, zipped workfiles, the products Harmony can create, publish and load, and... |
+| <Icon name="hibob" /> [HiBob](integrations/hibob/index.md) | <AddonChips adds="services" /> | 1.1.3 | <AddonChips flags="" /> | The AYON HiBob addon: it synchronizes time off from the HiBob HR system into the AYON Planner addon with the ayon_sync service, and into ftrack... |
+| <Icon name="hiero" /> [Hiero](compositing-editorial-applications/hiero/index.md) | <AddonChips adds="pipeline" /> | 0.6.7 | <AddonChips flags="" /> | The AYON integration for Hiero and Nuke Studio: requirements, the AYON menu, editorial publishing of shots, plates, audio, effects and editorial... |
+| <Icon name="houdini" /> [Houdini](3d-applications/houdini/index.md) | <AddonChips adds="pipeline" /> | 0.10.12 | <AddonChips flags="" /> | The AYON integration for SideFX Houdini: requirements and setup, the ROP-based products Houdini can create, publish and load, renders and AOV... |
+| <Icon name="jira" /> [Jira](integrations/jira/index.md) | <AddonChips scope="pipeline-server" /> | 0.1.1 | <AddonChips flags="" archived /> | The archived AYON Jira addon: what it did (Jira ticket preparation from templates and publish comments on Jira tickets) and its status. |
+| <Icon name="keycloak" /> [Keycloak](server-features/keycloak/index.md) | <AddonChips adds="server" /> | 1.0.2 | <AddonChips flags="licensed power-feature" /> | The AYON Keycloak addon: sign-in to AYON through a Keycloak realm with OpenID Connect, its requirements and setup, how users are created and given... |
+| <Icon name="kitsu" /> [Kitsu](third-party-trackers/kitsu/index.md) | <AddonChips adds="frontend pipeline services server" /> | 1.2.8 | <AddonChips flags="" /> | The AYON integration for Kitsu: its requirements and setup, the pairing page in the Studio Settings, the tray login, launcher action and publishing... |
+| <Icon name="marvelous-designer" /> [Marvelous Designer](3d-applications/marvelous-designer/index.md) | <AddonChips adds="pipeline" /> | 1.1.4 | <AddonChips flags="" /> | The AYON integration for Marvelous Designer: requirements and setup, the ayon_plugins tools dialog, the garment and fabric products it creates,... |
+| <Icon name="maya" /> [Maya](3d-applications/maya/index.md) | <AddonChips adds="pipeline" /> | 0.6.16 | <AddonChips flags="" /> | The AYON integration for Autodesk Maya: requirements and setup, the AYON menu, the products Maya creates, publishes and loads, rendering and the... |
+| <Icon name="mocha-pro" /> [Mocha Pro](compositing-editorial-applications/mocha-pro/index.md) | <AddonChips adds="pipeline" /> | 1.1.1 | <AddonChips flags="" /> | The AYON integration for the Mocha Pro standalone application: requirements, the AYON menu, track points, shape data and workfile products published... |
+| <Icon name="motionbuilder" /> [Motionbuilder](3d-applications/motionbuilder/index.md) | <AddonChips adds="pipeline" /> | 0.2.2 | <AddonChips flags="" /> | The AYON integration for Autodesk MotionBuilder: requirements and setup, the AYON menu, FBX workfiles, the animation product it creates and... |
+| <Icon name="node-graph" /> [Node Graph](production-tracking/node-graph/index.md) | <AddonChips adds="frontend" /> | 0.3.0 | <AddonChips flags="licensed" /> | The AYON Node Graph addon: the Node Graph tab it adds to projects, which draws the folder hierarchy and the entity links of a project as a node... |
+| <Icon name="nuke" /> [Nuke](compositing-editorial-applications/nuke/index.md) | <AddonChips adds="pipeline" /> | 0.4.24 | <AddonChips flags="" /> | The AYON integration for Nuke: requirements, the AYON menu, the products Nuke can create and publish, render groups, loading, workfiles and color... |
+| <Icon name="ayon" /> [OCIO configs](essentials/ocio/index.md) | <AddonChips adds="pipeline" /> | 1.2.2 | <AddonChips flags="" /> | The OCIO configs addon (ayon_ocio): the built-in OpenColorIO configs (ACES 2.0, ACES 1.3, ACES 1.2 and Nuke default) it ships to workstations, the... |
+| <Icon name="open-rv" /> [Open RV](review-and-media-players/open-rv/index.md) | <AddonChips adds="frontend pipeline server" /> | 1.2.7 | <AddonChips flags="" /> | The AYON integration for Open RV: launching Open RV from AYON, the AYON menu, loaders, the Open in RV actions of the Loader and the web app,... |
+| <Icon name="perforce" /> [Perforce](pipeline-features/perforce/index.md) | <AddonChips adds="pipeline" /> | 0.1.0 | <AddonChips flags="" /> | The AYON Perforce addon: Perforce workspaces created or switched when Unreal is launched, the changelist sync before Unreal starts, the Perforce... |
+| <Icon name="photoshop" /> [Photoshop](2d-drawing-applications/photoshop/index.md) | <AddonChips adds="pipeline" /> | 0.4.11 | <AddonChips flags="" /> | The AYON integration for Adobe Photoshop: requirements, the AYON panel, the image, review and workfile products it creates, publishing, remote... |
+| <Icon name="planner" /> [Planner](production-tracking/planner/index.md) | <AddonChips adds="frontend server" /> | 2.4.0 | <AddonChips flags="licensed beta" /> | The AYON Planner addon: the studio Plan of bookings, the Resources page and the project Schedule it adds to the web app, subtasks, access and... |
+| <Icon name="power-pack" /> [Power Pack](production-tracking/power-pack/index.md) | <AddonChips adds="frontend server" /> | 1.8.3 | <AddonChips flags="licensed power-feature" /> | The AYON Power Pack addon (powerpack): the Power features it unlocks in the AYON web app and where each is documented, the server automation it adds... |
+| <Icon name="premiere-pro" /> [Premiere Pro](compositing-editorial-applications/premiere-pro/index.md) | <AddonChips adds="pipeline" /> | 0.2.4 | <AddonChips flags="" /> | The AYON integration for Adobe Premiere Pro: requirements, the AYON panel, publishing the project as a workfile, loading footage, image sequences... |
+| <Icon name="premium-burnins" /> [Premium burnins](pipeline-features/premium-burnins/index.md) | <AddonChips adds="pipeline" /> | 0.2.6 | <AddonChips flags="licensed power-feature" /> | The AYON Premium burnins addon: the publish plugin that renders configurable top and bottom burnin bars with text, images and spacers onto review... |
+| <Icon name="pureref" /> [PureRef](3d-applications/pureref/index.md) | <AddonChips adds="pipeline" /> | 0.1.0 | <AddonChips flags="" /> | The AYON integration for PureRef: requirements and setup, how PureRef is launched with a small AYON process, the AYON tools window, the workfile... |
+| <Icon name="reports" /> [Reports](production-tracking/reports/index.md) | <AddonChips adds="frontend server" /> | 1.0.0 | <AddonChips flags="licensed beta" /> | The AYON Reports addon: the project Reports tab with dashboards of chart and text cards, the chart entries it adds to the Overview, its server... |
+| <Icon name="review" /> [Review](production-tracking/review/index.md) | <AddonChips adds="frontend server" /> | 1.0.16 | <AddonChips flags="licensed" /> | The AYON Review addon (review sessions): requirements and setup, the Review tab and the actions that create sessions, temporary and permanent... |
+| <Icon name="review" /> [Review Desktop](production-tracking/review-desktop/index.md) | <AddonChips adds="frontend pipeline server" /> | 0.0.7 | <AddonChips flags="licensed beta" /> | The AYON Review Desktop addon: opens version lists and review sessions in OpenRV with an AYON activity panel for viewing feedback and submitting... |
+| <Icon name="royal-render" /> [Royal Render](farm-managers/royal-render/index.md) | <AddonChips adds="pipeline" /> | 0.4.1 | <AddonChips flags="" /> | The AYON integration for the Royal Render farm manager: its requirements and setup, the render, cache and publish jobs it creates from Maya and... |
+| <Icon name="silhouette" /> [Silhouette](compositing-editorial-applications/silhouette/index.md) | <AddonChips adds="pipeline" /> | 0.2.3 | <AddonChips flags="" /> | The AYON integration for Boris FX Silhouette: requirements, the AYON menu, matte shapes, track points and render products with their export formats,... |
+| <Icon name="ayon" /> [SiteSync](pipeline-features/sitesync/index.md) | <AddonChips adds="frontend pipeline server" /> | 1.4.4 | <AddonChips flags="" /> | The AYON SiteSync addon: sites and providers, the SiteSync project tab, the sync in the AYON launcher and as a background sync service, the Loader... |
+| <Icon name="slack" /> [Slack](integrations/slack/index.md) | <AddonChips adds="pipeline" /> | 1.3.1 | <AddonChips flags="" /> | The AYON Slack addon: it posts notifications to Slack channels when products are published, with profile-based filtering, message templates, user... |
+| <Icon name="slater" /> [Slater](pipeline-features/slater/index.md) | <AddonChips adds="frontend pipeline server" /> | 1.0.7 | <AddonChips flags="licensed power-feature" /> | The AYON Slater addon: the Slate Editor web action and desktop tool, its layout items, menus and template keys, the Generate slates publish plugin... |
+| <Icon name="soko" /> [Soko Sync](integrations/soko/index.md) | <AddonChips adds="server" /> | 0.1.4 | <AddonChips flags="" /> | The AYON Soko Sync addon by Blue Faces, which synchronizes projects and their data, such as shots, assets and their attributes, between AYON and Soko. |
+| <Icon name="speedtree" /> [SpeedTree](3d-applications/speedtree/index.md) | <AddonChips adds="pipeline" /> | 0.2.1 | <AddonChips flags="" /> | The AYON integration for SpeedTree: requirements (the SpeedTree Pipeline SDK v10) and setup, the floating AYON tools window, workfiles, the model... |
+| <Icon name="sso" /> [SSO](server-features/sso/index.md) | <AddonChips adds="server" /> | 1.1.2 | <AddonChips flags="licensed power-feature" /> | The AYON SSO addon: sign-in to AYON with Authentik, Discord, Microsoft Entra, Google or Okta accounts, its requirements and setup, how users are... |
+| <Icon name="substance-designer" /> [Substance Designer](3d-applications/substance-designer/index.md) | <AddonChips adds="pipeline" /> | 0.2.1 | <AddonChips flags="" /> | The AYON integration for Substance Designer: requirements, setup, the AYON menu, project templates, texture set and SBSAR publishing, texture... |
+| <Icon name="substance-painter" /> [Substance Painter](3d-applications/substance-painter/index.md) | <AddonChips adds="pipeline" /> | 0.3.6 | <AddonChips flags="" /> | The AYON integration for Substance Painter: requirements, setup, the AYON menu, loading the project mesh, publishing texture sets, shelves, color... |
+| <Icon name="syncsketch" /> [SyncSketch](review-and-media-players/syncsketch/index.md) | <AddonChips adds="frontend services server" /> | 0.4.1 | <AddonChips flags="" /> | The AYON integration for SyncSketch: the Push to SyncSketch and Pull from SyncSketch web actions on version lists, what the processor service does... |
+| [Time Tracker](production-tracking/time-tracker/index.md) | <AddonChips adds="frontend server" /> | 0.1.0 | <AddonChips flags="unreleased" /> | The AYON Time Tracker addon, not released yet: a timer in the web app header, time logs on tasks, folders, versions and Planner bookings, a Time tab... |
+| <Icon name="ayon" /> [TimersManager](integrations/timers-manager/index.md) | <AddonChips adds="pipeline" /> | 0.2.0 | <AddonChips flags="" /> | The AYON Timers Manager addon: a tray service that starts and stops timers in connected time tracking addons on application launch, task change and... |
+| <Icon name="ayon" /> [TrayPublisher](essentials/traypublisher/index.md) | <AddonChips adds="frontend pipeline" /> | 0.4.9 | <AddonChips flags="" /> | The TrayPublisher addon (traypublisher): the standalone Tray Publisher that publishes existing files to AYON without an application, its web action,... |
+| <Icon name="tvpaint" /> [TVPaint](2d-drawing-applications/tvpaint/index.md) | <AddonChips adds="pipeline" /> | 1.0.3 | <AddonChips flags="" /> | The AYON integration for TVPaint Animation: requirements, the AYON plugin and AYON Tools panel, workfiles, the products TVPaint can create, publish... |
+| <Icon name="unreal" /> [Unreal](3d-applications/unreal/index.md) | <AddonChips adds="pipeline" /> | 0.4.1 | <AddonChips flags="" /> | The AYON integration for Unreal Engine: requirements, setup, project preparation at launch, the AYON tools window, the products Unreal creates,... |
+| <Icon name="openusd" /> [USD](pipeline-features/usd/index.md) | <AddonChips adds="pipeline" /> | 0.1.9 | <AddonChips flags="" /> | The AYON USD addon: the AYON USD asset resolver and the entity URIs it resolves, how the resolver is distributed to Maya, Houdini and Unreal, the... |
+| <Icon name="version-control" /> [Version Control](pipeline-features/version-control/index.md) | <AddonChips adds="pipeline" /> | 0.1.1 | <AddonChips flags="" archived /> | The archived AYON Version Control addon, replaced by the Perforce addon: what it did (committing publishes to Perforce and Unreal changelist sync). |
+| <Icon name="web-publisher" /> [Web Publisher](pipeline-features/web-publisher/index.md) | <AddonChips adds="frontend pipeline services server" /> | 1.2.5 | <AddonChips flags="licensed" /> | The AYON Web Publisher addon: what it needs, the Web Publisher project tab and web action, how the studio service processes uploaded batches, the... |
+| <Icon name="workflow" /> [Workflow](automation/workflow/index.md) | <AddonChips adds="frontend pipeline services server" /> | 0.4.7 | <AddonChips flags="licensed studio-only" /> | The AYON Workflow addon: node-based automation with a browser editor, local, farm and event-triggered execution, simple actions in the AYON web app,... |
+| <Icon name="wrap" /> [Wrap](3d-applications/wrap/index.md) | <AddonChips adds="pipeline" /> | 0.0.3 | <AddonChips flags="unreleased" /> | The AYON integration for Faceform Wrap: requirements, setup, template workfiles with placeholders that load AYON products at launch, publishing Wrap... |
+| <Icon name="xstudio" /> [xStudio](review-and-media-players/xstudio/index.md) | <AddonChips adds="pipeline" /> | 0.0.1 | <AddonChips flags="unreleased" /> | The AYON integration for the xStudio media player: the Open in xStudio action of the Loader, how the xStudio executable is found, and where its... |
+| <Icon name="ynput" /> [Ynput Cloud](server-features/ynput-cloud/index.md) | <AddonChips adds="server" /> | 1.1.1 | <AddonChips flags="licensed power-feature cloud-only" /> | The AYON Ynput Cloud addon: sign-in to an AYON server with a Ynput Cloud account, how users are created and given their access level, the remote... |
+| <Icon name="zbrush" /> [Zbrush](3d-applications/zbrush/index.md) | <AddonChips adds="pipeline" /> | 0.4.2 | <AddonChips flags="" /> | The AYON integration for Zbrush: requirements, setup, the AYON palette, the workfile metadata kept beside .zpr files, publishing models and... |
 
 </TableFilter>

@@ -113,13 +113,13 @@ sidebar_label: Overview          # "Overview" when the folder has other pages, e
 description: "..."               # one sentence of what the page covers, for search
 addon: kitsu                     # name of the addon in the Market
 addon_repo: ayon-kitsu           # github.com/ynput/<repo>
-addon_version: 1.2.8             # the version the page was checked against; the same on every page of the folder
+addon_version: 1.2.8             # the version the page was checked against; the same on every page of the folder; no -dev or +dev suffix for unreleased addons
 addon_surfaces: [frontend, pipeline, services, server, settings]   # what the addon adds
 addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}   # copied as is from package.py
 addon_compatible: {deadline: ">=0.7.0"}                # copied as is from package.py; "<0.0.0" means not compatible
 addon_flags: [licensed, beta]    # licensed, studio-only, power-feature, beta, cloud-only, unreleased
 verified: 2026-11-30             # the date the page was last checked against the code
-sources:                         # the tag the facts come from, and absorbed articles
+sources:                         # the tag the facts come from; not help.ayon.app articles, which these pages replace
   - https://github.com/ynput/ayon-kitsu/tree/1.2.8
 ```
 
@@ -137,7 +137,7 @@ sources:                         # the tag the facts come from, and absorbed art
 
 ### The index page
 
-`index.md` has these H2s, in this order, and no others. A surface H2 is there if and only if the surface is in `addon_surfaces`; the other H2s are left out when they have nothing to say.
+`index.md` has these H2s, in this order, plus optional feature sections after Setting up. A surface H2 is there if and only if the surface is in `addon_surfaces`; the other H2s are left out when they have nothing to say.
 
 1. **Intro** (no heading): one or two sentences: what the addon connects or adds, and who uses it.
 2. **Requirements**: bullets, not a table, one line each. Only what isn't obvious, and only what matters for AYON; details are linked, not repeated. A paid Pro addon lists:
@@ -147,9 +147,10 @@ sources:                         # the tag the facts come from, and absorbed art
    An addon used by several applications (the same host in the Applications addon, such as Nuke, NukeX and Nuke Assist) lists them first, each with its icon: `` - Applications: <Icon name="nuke" /> Nuke, <Icon name="nukex" /> NukeX and Nuke Assist, all as the `nuke` host of the [Applications addon](...). `` The page icon stays the one of the main application.
 3. **Features**: bullets that start with a bold label and end with a `see [...]` link to where the feature is described.
 4. **Setting up**: numbered steps. Step 1 is always `1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).`
-   For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page.
+   For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page. When the install step is the only step, it is a sentence without the `1. `, so the section doesn't read as a list with missing steps.
+**Feature sections** (optional): a feature that needs more explanation than a Features bullet, and spans several surfaces, gets an H2 of its own here, named after the feature (SiteSync's `## Sync`), like the content H2s of a web UI page. Its Features bullet links to it. A feature that belongs to one surface stays under that surface's H2, and a large one gets its own page instead (see Subpages).
 5. **Frontend**: a link to each tab page, then the smaller additions (menu entries, web actions) as bullets.
-6. **Pipeline**: how the addon works in the pipeline. For an application integration with a `pipeline.md`, one line that links it.
+6. **Pipeline**: how the addon works in the pipeline. For an application integration with a `pipeline.md`, one line that links it. Launcher commands go in a `### Command line` H3: one line naming the command group, then a table `| Command | What it does |` with the options in the description.
 7. **Services**: one H3 per service: what it does and how it is started.
 8. **Server**: free H3s first (what it stores, synchronizes or automates), then:
    - `### Endpoints`: a table `| Endpoint | What it does |`, the base path (`/api/addons/<addon>/<version>`) above it, and one line under it with who may call them. Check the handlers: an endpoint without `CurrentUser` needs no sign-in.
@@ -162,7 +163,12 @@ sources:                         # the tag the facts come from, and absorbed art
 Next to `index.md`, only these:
 
 - `settings.md`: when the addon has settings (see the Settings pages in this repo for the `<Setting>` layout, and [Scope](#scope)).
-- One page per tab the addon adds to the web app, named after the tab (`kitsu-tab.md`, `reports-tab.md`). It uses `<PageInfo />` instead of `<AddonInfo />`, with `ui_purpose`, `ui_location`, `ui_access` and, when known, `ui_url` in the front matter.
+- One page per tab the addon adds to the web app, named after the tab (`kitsu-tab.md`, `reports-tab.md`). It uses `<PageInfo />` instead of `<AddonInfo />`, with `ui_purpose`, `ui_location`, `ui_access` and, when known, `ui_url` in the front matter. It follows the layout of the web UI pages (such as `ayon/web-ui/production-tracking/overview.md`):
+  1. The screenshot of the tab, then an intro paragraph: what the tab shows and does, and the related pages.
+  2. What the tab shows: one or more H2s named after the parts of the tab (`## Graph`, `## Pairing list`), with H3s for their parts.
+  3. `## Controls and interactions`: H3s for the toolbars, menus, dialogs, keyboard shortcuts and other actions.
+  4. `## <Icon name="power-pack" /> Power features`, only for additions that need the Power Pack.
+  5. `## Related`.
 - `pipeline.md` for application integrations (title `<App> pipeline`, sidebar label `Pipeline`): menus, products, creating, publishing, loading, workfiles, color management and troubleshooting, in reference style.
 - A page for a feature too large for the index, such as `power-pack/calculated-attributes.md`.
 
@@ -197,3 +203,9 @@ Read them from the addon's settings models: a field's `scope=[...]`, where no `s
 - Shared content is written once and linked: the [AYON menu](website/docs/pipeline/ayon-menu.md), the [shared validators](website/docs/addons/essentials/core/pipeline.md) of Core, the user guides.
 - Screenshots: webp in the page's `assets/` folder. A small screenshot next to the point it shows goes in `<Columns widths="60 40">`, saved at the size it should show. Screenshots not taken yet are an HTML comment: `<!-- screenshot: what it shows -->`.
 - Notes that matter go in admonitions (`:::tip`, `:::note`, `:::caution`, `:::info`), not in plain text.
+- Written for admins and artists, not developers: no class names, internal ids (action identifiers, creator identifiers, families, numeric access levels), storage or transport details (Redis, WebSockets, temp folders), or URL formats. Name a plugin by the label users see, such as **Extract burnins (Premium)**.
+- Requirements list only what the reader has to provide, one short line each: another addon and what it is for ("The 3rd party binaries addon, for FFmpeg"), an application, credentials. Python libraries come with the bundle's dependency package: say so and ask for a recent one, since users can't check its contents. A requirement of another addon on this one belongs on that other page.
+- Publish plugins are bold-label bullets of what happens (Collect, Validate, Extract…), like Core's [Publishing](website/docs/addons/essentials/core/pipeline.md#publishing), not plugin tables. Launcher commands are a `| Command | What it does |` table.
+- Settings that appear in the project settings but are read only from the studio settings get a `:::note Project settings have no effect` (see SSO, Keycloak, 3rd party binaries). No "off by default" notes: the settings page shows the defaults.
+- A setting, page or term that is deprecated goes in a section of its own with a `:::danger` or `:::caution` (see Applications > Legacy application and tool attributes).
+- Unreleased addons: `addon_flags: [unreleased]` and a "Not released yet" note; versions without `-dev` or `+dev`. When the addon is released, drop both and point `sources:` to the tag.

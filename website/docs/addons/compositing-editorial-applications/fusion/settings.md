@@ -5,18 +5,17 @@ description: "Reference of the settings of the AYON Fusion addon with their defa
 addon: fusion
 addon_repo: ayon-fusion
 addon_version: 0.4.4
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-fusion/tree/0.4.3/server
+  - https://github.com/ynput/ayon-fusion/tree/0.4.4/server
 ---
 
 # Fusion addon settings
 
 <AddonInfo />
 
-The settings of the [Fusion addon](index.md) are in **Studio settings > Fusion**, and can be overridden per project in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The addon has no settings for its validators: which validators are optional is fixed (see the [validator table](index.md#validators)).
+The settings of the [Fusion addon](index.md) are in **Studio settings > Fusion**, and can be overridden per project in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The addon has no settings for its validators: which validators are optional is fixed (see the [validator table](pipeline.md#validators)).
 
 ## Color management (ImageIO)
 

@@ -49,7 +49,7 @@ This method expects a **Bearer token**, which you typically get by logging in wi
 ```
 
 ### Access as a Service User
-This method expects an [AYON API key](https://help.ayon.app/en/help/articles/6698141-user-management#klrl452c446). You set the `X-Api-Key` header to your **AYON API Key**.
+This method expects an [AYON API key](../../ayon/web-ui/studio/users.md#service-users-and-api-keys). You set the `X-Api-Key` header to your **AYON API Key**.
 ```json
 {
   "X-Api-Key": "veryinsecureapikey"

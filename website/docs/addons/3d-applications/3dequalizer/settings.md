@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON 3DEqualizer addon with their default values: the heartbeat interval and the creator plugins."
 addon: equalizer
 addon_repo: ayon-equalizer
-addon_version: 0.2.2
-addon_scope: pipeline
+addon_version: 0.2.3
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-equalizer/tree/0.2.2/server
+  - https://github.com/ynput/ayon-equalizer/tree/0.2.3/server
 ---
 
 # 3DEqualizer addon settings
@@ -40,7 +39,7 @@ Interval in milliseconds at which control is passed to the Qt UI: 100 means 10 t
 
 <SettingLocation uri="ayon+settings://equalizer/create" scope="studio project" />
 
-The creators of the products described in [Products 3DEqualizer can create](index.md#products-3dequalizer-can-create).
+The creators of the products described in [Products](pipeline.md#products).
 
 Both creators have a **Product type items** list: product types the creator can make on top of its product base type, each shown as its own entry in the Publisher's create list. See [Product type, variant and product name](../../../pipeline/product-types.md#product-type-variant-and-product-name).
 

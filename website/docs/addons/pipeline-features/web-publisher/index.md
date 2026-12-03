@@ -2,102 +2,121 @@
 title: Web Publisher addon
 icon: web-publisher
 sidebar_label: Overview
-description: "The AYON Web Publisher addon: publishing uploaded files from the AYON web interface, the studio-side service that processes the uploads, and the plugins that turn them into products."
+description: "The AYON Web Publisher addon: what it needs, the Web Publisher project tab and web action, how the studio service processes uploaded batches, the publish plugins, the launcher commands, the server endpoints and events, and its settings."
 addon: webpublisher
 addon_repo: ayon-webpublisher
 addon_version: 1.2.5
-addon_scope: pipeline-server
+addon_surfaces: [frontend, pipeline, services, server, settings]
+addon_requires: {core: ">=1.8.0", applications: ">=0.2.0"}
+addon_compatible: {tvpaint: ">=0.2.0"}
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-11-21
+verified: 2026-12-01
 sources:
-  - https://help.ayon.app/en/articles/4834329-web-publisher
+  - https://github.com/ynput/ayon-webpublisher/tree/1.2.5
 ---
 
 # Web Publisher addon
 
 <AddonInfo />
 
-The Web Publisher addon lets users publish files from the AYON web interface without the AYON launcher or access to studio storage. A user picks a task in a project, adds files, and uploads them to the AYON server as a batch. A service that runs inside the studio network downloads the batch, runs a headless publish on it and writes the result to the project's storage. Its settings are described on the [settings page](settings.md).
+The Web Publisher addon lets users publish files from the AYON web app, without the AYON launcher or access to the studio storage, for freelancers, vendors and clients. A user picks a task, adds files and uploads them to the AYON server as a batch; a service inside the studio network downloads the batch, publishes it and writes the result to the project storage.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.8.4 or newer |
-| AYON core addon | 1.8.0 or newer |
-| Applications addon | 0.2.0 or newer |
-| TVPaint addon | 0.2.0 or newer, compatible (needed for the TVPaint plugins) |
-| Service | `Webpublisher`, Docker image `ynput/ayon-webpublisher:1.1.0` |
-| License | Web Publisher is a licensed addon (flag: `licensed`). Without a license the server addon rejects batch requests. |
+- AYON server 1.8.4 or newer.
+- A license that includes Web Publisher. Without it, the server rejects batch requests.
+- The `Webpublisher` service with direct access to the studio storage that holds the project roots, best on an on-premises [AYON Service Host](../../../ayon/how-ayon-works/services.md) worker with the storages mapped in the service settings. When it starts, the service checks that at least one project directory can be found and stops with an error otherwise.
+- The [TVPaint addon](../../2d-drawing-applications/tvpaint/index.md), only for the TVPaint plugins.
 
-The service needs direct access to the studio storage that holds the project roots. When it starts it checks that at least one project directory can be found in the accessible storage and stops with an error otherwise. The service is therefore best run on an on-premises AYON Service Host (ASH) worker with the storages mapped in the service settings.
+## Features
 
-## Where it appears in AYON
+- **Publishing from the web app**: batches of files uploaded for a task, see [Web Publisher tab](web-publisher-tab.md).
+- **Studio-side processing**: the service downloads each batch and publishes it headless, see [Processing](#processing).
+- **Upload boxes per task type**: the files a task type accepts and the products they become, see [Collect published files](settings.md#collect-published-files).
+- **Cleanup**: old uploads and batch records removed after the retention time, see [Processing](#processing).
+- **Batch statistics**: a CSV of the files, sizes and durations of the batches, see [Command line](#command-line).
 
-| Place | What it is |
-|---|---|
-| **Web Publisher** project page | A page in the project view of the AYON web interface, available to every user. It has a batch form and a list of batches with their upload and processing status. |
-| **Publish to Web Publisher** action | A server action in the category `server`, offered for one task. It opens the page with that task selected. |
-| Service | The `Webpublisher` service listens for new uploads and processes them. |
-| Launcher commands | `listen` (what the service runs), `publish`, `publishfromapp` and `batches-stats`, see [Command line](#command-line). |
+## Setting up
 
-## Batches
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Set the upload directory, the retention time and the task type mapping in the [settings](settings.md).
+3. Start the `Webpublisher` service on a worker with access to the studio storage, see [Services](#services).
 
-A batch is one upload by one user for one task.
+## Frontend
 
-| Part | Description |
-|---|---|
-| Task | The task the publish belongs to. Its task type selects the upload options. |
-| Variant | Variant name used for the created products. |
-| Comment | Comment stored with the publish. |
-| Version (optional) | Fixed version number instead of the next free one. Shown to administrators only. |
-| Jobs | Upload boxes. Each job has a type and takes the files of that type, for example a workfile box and a render box. The type name becomes the resulting product base type. Jobs can be added and deleted. |
+- [Web Publisher tab](web-publisher-tab.md), in the project tab row: the batch form and the list of published batches.
+- **Publish to Web Publisher**: a web action on one task, in the category `server`. It opens the Web Publisher tab with that task selected.
 
-The upload boxes shown for a task come from the **Task type to product base type mapping** setting of the [Collect published files](settings.md#collect-published-files) plugin: the entry with the task type of the selected task, or `default_task_type` when none matches. Each entry value defines one box (allowed extensions, whether a sequence or any files are accepted, whether it is required, box color).
+## Pipeline
 
-### Batch list
+### Processing
 
-| Control | Who | What it does |
-|---|---|---|
-| Status of upload and processing | Everyone | Shows progress and errors. |
-| **Delete** | Users, for a batch whose upload failed before processing or is still pending; administrators, for any batch | Removes the batch and its stored files. The server also limits non-managers to their own unprocessed batches. |
-| **Restart** | Administrators | Processes the batch again. Enabled when the batch has failed or finished. |
-| **Publish task again** | Everyone | Starts a new batch for the same task as the listed batch. |
-| All batches | Administrators | List of the batches of all users. Other users see their own batches. |
+For each finished upload, the service downloads the files into the **Upload directory**, checking their sizes, and starts a launcher process with the `publish` command. The publish runs with the targets `filespublish` and `webpublish` under the host `webpublisher`, as the user who uploaded. A batch can also carry a `studio_processing` flag, which switches to a TVPaint (`.tvpp` files) or Photoshop (`.psd`, `.psb` files) processing path; the web form doesn't set it.
 
-When the setting **Maintenance mode** is on, users who are not administrators see the **Maintenance message** instead of the page.
-
-## Processing
-
-The service subscribes to upload events. For each finished upload it downloads the files into the **Upload directory** (verifying the file sizes), then starts a launcher process with the `publish` command. The publish runs with the pyblish targets `filespublish` and `webpublish` under the host `webpublisher`, as the user who uploaded. A batch can also carry a `studio_processing` flag; for such batches the listener switches to a TVPaint (`.tvpp` files) or Photoshop (`.psd`, `.psb` files) processing path. The web form of this version does not set that flag.
-
-The service also cleans up: uploaded files and batch records older than the **Retention time** are removed, abandoned uploads are marked failed after eight hours, and files of successfully published batches are deleted from the AYON server storage. Logs of failed publishes can be copied to a studio folder (**Copy failed logs to studio drive**).
+The service also cleans up: uploaded files and batch records older than the **Retention time** are removed, uploads left unfinished for eight hours are marked failed, and the files of successfully published batches are deleted from the server storage. Logs of failed publishes can be copied to a studio folder with **Copy failed logs to studio drive**.
 
 ### Publish plugins
 
 | Plugin | Type | What it does |
 |---|---|---|
 | Collect batch data | Collector | Loads the batch information from the batch folder. |
-| Collect uploaded files | Collector | Creates an instance per uploaded job from the task type mapping: result product base type, families and tags. Can give all products the same next version (**Sync next publish version**). Target `filespublish`. |
-| Collect fps | Collector | Copies the fps of the context to each instance, needed by the review extractor. |
+| Collect uploaded files | Collector | Creates an instance per uploaded job from the task type mapping: product base type, families and tags. With **Sync next publish version**, all products get the same next version. Target `filespublish`. |
+| Collect fps | Collector | Copies the fps of the context to each instance, for the review extractor. |
 | Collect TVPaint Workfile data | Collector | Reads layer and scene data of a TVPaint workfile. Target `tvpaint_worker`. |
-| Collect TVPaint Instances | Collector | Creates workfile, review, render layer and render pass instances from TVPaint layers, using the **Layer name regex**. Target `tvpaint_worker`. |
+| Collect TVPaint Instances | Collector | Creates workfile, review, render layer and render pass instances from TVPaint layers, with the **Layer name regex**. Target `tvpaint_worker`. |
 | Extract TVPaint Sequences | Extractor | Renders TVPaint layers to image sequences for the review, render pass and render layer instances. Target `tvpaint_worker`. |
-| Validate Workfile Data | Validator | Fails when the TVPaint mark in/out range does not equal the expected frame count (frame range plus handles). Target `tvpaint_worker`. |
-| Clean Up Job Root | Integrator, optional, active | Removes the job's staging folder after a successful publish. |
+| Validate Workfile Data | Validator | Fails when the TVPaint mark in and out range doesn't equal the expected frame count (frame range plus handles). Target `tvpaint_worker`. |
+| Clean Up Job Root | Integrator | Removes the staging folder of the job after a successful publish. Optional, active by default. |
 
-## Command line
+### Command line
 
 The addon adds the command group `addon webpublisher` to the [launcher command line](../../../pipeline/launcher-command-line.md#addon-commands).
 
 | Command | What it does |
 |---|---|
 | `listen` | Listens for uploads and processes them; this is what the `Webpublisher` service runs. Options: `--upload_dir` (`-u`), `--topics` (`-to`, repeatable). |
-| `publish <path>` | Publishes a batch. Options: `--project`, `--user`, `--targets`. `listen` starts it for each upload; it is not meant for direct use. |
-| `publishfromapp <path>` | Publishes a batch through an application. Options: `--project`, `--host`, `--user`, `--targets`. Internal, not meant for direct use. |
+| `publish <path>` | Publishes a batch. Options: `--project`, `--user`, `--targets`. `listen` starts it for each upload; not meant for direct use. |
+| `publishfromapp <path>` | Publishes a batch through an application. Options: `--project`, `--host`, `--user`, `--targets`. Internal. |
 | `batches-stats <path>` | Writes a CSV file with statistics per batch: number of files, size, and upload and processing durations. |
+
+## Services
+
+### `Webpublisher`
+
+Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Webpublisher**, the addon version of the production bundle, and service **Webpublisher** (image `ynput/ayon-webpublisher:1.1.0`). It runs the `listen` command: it takes each uploaded batch, publishes it and cleans up, see [Processing](#processing).
+
+## Server
+
+### Endpoints
+
+Under `/api/addons/webpublisher/<version>`:
+
+| Endpoint | What it does |
+|---|---|
+| `GET /batches/{project_name}` | Lists the batches of the user with their upload and processing status; with `all`, the batches of all users, for managers. |
+| `POST /create_batch` | Creates a batch for a task, with its files and jobs. |
+| `POST /upload` | Uploads one file of a batch, named by `X-Ayon-Publishing-*` headers, and checks its size. |
+| `GET /download/{batch_id}/{job_id}/{file_name}` | Downloads an uploaded file, for a service without direct access to the upload storage. |
+| `DELETE /batches/{project_name}/{batch_id}` | Deletes a batch and its uploaded files. Users delete their own batches, managers any batch and its processing events. |
+| `DELETE /batches/{project_name}/{batch_id}/files` | Deletes the uploaded files of a successfully published batch and keeps its record. For managers and services. |
+
+The endpoints need a signed-in user.
+
+### Events
+
+| Event | When | Used by |
+|---|---|---|
+| `webpublisher.upload` | A batch is created; it is finished when all files are uploaded. | The `Webpublisher` service, which enrolls it as a `webpublisher.process` event that tracks the publish. The Web Publisher tab shows the status of both. |
+
+## Settings
+
+<SettingLocation uri="ayon+settings://webpublisher" scope="studio project" />
+
+The settings cover the upload directory, the copy of failed logs and the retention time, which are studio only, and the maintenance mode, the OCIO config, timeout profiles and the publish plugins with the task type mapping, which can be overridden per project. See the [settings page](settings.md).
 
 ## Related
 
-- [Web Publisher addon settings](settings.md)
+- [Web Publisher tab](web-publisher-tab.md)
+- [Addon services](../../../ayon/how-ayon-works/services.md)
+- [Publishing](../../../pipeline/publishing.md)

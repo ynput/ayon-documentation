@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON SyncSketch addon: the server
 addon: syncsketch
 addon_repo: ayon-syncsketch
 addon_version: 0.4.1
-addon_scope: server
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-syncsketch/tree/0.4.1/server
 ---
@@ -20,9 +19,9 @@ The settings of the [SyncSketch addon](index.md) are in **Studio settings > Sync
 
 ## SyncSketch server config
 
-<SettingLocation uri="ayon+settings://syncsketch/config" scope="studio" />
+<SettingLocation uri="ayon+settings://syncsketch/config" scope="studio project" />
 
-The SyncSketch server and the credentials the processor service uses. The service reads them from the studio settings of the addon version it runs for, and checks them against the SyncSketch API before it processes jobs; see [Services](index.md#services).
+The SyncSketch server and the credentials the processor service uses. The service reads them from the studio settings of the addon version it runs for, so project overrides of this section have no effect. The service checks them against the SyncSketch API before it processes jobs; see [`processor`](index.md#processor).
 
 <!-- screenshot: settings editor, SyncSketch server config -->
 
@@ -34,7 +33,7 @@ The name of an AYON secret that holds the SyncSketch API username. The setting o
 </Setting>
 <Setting name="API Key" default="Empty">
 
-The name of an AYON secret that holds the SyncSketch API key.
+The name of an AYON secret that holds the SyncSketch API key. The setting offers the existing secrets.
 
 </Setting>
 <Setting name="SyncSketch Server URL" default="Empty">

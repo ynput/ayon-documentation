@@ -151,7 +151,7 @@ ayon addon <addon name> <command> [options]
 | [Review Desktop](../addons/production-tracking/review-desktop/index.md#command-line) | `review_desktop` |
 | [SiteSync](../addons/pipeline-features/sitesync/index.md#command-line) | `sitesync` |
 | [Slater](../addons/pipeline-features/slater/index.md#command-line) | `slater` |
-| [TrayPublisher](../addons/essentials/traypublisher/index.md#command-line) | `traypublisher` |
+| [TrayPublisher](../addons/essentials/traypublisher/pipeline.md#command-line) | `traypublisher` |
 | [Web Publisher](../addons/pipeline-features/web-publisher/index.md#command-line) | `webpublisher` |
 | [Workflow](../addons/automation/workflow/index.md#command-line) | `workflow` |
 | [ZBrush](../addons/3d-applications/zbrush/index.md#command-line) | `zbrush` |

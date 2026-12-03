@@ -6,7 +6,6 @@ ui_purpose: "Saves the layout of a page under a name, to switch between layouts,
 ui_location: "Views button on the page tab of the project pages, and on the Projects page of Home, the Inbox and the Event Viewer"
 ui_access: "Everyone; saved views and sharing need the Power Pack; default views are managed by admins"
 sources:
-  - https://help.ayon.app/en/articles/4664475-views
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/containers/Views/Views.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/containers/Views/ViewsButton/ViewsButton.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/containers/Views/ViewsMenu/ViewsMenu.tsx

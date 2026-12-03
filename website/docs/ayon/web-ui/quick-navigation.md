@@ -6,8 +6,6 @@ verified: 2026-11-15
 ui_purpose: "A map of the web app for new users: which area is for what, every keyboard shortcut, and how to reach an entity quickly."
 sources:
   - https://help.ayon.app/en/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
-  - https://help.ayon.app/en/articles/5961925-navigating-ayon-server
-  - https://help.ayon.app/en/articles/9085225-ayon-web-app-keyboard-shortcuts
   - https://github.com/ynput/ayon-frontend/blob/develop/src/context/shortcuts/ShortcutsContext.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/containers/Views/hooks/useViewsShortcuts.ts
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/EventsPage/components/EventsTimeline/EventsTimeline.tsx

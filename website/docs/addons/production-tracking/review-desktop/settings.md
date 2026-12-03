@@ -5,10 +5,11 @@ description: "Reference of the settings of the AYON Review Desktop addon with th
 addon: review_desktop
 addon_repo: ayon-review-desktop
 addon_version: 0.0.7
-addon_scope: pipeline
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-11-24
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-review-desktop/tree/0.0.7/server/settings.py
 ---
 
 # Review Desktop addon settings

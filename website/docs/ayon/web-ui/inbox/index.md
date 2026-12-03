@@ -9,7 +9,6 @@ ui_url: /inbox/important
 ui_shortcut: i+i
 ui_access: "Everyone except guests"
 sources:
-  - https://help.ayon.app/en/articles/7870202-inbox-and-notifications
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/InboxPage/InboxPage.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/InboxPage/Inbox/Inbox.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/InboxPage/InboxMessage/InboxMessage.tsx

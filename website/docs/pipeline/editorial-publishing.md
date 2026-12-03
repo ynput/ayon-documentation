@@ -30,7 +30,7 @@ When the edit changes, publishing the updated cut updates the existing shots and
 | Starting point | Addon | Creator |
 |---|---|---|
 | A timeline in an editing application | [Hiero](../addons/compositing-editorial-applications/hiero/index.md) (also Nuke Studio), [DaVinci Resolve](../addons/compositing-editorial-applications/resolve/index.md) (Studio), [Flame](../addons/compositing-editorial-applications/flame/index.md) | **Create Publishable Clip** |
-| An edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with media, no editing application | [Tray Publisher](../addons/essentials/traypublisher/index.md#editorial-workflows) | **Editorial Simple** and **Editorial Advanced** |
+| An edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with media, no editing application | [Tray Publisher](../addons/essentials/traypublisher/pipeline.md#editorial-workflows) | **Editorial Simple** and **Editorial Advanced** |
 | A timeline as one package, an OpenTimelineIO file with its media | Hiero, Resolve, Tray Publisher | **Editorial Package** |
 | Clips in the Flame Media Panel | [Flame](../addons/compositing-editorial-applications/flame/index.md) | **Plate Reel Clip** |
 | Movie files for shots that already exist | [Tray Publisher](../addons/essentials/traypublisher/index.md) | **Batch Movies** |
@@ -93,7 +93,7 @@ The review movie of a shot is made from the media chosen as **Reviewable Source*
 
 ## Publishing from an edit file: Tray Publisher
 
-Without an editing application, the [Tray Publisher](../addons/essentials/traypublisher/index.md#editorial-workflows) reads an edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with its media. Its creator defaults are in the [Tray Publisher settings](../addons/essentials/traypublisher/settings.md#editorial-creators).
+Without an editing application, the [Tray Publisher](../addons/essentials/traypublisher/pipeline.md#editorial-workflows) reads an edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with its media. Its creator defaults are in the [Tray Publisher settings](../addons/essentials/traypublisher/settings.md#editorial-creators).
 
 ### Editorial Simple
 
@@ -119,7 +119,7 @@ Media often arrives per shot rather than as a cut, for example a vendor delivery
 
 ### CSV Ingest
 
-**CSV Ingest** in the Tray Publisher publishes the files listed in a `.csv` file. Each row is one file with its target: folder path, task, product type, variant, version, frame range, handles, FPS, representation name and colorspace. Several rows can add representations to the same version, for example an EXR sequence and a movie of one shot. A preset of the [Tray Publisher settings](../addons/essentials/traypublisher/index.md#csv-ingest) sets the columns, and can create missing folders and tasks.
+**CSV Ingest** in the Tray Publisher publishes the files listed in a `.csv` file. Each row is one file with its target: folder path, task, product type, variant, version, frame range, handles, FPS, representation name and colorspace. Several rows can add representations to the same version, for example an EXR sequence and a movie of one shot. A preset of the [Tray Publisher settings](../addons/essentials/traypublisher/pipeline.md#csv-ingest) sets the columns, and can create missing folders and tasks.
 
 ### Batch Ingest
 

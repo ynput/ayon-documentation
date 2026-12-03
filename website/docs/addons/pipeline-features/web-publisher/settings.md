@@ -5,10 +5,11 @@ description: "Reference of the settings of the AYON Web Publisher addon with the
 addon: webpublisher
 addon_repo: ayon-webpublisher
 addon_version: 1.2.5
-addon_scope: pipeline-server
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-11-18
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-webpublisher/tree/1.2.5/server/settings
 ---
 
 # Web Publisher addon settings
@@ -238,4 +239,4 @@ Extracts the render layer and pass names from a TVPaint layer name, to create th
 ## Related
 
 - [Web Publisher addon](index.md)
-- [Batches](index.md#batches)
+- [Web Publisher tab](web-publisher-tab.md)

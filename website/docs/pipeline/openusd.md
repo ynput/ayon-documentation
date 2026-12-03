@@ -375,7 +375,7 @@ Houdini has the most complete support, since Solaris works natively with USD lay
 - **Typical flow.** Load the asset or shot, add a Layer Break so the loaded layers are not written out again, author the new work, and publish it to the right department layer. Assets loaded into an assembly or layout are written into the new layer with the version they were loaded at, unless the loader writes entity URIs.
 - **Scene Inventory.** Only the products loaded through AYON nodes are listed. Assets referenced inside a loaded assembly or shot are not.
 
-See the [Houdini addon](../addons/3d-applications/houdini/index.md) for the full list of plugins and the [Loader HDAs](../addons/3d-applications/houdini/index.md#loader-hdas).
+See the [Houdini addon](../addons/3d-applications/houdini/index.md) for the full list of plugins and the [Loader HDAs](../addons/3d-applications/houdini/pipeline.md#loader-hdas).
 
 ### Maya
 

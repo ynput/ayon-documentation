@@ -4,11 +4,12 @@ sidebar_label: Subtasks
 description: "Subtasks in the AYON Planner addon: small work items stored inside a task with a label, a done state, assignees and dates, where they appear, their fields, the Subtasks tab of the details panel, editing, and copying and pasting them as spreadsheet text."
 addon: planner
 addon_repo: ayon-server-production-planner
-addon_version: 2.3.6
-addon_scope: server
+addon_version: 2.4.0
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-11-17
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-server-production-planner/tree/2.4.0/frontend/src
 ---
 
 # Subtasks
@@ -23,7 +24,7 @@ A subtask is a small work item inside a task, such as "Roto" or "Cleanup" within
 |---|---|
 | Details panel | A **Subtasks** tab (checklist icon) for tasks, next to the activity feed and **Details**. See [Details panel](../../../ayon/web-ui/details-panel.md). |
 | Subtasks column | A **Subtasks** column in task tables of the [project overview](../../../ayon/web-ui/production-tracking/overview.md) and [lists](../../../ayon/web-ui/production-tracking/lists.md). Cells show a chip per subtask with a done checkbox. Opening a cell opens the same manager as the tab. Cells of tasks that have subtasks disabled show the notice **Subtasks are disabled for this task**. |
-| Schedule | Subtasks with a start and an end date are shown as bars in the project [Schedule](index.md#schedule), where a task can also be split into subtasks. |
+| Schedule | Subtasks with a start and an end date are shown as bars in the project [Schedule](schedule-tab.md), where a task can also be split into subtasks. |
 
 ## Fields
 
@@ -32,7 +33,7 @@ A subtask is a small work item inside a task, such as "Roto" or "Cleanup" within
 | Label | Display name, required. Several subtasks can share a label. |
 | Name | Unique identifier within the task, used by pipeline integrations. Generated from the label when empty; must follow the entity name rules. Duplicate names or ids in one task are rejected. |
 | Completion | Checkbox for the done state. |
-| Assignees | The users responsible. |
+| Assignees | The users responsible, shown by their full name. |
 | Start and end date | Scheduling dates. |
 | Description | Optional text, up to 2048 characters. Shown as the chip tooltip. |
 | Id | Generated, unique within the task. |

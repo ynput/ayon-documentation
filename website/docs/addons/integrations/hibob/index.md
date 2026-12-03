@@ -2,13 +2,14 @@
 title: HiBob addon
 icon: hibob
 sidebar_label: Overview
-description: "The AYON HiBob addon: synchronizes time off from the HiBob HR system into the AYON Planner addon with a background service, and into ftrack calendars with an ftrack action, with its requirements and settings areas."
+description: "The AYON HiBob addon: it synchronizes time off from the HiBob HR system into the AYON Planner addon with the ayon_sync service, and into ftrack calendars with an ftrack action; its requirements, setup and settings."
 addon: hibob
 addon_repo: ayon-hibob
 addon_version: 1.1.3
-addon_scope: server
+addon_surfaces: [services, settings]
+addon_compatible: {ftrack: ">1.1.4", planner: ">1.0.0"}
 addon_flags: []
-verified: 2026-10-19
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-hibob/tree/1.1.3
   - https://github.com/ynput/ayon-hibob/releases
@@ -18,32 +19,39 @@ sources:
 
 <AddonInfo />
 
-The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON. It reads the time off (holidays and other absences) of the employees in HiBob and writes it as absence entries into the [Planner addon](../../production-tracking/planner/index.md) of the AYON server, so that availability in planning matches the HR data. For studios that use ftrack, a server action does the same for ftrack calendar events. HiBob is the source of truth: entries created by the addon are updated or removed when HiBob changes. The addon has no pipeline (client) part. Its settings are described on the [settings page](settings.md).
+The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON, for studios that plan with the [Planner addon](../../production-tracking/planner/index.md) and manage time off in HiBob. It writes the time off of the employees (holidays and other absences) into Planner as absences, so availability in planning matches the HR data; for studios that use ftrack, an ftrack action does the same for ftrack calendars. HiBob is the source of truth: entries created by the addon are updated or removed when HiBob changes.
 
 ## Requirements
 
-| Requirement | Value |
-|---|---|
-| Required addons | None |
-| Compatible addons | `planner` newer than 1.0.0 (target of the sync service), `ftrack` newer than 1.1.4 (for the ftrack action) |
-| Service | `ayon_sync`, image `ynput/ayon-hibob-sync:1.0.1` |
-| HiBob | A service user and its API token, stored as AYON secrets |
+- The [Planner addon](../../production-tracking/planner/index.md) in the bundle of the service's settings variant, as the target of the synchronization.
+- A HiBob service user and its API token, stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
+- The [ftrack addon](../../third-party-trackers/ftrack/index.md), optional: needed only for the [ftrack action](#ftrack-action).
 
-The service reads the Planner addon version from the active bundle (production or staging bundle for those variants, otherwise the bundle named like the settings variant). A sync fails with a logged error when the bundle has no `planner` addon or when the credentials are not set.
+## Features
 
-## What it connects
+- **Time off in Planner**: HiBob time off becomes absences on the Planner resources of the matching users, every 10 minutes, see [Services](#services).
+- **Time off in ftrack**: the **Sync HiBob Holidays** action writes HiBob time off as ftrack leave events, see [ftrack action](#ftrack-action).
+- **Ignored policy types**: HiBob policy types left out of the synchronization, see [Sync Configuration](settings.md#sync-configuration).
 
-| System | Direction | How |
-|---|---|---|
-| HiBob | Read | The HiBob REST API (`people/search` for employee ids and email addresses, `timeoff/whosout` for time off). Hourly time off is not requested. |
-| AYON Planner | Write | Absence events (event type `absence`) on the Planner resource of each user. Each event stores the HiBob request id in its data. |
-| ftrack | Write | Leave calendar events (`CalendarEvent` with `leave` set) with the user as resource. |
+## Setting up
 
-People are matched by email address: the HiBob employee email against the email attribute of the AYON user (Planner sync) or the email of the ftrack user (ftrack action). Employees without a matching user are skipped. Only Planner resources of type person that are linked to an AYON user are written.
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Store the HiBob service user id and API token as [secrets](../../../ayon/web-ui/studio/secrets.md), and select them in the [Service Credentials](settings.md#service-credentials) settings.
+3. Make sure the AYON users have the same email address as their HiBob employee, and that their Planner resources are linked to them.
+4. Start the `ayon_sync` service, see [Services](#services).
+5. For ftrack, enable the [Sync HiBob Holidays](settings.md#sync-hibob-holidays) action and set its roles.
 
-## Planner synchronization (service)
+## Services
 
-The `ayon_sync` service starts a sync every 10 minutes. Each run covers the period from 7 days in the past to 365 days in the future.
+### `ayon_sync`
+
+Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **HiBob** and service **ayon_sync** (image `ynput/ayon-hibob-sync`). The service reads the Planner addon version from the bundle of its settings variant (the production or staging bundle, otherwise the bundle named like the variant) and the studio settings of the HiBob addon. A sync fails with a logged error when that bundle has no `planner` addon or when the credentials are not set.
+
+The `ayon_sync` service starts a sync every 10 minutes. Each run covers the period from 7 days in the past to 365 days in the future, and:
+
+- reads the employees and their time off from the HiBob REST API (`people/search` and `timeoff/whosout`); hourly time off is not requested;
+- matches people by email address: the HiBob employee email against the email attribute of the AYON user. Employees without a matching user are skipped, and only Planner resources of type person that are linked to an AYON user are written;
+- writes absence events (event type `absence`) on the Planner resource of each user, each with the HiBob request id in its data.
 
 | Case | Result in Planner |
 |---|---|
@@ -52,21 +60,22 @@ The `ayon_sync` service starts a sync every 10 minutes. Each run covers the peri
 | HiBob time off that overlaps one synced event | The event is updated to the HiBob dates and label. |
 | Synced event that matches no HiBob time off | The event is removed. This applies to users that have at least one time-off entry in HiBob in the period. |
 
-Only events that carry a HiBob request id are considered, so absences entered by hand in Planner are not touched. The end date from HiBob is treated as inclusive (the event ends at the end of that day).
+Only events that carry a HiBob request id are considered, so absences entered by hand in Planner are not touched. The end date from HiBob is treated as inclusive: the event ends at the end of that day.
 
-## ftrack action
+### ftrack action
 
-With the `ftrack` addon, the HiBob addon ships ftrack event handlers. They register the server action **Sync HiBob Holidays** (identifier `sync.hibob.holidays.server`). The action creates, updates and removes ftrack leave events named `<policy name> (HiBob)` for the users found by email. Only events whose name ends with `(HiBob)` are managed, so other ftrack calendar events stay unchanged. The action is shown to users who have one of the configured roles and only when it is enabled in the settings. It reports an error when the service user or API key is not set.
+The HiBob addon ships ftrack event handlers, which the server hands to the services of the [ftrack addon](../../third-party-trackers/ftrack/index.md). They register the server action **Sync HiBob Holidays** (identifier `sync.hibob.holidays.server`), which runs in those services, not in a service of the HiBob addon.
 
-## Settings areas
+The **Sync HiBob Holidays** action creates, updates and removes ftrack leave events (`CalendarEvent` with `leave` set) named `<policy name> (HiBob)`, with the ftrack user found by email as the resource. Only events whose name ends with `(HiBob)` are managed, so other ftrack calendar events stay unchanged. The action is shown to users who have one of the configured roles, only when it is enabled in the settings, and reports an error when the service user or API key is not set.
 
-| Area | Content |
-|---|---|
-| Service Credentials | Names of the AYON secrets that hold the HiBob service user and API key. |
-| Sync Configuration | HiBob policy types that are left out of the sync. |
-| Ftrack actions | Enable switch and allowed ftrack roles of the **Sync HiBob Holidays** action. |
+## Settings
+
+<SettingLocation uri="ayon+settings://hibob" scope="studio project" />
+
+The HiBob settings name the secrets of the HiBob service user, list the policy types to leave out, and enable the ftrack action. The credentials are studio settings; the `ayon_sync` service reads only the studio values, while the ftrack action reads the settings of the project it runs on. See the [settings page](settings.md).
 
 ## Related
 
-- [Settings](settings.md)
 - [Planner addon](../../production-tracking/planner/index.md)
+- [Addon services](../../../ayon/how-ayon-works/services.md)
+- [Secrets](../../../ayon/web-ui/studio/secrets.md)

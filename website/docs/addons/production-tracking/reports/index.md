@@ -12,7 +12,6 @@ addon_flags: [licensed, beta]
 addon_private: true
 verified: 2026-11-29
 sources:
-  - https://help.ayon.app/en/articles/9869698-reports
   - https://github.com/ynput/ayon-reports/tree/1.0.0
 ---
 

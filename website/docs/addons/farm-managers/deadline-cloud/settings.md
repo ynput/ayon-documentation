@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON AWS Deadline Cloud addon wit
 addon: deadline_cloud
 addon_repo: ayon-deadline-cloud
 addon_version: 0.0.1
-addon_scope: pipeline
 addon_flags: [unreleased]
-verified: 2026-11-22
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-deadline-cloud/tree/develop/server
 ---

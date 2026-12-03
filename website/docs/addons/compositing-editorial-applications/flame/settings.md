@@ -1,15 +1,14 @@
 ---
 title: Flame addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON Flame addon with their default values: project bookmarks, color management, hooks, creator, collector, extractor and loader plugins, and the custom menu."
+description: "Reference of the settings of the AYON Flame addon with their default values: project roots, bookmarks and export presets, color management, hooks, creator, collector, extractor and loader plugins, and the custom menu."
 addon: flame
 addon_repo: ayon-flame
-addon_version: 1.4.7
-addon_scope: pipeline
+addon_version: 1.5.0
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-flame/tree/1.4.7/server/settings
+  - https://github.com/ynput/ayon-flame/tree/1.5.0/server/settings
 ---
 
 # Flame addon settings
@@ -18,25 +17,15 @@ sources:
 
 The settings of the [Flame addon](index.md) are in **Studio settings > Flame**, and can be overridden per project in **Project settings > Flame**. Pasting a location below into the URI bar of the web app opens that setting. How settings and their overrides work is described in [Settings](../../../ayon/how-ayon-works/settings.md).
 
-## Project bookmarks
+## Flame project roots
 
-<SettingLocation uri="ayon+settings://flame/bookmarks" scope="studio project" />
+<SettingLocation uri="ayon+settings://flame/flame_projects_root" scope="studio project" />
 
-After Flame launches, the addon writes bookmarks into the Flame project, so that the project folders of AYON appear in the Media Hub.
+Where the Flame projects are stored on disk, per Flame variant. The [project bookmarks](#project-bookmarks) and the [export presets](#export-presets) are written into the Flame project found here; without a matching folder, neither is set up.
 
-<!-- screenshot: settings editor, Project Bookmarks -->
+<!-- screenshot: settings editor, Flame Project Roots -->
 
-<Settings prefix="bookmarks">
-<Setting name="Enable Bookmarks" default="Enabled">
-
-Create the bookmarks.
-
-</Setting>
-<Setting name="Flame Projects' Location">
-
-Where Flame projects are stored, needed to save the bookmarks.
-
-<Settings>
+<Settings prefix="flame-projects-root">
 <Setting name="Variants" default="One variant">
 
 One entry for each Flame installation. Names must be unique. The first existing folder of the current platform is used. The default variant has an empty name, the label `Default`, no Windows path, and `/opt/Autodesk/project` for Linux and MacOS.
@@ -44,7 +33,7 @@ One entry for each Flame installation. Names must be unique. The first existing 
 <Settings>
 <Setting name="Name">
 
-Matched against the variant of the Flame application.
+Matched against the variant of the Flame application. An empty name matches every variant.
 
 </Setting>
 <Setting name="Label" />
@@ -57,6 +46,24 @@ Lists of folders for **Windows**, **Linux** and **MacOS**.
 
 </Setting>
 </Settings>
+
+## Project bookmarks
+
+<SettingLocation uri="ayon+settings://flame/bookmarks" scope="studio project" />
+
+After Flame launches, the addon writes bookmarks into the Flame project, so that the project folders of AYON appear in the Media Hub. In Flame 2026 and later the bookmarks file is in the project's `setups` folder. Existing bookmarks are kept, except those with the same label or path as a new one.
+
+<!-- screenshot: settings editor, Project Bookmarks -->
+
+<Settings prefix="bookmarks">
+<Setting name="Enable Bookmarks" default="Enabled">
+
+Create the bookmarks.
+
+</Setting>
+<Setting name="Remove Flame Default Bookmarks" default="Disabled">
+
+Removes the bookmarks that Flame adds to every project in the **Project** category, **Project Home** and **Project Setups**.
 
 </Setting>
 <Setting name="Bookmark Paths" default="One bookmark">
@@ -76,6 +83,27 @@ Folder of the bookmark. Required.
 
 </Setting>
 </Settings>
+
+</Setting>
+</Settings>
+
+## Export presets
+
+<SettingLocation uri="ayon+settings://flame/export_presets" scope="studio project" />
+
+Export presets copied from a central folder into the Flame project on each launch, so they appear under the project presets of Flame. The copy is kept in sync: presets removed from the central folder are removed from the project, and presets made in the project are kept, unless the central folder has one with the same name. When publishing, [Extract Product Resources](#extract-product-resources) also looks for presets given by file name only in this folder, after Flame's shared presets.
+
+<!-- screenshot: settings editor, Export Presets -->
+
+<Settings prefix="export-presets">
+<Setting name="Enable Export Presets" default="Disabled">
+
+Copy and sync the presets.
+
+</Setting>
+<Setting name="Central Presets Folder" default="Empty">
+
+The central folder, with one subfolder per Flame export type: `audio_file`, `distribution_package`, `file_sequence`, `movie_file` and `sequence_publish`. Presets can be grouped in folders inside these, for example `movie_file/AYON`. The template fields are `root` and `project`.
 
 </Setting>
 </Settings>
@@ -187,6 +215,11 @@ Install OpenTimelineIO into the Python environment of Flame before launch. Disab
 
 </Setting>
 </Settings>
+
+</Setting>
+<Setting name="Automated Project setup" default="Enabled">
+
+Before launch, creates and sets up the Flame project through Wiretap so that it matches the AYON project, see [Flame project](pipeline.md#flame-project). When off, the Wiretap setup is skipped, the Flame project with the AYON project name must already exist, and Flame starts in that project with a new workspace.
 
 </Setting>
 </Settings>
@@ -471,7 +504,7 @@ Tags added to the representations of the batch render, for example to mark them 
 
 <SettingLocation uri="ayon+settings://flame/publish/ExtractProductResources" />
 
-The representations exported from each published segment, with Flame XML export presets. When **XML preset directory** is empty, the shared or installed preset folders of Flame are used.
+The representations exported from each published segment, with Flame XML export presets. When **XML preset directory** is empty, the preset is looked up by its file name in the shared presets of Flame, then in the central folder of the [Export presets](#export-presets) when they are enabled, then in the presets installed with Flame.
 
 <Settings prefix="extract-product-resources">
 <Setting name="Missing media link export presets">
@@ -609,7 +642,7 @@ The loader used for that.
 <Settings>
 <Setting name="Enabled" default="Disabled">
 
-Create a batch group for each task of a published shot and load the clip into it. See [Extractors and integrators](index.md#extractors-and-integrators).
+Create a batch group for each task of a published shot and load the clip into it. See [Editorial clips](pipeline.md#editorial-clips).
 
 </Setting>
 </Settings>

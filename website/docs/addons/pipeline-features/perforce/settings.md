@@ -4,17 +4,18 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Perforce addon with their default values: server connection, workspace and stream templates, data file submission and the Collect Perforce Control profiles."
 addon: perforce
 addon_repo: ayon-perforce
-addon_version: 0.1.0+dev.1
-addon_scope: pipeline
-addon_flags: [unreleased]
-verified: 2026-11-18
+addon_version: 0.1.0
+addon_flags: []
+verified: 2026-12-02
+sources:
+  - https://github.com/ynput/ayon-perforce/tree/0.1.0/server/settings
 ---
 
 # Perforce addon settings
 
 <AddonInfo />
 
-The settings of the [Perforce addon](index.md) are in **Studio settings > Perforce**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The addon has not been released yet; the values are those of the default branch. It has no site settings: the Perforce user name and password are entered in the **Perforce** submenu of the AYON tray on each machine, see [Tray menu](index.md#tray-menu).
+The settings of the [Perforce addon](index.md) are in **Studio settings > Perforce**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. It has no site settings: the Perforce user name and password are entered in the **Perforce** submenu of the AYON tray on each machine, see [Perforce login](index.md#perforce-login).
 
 ## General
 
@@ -37,7 +38,7 @@ Name of the Perforce server.
 </Setting>
 <Setting name="Port" default="1666">
 
-Port of the Perforce server. This is not the port of the local web server the tray starts, which is chosen at run time.
+Port of the Perforce server.
 
 </Setting>
 </Settings>
@@ -137,7 +138,7 @@ The publish plugins of the addon run in Unreal only; see [Publishing](index.md#p
 
 <SettingLocation uri="ayon+settings://perforce/publish/CollectPerforceControl" scope="studio project" />
 
-Selects which published products are marked for committing to Perforce. Keep it disabled when published files should be versioned only in AYON. No plugin of the addon commits the marked files yet, see [Current limitations](index.md#current-limitations).
+Selects which published products are marked for committing to Perforce. Keep it disabled when published files should be versioned only in AYON. No plugin of the addon commits the marked files yet, see [Publishing](index.md#publishing).
 
 <!-- screenshot: settings editor, Collect Perforce Control -->
 

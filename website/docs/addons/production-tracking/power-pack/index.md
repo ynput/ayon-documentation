@@ -8,12 +8,10 @@ addon_repo: ayon-power-pack
 addon_version: 1.8.3
 addon_surfaces: [frontend, server, settings]
 addon_requires: {server: ">=1.17.4"}
-addon_compatible: {automations: "<0.0.0"}
 addon_flags: [licensed, power-feature]
 addon_private: true
 verified: 2026-11-30
 sources:
-  - https://help.ayon.app/en/articles/7017685-power-features
   - https://github.com/ynput/ayon-power-pack/tree/1.8.3
 ---
 

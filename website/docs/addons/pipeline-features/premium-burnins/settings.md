@@ -5,23 +5,24 @@ description: "Settings of the Premium burnins addon: the Premium Extract Burnin 
 addon: premium_burnins
 addon_repo: ayon-premium-burnins
 addon_version: 0.2.6
-addon_scope: pipeline
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-24
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-premium-burnins/tree/0.2.6/server/settings
 ---
 
 # Premium burnins addon settings
 
 <AddonInfo />
 
-The settings of the [Premium burnins addon](index.md) are in **Studio settings > Premium burnins**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The core addon has its own **Extract Burnin** plugin, `ayon+settings://core/publish/ExtractBurnin`; disable it where this addon is used, otherwise both process the same representations (see [Relation to the core burnin extractor](index.md#relation-to-the-core-burnin-extractor)).
+The settings of the [Premium burnins addon](index.md) are in **Studio settings > Premium burnins**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. Core's own burnin extractor has to be off for the products that get premium burnins, see [Publishing](index.md#publishing).
 
 ## Premium Extract Burnin
 
 <SettingLocation uri="ayon+settings://premium_burnins/publish/PremiumExtractBurnin" scope="studio project" />
 
-Burnins rendered onto the review representations tagged `burnin`: a top and a bottom bar with text, images and spacers, with control over opacity and size. When and on what the plugin runs is described in [Publish plugin](index.md#publish-plugin).
+Burnins rendered onto the review representations tagged `burnin`: a top and a bottom bar with text, images and spacers, with control over opacity and size. When and on what the plugin runs is described in [Publishing](index.md#publishing).
 
 <!-- screenshot: settings editor, Premium Extract Burnin -->
 
@@ -216,7 +217,7 @@ Used with the **Text** type.
 <Settings>
 <Setting name="Text" default="Empty">
 
-Text with template variables in braces, see [Template variables](index.md#template-variables).
+Text with template variables in braces, see [Template keys](index.md#template-keys).
 
 </Setting>
 <Setting name="Stretch" default="1" />
@@ -261,4 +262,4 @@ Used with the **Spacer** type: empty space.
 ## Related
 
 - [Premium burnins addon](index.md)
-- [Template variables](index.md#template-variables)
+- [Template keys](index.md#template-keys)

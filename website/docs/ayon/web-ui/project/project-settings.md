@@ -8,7 +8,6 @@ ui_url: "/manageProjects/projectSettings"
 ui_shortcut: "p+p"
 ui_access: "Managers and admins; users with Read only or Read & Write on Project addon settings"
 sources:
-  - https://help.ayon.app/en/help/articles/0782429-project-bundles
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/ProjectManagerPage.jsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/AddonSettings/AddonSettings.jsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/AddonSettings/SettingsAddonList.tsx

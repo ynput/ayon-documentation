@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON DJV player addon: the enable
 addon: djv
 addon_repo: ayon-djv
 addon_version: 1.2.0
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-djv/tree/1.2.0/server
 ---
@@ -27,7 +26,7 @@ The settings of the [DJV player addon](index.md) are in **Studio settings > DJV*
 <Settings>
 <Setting name="Enabled" default="Enabled">
 
-Turns the addon on or off.
+The enable switch of the settings. The client part of version 1.2.0 doesn't read it: the actions are offered whenever a DJV executable is found.
 
 </Setting>
 </Settings>

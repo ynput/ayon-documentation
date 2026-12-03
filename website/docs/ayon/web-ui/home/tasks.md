@@ -9,7 +9,6 @@ ui_url: /dashboard/tasks
 ui_shortcut: h+h
 ui_access: Everyone except guests
 sources:
-  - https://help.ayon.app/en/articles/2408349-tasks-home-page
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/UserDashboardPage/UserDashboardTasks/DashboardTasksToolbar/DashboardTasksToolbar.jsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/UserDashboardPage/UserDashboardTasks/DashboardTasksToolbar/KanBanGroupByOptions.ts
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/UserDashboardPage/UserDashboardTasks/DashboardTasksToolbar/KanBanSortByOptions.ts

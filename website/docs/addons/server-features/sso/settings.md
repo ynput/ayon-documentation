@@ -5,23 +5,28 @@ description: "Reference of the settings of the AYON SSO addon with their default
 addon: sso
 addon_repo: ayon-sso
 addon_version: 1.1.2
-addon_scope: server
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-18
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-sso/tree/1.1.2/server/settings.py
 ---
 
 # SSO addon settings
 
 <AddonInfo />
 
-The settings of the [SSO addon](index.md) are in **Studio settings > SSO**, with one group per identity provider. Pasting a location below into the URI bar of the web app opens that setting. The addon is a system addon and reads only the studio values.
+The settings of the [SSO addon](index.md) are in **Studio settings > SSO**, with one group per identity provider. Pasting a location below into the URI bar of the web app opens that setting.
+
+:::note Project settings have no effect
+The SSO settings also appear in **Project settings > SSO**, but values set there have no effect. SSO is a system addon and reads only the studio settings. Its version can't be set in a [project bundle](../../../ayon/how-ayon-works/bundles.md#project-bundles): every project uses the version of the studio bundle.
+:::
 
 The settings editor asks for a server restart after a change: the providers and their login buttons are loaded when the server starts. Each SSO sign-in also reloads the provider settings and secrets, so a rotated secret is picked up without a restart. Fields named **Client ID**, **Client Secret** and **Directory ID** hold the name of an [AYON secret](../../../ayon/web-ui/studio/secrets.md), not the value itself; they offer the existing secrets. The applications or clients on the provider side are set up in the provider's own console.
 
 ## Authentik
 
-<SettingLocation uri="ayon+settings://sso/authentik" scope="studio" />
+<SettingLocation uri="ayon+settings://sso/authentik" scope="studio project" />
 
 Sign-in through an Authentik application, with OpenID Connect. Users are matched by email address, and their access level and access groups can follow their Authentik groups.
 
@@ -33,7 +38,7 @@ Sign-in through an Authentik application, with OpenID Connect. Users are matched
 Loads the provider and adds its button to the login page.
 
 </Setting>
-<Setting name="Appearance">
+<Setting name="Appearance" scope="studio">
 
 The sign-in button.
 
@@ -48,7 +53,7 @@ Title of the sign-in button.
 </Settings>
 
 </Setting>
-<Setting name="Configuration URL" default="Empty">
+<Setting name="Configuration URL" default="Empty" scope="studio">
 
 The OpenID Connect discovery URL of the Authentik application, such as `https://authentik.example.com/application/o/ayon/.well-known/openid-configuration`. The addon reads the authorization, token, user information and revocation endpoints from it; without it the provider is not loaded.
 
@@ -63,7 +68,7 @@ Secret with the client ID of the Authentik application.
 Secret with the client secret.
 
 </Setting>
-<Setting name="Sync permissions" default="Enabled">
+<Setting name="Sync permissions" default="Enabled" scope="studio">
 
 At each login, replaces the admin and manager flags, the guest flag and the default access groups of an existing user with what the role mapping gives. When disabled, only new users get them.
 
@@ -84,7 +89,7 @@ New users cannot log in with a password and must use a sign-in option.
 </Settings>
 
 </Setting>
-<Setting name="Role mappings" default="Empty list">
+<Setting name="Role mappings" default="Empty list" scope="studio">
 
 The first entry whose **Group name** is among the groups of the user (the `groups` claim) is applied. When no entry matches, the sign-in is refused, also for existing users, so at least one entry is needed.
 
@@ -116,7 +121,7 @@ Marks the user as a guest.
 
 ## Discord
 
-<SettingLocation uri="ayon+settings://sso/discord" scope="studio" />
+<SettingLocation uri="ayon+settings://sso/discord" scope="studio project" />
 
 Sign-in with a Discord account. Only users that already exist in AYON with the same email address can sign in, and their access is not changed.
 
@@ -142,7 +147,7 @@ Secret with the client secret.
 
 ## Microsoft Entra
 
-<SettingLocation uri="ayon+settings://sso/entra" scope="studio" />
+<SettingLocation uri="ayon+settings://sso/entra" scope="studio project" />
 
 Sign-in with a Microsoft Entra ID account. The access level and access groups can follow the user's Entra groups, read from Microsoft Graph.
 
@@ -169,7 +174,7 @@ Secret with the client ID of the app registration.
 Secret with the client secret.
 
 </Setting>
-<Setting name="Sync permissions" default="Enabled">
+<Setting name="Sync permissions" default="Enabled" scope="studio">
 
 At each login, replaces the admin and manager flags, the guest flag and the default access groups of an existing user with what the role mapping gives.
 
@@ -190,7 +195,7 @@ New users cannot log in with a password and must use a sign-in option.
 </Settings>
 
 </Setting>
-<Setting name="Role mappings" default="Empty list">
+<Setting name="Role mappings" default="Empty list" scope="studio">
 
 The first entry whose **Group name** is among the display names of the user's Entra groups is applied. When no entry matches, the sign-in is refused, also for existing users.
 
@@ -222,7 +227,7 @@ Marks the user as a guest.
 
 ## Google
 
-<SettingLocation uri="ayon+settings://sso/google" scope="studio" />
+<SettingLocation uri="ayon+settings://sso/google" scope="studio project" />
 
 Sign-in with a Google account, limited to email domains. Permissions are not synced; new users get one fixed role.
 
@@ -292,7 +297,7 @@ Marks the user as a guest.
 
 ## Okta
 
-<SettingLocation uri="ayon+settings://sso/okta" scope="studio" />
+<SettingLocation uri="ayon+settings://sso/okta" scope="studio project" />
 
 Sign-in through an Okta organization. The access level and access groups can follow the user's Okta groups.
 
@@ -304,22 +309,22 @@ Sign-in through an Okta organization. The access level and access groups can fol
 Loads the provider and adds its button to the login page.
 
 </Setting>
-<Setting name="Entrypoint" default="Empty">
+<Setting name="Entrypoint" default="Empty" scope="studio">
 
 Base URL of the Okta organization, such as `https://mycompany.okta.com`. The addon builds the `/oauth2/v1/` endpoints from it.
 
 </Setting>
-<Setting name="Client ID" default="okta_client_id">
+<Setting name="Client ID" default="okta_client_id" scope="studio">
 
 Secret with the client ID of the Okta application.
 
 </Setting>
-<Setting name="Client Secret" default="okta_client_secret">
+<Setting name="Client Secret" default="okta_client_secret" scope="studio">
 
 Secret with the client secret.
 
 </Setting>
-<Setting name="Sync permissions" default="Enabled">
+<Setting name="Sync permissions" default="Enabled" scope="studio">
 
 At each login, replaces the admin and manager flags, the guest flag and the default access groups of an existing user with what the role mapping gives.
 
@@ -340,7 +345,7 @@ New users cannot log in with a password and must use a sign-in option.
 </Settings>
 
 </Setting>
-<Setting name="Role mappings" default="Empty list">
+<Setting name="Role mappings" default="Empty list" scope="studio">
 
 The first entry whose **Role name** is among the groups of the user (the `groups` claim) is applied. When no entry matches, the sign-in is refused, also for existing users.
 

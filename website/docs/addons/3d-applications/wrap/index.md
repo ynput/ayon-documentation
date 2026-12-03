@@ -2,102 +2,58 @@
 title: Wrap addon
 icon: wrap
 sidebar_label: Overview
-description: "The AYON integration for Faceform Wrap: template workfiles with placeholders that load AYON products, and semi-manual publishing of Wrap workfiles through the Tray Publisher. The addon has not been released yet."
+description: "The AYON integration for Faceform Wrap: requirements, setup, template workfiles with placeholders that load AYON products at launch, publishing Wrap workfiles through the Tray Publisher, and where its settings are. The addon has not been released yet."
 addon: wrap
 addon_repo: ayon-wrap
-addon_version: 0.0.3-dev.1
-addon_scope: pipeline
+addon_version: 0.0.3
+addon_surfaces: [pipeline, settings]
+addon_requires: {core: ">=0.3.0", applications: ">=0.2.0"}
 addon_flags: [unreleased]
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-wrap
-  - https://help.ayon.app/en/articles/1462992-working-with-wrap-in-ayon
-  - https://help.ayon.app/en/articles/0840796-wrap-addon-settings
+  - https://github.com/ynput/ayon-wrap/tree/develop
 ---
 
 # Wrap addon
 
 <AddonInfo />
 
-The Wrap addon connects Faceform Wrap, a topology transfer tool, to AYON. Wrap has no Python API, so the integration runs outside the application: it opens template workfiles, fills them with products from AYON before Wrap starts, and publishes saved Wrap workfiles through the Tray Publisher. Its settings are described on the [settings page](settings.md).
+The Wrap addon connects [Faceform Wrap](https://faceform.com/), a topology transfer tool, to AYON, for artists who wrap scans and models on AYON tasks. Wrap has no Python API, so the integration works outside the application: it fills template workfiles with AYON products before Wrap starts, and publishes saved Wrap workfiles through the Tray Publisher.
 
 :::note Unreleased
-The addon has not been released yet. The current development version is `0.0.3-dev.1`.
+The addon has not been released yet. This page describes the development version `0.0.3`.
 :::
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON core addon | 0.3.0 or newer |
-| Applications addon | 0.2.0 or newer; defines the Wrap executables that the AYON Launcher starts |
-| Tray Publisher addon | Hosts the Wrap creator and publish plugins |
-| Wrap | A command line executable `WrapCmd` next to the Wrap executable, used to compute nodes during publishing |
+- Applications: <Icon name="wrap" /> Wrap, as the `wrap` host of the [Applications addon](../../essentials/applications/index.md).
+- The [Tray Publisher addon](../../essentials/traypublisher/index.md), which shows the Wrap creator and runs the Wrap publish plugins.
+- The command line executable `WrapCmd` next to the Wrap executable, which computes the workfile during publishing.
 
-The addon has no external dependencies. It handles `.wrap` workfiles.
+## Features
 
-## Launching Wrap
+- **Template workfiles**: the first workfile of a task copied from a template, or picked from several templates at launch, see [Launching Wrap](pipeline.md#launching-wrap).
+- **Load placeholders**: Read nodes whose file name points to an AYON product, filled with the path of the product at launch, see [Load placeholders](pipeline.md#load-placeholders).
+- **Publishing from the Tray Publisher**: one product per `AYON_` write node of a saved workfile, plus the workfile, see [Products](pipeline.md#products).
+- **Version updates**: loaded items listed in the Scene Inventory before Wrap opens, where their versions can be changed, see [Loading](pipeline.md#loading).
 
-Launching Wrap through the AYON Launcher runs these hooks in order.
+## Setting up
 
-| Order | Hook | What it does |
-|---|---|---|
-| 10 | Multiple templates | When a [multiple templates profile](settings.md#multiple-templates-per-task) matches the task, shows a Workfiles dialog where the artist picks a template workfile. Launch fails when the chosen file does not exist. |
-| 20 | Launch arguments | Starts Wrap through an AYON Python script, with the workfile path as argument. |
-| 25 | Replace placeholders | Resolves the placeholders of the workfile, see [placeholders](#load-placeholders). |
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Set the Wrap variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+3. Prepare template `.wrap` files with load placeholders and `AYON_` write nodes, and set them in the [Workfile builder](settings.md#workfile-builder) or [Multiple templates per task](settings.md#multiple-templates-per-task) settings.
 
-Before Wrap opens, the Scene Inventory is shown with the products that the placeholders loaded. Wrap starts when that window is closed.
+## Pipeline
 
-Template workfiles for a task come from the [workfile builder settings](settings.md#workfile-builder), which the core workfile logic applies. Only the first workfile version is created from a template.
+How AYON works with Wrap, from template workfiles and load placeholders to publishing through the Tray Publisher, is described on [Wrap pipeline](pipeline.md).
 
-## Load placeholders
+## Settings
 
-A Read node is controlled by AYON when its **File name** parameter starts with `AYON.`. The value has the format `AYON.<folder>.<product>.<version>.<extension>`.
+<SettingLocation uri="ayon+settings://wrap" scope="studio project" />
 
-| Part | Meaning |
-|---|---|
-| `AYON` | Fixed prefix that marks the placeholder. |
-| `<folder>` | `{currentFolder}` for the folder of the launch context. |
-| `<product>` | The product name, for example `modelMain`. |
-| `<version>` | `{latest}`, `{hero}`, or an integer version number. |
-| `<extension>` | The name of the representation to load, for example `abc`. |
-
-For example, `AYON.{currentFolder}.modelMain.{latest}.abc` loads the latest `abc` representation of `modelMain` from the current folder. Each placeholder is replaced by the path of the representation when the workfile is opened, and the loaded items are recorded in the workfile in an `AYON_NODE_METADATA` entry, which AYON needs and must stay in the file. Items that were already resolved are updated on later launches. When a placeholder cannot be resolved, for example because the product or representation is missing, a warning is logged and the node keeps its value.
-
-Write nodes named with the `AYON_` prefix have a version in their output path updated to the version of the workfile: a `{version}` token, or an existing `v###` pattern.
-
-## Products Wrap can create
-
-Publishing is semi-manual: the artist saves the Wrap workfile and creates instances from it in the Tray Publisher with the **Wrap** creator. The creator reads the workfile and makes one instance for each write node whose name starts with `AYON_`, plus one workfile instance.
-
-A write node name has the form `AYON_<productName>_<extension>`, for example `AYON_modelMain_abc`. The name must have exactly three parts separated by `_`, and the product name must start with a product type listed below, which decides the product type of the instance.
-
-| Creator | Product type | Used for |
-|---|---|---|
-| Wrap model | `model` | Product names starting with `model` |
-| Wrap dataTransform | `dataTransform` | Product names starting with `dataTransform` |
-| Wrap dataPD | `dataPD` | Product names starting with `dataPD` |
-| Wrap render | `render` | Product names starting with `render` |
-| Wrap image | `image` | Product names starting with `image` |
-| Wrap workfile | `workfile` | The workfile itself, created for each workfile |
-
-## Publishing
-
-| Plugin | What it does |
-|---|---|
-| Collect Wrap Unique Products | Instances that share a product name, for example writers with different output extensions, are merged into the first one as extra representations. |
-| Collect Executable Path | Finds the installed Wrap executable from the applications settings. |
-| Collect Wrap Workfile | Adds the workfile as a representation of the workfile instance. |
-| Extract Compute Nodes | Sets the timeline of the workfile to the frame range of the folder and sets the output path of each `AYON_` node. It then computes the workfile with `WrapCmd compute` and publishes the files written by each node as representations. |
-| Increment Workfile (optional) | Saves a copy of the workfile with the next version number after a successful publish. |
-
-All write nodes of the workfile are computed whenever the workfile is published, because Wrap cannot compute a single node. A `{version}` token in the **File name** of a write node keeps the output of each run in its own folder. When the output path starts with `$PROJECT_DIR`, the files are written beside the workfile, otherwise to a temporary folder.
-
-## Loading
-
-The addon has one loader, **Load file**, for the product types `image`, `plate`, `render`, `prerender`, `review` and `model`. It cannot load a product by itself: loading is done by the placeholders. It handles the Scene Inventory, where the artist can change the version of a loaded item.
+The settings point to the template `.wrap` files of the workfile builder and to the templates offered per task at launch. All are studio settings with project overrides, described on the [settings page](settings.md).
 
 ## Related
 
-- [Wrap settings](settings.md)
-- [Tray Publisher](../../essentials/traypublisher/index.md)
+- [Tray Publisher addon](../../essentials/traypublisher/index.md)
+- [Workfiles](../../../pipeline/workfiles.md)

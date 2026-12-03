@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON core addon with their default values: general studio settings, tools (creator, workfiles, loader, publish, delivery), version start, color management, the publish plugins and the workfile actions."
 addon: core
 addon_repo: ayon-core
-addon_version: 1.10.9
-addon_scope: pipeline
+addon_version: 1.10.10
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-core/tree/1.10.9/server/settings
+  - https://github.com/ynput/ayon-core/tree/1.10.10/server/settings
 ---
 
 # Core addon settings
@@ -24,7 +23,7 @@ Most lists are **profile lists**: each profile has filters, such as **Host names
 
 <SettingLocation uri="ayon+settings://core" scope="studio" />
 
-Identity of the studio, global environment variables and the start-up behavior of the AYON Launcher. Disk mapping and the update check are read from the studio settings when the launcher starts, so project overrides of them have no effect.
+Identity of the studio, global environment variables and the start-up behavior of the AYON launcher. Disk mapping and the update check are read from the studio settings when the launcher starts, so project overrides of them have no effect.
 
 <!-- screenshot: settings editor, General -->
 
@@ -46,7 +45,7 @@ JSON object of environment variables applied to AYON processes. A value can be a
 </Setting>
 <Setting name="Update check interval (minutes)" default="5">
 
-How often the tray checks the server for a changed bundle. `0` switches the periodic check off. See [AYON Launcher](../../../pipeline/launcher.md).
+How often the tray checks the server for a changed bundle. `0` switches the periodic check off. See [AYON launcher](../../../pipeline/launcher.md).
 
 </Setting>
 <Setting name="Disk mapping" default="Empty lists">

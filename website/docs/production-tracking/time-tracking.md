@@ -8,7 +8,7 @@ verified: 2026-11-17
 # Know where the time goes
 
 :::note
-The Time Tracker addon is in development and not released yet. This page describes the current development version (0.1.0-dev); features and names can change before the release.
+The Time Tracker addon is in development and not released yet. This page describes the current development version (0.1.0); features and names can change before the release.
 :::
 
 <div className="theme-image--dark">

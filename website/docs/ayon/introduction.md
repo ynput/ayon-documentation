@@ -7,9 +7,6 @@ sources:
   - https://github.com/pyblish/pyblish
   - https://getavalon.github.io/2.0/overview/
   - https://github.com/ynput/OpenPype
-  - https://help.ayon.app/en/help/articles/2243459-ayon-introduction
-  - https://help.ayon.app/en/help/articles/3030530-ayon-glossary
-  - https://help.ayon.app/en/help/articles/3889290-create-versions-without-a-pipeline
   - https://ayon.app/
   - https://ayon.app/product/pipeline
   - https://ayon.app/product/production-tracking
@@ -98,14 +95,14 @@ AYON does not have to be adopted as a whole. Studios are free to use it the way 
 
 ## Main components
 
-AYON has three main parts to set up, the AYON server, the AYON Service Host (ASH) and the AYON desktop app, and addons extend all of them.
+AYON has three main parts to set up, the AYON server, the AYON Service Host (ASH) and the AYON launcher, and addons extend all of them.
 
 The table and the diagram below are a simplified view of how these parts fit together. A real setup can have more pieces, such as a render farm or more than one storage location, which are described on the server deployment and [artist workstation setup](workstation-setup.md) pages.
 
 | Component | Where it runs | What it does |
 |---|---|---|
 | **AYON Server** | Once, centrally: on Ynput Cloud or self-hosted | The database for all pipeline data (projects, users, versions, relationships, settings). The web app for production tracking and administration. The REST and GraphQL APIs. Management of addons and settings. |
-| **AYON desktop app (AYON Launcher)** | Installed on every artist workstation, as a tray application | Launches applications in the right context. Provides the tools artists use: Workfiles, Creator and Publisher, Loader, Scene Inventory. The tools run on the workstation, either on their own or inside the application, and talk to the server. |
+| **AYON launcher** | Installed on every artist workstation, as a tray application | Launches applications in the right context. Provides the tools artists use: Workfiles, Creator and Publisher, Loader, Scene Inventory. The tools run on the workstation, either on their own or inside the application, and talk to the server. |
 | **AYON Service Host (ASH)** | Once or more, centrally: on Ynput Cloud or self-hosted | The addon services run inside ASH, which starts and stops them and pulls their new images. |
 | **Addons** | On the server, the workstation, or both | The modular part of AYON. Integrations with applications (Maya, Houdini, Nuke, Blender and many more), production trackers, render farm managers, review tools and automation. Installed from the AYON Market or uploaded, and activated through bundles. |
 
@@ -113,7 +110,7 @@ The table and the diagram below are a simplified view of how these parts fit tog
 flowchart LR
   subgraph WS["Every artist workstation"]
     direction TB
-    L["<span class='material-symbols-outlined'>rocket_launch</span><br/>AYON desktop app"] -->|launches| A["<span class='material-symbols-outlined'>palette</span><br/>Applications<br/>Maya, Houdini, Nuke, ..."]
+    L["<span class='material-symbols-outlined'>rocket_launch</span><br/>AYON launcher"] -->|launches| A["<span class='material-symbols-outlined'>palette</span><br/>Applications<br/>Maya, Houdini, Nuke, ..."]
   end
   subgraph ST["Central: cloud or self-hosted"]
     direction TB

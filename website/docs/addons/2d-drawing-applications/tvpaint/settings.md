@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON TVPaint addon with their def
 addon: tvpaint
 addon_repo: ayon-tvpaint
 addon_version: 1.0.3
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-tvpaint/tree/0.4.3/server
+  - https://github.com/ynput/ayon-tvpaint/tree/1.0.3/server
 ---
 
 # TVPaint addon settings

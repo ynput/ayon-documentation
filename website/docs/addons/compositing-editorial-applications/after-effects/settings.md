@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON After Effects addon with their default values: extension install, panel, color management, render creator, publish plugins, workfile builder, templated workfile build and scripts."
 addon: aftereffects
 addon_repo: ayon-aftereffects
-addon_version: 0.3.9
-addon_scope: pipeline
+addon_version: 0.3.10
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-aftereffects/tree/0.3.9/server/settings
+  - https://github.com/ynput/ayon-aftereffects/tree/0.3.10/server/settings
 ---
 
 # After Effects addon settings

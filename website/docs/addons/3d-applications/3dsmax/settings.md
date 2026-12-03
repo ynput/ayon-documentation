@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON 3ds Max addon with their def
 addon: max
 addon_repo: ayon-3dsmax
 addon_version: 0.5.4
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-3dsmax/tree/0.5.4/server/settings
 ---
@@ -24,7 +23,7 @@ Some behavior that people look for here is set in other addons: the OCIO config 
 
 <SettingLocation uri="ayon+settings://max/unit_scale_settings" scope="studio project" />
 
-The metric unit of the scene. See [Scene setup](index.md#scene-setup).
+The metric unit of the scene. See [Scene setup](pipeline.md#scene-setup).
 
 <!-- screenshot: settings editor, Set Unit Scale -->
 
@@ -337,7 +336,7 @@ Remove the material library from the scene when its instance is removed.
 
 <SettingLocation uri="ayon+settings://max/publish" scope="studio project" />
 
-Most plugins share three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is turned on by default in the Publisher). The defaults below list them in that order. What each plugin does is described in [Publishing](index.md#publishing).
+Most plugins share three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is turned on by default in the Publisher). The defaults below list them in that order. What each plugin does is described in [Publishing](pipeline.md#publishing).
 
 <!-- screenshot: settings editor, Publish Plugins -->
 

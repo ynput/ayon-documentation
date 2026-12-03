@@ -5,10 +5,11 @@ description: "Reference of the settings of the AYON Batch delivery addon with th
 addon: batchdelivery
 addon_repo: ayon-batch-delivery
 addon_version: 0.5.0
-addon_scope: pipeline-server
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-24
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-batch-delivery/tree/0.5.0/server/settings
 ---
 
 # Batch delivery addon settings
@@ -485,7 +486,7 @@ Link type created between the source version and the delivered version, one of t
 </Setting>
 <Setting name="Type of delivery job" default="Reprocessing published data">
 
-**Reprocessing published data**, the only option in 0.4.5. Available as `{deliveryJobType}`.
+**Reprocessing published data**, the only option. Available as `{deliveryJobType}`.
 
 </Setting>
 <Setting name="Reprocessing workflow jobs">

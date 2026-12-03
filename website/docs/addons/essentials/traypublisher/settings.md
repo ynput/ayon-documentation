@@ -4,19 +4,18 @@ sidebar_label: Settings
 description: "Project settings of the TrayPublisher addon (traypublisher): color management, simple creators, editorial creators, CSV ingest, texture and batch movie creators, and publish plugin settings."
 addon: traypublisher
 addon_repo: ayon-traypublisher
-addon_version: 0.4.8
-addon_scope: pipeline
+addon_version: 0.4.9
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-traypublisher/tree/0.4.8
+  - https://github.com/ynput/ayon-traypublisher/tree/0.4.9
 ---
 
 # TrayPublisher addon settings
 
 <AddonInfo />
 
-The settings of the [TrayPublisher addon](index.md) are in **Studio settings > TrayPublisher**, with overrides in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. What the creators and publish plugins do is described on the [overview page](index.md); how editorial publishing fits in the pipeline is described in [Editorial publishing](../../../pipeline/editorial-publishing.md). Product names are built from the product name profiles of the core addon; see [Naming conventions](../../../pipeline/naming-conventions.md). Settings saved by older versions of the addon are converted when a new version is used; see [settings](../../../ayon/how-ayon-works/settings.md).
+The settings of the [TrayPublisher addon](index.md) are in **Studio settings > TrayPublisher**, with overrides in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. What the creators and publish plugins do is described on [TrayPublisher pipeline](pipeline.md); how editorial publishing fits in the pipeline is described in [Editorial publishing](../../../pipeline/editorial-publishing.md). Product names are built from the product name profiles of the core addon; see [Naming conventions](../../../pipeline/naming-conventions.md). Settings saved by older versions of the addon are converted when a new version is used; see [settings](../../../ayon/how-ayon-works/settings.md).
 
 ## Color management (ImageIO)
 
@@ -71,7 +70,7 @@ Extension the file must have for the rule to apply.
 
 <SettingLocation uri="ayon+settings://traypublisher/simple_creators" scope="studio project" />
 
-Each item of this list becomes one creator in the Publisher, so creators can be changed, removed or added without code. The default list has 12 items: Workfile, Model, Pointcache, Plate, Render, Camera, Image, VDB Volumes, Matchmove, Rig, Simple UE texture and Audio. Their default variants, extensions and options are listed in [Simple creators](index.md#simple-creators).
+Each item of this list becomes one creator in the Publisher, so creators can be changed, removed or added without code. The default list has 12 items: Workfile, Model, Pointcache, Plate, Render, Camera, Image, VDB Volumes, Matchmove, Rig, Simple UE texture and Audio. Their default variants, extensions and options are listed in [Simple creators](pipeline.md#simple-creators).
 
 <!-- screenshot: settings editor, Simple Create Plugins -->
 
@@ -163,7 +162,7 @@ Label of the product type in the Publisher. When empty, the creator label follow
 
 <SettingLocation uri="ayon+settings://traypublisher/editorial_creators" scope="studio project" />
 
-The two editorial creators read an edit file, create a shot for each clip and products for each shot. **Editorial simple creator** trims the clips from the media files; **Editorial advanced creator** finds the files of each product in a media folder. Both share the shot settings: clip name tokens, shot renaming, the shot hierarchy and the tasks added to each shot. How the creators work is described in [Editorial workflows](index.md#editorial-workflows).
+The two editorial creators read an edit file, create a shot for each clip and products for each shot. **Editorial simple creator** trims the clips from the media files; **Editorial advanced creator** finds the files of each product in a media folder. Both share the shot settings: clip name tokens, shot renaming, the shot hierarchy and the tasks added to each shot. How the creators work is described in [Editorial workflows](pipeline.md#editorial-workflows).
 
 <!-- screenshot: settings editor, Editorial Creators -->
 
@@ -175,6 +174,11 @@ The two editorial creators read an edit file, create a shot for each clip and pr
 <Setting name="Enabled" default="Enabled">
 
 Makes the creator available in the Publisher.
+
+</Setting>
+<Setting name="Use product name templates" default="Disabled">
+
+Builds the product names with the [product name profiles](../core/settings.md#creator) of the core addon and keeps the case of the variant. When disabled, the name is the product base type followed by the capitalized variant, so `review` and `EditReference` give `reviewEditreference`. Changing it changes the product names of new publishes.
 
 </Setting>
 <Setting name="Default Variants" default="Main" />
@@ -298,6 +302,11 @@ The same shot settings as [Editorial simple creator](#editorial-simple-creator),
 <Setting name="Enabled" default="Enabled">
 
 Makes the creator available in the Publisher.
+
+</Setting>
+<Setting name="Use product name templates" default="Disabled">
+
+Same as in the simple creator: builds the product names with the [product name profiles](../core/settings.md#creator) of the core addon and keeps the case of the variant. When disabled, the name is the product base type followed by the capitalized variant, so `review` and `EditReference` give `reviewEditreference`. Changing it changes the product names of new publishes.
 
 </Setting>
 <Setting name="Default Variants" default="Main" />
@@ -459,7 +468,7 @@ Product types offered for the image product. When empty, only `image` is offered
 
 <SettingLocation uri="ayon+settings://traypublisher/create/IngestCSV" scope="studio project" />
 
-Presets that describe how CSV files are read for [CSV ingest](index.md#csv-ingest), in the Publisher and with the headless `ingestcsv` command, whose `--preset` option picks a preset by name.
+Presets that describe how CSV files are read for [CSV ingest](pipeline.md#csv-ingest), in the Publisher and with the headless `ingestcsv` command, whose `--preset` option picks a preset by name.
 
 <Settings prefix="ingest-csv">
 <Setting name="Enabled" default="Enabled">
@@ -487,6 +496,11 @@ How each problem found before the instances are created is handled: **Raise Erro
 <Setting name="Folder Does Not Exist" default="Raise Error" />
 <Setting name="Folder Name Duplicity" default="Raise Error" />
 <Setting name="Missing Frame Range Values" default="Raise Error" />
+<Setting name="Readable Videos (ffprobe)" default="Skip">
+
+Runs `ffprobe` on the video files of each instance at publish, so unreadable files are found before extraction starts. **Raise Error** stops the publish with the list of unreadable files, **Ignore and report** removes their instances and reports them, and **Skip** leaves the check out, since it is slow for large batches.
+
+</Setting>
 </Settings>
 
 </Setting>
@@ -733,7 +747,7 @@ Settings of the publish plugins. Most have the same three fields:
 - **Optional:** artists can turn the plugin off in the Publisher.
 - **Active:** the plugin is on by default when it is optional.
 
-What each plugin does is described in [Publishing](index.md#publishing).
+What each plugin does is described in [Publishing](pipeline.md#publishing).
 
 <!-- screenshot: settings editor, Publish Plugins -->
 

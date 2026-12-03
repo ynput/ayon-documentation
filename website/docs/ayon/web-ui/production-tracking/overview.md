@@ -9,7 +9,6 @@ ui_url: "/projects/<project>/overview"
 ui_shortcut: "N creates a folder, M a folder sequence, T a task"
 ui_access: "Everyone except guests"
 sources:
-  - https://help.ayon.app/en/articles/7885519-project-overview-page
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectOverviewPage/ProjectOverviewPage.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectOverviewPage/components/OverviewActions.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectPage/ProjectNewEntityHost.tsx

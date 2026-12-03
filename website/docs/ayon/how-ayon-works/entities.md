@@ -3,10 +3,6 @@ title: AYON entities
 description: "How AYON entities are structured and relate: the six base entities from folder to representation with an example shot, the project hierarchy, the concepts around the entities, what each entity holds, where attributes live and how folders and tasks inherit them, types, statuses, links, lists and identifiers."
 verified: 2026-11-15
 sources:
-  - https://help.ayon.app/en/help/articles/3030530-ayon-glossary
-  - https://help.ayon.app/en/help/articles/4636995-attributes
-  - https://help.ayon.app/en/help/articles/1802697-links-manager
-  - https://help.ayon.app/en/help/articles/7382645-lists
   - https://github.com/ynput/ayon-backend/blob/develop/schemas/schema.project.sql
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/integrate.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/integrate_inputlinks.py

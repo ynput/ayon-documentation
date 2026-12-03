@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON PureRef addon with their def
 addon: pureref
 addon_repo: ayon-pureref
 addon_version: 0.1.0
-addon_scope: pipeline-server
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-pureref/tree/0.1.0/server
 ---

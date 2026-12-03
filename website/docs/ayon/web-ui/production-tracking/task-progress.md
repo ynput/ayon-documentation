@@ -9,7 +9,6 @@ ui_url: "/projects/<project>/tasks"
 ui_shortcut: "Shift+E expands or collapses all rows"
 ui_access: "Everyone except guests"
 sources:
-  - https://help.ayon.app/en/articles/5526719-task-progress-page
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/TasksProgressPage/TasksProgressPage.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/TasksProgress/TasksProgress.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/TasksProgress/components/TasksProgressTable/TasksProgressTable.tsx

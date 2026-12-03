@@ -9,7 +9,6 @@ ui_url: "/projects/<project>/lists"
 ui_shortcut: "N creates a list, F a list folder, R renames"
 ui_access: "Users with access to the project; each list can limit who sees and edits it"
 sources:
-  - https://help.ayon.app/en/articles/7382645-lists
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectListsPage/ProjectListsPage.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectListsPage/components/ListsTable/ListsTableHeader.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectListsPage/hooks/useListContextMenu.ts

@@ -1,18 +1,17 @@
 ---
-title: TimersManager addon settings
+title: Timers Manager addon settings
 sidebar_label: Settings
 description: "Reference of the settings of the AYON Timers Manager addon with their defaults: automatic stop after inactivity, idle time, dialog lead time and handling of publishing."
 addon: timers_manager
 addon_repo: ayon-timers-manager
 addon_version: 0.2.0
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-timers-manager/tree/0.2.0/server/settings.py
 ---
 
-# TimersManager addon settings
+# Timers Manager addon settings
 
 <AddonInfo />
 

@@ -3,7 +3,6 @@ title: Storage
 description: "Where AYON keeps files: the studio storage for work files and published files, and how their paths are decided (roots per platform and site, the templates of the project anatomy, the Core profiles that pick a template, the context data that fills it, and when files are written); the server storage for records, thumbnails, reviewables, installers, addons and addon data; and Site Sync, which synchronizes published files between sites."
 verified: 2026-11-15
 sources:
-  - https://help.ayon.app/en/help/articles/3815114-project-anatomy
   - https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
 ---
 

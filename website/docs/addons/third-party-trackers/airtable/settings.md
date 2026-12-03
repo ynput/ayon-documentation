@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Airtable addon with their de
 addon: airtable
 addon_repo: ayon-airtable
 addon_version: 0.1.1
-addon_scope: pipeline-server
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-airtable/tree/0.1.1/server/settings
 ---
@@ -18,7 +17,7 @@ sources:
 
 The settings of the [Airtable addon](index.md) are in **Studio settings > Airtable**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Airtable personal access token is not stored in the settings: it is an AYON [secret](../../../ayon/web-ui/studio/secrets.md) that the settings point to.
 
-The leecher and processor services read the studio settings only; project overrides apply to the values the addon passes to applications on launch.
+The leecher, processor and transmitter services read the studio settings only; project overrides apply to the values the addon passes to applications on launch.
 
 ## Airtable <-> AYON Attributes Mapping
 
@@ -36,7 +35,7 @@ Field with the AYON project name.
 </Setting>
 <Setting name="Assignee" default="Assignee">
 
-Field with the assignee. Not synchronized at 0.1.1, see the [overview](index.md#known-limitations).
+Field with the assignee. Not synchronized at 0.1.1, see [What it synchronizes](index.md#what-it-synchronizes).
 
 </Setting>
 <Setting name="Version" default="V">
@@ -68,7 +67,7 @@ Field with the id of the AYON version.
 
 ## Service settings
 
-<SettingLocation uri="ayon+settings://airtable/service_settings" scope="studio" />
+<SettingLocation uri="ayon+settings://airtable/service_settings" scope="studio project" />
 
 The Airtable base and table to synchronize with, the access token and how often the services check for changes. Project overrides have no effect here, since the services read the studio values. The services do not start until **Base Name** and **Airtable's Script api key** are set.
 

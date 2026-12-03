@@ -3,9 +3,6 @@ title: Creating a project
 description: "Projects in AYON: the project types (production, planning, library), creating a project and its name, code and label, the anatomy and anatomy presets, the project attributes, building the project hierarchy (in the web app, with Import CSV, by syncing a production tracker, or by editorial publishing from the Tray Publisher, Hiero, Resolve or Flame), web actions on projects, folders and tasks, what to configure afterward, and entity templates with the Power Pack."
 verified: 2026-11-15
 sources:
-  - https://help.ayon.app/en/help/articles/4902206-managing-projects
-  - https://help.ayon.app/en/help/articles/3815114-project-anatomy
-  - https://help.ayon.app/en/help/articles/2635883-user-permissions-and-project-access-groups
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/NewProjectDialog/NewProject.jsx
   - https://github.com/ynput/ayon-backend/blob/develop/api/projects/projects.py
 ---

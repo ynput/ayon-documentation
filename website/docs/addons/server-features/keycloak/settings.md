@@ -5,21 +5,26 @@ description: "Reference of the settings of the AYON Keycloak addon with their de
 addon: keycloak
 addon_repo: ayon-keycloak
 addon_version: 1.0.2
-addon_scope: server
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-18
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-keycloak/tree/1.0.2/server/settings.py
 ---
 
 # Keycloak addon settings
 
 <AddonInfo />
 
-The settings of the [Keycloak addon](index.md) are in **Studio settings > Keycloak**. Pasting a location below into the URI bar of the web app opens that setting. The addon is a system addon and reads only the studio values. It reads the connection and button settings when the server starts, so changing them needs a server restart; the role mappings and the default role are read at each login. The Keycloak realm and client themselves are set up in Keycloak, and the client ID and secret are stored as [AYON secrets](../../../ayon/web-ui/studio/secrets.md), which the settings refer to by name.
+The settings of the [Keycloak addon](index.md) are in **Studio settings > Keycloak**. Pasting a location below into the URI bar of the web app opens that setting. The addon reads the connection and button settings when the server starts, so changing them needs a server restart; the role mappings and the default role are read at each login. The Keycloak realm and client themselves are set up in Keycloak, and the client ID and secret are stored as [AYON secrets](../../../ayon/web-ui/studio/secrets.md), which the settings refer to by name.
+
+:::note Project settings have no effect
+The Keycloak settings also appear in **Project settings > Keycloak**, but values set there have no effect. Keycloak is a system addon and reads only the studio settings. Its version can't be set in a [project bundle](../../../ayon/how-ayon-works/bundles.md#project-bundles): every project uses the version of the studio bundle.
+:::
 
 ## Connection
 
-<SettingLocation uri="ayon+settings://keycloak" scope="studio" />
+<SettingLocation uri="ayon+settings://keycloak" scope="studio project" />
 
 Where the Keycloak server is and which secrets hold the credentials of the Keycloak client. The sign-in button is shown only when all four values are set and the secrets exist.
 
@@ -36,12 +41,12 @@ Base URL of the Keycloak server, including any path prefix. The addon appends `/
 Name of the realm used for authentication.
 
 </Setting>
-<Setting name="Client ID" default="keycloak_client_id">
+<Setting name="Client ID" default="keycloak_client_id" scope="studio">
 
 Name of the AYON secret that holds the client ID of the Keycloak client. The field offers the existing secrets.
 
 </Setting>
-<Setting name="Client secret" default="keycloak_client_secret">
+<Setting name="Client secret" default="keycloak_client_secret" scope="studio">
 
 Name of the AYON secret that holds the client secret of the Keycloak client.
 

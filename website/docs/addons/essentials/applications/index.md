@@ -2,85 +2,136 @@
 title: Applications addon
 icon: ayon
 sidebar_label: Overview
-description: "The AYON Applications addon: how applications and tools are defined, filtered per task and launched from the AYON web UI, the launcher and the command line."
+description: "The AYON Applications addon: how applications and tools are defined and filtered per task, the launch actions it adds to the web app, launching from the launcher and the command line, the Process Monitor, its server endpoints and stored data, and its settings."
 addon: applications
 addon_repo: ayon-applications
-addon_version: 1.4.7
-addon_scope: pipeline
+addon_version: 1.4.10
+addon_surfaces: [frontend, pipeline, server, settings]
+addon_requires: {server: ">=1.3.0", launcher: ">=1.1.0", core: ">=1.4.0"}
 addon_flags: []
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-applications/tree/1.4.7
-  - https://help.ayon.app/en/help/articles/3945756-applications-and-tools
+  - https://github.com/ynput/ayon-applications/tree/1.4.10
+  - https://github.com/ynput/ayon-applications/releases
 ---
 
 # Applications addon
 
 <AddonInfo />
 
-The Applications addon defines the software that AYON can launch and the tools that are added to the environment of that software. An application is a program such as a DCC; a tool is anything that is configured through environment variables, most often a renderer or plugin. The addon stores the executables, launch arguments and environment variables per application version and platform, decides which applications and tools are available for a task, and starts the application with the AYON context (project, folder, task and workfile). It has no application integration of its own: pipeline integration inside an application comes from that application's own addon. Its settings are described on the [settings page](settings.md).
+The Applications addon defines the software AYON can launch and the tools added to its environment, decides which applications and tools a task gets, and starts them with the AYON context. Pipeline admins set it up; artists use it every time they open an application from AYON.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.3.0 or newer |
-| AYON Launcher | 1.1.0 or newer |
-| Core addon | 1.4.0 or newer (required) |
+- Executables of the applications installed on the workstations, at the paths set in the [Applications Definitions](settings.md#applications-definitions).
+- The integration inside an application comes from that application's own addon, listed in the [addon catalogue](../../index.md); the Applications addon only launches it.
 
-## Concepts
+## Features
+
+- **Applications and tools**: application groups and variants, additional applications and tools with their environments, see [Concepts](#concepts).
+- **Filters per task**: the applications of a task type and the tools of a folder, task type or task, see [Applications Filters](settings.md#applications-filters).
+- **Launching in context**: an application started for a task or a workfile, with the environment of the context, see [Launching](#launching).
+- **Web app actions**: launch actions and a terminal for tasks and workfiles in the web app, see [Frontend](#frontend).
+- **Command line**: launch and environment extraction commands of the launcher, see [Command line](#command-line).
+- **Process Monitor**: the output of launched applications in a tray tool, see [Process Monitor](#process-monitor).
+
+## Setting up
+
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A [pipeline release](../../../ayon/web-ui/studio/bundles.md#pipeline-releases) already includes it.
+2. Check the executables of the application variants against the installations of the studio, and turn off the groups the studio doesn't use, in the [Applications Definitions](settings.md#applications-definitions).
+3. Add the studio's tools, such as renderers and plugins, in the [Tools Definitions](settings.md#tools-definitions).
+4. Set which applications each task type gets in the [Applications Filters](settings.md#applications-filters), and which tools each context gets in the [Tool Filters](settings.md#tool-filters).
+
+## Frontend
+
+The Applications addon adds an **Applications** category of actions to the web app, for example in the [details panel](../../../ayon/web-ui/details-panel.md#header). The actions run on the workstation of the user through the AYON launcher, see [Web app actions run on the workstation](../../../pipeline/launcher.md#web-app-actions-run-on-the-workstation).
+
+- **Application actions** (on a task): one per application variant that the [Applications Filters](settings.md#applications-filters) allow for the task type. Variants are grouped under their group label unless **Group in UI** is off for the variant. Each action has a **Skip last workfile** option that starts the application without opening the last workfile.
+- **Terminal** (on a task): opens a terminal with the environment of the task.
+- **Workfile actions** (on a workfile): the allowed application variants of the workfile's host, which open that workfile.
+
+## Pipeline
+
+### Concepts
 
 | Term | Meaning |
 |---|---|
 | Application group | One application, for example Maya. It has a host name (the name of the pipeline integration), an enabled switch and an environment that applies to every version. |
-| Application variant | One version of an application, for example Maya 2026. It has its own executables per platform, arguments and environment. The full name of a variant is `<group>/<variant>`, for example `maya/2026`. |
-| Additional application | An application without an AYON integration. It can be launched but gets no AYON menu, creators or publish plugins. |
-| Tool group and tool variant | A tool and its versions. A variant can be restricted to host names and application variants. Its environment is merged into the application environment at launch. |
-| Filter profile | A rule in the project settings that selects the applications of a task type, or the tools of a folder, task type or task name. |
+| Application variant | One version of an application, for example Maya 2026, with its executables per platform, arguments and environment. Its full name is `<group>/<variant>`, for example `maya/2026`. |
+| Additional application | An application without an AYON integration. It starts in the task environment but gets no AYON menu, creators or publish plugins. |
+| Tool group and tool variant | A tool and its versions. A variant can be limited to host names and application variants, and its environment is merged into the application environment at launch. |
+| Filter profile | A rule in the settings that selects the applications of a task type, or the tools of a folder, task type or task name. |
 
-Environments are written as a JSON object. Values can be lists, can be split per platform (`windows`, `linux`, `darwin`) and can refer to other variables in curly braces.
+Environments are JSON objects. Values can be lists, can be split per platform (`windows`, `linux`, `darwin`) or per environment group (such as `farm`), and can refer to other variables in curly braces, see [Environment values](settings.md#environment-values).
 
-## What the addon provides
+### Launching
 
-| Area | What it does |
-|---|---|
-| Application launching | Starts an application for a task or for an existing workfile, with environment from the core addon, the application group, the variant and the selected tools. |
-| AYON web UI actions | Adds an **Applications** category of actions for tasks, one per allowed application variant, with a **Skip last workfile** option. Applications are grouped by group label unless a variant opts out. A **Terminal** action opens a terminal with the task environment. For a selected workfile it offers actions to launch the application that created it. |
-| Launcher integration | The AYON Launcher runs the actions through the `addon applications` command group (see below). |
-| Application and tool lists | Server endpoints return the application and tool items, optionally filtered for a project or a task. |
-| Custom icons | Icons for application groups can be uploaded to the server and chosen in the settings of an additional application. |
-| Process Monitor | Launched applications can send their output to the AYON Process Monitor (per variant switch). |
-| Publish plugins | Record which application a publish came from (see below). |
-| Loader action | **Open Source Workfile** opens the workfile a published version came from in its application. |
+The addon starts an application for a task, or for an existing workfile, with the environment of the core addon, the application group, the variant and the selected tools. The launch hooks of Core, of the addon and of the host integration prepare the work directory and the scene to open, see [Launching in context](../../../pipeline/launcher.md#launching-in-context). On Windows, a pre-launch hook opens the **Terminal** application in a new console window.
 
-## Command line
+The [Launcher window](../../../pipeline/tray-and-launcher-window.md#launcher-window) and the web app offer the same applications for a task. The **Open Source Workfile** action of the [Loader](../../../pipeline/loader.md) opens the workfile a published version came from in its application.
 
-The addon adds the command group `addon applications` to the AYON launcher.
+### Process Monitor
+
+The **Process Monitor** in the tray shows the applications launched from AYON, with the output of the variants that have **Redirect output to Process Monitor** on (the default). See [Process Monitor](../../../pipeline/process-monitor.md).
+
+### Publish plugins
+
+- **Collect App Name**: adds the host name of the running application to the publish context.
+- **Collect Applications farm environment variables**: adds `AYON_APP_NAME` to the environment of farm jobs.
+- **Add app name to version data**: stores the application name in the data of the published version.
+
+### Command line
+
+The addon adds the command group `addon applications` to the AYON launcher, see [Addon commands](../../../pipeline/launcher-command-line.md#addon-commands).
 
 | Command | Purpose |
 |---|---|
-| `extractenvironments` | Writes the environment variables of a context to a JSON file. Options select project, folder, task, application and an environment group such as `farm`. |
-| `launch` | Launches an application by project, folder path and task name. |
+| `extractenvironments` | Writes the environment variables of a context to a JSON file. Options select project, folder, task, application and an environment group such as `farm`. Farm integrations use it to build the environment of farm jobs. |
+| `launch` | Launches an application by project, folder path and task name, optionally with a workfile path or `--use-last-workfile`. |
 | `launch-by-id` | Launches an application for a task id. |
 | `launch-by-workfile-id` | Launches an application for a workfile id. |
 | `launch-debug-terminal` | Opens a terminal with the environment of a task. |
 
-## Publish plugins
+## Server
 
-| Plugin | What it does |
+### Workfile hosts
+
+Workfile actions need the host name stored on each workfile. The first time the addon is in a production bundle, it fills the missing host names of the workfiles of all projects from their file extensions, once.
+
+### Application and tool attributes
+
+:::danger Deprecated
+The `applications` and `tools` attributes have no effect: applications and tools come only from the filters in the settings, see [Legacy application and tool attributes](settings.md#legacy-application-and-tool-attributes).
+:::
+
+### Custom icons
+
+Icons for application groups can be uploaded to the server and picked in the settings of an additional application.
+
+### Endpoints
+
+Under `/api/addons/applications/<version>`:
+
+| Endpoint | What it does |
 |---|---|
-| Collect App Name | Adds the host name of the running application to the publish context. |
-| Collect Applications farm environment variables | Adds `AYON_APP_NAME` to the environment of farm jobs. |
-| Add app name to version data | Stores the application name in the data of the published version. |
+| `GET /apps`, `GET /apps/{project_name}` | The application variants of the studio or a project, with their executables and the **Show only available applications** value. |
+| `GET /apps/{project_name}/task/{task_id}` | The application variants allowed for a task. |
+| `GET /tools`, `GET /tools/{project_name}` | The tool variants of the studio or a project. |
+| `GET /icons/{filename}` | An application icon, custom or built-in. |
+| `GET /customIcons` | Lists the uploaded custom icons. |
+| `GET`, `POST`, `PUT`, `DELETE /customIcons/{filename}` | Reads, uploads or deletes a custom icon. |
 
-## Launch hook
+The application, tool and custom icon list endpoints need a signed-in user, and uploading or deleting a custom icon is for managers. Reading an icon needs no sign-in.
 
-On Windows a pre-launch hook sets process creation flags so that the **Terminal** application opens in a new console window.
+## Settings
 
-## Project attributes
+<SettingLocation uri="ayon+settings://applications" scope="studio project" />
 
-The older `applications` project attribute and `tools` attributes of folders and tasks are replaced by the filter profiles in the settings. The addon still provides these attributes for backward compatibility; attribute-based selection is to be deprecated.
+The settings define the applications and tools with their executables and environments, which are studio settings, and the filters that pick the applications and tools of a context, which can be overridden per project. Environment variables for all applications of a project are set in the [Core settings](../core/settings.md#project-project-environments). See the [settings page](settings.md).
 
 ## Related
 
-- [Applications addon settings](settings.md)
+- [AYON launcher](../../../pipeline/launcher.md)
+- [Launcher command line](../../../pipeline/launcher-command-line.md)
+- [Core addon](../core/index.md)
+- [Farm](../../../pipeline/farm.md)

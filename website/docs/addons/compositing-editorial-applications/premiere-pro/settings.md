@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON Premiere Pro addon with thei
 addon: premiere
 addon_repo: ayon-premiere
 addon_version: 0.2.4
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-premiere/tree/0.2.3/server
+  - https://github.com/ynput/ayon-premiere/tree/0.2.4/server
 ---
 
 # Premiere Pro addon settings
@@ -22,7 +21,7 @@ The settings of the [Premiere Pro addon](index.md) are in **Studio settings > Pr
 
 <SettingLocation uri="ayon+settings://premiere/auto_install_extension" scope="studio project" />
 
-Whether the AYON extension is installed when Premiere Pro starts from the AYON Launcher. Turn it off when the studio deploys the extension another way.
+Whether the AYON extension is installed when Premiere Pro starts from the AYON launcher. Turn it off when the studio deploys the extension another way.
 
 <!-- screenshot: settings editor, Install AYON Extension -->
 

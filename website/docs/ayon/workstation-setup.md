@@ -1,15 +1,9 @@
 ---
 title: Artist workstation setup
 sidebar_label: Artist workstation setup
-description: "Setting up artist workstations and render nodes for AYON: site IDs, root paths per machine, DCC application paths, AYON Launcher installs and folders, shared site IDs on render nodes, and remote artists."
+description: "Setting up artist workstations and render nodes for AYON: site IDs, root paths per machine, DCC application paths, AYON launcher installs and folders, shared site IDs on render nodes, and remote artists."
 verified: 2026-11-03
 sources:
-  - https://help.ayon.app/en/help/articles/3815114-project-anatomy
-  - https://help.ayon.app/en/help/articles/3882937-site-sync
-  - https://help.ayon.app/en/help/articles/3945756-applications-and-tools
-  - https://help.ayon.app/en/help/articles/2308428-launcher-admin-notes
-  - https://help.ayon.app/en/help/articles/4678978-installing-ayon-launcher-on-user-machine
-  - https://help.ayon.app/en/help/articles/5372986-configure-deadline-addon
   - https://community.ynput.io/t/use-shared-location-for-ayon-launcher-and-addons/1175
   - https://github.com/ynput/ayon-launcher/blob/develop/common/ayon_common/utils.py
   - https://github.com/ynput/ayon-backend/blob/develop/api/system/info.py
@@ -19,7 +13,7 @@ sources:
 
 # Artist workstation setup
 
-Each workstation needs four things: the applications, the AYON Launcher, access to the studio storage, and access to the AYON server. The server is how the launcher is downloaded and how every AYON tool reaches the studio's data, so remote workstations need it just like the ones in the studio. To go straight to what has to be done, see [Setup steps](#setup-steps).
+Each workstation needs four things: the applications, the AYON launcher, access to the studio storage, and access to the AYON server. The server is how the launcher is downloaded and how every AYON tool reaches the studio's data, so remote workstations need it just like the ones in the studio. To go straight to what has to be done, see [Setup steps](#setup-steps).
 
 ```mermaid
 flowchart TB
@@ -28,7 +22,7 @@ flowchart TB
     P["<span class='material-symbols-outlined'>folder_open</span><br/>Studio storage<br/>work files, published files"]
   end
   subgraph WS["Artist workstation"]
-    L["<span class='material-symbols-outlined'>rocket_launch</span><br/>AYON desktop app<br/>with its site ID"]
+    L["<span class='material-symbols-outlined'>rocket_launch</span><br/>AYON launcher<br/>with its site ID"]
     A["<span class='material-symbols-outlined'>palette</span><br/>Applications<br/>Maya, Houdini, Nuke, ..."]
   end
   S -->|"bundle and settings"| L
@@ -39,7 +33,7 @@ flowchart TB
   class L,P main
 ```
 
-The studio side has the AYON Server, which holds the project data such as projects, tasks and versions, along with the bundles and settings, and the studio storage with the work files and published files. On the artist workstation, the AYON desktop app downloads the addons and the dependency package of the bundle from the server and reads the studio, project and site settings. It launches the applications, which work with both sides:
+The studio side has the AYON Server, which holds the project data such as projects, tasks and versions, along with the bundles and settings, and the studio storage with the work files and published files. On the artist workstation, the AYON launcher downloads the addons and the dependency package of the bundle from the server and reads the studio, project and site settings. It launches the applications, which work with both sides:
 
 - **Saving and publishing:** the files are written to the studio storage, and their records to the AYON Server.
 - **Loading:** the record and its file path are read from the AYON Server, the path is resolved, and the file is opened from the studio storage.
@@ -48,14 +42,14 @@ The studio side has the AYON Server, which holds the project data such as projec
 
 1. **Reach the AYON Server.** The workstation needs network access to the studio's AYON Server, also when it works remotely: the launcher is downloaded from it, and every AYON tool reads and writes the studio's data through it.
 2. **Install the DCC applications** in their default install location, or in a location agreed across the studio, so that the studio-wide application settings find them. See [DCC applications](#dcc-applications).
-3. **Install the AYON Launcher,** usually downloaded from the AYON Server, and log in. At its first start it creates the machine's site ID. See [AYON Launcher](#ayon-launcher) and [Site ID](#site-id).
+3. **Install the AYON launcher,** usually downloaded from the AYON Server, and log in. At its first start it creates the machine's site ID. See [AYON launcher](#ayon-launcher) and [Site ID](#site-id).
 4. **Reach the studio storage** at the paths set in the project anatomy roots. When the workstation reaches it at another path, for example under another drive letter, set a root override for the workstation's site ID on the [Roots](web-ui/project/roots.md) tab. See [Studio storage](#studio-storage), and [Remote artists](#remote-artists) for workstations outside the studio network.
 
 The rest of this page explains each step.
 
 ## Site ID
 
-Every machine that runs the AYON Launcher, an artist workstation or a render node, gets a **site ID**: three random words such as `military-mouse-of-jest`, created at the first start. Its purpose is to match settings that differ per machine, the *site settings*, such as root paths, to the machine they belong to.
+Every machine that runs the AYON launcher, an artist workstation or a render node, gets a **site ID**: three random words such as `military-mouse-of-jest`, created at the first start. Its purpose is to match settings that differ per machine, the *site settings*, such as root paths, to the machine they belong to.
 
 The site ID is stored in the launcher's local folder, which belongs to the operating system user. Two operating system users on one machine therefore get two site IDs, while AYON users who log in under the same operating system user share one. The `AYON_SITE_ID` environment variable overrides the stored value. See [Site IDs](how-ayon-works/site-ids.md).
 
@@ -71,9 +65,9 @@ When files must exist in more than one storage location, see [Remote artists](#r
 
 The application settings hold one list of executable paths per application and operating system, for the whole studio. There is no override per machine. A studio therefore keeps applications in their **default install location**, or in a **location agreed across the studio**, so that the same settings fit every machine. Several paths can be listed for one application. At launch, they are checked in the order of the list, and the application starts from the first path that exists on the machine.
 
-Read more: [Applications and tools](https://help.ayon.app/en/help/articles/3945756-applications-and-tools).
+Read more: [Applications addon](../addons/essentials/applications/index.md).
 
-## AYON Launcher
+## AYON launcher
 
 The launcher is downloaded from the studio's AYON Server and can be installed in different ways:
 
@@ -109,7 +103,7 @@ The **launcher storage** can be shared between machines of the same operating sy
 
 The launcher updates itself to the version the studio's bundle specifies every time it starts. The environment variables are described in the [launcher developer docs](../developer/launcher/index.md#environment-variables).
 
-Read more: [installing the launcher](https://help.ayon.app/en/help/articles/4678978-installing-ayon-launcher-on-user-machine), [launcher admin notes](https://help.ayon.app/en/help/articles/2308428-launcher-admin-notes) and the community guide [Use a shared location for the launcher and addons](https://community.ynput.io/t/use-shared-location-for-ayon-launcher-and-addons/1175).
+Read more: [AYON launcher](../pipeline/launcher.md) and the community guide [Use a shared location for the launcher and addons](https://community.ynput.io/t/use-shared-location-for-ayon-launcher-and-addons/1175).
 
 ## Render nodes
 

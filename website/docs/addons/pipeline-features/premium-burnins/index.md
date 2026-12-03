@@ -2,95 +2,96 @@
 title: Premium burnins addon
 icon: premium-burnins
 sidebar_label: Overview
-description: "The Premium burnins addon: a publish plugin that renders configurable top and bottom burnin bars with text, images and spacers onto review videos, its requirements and the template variables it supports."
+description: "The AYON Premium burnins addon: the publish plugin that renders configurable top and bottom burnin bars with text, images and spacers onto review media, when it runs and what it produces, the bar layout and styles, the template keys it supports, how it relates to the burnins of Core, and its settings."
 addon: premium_burnins
 addon_repo: ayon-premium-burnins
-addon_version: 0.2.4
-addon_scope: pipeline
+addon_version: 0.2.6
+addon_surfaces: [pipeline, settings]
+addon_requires: {core: ">=1.0.0"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
-  - https://help.ayon.app/en/help/articles/7585314-advanced-burnins
+  - https://github.com/ynput/ayon-premium-burnins/tree/0.2.6
 ---
 
 # Premium burnins addon
 
 <AddonInfo />
 
-The Premium burnins addon is a pipeline addon that adds an alternative burnin extractor to the publish process. Burnins are overlays (dates, names, frame counters and similar) drawn onto review videos. Where the burnin extractor of the core addon offers a fixed layout, this addon renders up to two bars, one at the top and one at the bottom of the frame, and each bar is built from a freely ordered list of text, image and spacer items. It has no launcher actions, menus or services; everything it does happens during publishing and is controlled through [settings](settings.md).
+The Premium burnins addon adds an alternative burnin extractor to publishing. Burnins are overlays, such as dates, names, frame counters and timecodes, drawn onto review media. Where the burnin extractor of Core has a fixed layout, this addon renders a bar at the top and one at the bottom of the frame, each built from a freely ordered list of text, image and spacer items.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON core addon | 1.0.0 or newer |
-| AYON server and launcher | No minimum |
-| Services | None |
+- The [3rd party binaries addon](../../essentials/3rd-party-binaries/index.md), for FFmpeg.
 
-The extractor starts a headless AYON launcher process to run its burnin script, and the script calls `ffmpeg` and `ffprobe`, which the core addon provides.
+## Features
 
-## Publish plugin
+- **Top and bottom bars**: text, image and spacer items with stretch ratios, see [Burnin layout](#burnin-layout).
+- **Styles**: alignment, margins, font, color, drop shadow and text box, per definition or per item, see [Burnin layout](#burnin-layout).
+- **Template keys**: version, comment, intent, frame range, slate range, running frame and timecode, see [Template keys](#template-keys).
+- **Profiles**: burnin definitions chosen per host, product and task, see [Publishing](#publishing).
 
-The addon provides one publish plugin.
+## Setting up
 
-| Plugin | Label | Runs on | Order |
-|---|---|---|---|
-| `PremiumExtractBurnin` | Extract burnins (Premium) | Instances of the `review` family | Extractor order + 0.03 |
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Add profiles with burnin definitions to [Premium Extract Burnin](settings.md#premium-extract-burnin).
+3. Turn off [Extract Burnin](../../essentials/core/settings.md#extract-burnin) of Core for the same products.
+4. Make sure the review outputs of [Extract Review](../../essentials/core/settings.md#extract-review) tag the representations with `burnin`.
 
-### When it runs
+## Pipeline
 
-- It does nothing when the **Profiles** list is empty, or when the instance has no representations.
-- It picks the profile that matches the host name, product type (`productBaseType`, falling back to `productType`), product name, task name and task type of the instance, using the profile filtering of the core addon. When no profile matches, or the matching profile has no burnin definitions, the instance is skipped.
-- It processes only representations whose `tags` contain `burnin`. Such tags are set by the review output definitions of the publish process, not by this addon.
-- If ffmpeg cannot read the representation files directly, they are first converted into a temporary directory. When the need for conversion cannot be determined, the representation is skipped.
+### Publishing
 
-### What it produces
+:::caution Use one burnin extractor per product
+Core's own [Extract Burnin](../../essentials/core/settings.md#extract-burnin) also adds burnins to representations tagged `burnin`. Turn it off, or leave its profiles out, for the products that get premium burnins; otherwise both add burnins to the same review media.
+:::
 
-For every matching representation the plugin renders one new representation per burnin definition of the profile.
+The addon's publish plugin, **Extract burnins (Premium)**, adds burnins to review media during publishing, right after Core makes the review outputs. It has no menus, launcher actions or services.
 
-| Aspect | Behavior |
-|---|---|
-| Output files | The definition **Name** is appended to the source file name. |
-| Representation name | When a profile has more than one burnin definition, the name and `outputName` become the previous `outputName` plus `_` plus the definition name. With one definition the names are unchanged. |
-| Source representation | Removed from the instance after processing, and its input files are deleted from the staging directory. |
-| Tags | The `delete` tag is removed from the new representations. Representations tagged both `delete` and `burnin` are removed from the instance at the end. |
-| Frame range | Uses frame start and end including handles, unless the representation has the `no-handles` tag. |
-| Slate | The slate frame range starts one frame earlier when the instance has the `slate` family and the representation has the `slate-frame` tag. |
+- **Which products**: the profile that matches the host, product base type, product name, task name and task type of the product is used. Without a matching profile, or with no burnin definitions in it, the product gets no premium burnins.
+- **Which representations**: only representations with the `burnin` tag, which the review output definitions of Core set. Files that FFmpeg can't read directly are converted first.
+- **Output**: each burnin definition of the profile makes one new representation, with the definition **Name** added to the file name. With more than one definition, the representation names also get the definition name. The representation without burnins is replaced.
+- **Frame range**: the frames including handles, unless the representation has the `no-handles` tag. With a slate, the range starts one frame earlier.
 
 ### Burnin layout
 
-Each burnin definition has a **Top** and a **Bottom** bar. A bar has a height given as a ratio of the video height, and an ordered list of items.
+Each burnin definition has a **Top** and a **Bottom** bar. A bar has a height, as a ratio of the video height, and an ordered list of items:
 
-| Item type | What it draws |
-|---|---|
-| Text | A text string with optional template variables. |
-| Image | An image file from a multiplatform path. The image is scaled down when it is larger than the bar. |
-| Spacer | Empty space. |
+- **Text**: a text with optional template keys.
+- **Image**: an image file from a multiplatform path, scaled down when it is larger than the bar.
+- **Spacer**: empty space.
 
-Each item has a **Stretch** integer. The width of an item is its stretch divided by the sum of the stretch values of all items in the bar, so items with stretch 1, 2 and 1 take one quarter, one half and one quarter of the width. Text and image items inherit style options (alignment, margins, and for text also font color, font size and font file) from the **Default Style Options** of the definition, or override them per item.
+Each item has a **Stretch** integer. The width of an item is its stretch divided by the sum of the stretch values of all items in the bar, so items with stretch 1, 2 and 1 take one quarter, one half and one quarter of the width. Text and image items take their style from the **Default Style Options** of the definition, or override it per item: alignment and margins, and for text the font color, size and file, a drop shadow and a text box behind the text. The shadow offsets are ratios of the font size, so the shadow scales with the output resolution; the text box doesn't move the text.
 
-### Template variables
+<!-- screenshot: review frame with a top and a bottom premium burnin bar -->
 
-Text items are formatted with the data of the instance. Besides the keys of the anatomy data (for example `{yy}`, `{mm}`, `{dd}`, `{username}`, `{folder[name]}`, `{anatomy[version]}`), the addon adds the following.
+### Template keys
 
-| Key | Value |
-|---|---|
-| `version` | Version number of the publish. |
-| `comment` | Publish comment, added only when it is filled. |
-| `intent` | Label of the selected publish intent, or empty. |
-| `representation` | Name of the processed representation. |
-| `camera_name` | Camera name of the representation, when it has one. |
-| `frame_start`, `frame_end`, `duration` | Frame range and length (including handles unless `no-handles`). |
-| `slate_frame_start`, `slate_frame_end`, `slate_duration` | Same values with the slate frame included. |
-| `current_frame` | The frame number of each video frame, evaluated during rendering. |
-| `timecode` | Running timecode, evaluated during rendering. |
-| `source_timecode` | Timecode read from the source video metadata, when present. |
+Text items are formatted with the data of the instance. Besides the keys of the anatomy data (for example `{yy}`, `{mm}`, `{dd}`, `{username}`, `{folder[name]}`, `{anatomy[version]}`), the addon adds:
 
-## Relation to the core burnin extractor
+- `version`: the version number of the publish.
+- `comment`: the publish comment, only when it is filled.
+- `intent`: the label of the selected publish intent, or empty.
+- `representation`: the name of the processed representation.
+- `camera_name`: the camera name of the representation, when it has one.
+- `frame_start`, `frame_end`, `duration`: the frame range and length (including handles unless `no-handles`).
+- `slate_frame_start`, `slate_frame_end`, `slate_duration`: the same values with the slate frame.
+- `current_frame`: the frame number of each frame, evaluated while rendering.
+- `timecode`: the running timecode, evaluated while rendering.
+- `source_timecode`: the timecode from the metadata of the source video, when present.
 
-The core addon has its own burnin extractor (**Extract Burnin**). Both extractors operate on representations tagged `burnin`, so a project that uses this addon is expected to enable **Premium Extract Burnin** and disable the core extractor. Otherwise both would process the same representations.
+Host integrations can add keys of their own through the `burninDataMembers` data of the instance, for example camera data.
+
+
+## Settings
+
+<SettingLocation uri="ayon+settings://premium_burnins" scope="studio project" />
+
+The settings are the profiles of the **Premium Extract Burnin** plugin with their burnin definitions: the default style options, and the items of the top and bottom bars. They can be overridden per project. See the [settings page](settings.md).
 
 ## Related
 
-- [Settings](settings.md)
+- [Core addon settings: Extract Burnin](../../essentials/core/settings.md#extract-burnin)
+- [Slater addon](../slater/index.md)
+- [Publishing](../../../pipeline/publishing.md)

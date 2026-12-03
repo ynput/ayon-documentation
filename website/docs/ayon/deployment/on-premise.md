@@ -4,12 +4,7 @@ sidebar_label: On-premise
 description: "Running the AYON server on the studio's own machines with Docker: host machine and prerequisites, default deployment, HTTPS, updating, configuration, provisioning, directory layout, and an FAQ on backups, migration, logs, monitoring and database access."
 verified: 2026-11-05
 sources:
-  - https://help.ayon.app/en/help/articles/2293963-ayon-server-local-deployment
-  - https://help.ayon.app/en/help/articles/4287499-ayon-docker-configuration-options
-  - https://help.ayon.app/en/help/articles/4089565-ayon-server-provisioning
-  - https://help.ayon.app/en/help/articles/3808641-how-to-update-your-ayon-server
   - https://community.ynput.io/t/recommended-self-hosted-server-specifications/1098
-  - https://help.ayon.app/en/help/collections/0729005-self-hosting
   - https://github.com/ynput/ayon-docker
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/config/ayonconfig.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/background/log_collector.py
@@ -299,4 +294,4 @@ The `dbshell` target opens a Postgres shell. A graphical client such as pgAdmin 
 - [AYON Service Host](ash.md)
 - [Artist workstation setup](../workstation-setup.md)
 - [Ynput Cloud hosting](cloud.md)
-- [Bundles and addons](https://help.ayon.app/en/help/articles/4644998-bundles-and-addons) in the help center, for installing addons and dependency packages in the web app
+- [Bundles](../web-ui/studio/bundles.md), for installing addons and dependency packages in the web app

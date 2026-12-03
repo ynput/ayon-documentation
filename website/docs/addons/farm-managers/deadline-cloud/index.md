@@ -2,13 +2,13 @@
 title: AWS Deadline Cloud addon
 icon: deadline-cloud
 sidebar_label: Overview
-description: "The AYON integration for AWS Deadline Cloud: how it submits Maya, Houdini, Nuke and Blender renders through the Deadline Cloud submitters, how the publishing step runs AYON on a worker, Conda packages, and how to set up the farm, the workers and the workstations. The addon has not been released yet."
+description: "The AYON integration for AWS Deadline Cloud, not released yet: its requirements, how to set up the farm, storage profiles, workers and workstations, how it submits Maya, Houdini, Nuke and Blender renders through the Deadline Cloud submitters, Conda packages, the publishing step on a worker, its command line and its settings."
 addon: deadline_cloud
 addon_repo: ayon-deadline-cloud
 addon_version: 0.0.1
-addon_scope: pipeline
+addon_surfaces: [pipeline, settings]
 addon_flags: [unreleased]
-verified: 2026-11-22
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-deadline-cloud/tree/develop
   - https://github.com/ynput/ayon-deadline-cloud/blob/develop/README.md
@@ -22,46 +22,37 @@ sources:
 
 The AWS Deadline Cloud addon connects AYON to AWS Deadline Cloud, the managed render service of Amazon Web Services. It adds a **Deadline Cloud Render Job** creator to Maya, Houdini, Nuke and Blender. Publishing that instance builds a job with the Deadline Cloud submitter of the application and submits it to a Deadline Cloud farm and queue. The job renders the scene, then runs AYON on a worker that publishes the rendered files as a version, with reviews and thumbnails. How this fits the farm flow of AYON is described in [Farm](../../../pipeline/farm.md#aws-deadline-cloud).
 
-Its settings are described on the [settings page](settings.md).
-
 :::note Unreleased
 The addon has no proper release yet. This page describes the state of the default branch (`develop`), version `0.0.1`. The integration is still being completed together with AWS, so details may change before the first release, see [Known limitations](#known-limitations).
 :::
 
 AWS Deadline Cloud is a different product from the Thinkbox Deadline render farm manager. The addon does not use the Deadline web service, the Deadline repository or the Deadline addon; it calls the `deadline` Python library of AWS Deadline Cloud and the submitters of the applications. The [Deadline addon](../deadline/index.md) covers Thinkbox Deadline.
 
-## How it works
-
-```mermaid
-flowchart TB
-    A["Deadline Cloud Render Job instance<br/>in the Publisher"] --> B["Collect job data<br/>from the Deadline Cloud submitter"]
-    B --> C["Add the publishing step<br/>submit the job bundle"]
-    C --> D["Job attachments<br/>scene and input files uploaded to S3"]
-    D --> E["Render steps<br/>render workers, Conda environment"]
-    E --> F["publish to AYON step<br/>publishing worker with the AYON launcher"]
-    F --> G["New version on the AYON server"]
-```
-
-1. **The artist creates the instance.** The fields of the instance in the Publisher come from the job template of the application's Deadline Cloud submitter, for example frame range, cameras or output path.
-2. **The local publish collects the job.** The submitter supplies the job template, the parameter values, the queue parameters and the asset references (the files the scene needs and where it writes). AYON adds its context, the Conda packages and a publishing step, then submits the job bundle.
-3. **Deadline Cloud copies the files.** The scene and its asset references are uploaded to Amazon S3 as job attachments; the workers do not read the studio storage.
-4. **The render steps render** on render workers, in a Conda environment with the application (see [Conda packages](#conda-packages)).
-5. **The publishing step publishes.** On a publishing worker, the rendered files come back from S3 and the AYON launcher publishes them into the project, like a publish on a studio workstation.
-
 ## Requirements
 
-| Requirement | Detail |
-|---|---|
-| Addon dependencies | `package.py` declares no required or compatible addons and no minimum AYON server or launcher version. |
-| Applications | Maya, Houdini, Nuke or Blender through their AYON addons: the [Maya](../../3d-applications/maya/index.md), [Houdini](../../3d-applications/houdini/index.md), [Nuke](../../compositing-editorial-applications/nuke/index.md) and [Blender](../../3d-applications/blender/index.md) addons. |
-| Deadline Cloud submitter | The Deadline Cloud submitter of each application has to be importable there. The addon reuses it to build the job and does not install it. The standard AWS submitters work from the versions that have the unified submitter interface, see [Workstations](#workstations). |
-| Deadline Cloud farm | A farm and a queue in AWS Deadline Cloud, a fleet for rendering and a customer-managed fleet for publishing, see [Setting up](#setting-up). |
-| Credentials | Deadline Cloud credentials on each workstation that submits. AYON does not manage them. |
-| Publishing worker | AYON launcher available as `ayon`, a connection to the AYON server and access to the project roots. |
+- Maya, Houdini, Nuke or Blender with their AYON addons: [Maya](../../3d-applications/maya/index.md), [Houdini](../../3d-applications/houdini/index.md), [Nuke](../../compositing-editorial-applications/nuke/index.md) and [Blender](../../3d-applications/blender/index.md). `package.py` declares no required or compatible addons and no minimum server or launcher version.
+- The Deadline Cloud submitter of each application, importable there; the addon reuses it to build the job and doesn't install it, see [Workstations](#workstations).
+- A farm and a queue in AWS Deadline Cloud, a fleet for rendering and a customer-managed fleet for publishing, see [Fleets and workers](#fleets-and-workers).
+- Deadline Cloud credentials on each workstation that submits; AYON doesn't manage them.
+- A publishing worker with the AYON launcher available as `ayon`, a connection to the AYON server and access to the project roots.
 
-The addon has no AYON services.
+## Features
+
+- **Render jobs from the applications**: a **Deadline Cloud Render Job** creator in Maya, Houdini, Nuke and Blender, with fields from the Deadline Cloud submitter, see [Products it can create](#products-it-can-create).
+- **Publishing on a worker**: a publishing step that publishes the rendered files to AYON with reviews and thumbnails, see [Publishing on the worker](#publishing-on-the-worker).
+- **Conda packages**: the application, its adaptor and renderers picked for the workers, see [Conda packages](#conda-packages).
+- **Worker roles**: render and publishing steps kept on separate workers, see [Worker roles](#worker-roles).
 
 ## Setting up
+
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production), and set the farm, queue and roles in its [settings](settings.md).
+2. Create a farm and a queue in AWS Deadline Cloud, see [Farm and queue](#farm-and-queue).
+3. Create the storage profiles of the workstations and the fleets, see [Storage profiles](#storage-profiles).
+4. Set up the fleets and a customer-managed publishing worker, see [Fleets and workers](#fleets-and-workers), and give the workers their roles, see [Worker roles](#worker-roles).
+5. Change the Conda queue environment to skip the publishing step, see [Queue environment](#queue-environment).
+6. Install the submitters and the Deadline Cloud credentials on the workstations, see [Workstations](#workstations).
+
+Without a publishing worker the render still runs, but nothing is published. The output can be downloaded with Deadline Cloud Monitor or the Deadline Cloud CLI ([Download finished output](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/download-finished-output.html)) and published with the [Tray Publisher](../../essentials/traypublisher/index.md).
 
 ### Farm and queue
 
@@ -158,13 +149,27 @@ Each workstation that submits needs:
   region = eu-central-1
   ```
 
-### Bundle
+## Pipeline
 
-Add the AWS Deadline Cloud addon to the production bundle and set the farm, queue and roles in its [settings](settings.md).
+### How it works
 
-Without a publishing worker the render still runs, but nothing is published. The output can be downloaded with Deadline Cloud Monitor or the Deadline Cloud CLI ([Download finished output](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/download-finished-output.html)) and published with the [Tray Publisher](../../essentials/traypublisher/index.md).
+```mermaid
+flowchart TB
+    A["Deadline Cloud Render Job instance<br/>in the Publisher"] --> B["Collect job data<br/>from the Deadline Cloud submitter"]
+    B --> C["Add the publishing step<br/>submit the job bundle"]
+    C --> D["Job attachments<br/>scene and input files uploaded to S3"]
+    D --> E["Render steps<br/>render workers, Conda environment"]
+    E --> F["publish to AYON step<br/>publishing worker with the AYON launcher"]
+    F --> G["New version on the AYON server"]
+```
 
-## Conda packages
+1. **The artist creates the instance.** The fields of the instance in the Publisher come from the job template of the application's Deadline Cloud submitter, for example frame range, cameras or output path.
+2. **The local publish collects the job.** The submitter supplies the job template, the parameter values, the queue parameters and the asset references (the files the scene needs and where it writes). AYON adds its context, the Conda packages and a publishing step, then submits the job bundle.
+3. **Deadline Cloud copies the files.** The scene and its asset references are uploaded to Amazon S3 as job attachments; the workers do not read the studio storage.
+4. **The render steps render** on render workers, in a Conda environment with the application (see [Conda packages](#conda-packages)).
+5. **The publishing step publishes.** On a publishing worker, the rendered files come back from S3 and the AYON launcher publishes them into the project, like a publish on a studio workstation.
+
+### Conda packages
 
 Deadline Cloud workers get their software from Conda packages. The Conda queue environment creates a Conda environment for each job session from two job parameters:
 
@@ -182,7 +187,7 @@ The addon sets `CondaPackages` in this order, later steps winning:
 
 These steps apply only when the job template has the `CondaPackages` and `CondaChannels` parameters, which the queue environment defines.
 
-## Products it can create
+### Products it can create
 
 | Product base type | Creator | Applications |
 |---|---|---|
@@ -197,7 +202,7 @@ The creator builds its attributes from the `parameterDefinitions` of the job tem
 | Nuke | Uses the standard AYON Nuke creator. The job attributes come from the Nuke submitter. |
 | Blender | Uses the standard AYON Blender creator. The job attributes come from the Blender submitter. |
 
-## Publishing from the application
+### Publishing from the application
 
 The plugins below run for `deadline_cloud` instances when the Publisher runs in the application (target `local`).
 
@@ -208,23 +213,23 @@ The plugins below run for `deadline_cloud` instances when the Publisher runs in 
 | Add Publishing Step to the Job Template | Integrator | Adds the render role requirement to the existing steps and appends the publishing step. |
 | Submit Job to AWS Deadline Cloud | Integrator + 0.1 | Writes `template.yaml`, `parameter_values.yaml` and `asset_references.yaml` to a temporary job bundle and submits it. The submitter name is "AYON Deadline Cloud Addon" and the job attachments file system mode is `COPIED`. |
 
-### Job data
+#### Job data
 
 The collector adds these hidden parameters to the job template when it does not already define them: `folderPath`, `taskName`, `projectName`, `userName`, `hostName`, `sourceFile`, `productBaseType`, `variant` and `OutputFilePath`. `OutputFilePath` is the single output directory of the asset references, or their common root path when there are several; the publish fails when they have no common root.
 
 The values the artist sets in the Publisher are applied to parameters that the submitter leaves empty or does not define; a value the submitter already proposes is kept. The farm and queue come from the Deadline Cloud configuration of the workstation unless **Farm ID** and **Queue ID** are set.
 
-### Files and job attachments
+#### Files and job attachments
 
 The asset references come from the submitter, which walks the scene for the files it reads and the folders it writes. At submission, the files that are not under a SHARED location of the storage profile are uploaded to the job attachments bucket of the queue in S3; files already there are skipped, and the paths are mapped for the workers. Output folders that are not under a SHARED location are synchronized back through S3 to the publishing worker. Files under SHARED locations stay where they are, see [Storage profiles](#storage-profiles).
 
 Files that the submitter does not detect are not uploaded, and the render fails or misses them on the worker. Examples are LUT files referenced by an older OCIO config beside the `.ocio` file, or all frames of an Alembic sequence in an Arnold stand-in (only one frame is detected). A single-file OCIO config avoids the first.
 
-### Job steps
+#### Job steps
 
 The publishing step is named `publish to AYON`. It depends on every other step of the template and runs a `bash` script that calls `ayon addon deadline_cloud publish` with the AYON context taken from the job parameters and the path mapping file of the session. The render steps get the render roles and the publishing step the publish roles (see [Worker roles](#worker-roles)); the code treats every step of the template as a render step. The publishing step sets `DISABLE_CONDA_ENV` to `true` and passes `AYON_STUDIO_BUNDLE_NAME` and `AYON_BUNDLE_NAME` from the submitting session, so the worker publishes with the same bundle.
 
-## Publishing on the worker
+### Publishing on the worker
 
 The addon adds the command `ayon addon deadline_cloud publish`. Its path argument is a folder or file with the render output.
 
@@ -251,16 +256,15 @@ The command starts a publish in the `shell` host with the `farm` target. The plu
 
 The instances use the family `render` and a product name built with the project settings and the product base type given on the command line. Each file gets a standard representation tagged `review` and a trait-based representation with a mime type and, for images, an image trait. Frame ranges come from the sequence indexes. The folder and the task are looked up on the AYON server and the publish fails if they do not exist. The other plugins of the publish pipeline, such as review and thumbnail extractors, then process the instances, and the integrator moves the files to their published location.
 
-## Settings areas
+### Command line
 
-| Area | What it covers |
+The addon adds the command group `addon deadline_cloud` to the [launcher command line](../../../pipeline/launcher-command-line.md#addon-commands).
+
+| Command | What it does |
 |---|---|
-| Farm and queue | **Farm ID** and **Queue ID** overrides of the local Deadline Cloud configuration. |
-| Conda | **Conda Packages** and **Conda Channels** passed to the worker environment. |
-| Host requirement roles | Worker capability values that separate render workers from publishing workers. |
-| Extra job parameters | Key and value pairs for job parameters (not used by the code yet, see the settings page). |
+| `publish <path>` | Publishes the render output of a Deadline Cloud job on the worker. The publish step that the addon adds to the job runs it. Its options are listed in [Publishing on the worker](#publishing-on-the-worker). |
 
-## Known limitations
+### Known limitations
 
 - The submitters have to be installed separately, and the addon does not check that they are present.
 - Only image output is supported; caches and other data are not.
@@ -273,17 +277,14 @@ The instances use the family `render` and a product name built with the project 
 - In Nuke, instances cover all write nodes or one, not several.
 - There is no validator for missing referenced files.
 
-## Command line
+## Settings
 
-The addon adds the command group `addon deadline_cloud` to the [launcher command line](../../../pipeline/launcher-command-line.md#addon-commands).
+<SettingLocation uri="ayon+settings://deadline_cloud" scope="studio project" />
 
-| Command | What it does |
-|---|---|
-| `publish <path>` | Publishes the render output of a Deadline Cloud job on the worker. The publish step that the addon adds to the job runs it. Its options are listed in [Publishing on the worker](#publishing-on-the-worker). |
+The settings override the farm and queue of the workstations' Deadline Cloud configuration, set the Conda packages and channels, the host requirement roles that separate render and publishing workers, and extra job parameters. All are studio settings with project overrides, and there are no site settings. See the [settings page](settings.md).
 
 ## Related
 
-- [AWS Deadline Cloud addon settings](settings.md)
 - [Farm](../../../pipeline/farm.md): the farm flow and the other farm managers
 - [Deadline addon](../deadline/index.md) for Thinkbox Deadline
 - [AWS Deadline Cloud user guide](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/)

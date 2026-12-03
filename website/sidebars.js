@@ -318,13 +318,24 @@ const sidebars = {
             className: "addons-server",
             collapsed: false,
             items: [
-                "addons/production-tracking/node-graph/index",
+                {
+                    type: "category",
+                    label: "Node Graph",
+                    collapsed: true,
+                    link: { type: "doc", id: "addons/production-tracking/node-graph/index" },
+                    items: [
+                        "addons/production-tracking/node-graph/node-graph-tab",
+                    ],
+                },
                 {
                     type: "category",
                     label: "Planner",
                     collapsed: true,
                     link: { type: "doc", id: "addons/production-tracking/planner/index" },
                     items: [
+                        "addons/production-tracking/planner/plan-tab",
+                        "addons/production-tracking/planner/resources-tab",
+                        "addons/production-tracking/planner/schedule-tab",
                         "addons/production-tracking/planner/subtasks",
                         "addons/production-tracking/planner/settings",
                     ],
@@ -349,7 +360,16 @@ const sidebars = {
                         "addons/production-tracking/reports/settings",
                     ],
                 },
-                "addons/production-tracking/review/index",
+                {
+                    type: "category",
+                    label: "Review",
+                    collapsed: true,
+                    link: { type: "doc", id: "addons/production-tracking/review/index" },
+                    items: [
+                        "addons/production-tracking/review/review-tab",
+                        "addons/production-tracking/review/settings",
+                    ],
+                },
                 {
                     type: "category",
                     label: "Review Desktop",
@@ -359,8 +379,24 @@ const sidebars = {
                         "addons/production-tracking/review-desktop/settings",
                     ],
                 },
-                "addons/production-tracking/time-tracker/index",
-                "addons/production-tracking/mcp/index",
+                {
+                    type: "category",
+                    label: "Time Tracker",
+                    collapsed: true,
+                    link: { type: "doc", id: "addons/production-tracking/time-tracker/index" },
+                    items: [
+                        "addons/production-tracking/time-tracker/settings",
+                    ],
+                },
+                {
+                    type: "category",
+                    label: "AYON MCP server",
+                    collapsed: true,
+                    link: { type: "doc", id: "addons/production-tracking/mcp/index" },
+                    items: [
+                        "addons/production-tracking/mcp/tools",
+                    ],
+                },
                 {
                     type: "category",
                     label: "Access and support",
@@ -417,7 +453,7 @@ const sidebars = {
                         type: "generated-index",
                         slug: "/category/essentials",
                         title: "Essentials",
-                        description: "The addons every pipeline bundle starts from. Core is declared as required by 53 other addons and Applications by 8. Core's code also needs 3rd party binaries (FFmpeg and OpenImageIO) and OCIO configs (the built-in color configs), although it lists them only as compatible addons. TrayPublisher completes the base publishing features and is required by Batch Ingest.",
+                        description: "The addons every pipeline bundle starts from. Core is the base of the pipeline, and the application integrations and most other pipeline addons build on it. Applications defines the applications and tools the launcher starts. 3rd party binaries provides FFmpeg and OpenImageIO, and OCIO configs the built-in color configs, which publishing and color management use. TrayPublisher publishes files from outside an application.",
                     },
                     items: [
                         {
@@ -455,6 +491,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/essentials/traypublisher/index" },
                             items: [
+                                "addons/essentials/traypublisher/pipeline",
                                 "addons/essentials/traypublisher/settings",
                             ],
                         },
@@ -477,6 +514,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/pipeline-features/archival-tool/index" },
                             items: [
+                                "addons/pipeline-features/archival-tool/archival-tool-tab",
                                 "addons/pipeline-features/archival-tool/settings",
                             ],
                         },
@@ -522,6 +560,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/pipeline-features/sitesync/index" },
                             items: [
+                                "addons/pipeline-features/sitesync/sitesync-tab",
                                 "addons/pipeline-features/sitesync/settings",
                             ],
                         },
@@ -531,6 +570,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/pipeline-features/slater/index" },
                             items: [
+                                "addons/pipeline-features/slater/slate-editor",
                                 "addons/pipeline-features/slater/settings",
                             ],
                         },
@@ -549,6 +589,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/pipeline-features/web-publisher/index" },
                             items: [
+                                "addons/pipeline-features/web-publisher/web-publisher-tab",
                                 "addons/pipeline-features/web-publisher/settings",
                             ],
                         },
@@ -572,6 +613,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/3dequalizer/index" },
                             items: [
+                                "addons/3d-applications/3dequalizer/pipeline",
                                 "addons/3d-applications/3dequalizer/settings",
                             ],
                         },
@@ -581,6 +623,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/3dsmax/index" },
                             items: [
+                                "addons/3d-applications/3dsmax/pipeline",
                                 "addons/3d-applications/3dsmax/settings",
                             ],
                         },
@@ -590,6 +633,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/blender/index" },
                             items: [
+                                "addons/3d-applications/blender/pipeline",
                                 "addons/3d-applications/blender/settings",
                             ],
                         },
@@ -599,6 +643,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/cinema4d/index" },
                             items: [
+                                "addons/3d-applications/cinema4d/pipeline",
                                 "addons/3d-applications/cinema4d/settings",
                             ],
                         },
@@ -608,6 +653,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/houdini/index" },
                             items: [
+                                "addons/3d-applications/houdini/pipeline",
                                 "addons/3d-applications/houdini/settings",
                             ],
                         },
@@ -626,6 +672,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/maya/index" },
                             items: [
+                                "addons/3d-applications/maya/pipeline",
                                 "addons/3d-applications/maya/plugins",
                                 "addons/3d-applications/maya/rendering",
                                 "addons/3d-applications/maya/settings",
@@ -664,6 +711,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/substance-designer/index" },
                             items: [
+                                "addons/3d-applications/substance-designer/pipeline",
                                 "addons/3d-applications/substance-designer/settings",
                             ],
                         },
@@ -673,6 +721,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/substance-painter/index" },
                             items: [
+                                "addons/3d-applications/substance-painter/pipeline",
                                 "addons/3d-applications/substance-painter/settings",
                             ],
                         },
@@ -682,6 +731,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/unreal/index" },
                             items: [
+                                "addons/3d-applications/unreal/pipeline",
                                 "addons/3d-applications/unreal/settings",
                             ],
                         },
@@ -691,6 +741,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/wrap/index" },
                             items: [
+                                "addons/3d-applications/wrap/pipeline",
                                 "addons/3d-applications/wrap/settings",
                             ],
                         },
@@ -731,6 +782,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/2d-drawing-applications/harmony/index" },
                             items: [
+                                "addons/2d-drawing-applications/harmony/pipeline",
                                 "addons/2d-drawing-applications/harmony/settings",
                             ],
                         },
@@ -740,6 +792,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/2d-drawing-applications/photoshop/index" },
                             items: [
+                                "addons/2d-drawing-applications/photoshop/pipeline",
                                 "addons/2d-drawing-applications/photoshop/settings",
                             ],
                         },
@@ -749,6 +802,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/2d-drawing-applications/tvpaint/index" },
                             items: [
+                                "addons/2d-drawing-applications/tvpaint/pipeline",
                                 "addons/2d-drawing-applications/tvpaint/settings",
                             ],
                         },
@@ -771,6 +825,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/after-effects/index" },
                             items: [
+                                "addons/compositing-editorial-applications/after-effects/pipeline",
                                 "addons/compositing-editorial-applications/after-effects/settings",
                             ],
                         },
@@ -780,6 +835,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/flame/index" },
                             items: [
+                                "addons/compositing-editorial-applications/flame/pipeline",
                                 "addons/compositing-editorial-applications/flame/settings",
                             ],
                         },
@@ -789,6 +845,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/fusion/index" },
                             items: [
+                                "addons/compositing-editorial-applications/fusion/pipeline",
                                 "addons/compositing-editorial-applications/fusion/settings",
                             ],
                         },
@@ -798,6 +855,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/hiero/index" },
                             items: [
+                                "addons/compositing-editorial-applications/hiero/pipeline",
                                 "addons/compositing-editorial-applications/hiero/settings",
                             ],
                         },
@@ -807,6 +865,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/mocha-pro/index" },
                             items: [
+                                "addons/compositing-editorial-applications/mocha-pro/pipeline",
                                 "addons/compositing-editorial-applications/mocha-pro/settings",
                             ],
                         },
@@ -826,6 +885,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/premiere-pro/index" },
                             items: [
+                                "addons/compositing-editorial-applications/premiere-pro/pipeline",
                                 "addons/compositing-editorial-applications/premiere-pro/settings",
                             ],
                         },
@@ -835,6 +895,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/resolve/index" },
                             items: [
+                                "addons/compositing-editorial-applications/resolve/pipeline",
                                 "addons/compositing-editorial-applications/resolve/settings",
                             ],
                         },
@@ -844,6 +905,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/compositing-editorial-applications/silhouette/index" },
                             items: [
+                                "addons/compositing-editorial-applications/silhouette/pipeline",
                                 "addons/compositing-editorial-applications/silhouette/settings",
                             ],
                         },
@@ -978,6 +1040,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/ai/comfyui/index" },
                             items: [
+                                "addons/ai/comfyui/pipeline",
                                 "addons/ai/comfyui/settings",
                             ],
                         },
@@ -1017,6 +1080,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/third-party-trackers/flow-shotgrid/index" },
                             items: [
+                                "addons/third-party-trackers/flow-shotgrid/shotgrid-tab",
                                 "addons/third-party-trackers/flow-shotgrid/settings",
                             ],
                         },
@@ -1101,7 +1165,7 @@ const sidebars = {
         {
             type: "category",
             collapsed: true,
-            label: "AYON Launcher",
+            label: "AYON launcher",
             link: { type: "doc", id: "developer/launcher/index" },
             items: [
                 "developer/launcher/build-windows",

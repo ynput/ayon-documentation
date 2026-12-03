@@ -8,7 +8,6 @@ ui_location: "Spacebar or Open in viewer on the project pages and Home tasks, an
 ui_shortcut: "Space"
 ui_access: "Users who can open the project; annotations need the Power Pack"
 sources:
-  - https://help.ayon.app/en/articles/0359490-reviewables
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/Viewer/ViewerDialog.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/Viewer/Viewer.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/Viewer/ViewerComponent.tsx

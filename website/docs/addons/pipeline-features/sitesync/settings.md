@@ -4,19 +4,18 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON SiteSync addon with their default values: enabling, sync configuration, sites and provider settings, and the per-user site settings."
 addon: sitesync
 addon_repo: ayon-sitesync
-addon_version: 1.4.3
-addon_scope: pipeline-server
+addon_version: 1.4.4
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-sitesync/tree/1.3.2/server/settings
+  - https://github.com/ynput/ayon-sitesync/tree/1.4.4/server/settings
 ---
 
 # SiteSync addon settings
 
 <AddonInfo />
 
-The settings of the [SiteSync addon](index.md) are in **Studio settings > SiteSync**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. Sites are defined in the studio settings and then made available to projects. Each user sets an active and a remote site and the root of the `local` site in the **Site settings** of the project, so each user and workstation has its own values; some provider fields, such as credentials, can also be set there. The local paths of the `studio` site are not a SiteSync setting: they are overridden in the **Roots** of the site settings, and work without SiteSync. The built-in sites, active and remote sites, and the providers are explained in [Concepts](index.md#concepts).
+The settings of the [SiteSync addon](index.md) are in **Studio settings > SiteSync**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. Sites are defined in the studio settings and then made available to projects. Each user sets an active and a remote site and the root of the `local` site in the **Site settings** of the project, so each user and workstation has its own values; some provider fields, such as credentials, can also be set there. The local paths of the `studio` site are not a SiteSync setting: they are overridden in the **Roots** of the site settings, and work without SiteSync. The built-in sites, active and remote sites, and the providers are explained in [Sites and providers](index.md#sites-and-providers).
 
 ## Enabled
 
@@ -55,7 +54,7 @@ Delay, in seconds, between two checks for files to synchronise.
 </Setting>
 <Setting name="Always accessible on sites" default="Empty list">
 
-Sites that every published file must eventually reach, for example a cloud backup of the `studio` site. Copying between sites that are not artist sites needs the [background sync service](index.md#background-sync-service).
+Sites that every published file must eventually reach, for example a cloud backup of the `studio` site. Copying between the studio storage and a remote storage needs a [sync host](index.md#run-sync-host-service).
 
 </Setting>
 <Setting name="User Default Active Site" default="studio">
@@ -268,5 +267,5 @@ Extra flags passed to rclone, for example `--checkers=16`.
 ## Related
 
 - [SiteSync addon](index.md)
-- [Background sync service](index.md#background-sync-service)
+- [Run sync host service](index.md#run-sync-host-service)
 - [Copy last published workfile](index.md#copy-last-published-workfile)

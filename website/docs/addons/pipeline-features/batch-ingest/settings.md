@@ -5,10 +5,11 @@ description: "Reference of the settings of the AYON BatchIngest addon with their
 addon: batchingest
 addon_repo: ayon-batch-ingest
 addon_version: 0.3.1
-addon_scope: pipeline
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-24
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-batch-ingest/tree/0.3.1/server/settings
 ---
 
 # BatchIngest addon settings

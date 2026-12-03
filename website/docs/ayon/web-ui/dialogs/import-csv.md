@@ -6,7 +6,6 @@ ui_purpose: "Creates or updates folders and tasks, list items or users in bulk f
 ui_location: "Import / Export > Import on the Overview, Lists and Users pages; Create list from CSV in Lists"
 ui_access: "Users who can open the project; admins for users"
 sources:
-  - https://help.ayon.app/en/articles/4296440-data-import
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/ImportDialog/ImportDialog.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/ImportDialog/ImportDialogButton.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/ImportDialog/Steps.tsx

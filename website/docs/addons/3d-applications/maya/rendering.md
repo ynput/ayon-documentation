@@ -4,16 +4,11 @@ sidebar_label: Rendering
 description: "How the AYON Maya addon handles rendering: the Render creator, render setup, the supported renderers (Arnold, V-Ray, Redshift, Renderman, Maya Hardware 2.0), render validators, and the proxy, scene source and volume products of the renderers."
 addon: maya
 addon_repo: ayon-maya
-addon_version: 0.6.13
-addon_scope: pipeline
+addon_version: 0.6.16
 addon_flags: []
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-maya/tree/0.6.13
-  - https://help.ayon.app/en/articles/6811988-working-with-maya-in-ayon
-  - https://help.ayon.app/en/articles/2888902-working-with-arnold-in-ayon
-  - https://help.ayon.app/en/articles/3842653-working-with-vray-in-ayon
-  - https://help.ayon.app/en/articles/0021176-working-with-redshift-in-ayon
+  - https://github.com/ynput/ayon-maya/tree/0.6.16
 ---
 
 # Maya rendering and renderers
@@ -42,7 +37,8 @@ The **Render** creator (`renderlayer`) makes one instance for each render layer 
 
 | Attribute | Description |
 |---|---|
-| Render target | Where the render is made: **Local machine rendering**, **Use existing frames (local)** or **Farm Rendering**. The farm option publishes through the render farm integration, such as the Deadline addon |
+| Render target | Where the render is made: **Local machine rendering**, **Use existing frames (local)** or **Farm Rendering**. The farm option publishes through the render farm integration, such as the Deadline addon. The default comes from the [Default Render Target](settings.md#render-settings) setting, **Farm Rendering** by default |
+| Local render method | Shown when the render target is **Local machine rendering**: **Batch Render** or **Render Sequence**, see [Local render and farm](#local-render-and-farm). The default comes from the [Default Local Render Method](settings.md#render-settings) setting, **Batch Render** by default |
 | Review | Marks the render as reviewable |
 | Extend Frames | Renders and publishes only the frames after those of the previous publish, and publishes them together with the previously rendered frames |
 | Override Existing Frame | Renders frames again even when they exist |
@@ -59,7 +55,14 @@ When **Apply Render Settings on creation** is on, creating a Render instance app
 
 ### Local render and farm
 
-A local render is done by the **Extract Local Render** plugin, which renders the layer on the local machine unless the instance is marked for the farm. For farm renders, the **Collect Render Layers** plugin gathers the render layers, their AOVs, cameras and frame ranges. The **Sync render version with workfile** setting makes the render version follow the workfile version. A plugin that determines the future version of the product supports attaching a render to a product version. The submission itself belongs to the Deadline addon.
+A local render is done by the **Extract Local Render** plugin, which renders the layer on the local machine unless the instance is marked for the farm. It uses the **Local render method** of the instance:
+
+- **Batch Render**: Maya's batch render of the layer.
+- **Render Sequence**: Maya's Render Sequence, inside the current Maya session, which needs no extra Arnold batch render license. The extractor sets the Render Sequence options it needs (current layer, all renderable cameras, the render resolution, the `images` folder of the workspace) and restores the artist's options afterwards. When Render Sequence is not available, in batch mode, for a renderer without a Render Sequence procedure, or for Arnold with `MTOA_ARV_SEQUENCE` set, Batch Render is used.
+
+Arnold cannot render deep EXR on the GPU, so a local Arnold render of deep EXR switches to the CPU for the render and restores the render device afterwards. When a render does not write an expected file, the publish error names the render method, the renderer and the render layer.
+
+For farm renders, the **Collect Render Layers** plugin gathers the render layers, their AOVs, cameras and frame ranges. The **Sync render version with workfile** setting makes the render version follow the workfile version. A plugin that determines the future version of the product supports attaching a render to a product version. The submission itself belongs to the Deadline addon.
 
 The cache products (`ass`, `animation`, `pointcache`, `oxcache`, `proxyAbc`, `redshiftproxy`, `vrayproxy`, `xgen`, `yeticache`) can be collected as farm instances for a remote publish.
 

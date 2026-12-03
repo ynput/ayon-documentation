@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON Open RV addon with their def
 addon: openrv
 addon_repo: ayon-openrv
 addon_version: 1.2.7
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-openrv/tree/1.2.4/server
+  - https://github.com/ynput/ayon-openrv/tree/1.2.7/server
 ---
 
 # Open RV addon settings
@@ -27,7 +26,7 @@ The settings of the [Open RV addon](index.md) are in **Studio settings > OpenRV*
 <Settings>
 <Setting name="Enabled" default="Enabled">
 
-Turns the addon on or off.
+The enable switch of the settings. The client part of version 1.2.7 doesn't read it.
 
 </Setting>
 </Settings>
@@ -36,7 +35,7 @@ Turns the addon on or off.
 
 <SettingLocation uri="ayon+settings://openrv/network" scope="studio project" />
 
-The connection used by the **Open in RV** and **Open in Existing RV** loaders to talk to a running Open RV on the local machine; see [From other applications and the tray](index.md#from-other-applications-and-the-tray).
+The connection that the **Open in RV** and **Open in Existing RV** loader actions, the **Open in RV** web action and the `openrv` commands use to talk to Open RV on the local machine; see [Open in RV from other applications](index.md#open-in-rv-from-other-applications). The client reads these values from the studio settings, so project overrides of this section have no effect.
 
 <!-- screenshot: settings editor, Network Settings -->
 
@@ -48,7 +47,7 @@ The name the connection identifies itself with to Open RV.
 </Setting>
 <Setting name="Connection Port" default="45124">
 
-The port of the network interface of Open RV.
+The port of the network interface of the running Open RV. A new Open RV started by AYON listens on this port when no other session uses it, otherwise on a free port.
 
 </Setting>
 <Setting name="Timeout in Seconds" default="20">

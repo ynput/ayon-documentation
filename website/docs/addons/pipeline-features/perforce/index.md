@@ -2,83 +2,92 @@
 title: Perforce addon
 icon: perforce
 sidebar_label: Overview
-description: "The AYON Perforce addon: Perforce workspace creation and changelist sync for Unreal Engine projects, a changelist viewer, and publish plugins that record the Perforce state for farm renders. The addon has not been released yet."
+description: "The AYON Perforce addon: Perforce workspaces created or switched when Unreal is launched, the changelist sync before Unreal starts, the Perforce login in the tray, the publish plugins that check the workspace and pass the changelist to Deadline renders, the farm hook, and its settings."
 addon: perforce
 addon_repo: ayon-perforce
-addon_version: 0.0.1+dev.1
-addon_scope: pipeline
-addon_flags: [unreleased]
-verified: 2026-10-19
+addon_version: 0.1.0
+addon_surfaces: [pipeline, settings]
+addon_requires: {core: ">=0.4.0"}
+addon_flags: []
+verified: 2026-12-02
 sources:
-  - https://github.com/ynput/ayon-perforce
+  - https://github.com/ynput/ayon-perforce/tree/0.1.0
 ---
 
 # Perforce addon
 
 <AddonInfo />
 
-The Perforce addon connects AYON to a Perforce (Helix Core) server. In its current state it targets Unreal Engine projects that live in a Perforce stream: it creates or switches the Perforce workspace of an artist when Unreal is launched, lets the artist sync the workspace to a chosen changelist before Unreal starts, and passes the Perforce stream and changelist of a publish to a Deadline render job so that the render machine syncs to the same state. Its settings are described on the [settings page](settings.md).
-
-:::note Unreleased
-The addon has not been released yet and is not in the AYON Market. This page describes the state of the default branch (`develop`), version `0.0.1+dev.1`. The code is work in progress and parts of it are not finished, see [Current limitations](#current-limitations).
-:::
+The Perforce addon connects AYON to a Perforce (Helix Core) server, for studios that keep Unreal Engine projects in Perforce. It creates or switches the Perforce workspace of an artist when Unreal is launched, lets the artist sync to a chosen changelist before Unreal starts, and passes the changelist of a publish to a Deadline render job, so that the render node syncs to the same state.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON core addon | 0.4.0 or newer (required) |
-| Applications addon | Provides the launch hook base classes the addon imports |
-| Compatible addons | None declared |
-| Services | None |
-| Perforce command line client (`p4`) | Not provided by the addon. Called by the launch hooks, so it must be installed and on the path. |
-| Deadline integration | Needed to use the changelist on a render farm (the extractor writes into a Deadline job). |
+- The Applications addon, whose launch hook classes the addon uses, with Unreal set up as the `unreal` host.
+- Unreal Engine 5.4 or newer: the addon needs Python 3.11.
+- The Perforce command line client `p4` installed and on the `PATH` of workstations and render nodes. The addon calls it directly; it doesn't need the Perforce Python library.
+- A Perforce server reachable from the workstations and render nodes, and a Perforce account for each artist.
+- For farm renders, the [Deadline addon](../../farm-managers/deadline/index.md), and a workspace with the resolved name on each render node.
 
-The addon has a server package, so it has settings. The addon is disabled by default.
+## Features
 
-## Tray menu
+- **Perforce login**: the Perforce user and password of each machine, entered in the tray, see [Perforce login](#perforce-login).
+- **Workspaces on launch**: the workspace of the context created or switched when Unreal starts, see [Launch hooks](#launch-hooks).
+- **Changelist sync**: a dialog to sync the project to a changelist before Unreal starts, see [Changes Viewer](#changes-viewer).
+- **Publish checks**: publishing from Unreal checks that the workspace has no pending changes, see [Publishing](#publishing).
+- **Farm renders at the same changelist**: the changelist passed to the Deadline job and synced on the render node, see [Farm renders](#farm-renders).
 
-When the addon is enabled the AYON tray gets a **Perforce** submenu. It shows the Perforce server (`<host>:<port>`) and an entry that opens the **AYON - Perforce Login** dialog, where the artist enters a Perforce user name and password. The values are saved in the local secure registry of that machine and the `P4USER` environment variable is set. Clearing both fields removes the saved login.
+## Setting up
 
-On tray start the addon also starts a local web server on a free port (`localhost`). The publish plugins, the changes viewer and the hooks reach Perforce through this server, so that application Python versions do not need the binary Perforce Python library.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Turn Perforce on for the project and set the server, the workspace and depot name templates and, for stream depots, the stream profiles in the [settings](settings.md).
+3. Make the Unreal work template of the [project anatomy](../../../ayon/web-ui/project/anatomy.md) point to the folder the workspace should use.
+4. Each artist enters their Perforce login in the tray, see [Perforce login](#perforce-login).
 
-## Launch hooks
+## Pipeline
 
-All hooks apply to Unreal Engine launches.
+### Perforce login
 
-| Hook | Runs for | What it does |
-|---|---|---|
-| `PerforceWorkspaceCreationHook` (order -5.2) | Local launches and farm publish launches, unless the publish job number (`AYON_PUBLISH_JOB`) is above 0 | Builds the workspace name, workspace root, depot name and stream name from the settings and the launch context, then creates or updates the Perforce workspace spec and makes it the current one. Fails when no **Stream Profiles** entry lists the task type of the context. Refuses to switch streams while the workspace has opened files, unless the launch is not local (then opened files are reverted and the sync is forced). Syncs the workspace to the latest changelist. |
-| `SyncUnrealProject` (order -5) | Local launches, only when Perforce is enabled for the project | Finds the single `.uproject` file in the workspace folder, sets it as the workfile and opens the **Changes Viewer** dialog before Unreal starts. Fails when the workspace folder does not exist or does not contain exactly one `.uproject`. |
-| `PerforcePreLaunchFarmHook` | Farm publish launches (not for publish job number above 0) | Reads `AYON_P4_WORKSPACE`, `AYON_P4_STREAM` and `AYON_P4_CHANGELIST` from the environment, sets the Perforce workspace named by the **Workspace Name Template**, requires that its stream equals the stream of the job (switching streams is not supported), reverts all changes and syncs to the changelist. |
+With Perforce enabled in the studio settings, the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu) gets a **Perforce** submenu. It shows the Perforce server (`<host>:<port>`) and an entry that opens the **AYON - Perforce Login** dialog for the Perforce user name and password. The values are saved in the secure local registry of the machine and `P4USER` is set. Clearing the user name opens the dialog again.
 
-The workspace name, depot name, stream name and workspace root are templates filled with the project, folder, task and workstation data (for example `{project[code]}` and `{workstation[hostname]}`). The workspace root is the `work` directory template of Anatomy for Unreal, extended with the project file name.
+### Launch hooks
 
-## Changes Viewer
+All hooks apply to Unreal launches of projects with Perforce enabled.
 
-A dialog titled **Changes Viewer** that lists Perforce changelists with the columns **Change**, **Description**, **Author** and **Date submitted**. Selecting a change and pressing **Sync to** syncs the workspace folder of the launch context to that changelist. The dialog is modal: Unreal starts after it is closed.
+- **Workspace creation** (local launches and farm publish launches): builds the workspace name, workspace root, depot and stream from the settings and the launch context, logs in with the server of the settings and the saved login, and creates the workspace or updates the existing one. The workspace root is the `work` directory of the Unreal template of the anatomy, extended with the project file name. Without streams enabled, a classic workspace without a stream is created; with streams, the launch fails when no stream profile lists the task type. Locally, the hook syncs the workspace to the latest changelist.
+- **Unreal project sync** (local launches): finds the single `.uproject` file in the workspace, sets it as the workfile and opens the [Changes Viewer](#changes-viewer) before Unreal starts. The launch fails when the workspace folder doesn't exist or doesn't contain exactly one `.uproject`.
+- **Farm workspace** (farm publish launches): see [Farm renders](#farm-renders).
 
-## Publishing
+An existing workspace with the resolved name is reused; only its stream and options are updated, and its other fields are kept. It must be owned by the logged-in user, bound to the current host (or to none) and have the root resolved from the Unreal work template, otherwise the launch fails instead of changing it. Switching the stream of a workspace with opened files is refused on a workstation.
 
-The publish plugins are limited to Unreal and to local publishing, except where noted. The code gives a known issue with a Windows library on other hosts as the reason.
+### Changes Viewer
 
-| Plugin | Applies to | What it does |
-|---|---|---|
-| Collect Perforce Connection Info | Context | Runs when Perforce is enabled for the project. Reads host, port, the saved user name and password and the workspace name, logs in through the local web server and stores the stream and the folder of the workspace. Missing credentials or missing host and port only log a warning. |
-| Collect Perforce Submission Info | Every instance | Matches the **Collect Perforce Control** profiles against host name, product base type (or product type when the instance has none), task name and task type. When the matching profile has **Commit representations to Perforce** on, adds the `perforce` family, the connection data and the **Template name** to the instance. |
-| Validate P4 workspace | Context | Fails when there is no Perforce connection info, when the workspace folder is missing, when the workspace has no stream, or when the workspace has pending files. The repair action **Repair** opens a dialog (**Pending Files in Changelist**) where the artist reverts selected files or submits the default changelist with a message prefixed `[PRE PUBLISH]`. |
-| Extract P4 Changelist info | Instances of family `render.farm` | Reads the last submitted changelist and adds the stream, the changelist number, the web server URL and the Unreal version to the environment of the Deadline job, where the farm hook reads them. Fails when the local web server is not running. |
+A dialog titled **Changes Viewer** that lists the Perforce changelists with the columns **Change**, **Description**, **Author** and **Date submitted**. **Sync to** syncs the workspace of the launch context to the selected changelist. The dialog is modal: Unreal starts after it is closed.
 
-## Current limitations
+<!-- screenshot: Changes Viewer with the changelist list and Sync to -->
 
-These follow from the code of the default branch.
+### Publishing
 
-- The `perforce` family that **Collect Perforce Submission Info** adds is not consumed by any plugin of the addon, so **Commit representations to Perforce** and **Template name** have no effect on their own.
-- The addon registers a create plugin folder for Unreal (`plugins/create/unreal`) that does not exist in the repository. There is no `changelist_metadata` creator.
-- The **Stream Settings** group has an **Enabled** toggle (described in the settings as work in progress) that no code reads. The workspace creation hook uses the stream profiles regardless.
-- The error text of the workspace validator refers to a local setting, `workspace_dir`, that the addon does not define.
-- The repository README and the changes viewer README still describe a generic version control API with a `changelist_metadata` product, which the code does not implement.
+The publish plugins run in Unreal, in local publishing:
+
+- **Connection**: when Perforce is enabled for the project, the publish logs in with the settings and the saved login, and reads the stream and the folder of the workspace. Missing credentials or a missing server only log a warning.
+- **Products to commit**: the [Collect Perforce Control](settings.md#collect-perforce-control) profiles, matched against the host, product base type, task name and task type, decide which products are marked for Perforce, and with which **Template name**.
+- **Workspace check**: the publish fails when there is no Perforce connection, when the workspace folder is missing, when the workspace has no stream, or when it has uncommitted changes. **Repair** opens a dialog where the artist reverts selected files or submits them.
+- **Farm renders**: renders sent to Deadline get the stream and the last submitted changelist in the environment of the job.
+
+No plugin of the addon commits the marked files yet, so **Commit representations to Perforce** and **Template name** have no effect on their own. Host integrations that write pipeline data files into the workspace, such as publish context data, can have them submitted in a changelist of their own, see [Auto-submit pipeline data files](settings.md#auto-submit-pipeline-data-files).
+
+### Farm renders
+
+On a farm publish launch of Unreal, the farm hook reads `AYON_P4_STREAM` and `AYON_P4_CHANGELIST` from the job environment and uses the workspace named by the **Workspace Name Template** on the render node. The workspace must exist on the Perforce server; when the job names a stream, the workspace must be on that stream, as switching streams on the farm is not supported. The hook reverts all opened files and syncs to the changelist (to the head revision when the job has none), for this process only, so concurrent jobs on the node keep their workspace. It points the Deadline Unreal plugin to the project file in the synced workspace and to the command line editor of the configured Unreal.
+
+## Settings
+
+<SettingLocation uri="ayon+settings://perforce" scope="studio project" />
+
+The settings turn Perforce on per project and cover the server, the workspace and depot name templates and workspace options, the stream profiles, the auto-submit of pipeline data files and the Collect Perforce Control profiles. The Perforce login is not a setting: it is entered in the tray on each machine. See the [settings page](settings.md).
 
 ## Related
 
-- [Perforce addon settings](settings.md)
+- [Unreal addon](../../3d-applications/unreal/index.md)
+- [Farm](../../../pipeline/farm.md)
+- [Version Control addon](../version-control/index.md), which the Perforce addon replaces

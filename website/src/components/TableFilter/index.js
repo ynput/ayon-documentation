@@ -15,8 +15,99 @@ import styles from "./styles.module.css";
  * The tables are plain Markdown tables, so the page HTML always contains every row
  * (crawlers and readers without JavaScript see them). The filter only hides rows in
  * the browser. `columns` limits the filters to columns with those header names;
- * without it every column with a few distinct values gets a filter.
+ * without it every column with a few distinct values gets a filter. A cell with chips
+ * (elements with a data-chip attribute, such as <AddonChips />) has one value per chip,
+ * so the filter "Pro" matches a cell with the chips Pro and Studio, and the filter menu
+ * shows the chips themselves. Each filter takes several values: a row matches when its
+ * cell has any of them, and it has to match every filter.
  */
+
+/** The values of a cell: its chips, or else its text. */
+function cellValues(cell) {
+    const chips = [...cell.querySelectorAll("[data-chip]")].map((el) => el.dataset.chip);
+    return chips.length ? chips : [cell.textContent.trim()];
+}
+
+/** A value of a filter: the chip copied from the table, or its text. */
+function Value({ filter, value, label }) {
+    const html = filter.chips[value];
+    return html ? <span className={styles.chipValue} dangerouslySetInnerHTML={{ __html: html }} /> : <span>{label}</span>;
+}
+
+/** A dropdown with several values, like the multi-select of the AYON settings: the chosen
+ *  values show in the button, and in the list with a cross that removes them again. */
+function MultiSelect({ filter, label, selected, onChange, optionLabels }) {
+    const [open, setOpen] = useState(false);
+    const box = useRef(null);
+    useEffect(() => {
+        if (!open) {
+            return undefined;
+        }
+        const close = (e) => {
+            if (!box.current.contains(e.target)) {
+                setOpen(false);
+            }
+        };
+        const escape = (e) => e.key === "Escape" && setOpen(false);
+        document.addEventListener("mousedown", close);
+        document.addEventListener("keydown", escape);
+        return () => {
+            document.removeEventListener("mousedown", close);
+            document.removeEventListener("keydown", escape);
+        };
+    }, [open]);
+    const toggle = (o) => onChange(selected.includes(o) ? selected.filter((v) => v !== o) : [...selected, o]);
+    const all = selected.length === filter.options.length;
+    return (
+        <div className={styles.field} ref={box}>
+            <span>{label}</span>
+            <button
+                type="button"
+                className={styles.select}
+                aria-haspopup="listbox"
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+            >
+                <span className={styles.selected}>
+                    {selected.length
+                        ? filter.options
+                              .filter((o) => selected.includes(o))
+                              .map((o) => <Value key={o} filter={filter} value={o} label={optionLabels[o] || o} />)
+                        : "All"}
+                </span>
+                <span className={`${styles.caret} ${open ? styles.caretOpen : ""}`} aria-hidden="true" />
+            </button>
+            {open && (
+                <ul className={styles.menu} role="listbox" aria-multiselectable="true" aria-label={label}>
+                    <li
+                        role="option"
+                        aria-selected={all}
+                        className={styles.option}
+                        onClick={() => onChange(all ? [] : [...filter.options])}
+                    >
+                        {all ? "Clear all" : "Select all"}
+                    </li>
+                    {filter.options.map((o) => {
+                        const on = selected.includes(o);
+                        return (
+                            <li
+                                key={o}
+                                role="option"
+                                aria-selected={on}
+                                className={`${styles.option} ${on ? styles.on : ""}`}
+                                onClick={() => toggle(o)}
+                            >
+                                <Value filter={filter} value={o} label={optionLabels[o] || o} />
+                                {on && <span className={styles.remove} aria-hidden="true">{"\u2715"}</span>}
+                            </li>
+                        );
+                    })}
+                </ul>
+            )}
+        </div>
+    );
+}
+
 export default function TableFilter({ children, columns, placeholder = "Search the tables", labels = {}, optionLabels = {} }) {
     const root = useRef(null);
     const [filters, setFilters] = useState([]);
@@ -36,19 +127,24 @@ export default function TableFilter({ children, columns, placeholder = "Search t
             if (columns && !columns.includes(name)) {
                 return;
             }
-            const distinct = new Set();
+            // rank: the earliest place of a value in a cell, so license chips come before status chips
+            const rank = new Map();
+            const chips = {};
             tables.forEach((t) =>
                 t.querySelectorAll("tbody tr").forEach((tr) => {
                     const cell = tr.children[index];
                     if (cell) {
-                        distinct.add(cell.textContent.trim());
+                        cellValues(cell).forEach((v, i) => rank.set(v, Math.min(i, rank.has(v) ? rank.get(v) : i)));
+                        cell.querySelectorAll("[data-chip]").forEach((el) => {
+                            chips[el.dataset.chip] = chips[el.dataset.chip] || el.outerHTML;
+                        });
                     }
                 })
             );
-            const list = [...distinct].filter(Boolean).sort();
+            const list = [...rank.keys()].filter(Boolean).sort((a, b) => rank.get(a) - rank.get(b) || a.localeCompare(b));
             const short = list.every((v) => v.length < 40);
             if (list.length >= 2 && (columns || list.length <= 12) && short) {
-                found.push({ name, index, options: list });
+                found.push({ name, index, options: list, chips });
             }
         });
         setFilters(found);
@@ -66,10 +162,10 @@ export default function TableFilter({ children, columns, placeholder = "Search t
             total += 1;
             let ok = !needle || tr.textContent.toLowerCase().includes(needle);
             filters.forEach((f) => {
-                const wanted = values[f.name];
-                if (ok && wanted) {
+                const wanted = values[f.name] || [];
+                if (ok && wanted.length) {
                     const cell = tr.children[f.index];
-                    ok = !!cell && cell.textContent.trim() === wanted;
+                    ok = !!cell && cellValues(cell).some((v) => wanted.includes(v));
                 }
             });
             tr.hidden = !ok;
@@ -89,7 +185,7 @@ export default function TableFilter({ children, columns, placeholder = "Search t
                 delete el.dataset.tfHidden;
             }
         });
-        if (needle || Object.values(values).some(Boolean)) {
+        if (needle || Object.values(values).some((v) => v.length)) {
             // display: none, because the theme sets a display value on tables that would
             // override the hidden attribute.
             const hide = (el) => {
@@ -126,14 +222,16 @@ export default function TableFilter({ children, columns, placeholder = "Search t
         }
     }, [query, values, filters]);
 
-    const active = query || Object.values(values).some(Boolean);
+    const active = query || Object.values(values).some((v) => v.length);
     const clauses = [];
     if (query) {
         clauses.push(`that contain "${query}"`);
     }
     filters
-        .filter((f) => values[f.name])
-        .forEach((f) => clauses.push(`where ${labels[f.name] || f.name} ${optionLabels[values[f.name]] || values[f.name]}`));
+        .filter((f) => (values[f.name] || []).length)
+        .forEach((f) =>
+            clauses.push(`where ${labels[f.name] || f.name} has ${values[f.name].map((v) => optionLabels[v] || v).join(" or ")}`)
+        );
     const summaryText = `Showing the rows ${clauses.join(" and ")}.`;
 
     return (
@@ -149,17 +247,14 @@ export default function TableFilter({ children, columns, placeholder = "Search t
                         aria-label={placeholder}
                     />
                     {filters.map((f) => (
-                        <label key={f.name} className={styles.field}>
-                            <span>{labels[f.name] || f.name}</span>
-                            <select value={values[f.name] || ""} onChange={(e) => setValues({ ...values, [f.name]: e.target.value })}>
-                                <option value="">All</option>
-                                {f.options.map((o) => (
-                                    <option key={o} value={o}>
-                                        {optionLabels[o] || o}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
+                        <MultiSelect
+                            key={f.name}
+                            filter={f}
+                            label={labels[f.name] || f.name}
+                            selected={values[f.name] || []}
+                            onChange={(list) => setValues({ ...values, [f.name]: list })}
+                            optionLabels={optionLabels}
+                        />
                     ))}
                     {active && (
                         <button

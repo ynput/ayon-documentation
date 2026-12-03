@@ -30,6 +30,50 @@ Until an administrator starts **Initialize history** for the project, see [Setti
 
 Each dashboard covers one project and is saved as a [view](../../../ayon/web-ui/views.md), so a project can keep several dashboards, for example one for task progress and one for version output, and share them with the team. A project without a saved dashboard starts with six example charts.
 
+### Cards
+
+A dashboard holds two kinds of cards:
+
+- **Chart**: a chart of tasks, folders or versions, set in the [chart editor](#chart-editor).
+- **Text**: Markdown next to the charts, such as a title, context for the charts around it or the conclusions of a review.
+
+### Chart templates
+
+**Add chart** opens **New Chart**: empty charts of the two data types and an empty text card under **Custom**, and the templates grouped by tasks, folders and versions.
+
+![New Chart with Current state, Historical timeline and Text under Custom, and the task templates, including Cycle time by task type and Days overdue by assignee](assets/new-chart.webp)
+
+| Template | Data | On a new dashboard |
+|---|---|---|
+| Task types and statuses | Stacked bars of tasks by task type, segmented by status | Yes |
+| Tasks cumulative flow | Stacked area timeline of task states | Yes |
+| Folder Priorities | Pie of folders by priority | Yes |
+| Folder Tags | Bars of folders by tag | Yes |
+| Version numbers distribution | Line of versions by version number | Yes |
+| Versions by Author (6 months) | Timeline of versions segmented by author | Yes |
+| Weekly Task Due Dates | Tasks by end date per week, segmented by state | No |
+| Task by state | Bars of tasks by state | No |
+| Task statuses List | Cards of tasks by status | No |
+| Cycle time by task type | Bars of the average cycle time of tasks per task type | No |
+| Days overdue by assignee | Bars of the average days overdue of tasks per assignee | No |
+| Product Type Publishes | Stacked bars of versions by product type and task type | No |
+
+## The data behind a chart
+
+Selecting a bar, slice or point, or **Show data** in the card menu, opens a window next to the chart with the tasks or folders that the chart counts.
+
+- **Table**: the project table of the [Overview](../../../ayon/web-ui/production-tracking/overview.md), with its columns, sorting, summary row and grouping, and the rows grouped like the chart.
+- **Conditions**: read-only filter chips at the top show what the rows are filtered by: the selected point, the chart filter and the dashboard filter.
+- **Window**: can be moved and enlarged, and closes with **Esc**.
+- **Limit**: the first 10,000 entities; the window says when the chart counts more.
+- **Not available** for historical timelines, version charts and calculated metrics.
+
+<!-- screenshot: the data window next to a chart, with the filter chips and the project table -->
+
+## Controls and interactions
+
+### Toolbar and filters
+
 | Item | What it does |
 |---|---|
 | Slicer | The [slicer](../../../ayon/web-ui/slicer.md) on the left filters every card by hierarchy (folder paths, which stay pinned while another slice type is active), assignees, status or task type. |
@@ -39,14 +83,11 @@ Each dashboard covers one project and is saved as a [view](../../../ayon/web-ui/
 | **Export** | Exports the selected charts, see [Export](#export). |
 | **Customize** | Lists the cards, to reorder and hide them, and sets the date format: US (`MM/DD/YYYY`), European (`DD/MM/YYYY`), European with dots (`DD.MM.YYYY`), ISO (`YYYY-MM-DD`) or Asian (`YYYY/MM/DD`). |
 
+### Arranging cards
+
 Cards sit on a grid: drag a card by its header to move it, and by its lower right corner to resize it. Each Reports page has its own address, so the browser's back button returns from the chart editor to the dashboard, and a link to an editor opens that chart directly.
 
-## Cards
-
-A dashboard holds two kinds of cards:
-
-- **Chart**: a chart of tasks, folders or versions, set in the [chart editor](#chart-editor).
-- **Text**: Markdown next to the charts, such as a title, context for the charts around it or the conclusions of a review.
+### Card menus
 
 <Columns widths="60 40">
 <Column>
@@ -81,41 +122,20 @@ The menu of a text card has **Edit**, **Rename**, **Hide background** (or **Show
 </Column>
 </Columns>
 
-## Chart templates
-
-**Add chart** opens **New Chart**: empty charts of the two data types and an empty text card under **Custom**, and the templates grouped by tasks, folders and versions.
-
-![New Chart with Current state, Historical timeline and Text under Custom, and the task templates, including Cycle time by task type and Days overdue by assignee](assets/new-chart.webp)
-
-| Template | Data | On a new dashboard |
-|---|---|---|
-| Task types and statuses | Stacked bars of tasks by task type, segmented by status | Yes |
-| Tasks cumulative flow | Stacked area timeline of task states | Yes |
-| Folder Priorities | Pie of folders by priority | Yes |
-| Folder Tags | Bars of folders by tag | Yes |
-| Version numbers distribution | Line of versions by version number | Yes |
-| Versions by Author (6 months) | Timeline of versions segmented by author | Yes |
-| Weekly Task Due Dates | Tasks by end date per week, segmented by state | No |
-| Task by state | Bars of tasks by state | No |
-| Task statuses List | Cards of tasks by status | No |
-| Cycle time by task type | Bars of the average cycle time of tasks per task type | No |
-| Days overdue by assignee | Bars of the average days overdue of tasks per assignee | No |
-| Product Type Publishes | Stacked bars of versions by product type and task type | No |
-
-## Chart editor
+### Chart editor
 
 The editor opens from **Edit**, by double-clicking a chart, or for a new chart. It shows the chart on the left and its settings on the right; **Save Chart** keeps the changes and **Discard Changes** drops them. A toggle above the preview switches between the chart and [its data](#the-data-behind-a-chart), and the filter bar next to it is the chart's own filter.
 
 ![The chart editor with the Days overdue by assignee chart: the chart on the left, Data Source, Metric and Aggregation, Group by, Chart Type and the display toggles on the right](assets/chart-editor.webp)
 
-### Data types
+#### Data types
 
 - **Current state**: the data as it is now, one value per group. Grouped by a date field, such as created at, updated at, or a date attribute like start, end or due date, the same chart shows that date over time. For versions, the dates of the task, folder or product can be used too.
 - **Historical timeline**: how the data changed, from the daily history of the project, over 7 days, 1 month, 3, 6 or 12 months or all, per day, week, month or year.
 
 A chart of current data spread over a date shows where today's entities fall in time; only a historical timeline shows how a state changed. Charts made with the former **Attribute based timeline** data type keep working and open in their own editor.
 
-### Settings
+#### Settings
 
 | Setting | Options |
 |---|---|
@@ -129,19 +149,7 @@ A chart of current data spread over a date shows where today's entities fall in 
 
 Fields that hold a list, such as tags and assignees, count an entity once for each value, so the groups can add up to more than the total. Durations show in days, and small values keep their decimals on the axis.
 
-## The data behind a chart
-
-Selecting a bar, slice or point, or **Show data** in the card menu, opens a window next to the chart with the tasks or folders that the chart counts.
-
-- **Table**: the project table of the [Overview](../../../ayon/web-ui/production-tracking/overview.md), with its columns, sorting, summary row and grouping, and the rows grouped like the chart.
-- **Conditions**: read-only filter chips at the top show what the rows are filtered by: the selected point, the chart filter and the dashboard filter.
-- **Window**: can be moved and enlarged, and closes with **Esc**.
-- **Limit**: the first 10,000 entities; the window says when the chart counts more.
-- **Not available** for historical timelines, version charts and calculated metrics.
-
-<!-- screenshot: the data window next to a chart, with the filter chips and the project table -->
-
-## Export
+### Export
 
 **Export** asks which charts to include, and offers:
 

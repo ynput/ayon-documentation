@@ -4,20 +4,19 @@ sidebar_label: Nodes
 description: "Reference of the built-in nodes of the AYON Workflow addon: context, flow control, event trigger, application and publish nodes, with their inputs, outputs and what each does."
 addon: workflow
 addon_repo: ayon-workflow
-addon_version: 0.4.6
-addon_scope: pipeline-server
+addon_version: 0.4.7
 addon_flags: [licensed, studio-only]
 addon_private: true
-verified: 2026-11-20
+verified: 2026-12-01
 sources:
-  - https://help.ayon.app/en/articles/3023198-workflow-nodes-reference
+  - https://github.com/ynput/ayon-workflow/tree/0.4.7
 ---
 
 # Workflow addon nodes
 
 <AddonInfo />
 
-The built-in nodes of the [Workflow addon](index.md). They come from the `ayon-workflow-nodes` repository (package version 0.1.0, requiring Workflow addon 0.0.1 or newer), which the addon includes as a submodule. Other addons and custom plugin paths can register further nodes. The table columns list the input and output names as shown on the node.
+The built-in nodes of the [Workflow addon](index.md). They come from the `ayon-workflow-nodes` repository (package version 0.2.0, requiring Workflow addon 0.4.7 or newer), which the addon includes as a submodule. Other addons and custom plugin paths can register further nodes. The table columns list the input and output names as shown on the node.
 
 The nodes marked "Workstation" are only available when the workflow runs in a full AYON environment: the editor, the command line and the event processor started from a workstation. They are not available in the event processor that runs as an AYON service.
 
@@ -66,7 +65,7 @@ These nodes start an installed application in the background through the AYON Ap
 | `BlenderWorkfile` | `context`, `blender_script_path` (a `.blend` file), `input_resource_path`, `output_workfile`, `python_script_path`, `blender_application_variant`, `log_file`, `restrict_to_task` | `blend_workfile` | Edits a Blender scene with a Python script and returns the path of the output workfile. |
 | `NukeRender` | `context`, `nuke_script_path` (a `.nk` file), `input_media`, `output_media`, `python_script_path`, `frame_range`, `read_node_name`, `write_node_name`, `nuke_application_variant`, `log_file`, `restrict_to_task` | `rendered_media` | Renders a Nuke script with a given input and output media. Without `python_script_path` it uses a built-in script that points the single Read node and the single Write node (or the named ones) to the media. Fails when the expected output is missing. |
 
-When a frame range is set, the log file name of the Blender and Nuke render nodes gets a chunk suffix, so chunked renders write separate logs.
+The output of the application is written to the node's log file and to the log of the workflow run. When a frame range is set, the log file name of the Blender and Nuke render nodes gets a chunk suffix, so chunked renders write separate logs.
 
 ## Publish nodes
 

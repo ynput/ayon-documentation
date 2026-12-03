@@ -11,7 +11,7 @@ addon_scope: pipeline-server
 addon_flags: []
 addon_archived: true
 addon_last_push: 2026-02-24
-verified: 2026-11-19
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-jira/tree/0.1.1
   - https://github.com/ynput/ayon-jira/releases
@@ -34,4 +34,4 @@ The Jira server, the credentials and the project code were set in the addon sett
 
 ## Related
 
-- [Integrations](../../index.md#other-integrations)
+- [Addons catalogue](../../index.md)

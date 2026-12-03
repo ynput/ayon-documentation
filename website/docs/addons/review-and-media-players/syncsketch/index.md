@@ -2,40 +2,76 @@
 title: SyncSketch addon
 icon: syncsketch
 sidebar_label: Overview
-description: "The AYON integration for SyncSketch: pushing version lists to SyncSketch review sessions, pulling comments and drawings back as activities, the processor service and the requirements."
+description: "The AYON integration for SyncSketch: the Push to SyncSketch and Pull from SyncSketch web actions on version lists, what the processor service does for them, the job events, and where its settings are."
 addon: syncsketch
 addon_repo: ayon-syncsketch
 addon_version: 0.4.1
-addon_scope: server
+addon_surfaces: [frontend, services, server, settings]
+addon_requires: {core: ">=0.4.0"}
+addon_compatible: {review: ">=0.6.0"}
 addon_flags: []
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-syncsketch/tree/0.4.1
   - https://github.com/ynput/ayon-syncsketch/releases
-  - https://help.ayon.app/en/help/articles/0905719-syncsketch
 ---
 
 # SyncSketch addon
 
 <AddonInfo />
 
-The SyncSketch addon connects AYON to [SyncSketch](https://www.syncsketch.com), a web-based review tool. It adds two actions for AYON version lists: one pushes the reviewables of the versions in a list to a SyncSketch review session, the other pulls the comments and drawings made there back into AYON as comments on the versions. The work is done by a processor service. The settings are described on the [settings page](settings.md).
+The SyncSketch addon connects AYON to [SyncSketch](https://www.syncsketch.com), a web-based review tool. Supervisors and coordinators push the versions of an AYON version list to a SyncSketch review session, and pull the comments and drawings made there back into AYON as comments on the versions.
 
 :::note Earlier design
-Release 0.4.0 replaced the earlier design of the addon (an ftrack synchronization, a status mapping, reviewable presets and the `syncsketchreview` tag) with the push and pull actions described here.
+Release 0.4.0 replaced the earlier design of the SyncSketch addon (an ftrack synchronization, a status mapping, reviewable presets and the `syncsketchreview` tag) with the push and pull actions described here. The addon has no client part since then.
 :::
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.15.9 or newer |
-| AYON core addon | 0.4.0 or newer |
-| Review addon | 0.6.0 or newer, when used in the same bundle (compatible addon) |
-| Service | `processor`, image `ynput/ayon-syncsketch-processor:1.0.0` |
-| SyncSketch account | A user with an API key, stored in the AYON secrets |
+- AYON server 1.15.9 or newer.
+- A SyncSketch account with an API key. The username and key are stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
+- The SyncSketch projects to push to. The addon does not create SyncSketch projects.
 
-## What it connects
+## Features
+
+- **Push to SyncSketch**: sends the versions of a version list to a SyncSketch review session, see [Push](#push).
+- **Pull from SyncSketch**: brings the comments and drawings of that review session back to the versions, see [Pull](#pull).
+- **Project mapping**: the SyncSketch project with the name of the AYON project, or one chosen from a list, see [Sync options](settings.md#sync-options).
+
+## Setting up
+
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Store the SyncSketch API username and API key as [secrets](../../../ayon/web-ui/studio/secrets.md).
+3. In the studio settings, select the two secrets and, for a SyncSketch server other than `https://www.syncsketch.com`, set its URL (see [SyncSketch server config](settings.md#syncsketch-server-config)).
+4. Start the `processor` service, see [`processor`](#processor).
+5. Optionally, set how AYON projects map to SyncSketch projects in the [Sync options](settings.md#sync-options).
+
+## Frontend
+
+The SyncSketch addon adds two web actions to version lists, in the actions of the [Lists](../../../ayon/web-ui/production-tracking/lists.md#toolbar) page, in the category **SyncSketch**. They are offered inside a project and work on the selected version lists; lists of other entity types are ignored.
+
+- **Push to SyncSketch**: see [Push](#push).
+- **Pull from SyncSketch**: see [Pull](#pull).
+
+<!-- screenshot: the SyncSketch actions on a version list -->
+
+Each action creates one job per list for the `processor` service and returns at once. The job is an event, shown in the [Event viewer](../../../ayon/web-ui/event-viewer.md), with its status (pending, in progress, finished or failed) and a description of the result or the error.
+
+## Services
+
+### `processor`
+
+Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **SyncSketch**, the addon version of the production bundle, and service **processor** (image `ynput/ayon-syncsketch-processor:1.0.0`). The service:
+
+- checks the SyncSketch credentials from the addon settings against the SyncSketch API before it takes jobs;
+- polls for pending push and pull jobs every 10 seconds and runs them one at a time;
+- marks pending jobs as failed, with a message to check the addon settings, while the credentials are missing or invalid, and sets them back to pending once the credentials are valid.
+
+The service reads the studio settings of the addon version it runs for; see [Settings](#settings).
+
+## Server
+
+### What it connects
 
 | AYON | SyncSketch |
 |---|---|
@@ -45,23 +81,12 @@ Release 0.4.0 replaced the earlier design of the addon (an ftrack synchronizatio
 | Comments on a version | Comments of a review item |
 | Drawings (sketches) | Images attached to a comment |
 
-The addon does not create SyncSketch projects: the project must exist, otherwise the action fails.
-
-## Actions
-
-Both actions are in the category **SyncSketch**, are available inside a project and work on selected version lists.
-
-| Action | What it does |
-|---|---|
-| **Push to SyncSketch** | Sends the versions of the list to a SyncSketch review session. |
-| **Pull from SyncSketch** | Brings the comments and drawings of that review session back to the versions. |
-
-Each action creates a job that the processor service runs. The job appears as an event with its status (pending, in progress, finished or failed) and a description of the result or the error.
+The SyncSketch project, the review id and the id of each review item are stored in the data of the list and its items. A push fails when the SyncSketch project does not exist.
 
 ### Push
 
 1. The SyncSketch project is the one stored on the list from an earlier push. Otherwise it follows the **Project Mapping** setting: the AYON project name, or a choice in a form, which can also offer a custom name.
-2. The review session is found by the id stored on the list, or by the label of the list. When it does not exist it is created in the SyncSketch project.
+2. The review session is found by the id stored on the list, or by the label of the list. When it does not exist, it is created in the SyncSketch project.
 3. For each version of the list that is not in the session yet, the reviewable stored on the list item, or else the first reviewable of the version, is added to the session as a review item. A version without a reviewable is skipped. Reviewables are uploaded from AYON, or linked by URL when the server stores them elsewhere.
 4. The SyncSketch project, the review id and the id of each review item are stored on the list and its items.
 
@@ -75,21 +100,22 @@ The pull works on lists that were pushed before. For each review item that belon
 - Mentions of SyncSketch users are replaced with AYON mentions, and the comment is created as the AYON user whose email matches the SyncSketch author. When no user matches, the comment is created without that attribution.
 - Drawings are downloaded as images named `Frame <number>.jpg` and attached to one comment. They are only pulled again when the set of drawings changed.
 
-## Services
+### Events
 
-| Service | Image | What it does |
+| Event | When | Used by |
 |---|---|---|
-| `processor` | `ynput/ayon-syncsketch-processor:1.0.0` | Polls for push and pull jobs and runs them. Checks the SyncSketch credentials from the addon settings first. |
+| `syncsketch.push.review` | **Push to SyncSketch** runs, one event per list, with the list id and the chosen SyncSketch project. | The `processor` service, which pushes the list and sets the event to finished or failed. |
+| `syncsketch.pull.review` | **Pull from SyncSketch** runs, one event per list. | The `processor` service, which pulls the comments and sets the event to finished or failed. |
 
-When the credentials are missing or invalid, the service marks pending jobs as failed with a message to check the addon settings. Jobs that failed for this reason are set back to pending once the credentials are valid.
+## Settings
 
-## Settings areas
+<SettingLocation uri="ayon+settings://syncsketch" scope="studio project" />
 
-| Area | Contents |
-|---|---|
-| SyncSketch server config | API username and key (as secrets) and the SyncSketch server URL |
-| Sync options | How an AYON project maps to a SyncSketch project |
+The SyncSketch settings hold the SyncSketch server and the secrets of the API user, and the mapping between AYON and SyncSketch projects. The `processor` service reads the server and secrets from the studio settings only, so project overrides of them have no effect; the project mapping is read from the project settings. See the [settings page](settings.md).
 
 ## Related
 
-- [SyncSketch settings](settings.md)
+- [Lists](../../../ayon/web-ui/production-tracking/lists.md)
+- [Secrets](../../../ayon/web-ui/studio/secrets.md)
+- [Addon services](../../../ayon/how-ayon-works/services.md)
+- [Review addon](../../production-tracking/review/index.md)

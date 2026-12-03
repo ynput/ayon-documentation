@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Royal Render addon with thei
 addon: royalrender
 addon_repo: ayon-royalrender
 addon_version: 0.4.1
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-royalrender/tree/0.4.1/server
 ---
@@ -20,7 +19,7 @@ The settings of the [Royal Render addon](index.md) are in **Studio settings > Ro
 
 ## Enable addon
 
-<SettingLocation uri="ayon+settings://royalrender/enabled" scope="studio" />
+<SettingLocation uri="ayon+settings://royalrender/enabled" scope="studio project" />
 
 Turns the addon on or off. The addon reads this switch from the studio settings when it starts, so a project override has no effect.
 

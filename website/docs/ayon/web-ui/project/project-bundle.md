@@ -6,7 +6,6 @@ ui_purpose: "Locks the launcher, dependency packages and addon versions of one p
 ui_location: "App menu > Projects Settings > Project settings, lock button in the addon list toolbar"
 ui_access: "Managers and admins"
 sources:
-  - https://help.ayon.app/en/help/articles/0782429-project-bundles
   - https://github.com/ynput/ayon-frontend/blob/develop/src/components/PerProjectBundleConfig/PerProjectBundleConfig.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/components/PerProjectBundleConfig/PerProjectBundleDialog.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/SettingsPage/Bundles/BundlesAddonList.tsx

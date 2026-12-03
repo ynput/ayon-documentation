@@ -6,7 +6,6 @@ ui_purpose: "Lists and edits the links of one entity for one link type, such as 
 ui_location: "Link columns of the Overview table and of list tables, such as Breakdown (in) and Breakdown (out)"
 ui_access: "Users who can open the project; creating links can be limited per link type by the access group"
 sources:
-  - https://help.ayon.app/en/articles/1802697-links-manager
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/components/LinksManager/LinksManager.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/components/LinksManager/AddNewLinks.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/components/LinksManager/LinkManagerItem.tsx

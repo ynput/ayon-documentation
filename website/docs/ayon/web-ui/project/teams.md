@@ -7,7 +7,6 @@ ui_location: "App menu > Projects Settings > Teams"
 ui_url: "/manageProjects/teams"
 ui_access: "Managers and admins"
 sources:
-  - https://help.ayon.app/en/articles/6300319-teams
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/TeamsPage/TeamsPage.jsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/TeamsPage/UserListTeams.jsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/TeamsPage/TeamDetails.jsx

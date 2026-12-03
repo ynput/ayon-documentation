@@ -7,7 +7,6 @@ ui_location: "App menu > Projects Settings > Project permissions"
 ui_url: "/manageProjects/permissions"
 ui_access: "Managers and admins"
 sources:
-  - https://help.ayon.app/en/help/articles/2635883-user-permissions-and-project-access-groups
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/ProjectPermissions.jsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/ProjectManagerPage.jsx
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/SettingsPage/AccessGroups/index.tsx

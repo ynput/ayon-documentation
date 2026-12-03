@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Blender addon with their default values: unit scale, startup, handles, hooks, color management, render settings, creator, loader and publish plugins, and the templated workfile build."
 addon: blender
 addon_repo: ayon-blender
-addon_version: 1.1.12
-addon_scope: pipeline
+addon_version: 1.1.13
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-blender/tree/1.1.12/server/settings
+  - https://github.com/ynput/ayon-blender/tree/1.1.13/server/settings
 ---
 
 # Blender addon settings
@@ -24,7 +23,7 @@ Some behavior that people look for here is set elsewhere: the OCIO config and th
 
 <SettingLocation uri="ayon+settings://blender/unit_scale_settings" scope="studio project" />
 
-The preferred world scale of the scene, mostly useful when importing from other applications. The settings editor shows this group as **Set Unit Scale**. See [Scene setup](index.md#scene-setup).
+The preferred world scale of the scene, mostly useful when importing from other applications. The settings editor shows this group as **Set Unit Scale**. See [Scene setup](pipeline.md#scene-setup).
 
 <!-- screenshot: settings editor, Set Unit Scale -->
 
@@ -109,7 +108,7 @@ Whether the matching tasks include the handles.
 <Settings>
 <Setting name="Execute PySide hook" default="Enabled">
 
-When no Qt binding is found at launch, install PySide into the Python of Blender. This may need administrator rights. See [Launch hooks](index.md#launch-hooks).
+When no Qt binding is found at launch, install PySide into the Python of Blender. This may need administrator rights. See [Launch hooks](pipeline.md#launch-hooks).
 
 </Setting>
 <Setting name="Add --python-use-system-env argument" default="Enabled">
@@ -170,13 +169,66 @@ Extension of the files the rule applies to.
 </Settings>
 
 </Setting>
+<Setting name="Workfile">
+
+The scene color management of new workfiles: Blender's display, view, look, exposure and gamma, the working space and the colorspace of the Video Sequencer. The values are names of the OCIO config Blender runs with. Empty text values leave the workfile's value as it is; exposure and gamma are always set. See [Color management](pipeline.md#color-management).
+
+<Settings>
+<Setting name="Enabled" default="Disabled">
+
+Applies the values below to new workfiles, offers them in the dialog shown when a workfile is saved into another task, and turns on the **Validate Scene Colorspace** check.
+
+</Setting>
+<Setting name="Apply on Opening Existing Files" default="Disabled">
+
+Also applies the values when an existing workfile is opened.
+
+</Setting>
+<Setting name="Display" default="Empty">
+
+OCIO display, for example `sRGB - Display`.
+
+</Setting>
+<Setting name="View" default="Empty">
+
+OCIO view of the display, for example `ACES 1.0 - SDR Video`.
+
+</Setting>
+<Setting name="Look" default="Empty">
+
+OCIO look of the view, or `None` to turn the look off.
+
+</Setting>
+<Setting name="Exposure" default="0.0">
+
+Exposure of the view, in stops.
+
+</Setting>
+<Setting name="Gamma" default="1.0">
+
+Gamma of the view.
+
+</Setting>
+<Setting name="Working Space" default="Empty">
+
+Scene linear working colorspace of the blend file, for example `ACEScg`, on Blender 5.0 and newer. Blender accepts only colorspaces of the OCIO config that match Linear Rec.709, Linear Rec.2020 or ACEScg, and converts the colors of the blend file when it changes.
+
+</Setting>
+<Setting name="Sequencer Colorspace" default="Empty">
+
+Colorspace the Video Sequencer works in, for example `ACEScg`.
+
+</Setting>
+</Settings>
+
+</Setting>
 </Settings>
 
 ## Render settings
 
 <SettingLocation uri="ayon+settings://blender/RenderSettings" scope="studio project" />
 
-The render output that **Create Render Setup** and the **Render** creator build. See [Render setup](index.md#render-setup).
+The render output that **Create Render Setup** and the **Render** creator build. See [Render setup](pipeline.md#render-setup).
 
 <!-- screenshot: settings editor, Render Settings -->
 
@@ -267,7 +319,7 @@ Every creator has the same three fields:
 
 <SettingLocation uri="ayon+settings://blender/load" scope="studio project" />
 
-Options of the loaders. See [Loading](index.md#loading).
+Options of the loaders. See [Loading](pipeline.md#loading).
 
 <!-- screenshot: settings editor, Loader Plugins -->
 
@@ -337,7 +389,7 @@ Prefix the loaded objects and data with a namespace.
 
 <SettingLocation uri="ayon+settings://blender/publish" scope="studio project" />
 
-Most plugins share three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is turned on by default in the Publisher). The defaults below list them in that order. Plugins that are not listed have no settings. What each plugin does is described in [Publishing](index.md#publishing).
+Most plugins share three switches: **Enabled** (the plugin runs), **Optional** (the artist can turn it off in the Publisher) and **Active** (it is turned on by default in the Publisher). The defaults below list them in that order. Plugins that are not listed have no settings. What each plugin does is described in [Publishing](pipeline.md#publishing).
 
 <!-- screenshot: settings editor, Publish Plugins -->
 
@@ -367,6 +419,11 @@ The enable switch is labelled **ValidateFileSaved**. The addon has no plugin wit
 <Setting name="Validate Instance is not Empty" default="Enabled, not optional, active">
 
 Checks for empty instances that would publish no data.
+
+</Setting>
+<Setting name="Validate Scene Colorspace" default="Enabled, optional, active">
+
+Checks that the scene's display, view, exposure, gamma and, on Blender 5.0 and newer, working space match the [Workfile](#color-management-workfile) color management settings, skipping empty values. It does nothing while those settings are off. The repair action applies them.
 
 </Setting>
 </Settings>

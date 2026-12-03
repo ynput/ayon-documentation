@@ -6,7 +6,6 @@ verified: 2026-11-02
 sources:
   - https://ayon.app/pricing-eur
   - https://help.ayon.app/en/help/articles/6619325-getting-started-with-ayon-cloud-hosted
-  - https://help.ayon.app/en/help/articles/6592804-ayon-licenses
   - https://ayon.app/terms
   - https://ayon.app/ayon-addon-license
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/entities/user.py
@@ -40,7 +39,7 @@ All seats of a server must be on the same plan, with the same addons:
 The AYON server without a subscription, self-hosted for free, with a combination of fair-source and open-source code (license FSL-1.1-AL2).
 
 - **Production tracking:** unlimited projects, the tasks overview, lists, links between entities, the inbox with notifications, and uploading and viewing reviewables.
-- **Pipeline:** all DCC integrations, the AYON Launcher, the OpenUSD workflow and resolver, the Desktop Publisher and the simple version publisher, Site Sync, hero versions, and environment and plugin management.
+- **Pipeline:** all DCC integrations, the AYON launcher, the OpenUSD workflow and resolver, the Desktop Publisher and the simple version publisher, Site Sync, hero versions, and environment and plugin management.
 - **API:** REST, GraphQL, Python and C++.
 - **Support:** the [community forum](https://community.ynput.io/), the [Discord server](https://discord.gg/ynput), the [feedback portal](https://feedback.ayon.app/), and the help chat, where an AI assistant answers questions, in the web app, on the AYON website and on the feedback portal.
 

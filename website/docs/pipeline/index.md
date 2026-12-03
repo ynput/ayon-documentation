@@ -37,7 +37,7 @@ The pipeline is not a single program: a bundle combines addons that each do one 
 | 3rd party binaries | [3rd party binaries](../addons/essentials/3rd-party-binaries/index.md) | FFmpeg and OpenImageIO for reviews, thumbnails, burn-ins, slates and transcoding. |
 | OCIO configs | [OCIO configs](../addons/essentials/ocio/index.md) | The built-in OpenColorIO configs that the default color management settings point to. See [Color management on launch](color-management-on-launch.md). |
 
-Core lists 3rd party binaries and OCIO configs only as compatible addons, so a bundle without them is accepted, but publishing then fails where FFmpeg, OpenImageIO or a built-in config is needed (see [Core](../addons/essentials/core/index.md#requirements)). Features such as USD, Site Sync, burn-ins or slates come from further addons, listed in the [Addons section](../addons/index.md#pipeline-addons).
+Core lists 3rd party binaries and OCIO configs only as compatible addons, so a bundle without them is accepted, but publishing then fails where FFmpeg, OpenImageIO or a built-in config is needed (see [Core](../addons/essentials/core/index.md#requirements)). Features such as USD, Site Sync, burn-ins or slates come from further addons, listed in the [Addons section](../addons/index.md).
 
 ### What a host integration provides
 

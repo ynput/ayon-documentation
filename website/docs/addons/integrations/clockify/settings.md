@@ -5,9 +5,8 @@ description: "Reference of the setting of the AYON Clockify addon: the Clockify 
 addon: clockify
 addon_repo: ayon-clockify
 addon_version: 0.2.2
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-clockify/tree/0.2.2/server/settings.py
 ---

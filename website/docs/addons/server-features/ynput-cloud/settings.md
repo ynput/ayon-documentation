@@ -1,25 +1,30 @@
 ---
 title: Ynput Cloud addon settings
 sidebar_label: Settings
-description: "Reference of the two settings of the AYON Ynput Cloud addon with their default values: Allow Ynput Cloud login and Allow remote support."
+description: "Reference of the settings of the AYON Ynput Cloud addon with their default values: Allow Ynput Cloud login and Allow remote support."
 addon: ynputcloud
 addon_repo: ayon-cloud-addon
 addon_version: 1.1.1
-addon_scope: server
-addon_flags: [licensed, power-feature, cloud-only, cloud-required]
+addon_flags: [licensed, power-feature, cloud-only]
 addon_private: true
-verified: 2026-11-18
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-cloud-addon/tree/1.1.1/server/settings.py
 ---
 
 # Ynput Cloud addon settings
 
 <AddonInfo />
 
-The settings of the [Ynput Cloud addon](index.md) are in **Studio settings > Ynput Cloud**. Pasting a location below into the URI bar of the web app opens that setting. The addon is a system addon: its settings are visible to administrators only, and the addon reads only the studio values. The connection of the server to Ynput Cloud itself is not an addon setting.
+The settings of the [Ynput Cloud addon](index.md) are in **Studio settings > Ynput Cloud**. Pasting a location below into the URI bar of the web app opens that setting. The settings are visible to administrators only. The connection of the server to Ynput Cloud itself is not an addon setting.
+
+:::note Project settings have no effect
+The Ynput Cloud settings also appear in **Project settings > Ynput Cloud**, but values set there have no effect. Ynput Cloud is a system addon and reads only the studio settings. Its version can't be set in a [project bundle](../../../ayon/how-ayon-works/bundles.md#project-bundles): every project uses the version of the studio bundle.
+:::
 
 ## Allow Ynput Cloud login
 
-<SettingLocation uri="ayon+settings://ynputcloud/ynput_cloud_sso" scope="studio" />
+<SettingLocation uri="ayon+settings://ynputcloud/ynput_cloud_sso" scope="studio project" />
 
 Whether users can log in to the server with their Ynput Cloud account, as described in [Cloud login](index.md#cloud-login).
 
@@ -35,7 +40,7 @@ Offers the Ynput Cloud account as a login option on the login page and accepts t
 
 ## Allow remote support
 
-<SettingLocation uri="ayon+settings://ynputcloud/remote_support" scope="studio" />
+<SettingLocation uri="ayon+settings://ynputcloud/remote_support" scope="studio project" />
 
 Whether the Ynput support team can log in to the server, as described in [Remote support](index.md#remote-support).
 

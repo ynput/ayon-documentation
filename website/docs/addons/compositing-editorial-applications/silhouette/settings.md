@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON Silhouette addon with their 
 addon: silhouette
 addon_repo: ayon-silhouette
 addon_version: 0.2.3
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-silhouette/tree/0.2.2/server/settings
+  - https://github.com/ynput/ayon-silhouette/tree/0.2.3/server/settings
 ---
 
 # Silhouette addon settings

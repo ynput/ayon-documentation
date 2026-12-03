@@ -2,99 +2,115 @@
 title: ArchivalTool addon
 icon: archival-tool
 sidebar_label: Overview
-description: "The AYON ArchivalTool addon: analysing folders of a project, reporting which published versions and work files can be removed, and deleting or archiving them."
+description: "The AYON ArchivalTool addon: what it needs, the ArchivalTool project tab and the Analyse in Archival Tool web action, how the analysis and the delete run work on a workstation, its launcher commands, the reports it stores on the server with its endpoints, and its settings."
 addon: archival_tool
 addon_repo: ayon-archival-tool
 addon_version: 0.1.2
-addon_scope: pipeline-server
+addon_surfaces: [frontend, pipeline, server, settings]
+addon_requires: {core: ">0.3.2"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-21
+verified: 2026-12-01
 sources:
-  - https://help.ayon.app/en/articles/7924402-project-archival-tool
+  - https://github.com/ynput/ayon-archival-tool/tree/0.1.2
 ---
 
 # ArchivalTool addon
 
 <AddonInfo />
 
-The ArchivalTool addon frees storage by removing old published versions and work files of a project. It works in two steps: an analysis of selected folders that produces a report of what would be deleted and what would be kept, and a delete run that applies a report. The rules come from the addon settings and are stored in each report, where an administrator can change them before the run. Its settings are described on the [settings page](settings.md).
+The ArchivalTool addon frees storage by removing old published versions and work files of a project. Administrators run it on demand, in two steps: an analysis of selected folders that produces a report of what would be deleted and what would be kept, and a delete run that applies the report.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.6.0 or newer |
-| AYON core addon | Newer than 0.3.2 |
-| AYON launcher | Runs the analysis and delete commands on a machine that can reach the project storage |
-| ftrack addon | Only for the setting **Archive in ftrack** |
-| License | ArchivalTool is a licensed addon (flags: `licensed`, `power-feature`) |
+- AYON server 1.6.0 or newer.
+- The AYON launcher on the machine of the admin who starts the analysis or the delete run, with access to the project storage: both run on that machine.
+- The **Archive in ftrack** setting requires the [ftrack addon](../../third-party-trackers/ftrack/index.md).
 
-The addon has no service. The launcher commands are started from the AYON server through an action, or by hand.
+## Features
 
-## Where it appears in AYON
+- **Analysis**: a report of the published versions and work files of selected folders that can be removed, by rules from the settings, see [Analysis](#analysis).
+- **Reports**: the reports of a project, their configuration and the delete run, on a project tab for administrators, see [ArchivalTool tab](archival-tool-tab.md).
+- **Delete run**: deletes files, reviewables and database entries, archives versions in ftrack and copies kept files, see [Delete run](#delete-run).
+- **Launcher commands**: `analyse` and `delete`, see [Command line](#command-line).
 
-| Place | What it is |
-|---|---|
-| **Analyse in Archival Tool** action | A server action in the category `server`, offered for one folder and visible to administrators only. It starts the launcher with `addon archival_tool analyse` for the selected folder. |
-| **Archival Tool** project page | A page in the project view, restricted to administrators. It lists the reports with their status and opens a detail page per report. |
-| Launcher commands | `analyse` and `delete`, see [Command line](#command-line). |
-| Reports | Stored per project in the table `archival_tool_reports`, which the server addon creates when needed. |
+## Setting up
 
-The tool is run on demand. It has no scheduler.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Review the profiles in the [settings](settings.md) before the first analysis: the default profiles match every product and task, and their deleting switches are on.
 
-## Analysis
+## Frontend
 
-The analysis starts from one or more folders and covers them and their descendants. The result is stored as a report with an ID, the user, the analysed paths and a status.
+- [ArchivalTool tab](archival-tool-tab.md), in the project tab row, for administrators: the reports of the project, their configuration and the **Run** button.
+- **Analyse in Archival Tool**: a web action on one folder, in the category `server`, for administrators. It starts the `analyse` command on the workstation of the user through the AYON launcher, see [Web app actions run on the workstation](../../../pipeline/launcher.md#web-app-actions-run-on-the-workstation).
 
-| Area | What is evaluated | Configured by |
-|---|---|---|
-| Published | Versions of products in the selected folders. A product is considered when its product type and its name each match one of the profile's patterns (an empty list matches all). The newest **Keep versions** versions are kept, older ones are marked for deletion with their files. | **Publish area configs** |
-| Work | Work directories of the tasks of the selected folders. Tasks whose name matches the **Directory regex** are considered. Known files (AYON naming), unknown files and folders are marked according to the profile. | **Work area configs** |
+## Pipeline
 
-Each profile produces its own section in the report, with the paths to delete and keep and counts and sizes.
+### Analysis
 
-| Report status | Meaning |
-|---|---|
-| `analyse_started` | The report was created and the analysis is running. |
-| `analyse_finished` | The analysis is complete. Only reports in this state can be deleted. |
-| `starting_delete` | A delete run is in progress. |
-| `delete_finished` | The delete run is complete. |
+The analysis covers the selected folders and their descendants. It copies the profiles of the [settings](settings.md) into a new report, evaluates them and stores the result, with the user and the analysed paths, on the server. Each profile produces its own section in the report, with the paths to delete and to keep, and their counts and sizes.
 
-## Report page
+- **Published area**: versions of the products in the selected folders. A product is considered when its product type and its name each match one of the profile's patterns (an empty list matches all). The newest **Keep versions** versions are kept; older ones are marked for deletion with their files. Set in [Publish area configs](settings.md#publish-area-configs).
+- **Work area**: the work directories of the tasks of the selected folders whose name matches the **Directory regex**. Known files (AYON naming), unknown files and folders are marked according to the profile. Set in [Work area configs](settings.md#work-area-configs).
 
-| Control | What it does |
-|---|---|
-| **Details** | Opens the page of a report: configuration, collected items and results. |
-| **Update config** | Saves the configuration changes of the report. |
-| **Run** | Applies the report (the `delete` command). |
-| **Download report** | Downloads the report. |
-| **Delete in DB**, **Delete reviewables**, **Delete files on disk** | Switches per profile. The first two exist for the published area only. |
-| **Back** | Returns to the report list. |
+A report goes through these statuses:
 
-## Delete run
+- `analyse_started`: the report was created and the analysis is running.
+- `analyse_finished`: the analysis is complete. Only a report in this state can be changed or run.
+- `starting_delete`: a delete run is in progress.
+- `delete_finished`: the delete run is complete.
 
-For each profile of the report, in this order:
+### Delete run
 
-| Step | Applies to | Condition |
-|---|---|---|
-| Delete the collected files | Published and work | **Delete files** is on |
-| Delete the reviewable files of the versions | Published | **Delete reviewables** is on |
-| Delete representations and versions from the database | Published | **Delete in DB** is on |
-| Archive the versions in ftrack | Published | **Archive in ftrack** is on and the ftrack addon is enabled; otherwise the versions are reported as failed |
-| Copy the kept files to a directory, keeping the path under the project root | Published | **Copy kept files** is on and a directory is set |
+The delete run applies a report in the `analyse_finished` state. **Run** on the [ArchivalTool tab](archival-tool-tab.md#report-page) starts it, through the launcher of the user. For each profile of the report, in this order:
 
-The delete run also records its result in the report.
+1. Delete the collected files, when **Delete files** is on (published and work area).
+2. Delete the reviewable files of the versions, when **Delete reviewables** is on (published area).
+3. Delete the representations and versions from the database, when **Delete in DB** is on (published area).
+4. Archive the versions in ftrack, when **Archive in ftrack** is on and the ftrack addon is enabled; otherwise the versions are reported as failed (published area).
+5. Copy the kept files to a directory, keeping their path under the project root, when **Copy kept files** is on and a directory is set (published area).
 
-## Command line
+The result of the delete run is stored in the report.
+
+:::caution
+Deleting is not reversible. The defaults delete: review the configuration of a report on its report page before **Run**.
+:::
+
+### Command line
 
 The addon adds the command group `addon archival_tool` to the [launcher command line](../../../pipeline/launcher-command-line.md#addon-commands).
 
 | Command | What it does |
 |---|---|
-| `analyse` | Analyses folders and saves a report of the files that can be deleted. Options: `--project`, `--input` (folder ids, separated by commas). The **Analyse in Archival Tool** action starts it. |
-| `delete` | Applies a report: deletes the files it lists. Options: `--project`, `--report_id`. **Run** on the report page starts it. |
+| `analyse` | Analyses folders and saves a report of the files that can be deleted. Options: `--project`, `--input` (folder ids, separated by commas). The **Analyse in Archival Tool** web action starts it. |
+| `delete` | Applies a report. Options: `--project`, `--report_id`. **Run** on the report page starts it. |
+
+## Server
+
+### Reports
+
+The reports are stored per project in the table `archival_tool_reports`, which the addon creates when it is first needed. A report holds its id, the user, the analysed paths, the status, the result of the analysis and the result of the delete run. The addon has no scheduler: nothing runs until an administrator starts it.
+
+### Endpoints
+
+Under `/api/addons/archival_tool/<version>`:
+
+| Endpoint | What it does |
+|---|---|
+| `POST /{project_name}/save_report` | Creates a report, or updates its status and results. Called by the launcher commands and the report page. |
+| `GET /{project_name}/reports` | Lists the reports of the project, or one report with `report_id`. |
+| `POST /{project_name}/delete/reviewables` | Deletes the reviewable files of the given versions. Called by the delete run. |
+
+The endpoints need a signed-in user; deleting reviewables also needs access to the project.
+
+## Settings
+
+<SettingLocation uri="ayon+settings://archival_tool" scope="studio project" />
+
+The settings are profiles for the published area and the work area: which products and tasks a profile matches, how many versions it keeps, and what the delete run deletes, archives or copies. An analysis copies them into its report, so later changes don't alter existing reports. See the [settings page](settings.md).
 
 ## Related
 
-- [ArchivalTool addon settings](settings.md)
+- [ArchivalTool tab](archival-tool-tab.md)
+- [Storage](../../../ayon/how-ayon-works/storage.md)
+- [Launcher command line](../../../pipeline/launcher-command-line.md)

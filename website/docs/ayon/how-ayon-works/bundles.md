@@ -3,8 +3,6 @@ title: Bundles
 description: "How bundles affect the AYON server and the pipeline: what a bundle holds, the bundle modes (Production, Staging, Developer) and how they decide what the web app and the launcher use, how a workstation picks and downloads its bundle, what changes when a bundle becomes Production, the usual way to roll out an addon, and project bundles that lock a bundle for one production."
 verified: 2026-11-15
 sources:
-  - https://help.ayon.app/en/help/articles/4644998-bundles-and-addons
-  - https://help.ayon.app/en/help/articles/0782429-project-bundles
   - https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
 ---
 

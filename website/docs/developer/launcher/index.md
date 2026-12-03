@@ -1,6 +1,6 @@
 ---
 title: AYON launcher development
-sidebar_label: AYON Launcher
+sidebar_label: AYON launcher
 description: "Developing the AYON launcher: its command line with arguments, commands and addon commands, running it from sources, building it per platform and uploading the installer to the server, the shim, the environment variables and developer mode."
 ---
 

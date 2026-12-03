@@ -2,101 +2,159 @@
 title: Flow (ShotGrid) addon
 icon: flow-shotgrid
 sidebar_label: Overview
-description: "The AYON integration for Autodesk Flow Production Tracking (ShotGrid): the project, hierarchy, task, version, note and playlist synchronization, the Leecher, Processor and Transmitter services, the Shotgrid settings page and the movie path publish plugin."
+description: "The AYON integration for Autodesk Flow Production Tracking (ShotGrid): its requirements and setup, the Shotgrid tab of the Studio Settings, the movie path publish plugin, the leecher, processor and transmitter services, what is synchronized between Flow and AYON, and its settings."
 addon: shotgrid
 addon_repo: ayon-shotgrid
-addon_version: 0.6.20
-addon_scope: pipeline-server
+addon_version: 0.6.22
+addon_surfaces: [frontend, pipeline, services, server, settings]
+addon_requires: {server: ">=1.12.5", core: ">=0.3.0"}
 addon_flags: []
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-shotgrid/tree/0.6.20
+  - https://github.com/ynput/ayon-shotgrid/tree/0.6.22
   - https://github.com/ynput/ayon-shotgrid/releases
-  - https://help.ayon.app/en/articles/3639938-configure-flow-shotgrid-addon
 ---
 
 # Flow (ShotGrid) addon
 
 <AddonInfo />
 
-The Flow (ShotGrid) addon connects AYON to Autodesk Flow Production Tracking, formerly called ShotGrid. The addon keeps the name `shotgrid` in AYON, and its settings page is titled **Shotgrid**. It synchronizes project structure, tasks, statuses, versions, notes and playlists between a Flow site and AYON projects, using three services that talk to the Flow API with a Flow script account. It also adds a publish plugin that writes media paths onto the synchronized Flow versions. Its settings are described on the [settings page](settings.md).
+The Flow (ShotGrid) addon connects [Autodesk Flow Production Tracking](https://www.autodesk.com/products/flow-production-tracking), formerly ShotGrid, to AYON, for studios that track production in Flow and run the pipeline with AYON. It synchronizes projects, the hierarchy, tasks, statuses, versions, notes and playlists in both directions. The addon keeps the name `shotgrid` in AYON, and its settings and Studio Settings tab are titled **Shotgrid**.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.12.5 or newer |
-| AYON core addon | 0.3.0 or newer |
-| Services | `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter`, started from the AYON server (Docker images `ynput/ayon-shotgrid-<service>:<addon version>`) |
-| Flow | A site URL and a Flow script (script name and API key) with access to the projects to synchronize |
+- A Flow site and a Flow script (script name and API key) with access to the projects to synchronize. The script name and key are stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
+- For a manual synchronization from Flow, a Flow project name without spaces and a project code that doesn't start with a number.
 
-The addon has to be part of the production bundle for its settings page to appear.
+## Features
 
-## What it connects
+- **Project synchronization page**: the Flow and AYON projects side by side, with manual synchronization in either direction and user import, see [Shotgrid tab](shotgrid-tab.md).
+- **Automatic synchronization**: hierarchy, tasks, statuses, assignees, attributes, versions, notes and playlists kept in step in both directions, see [What it synchronizes](#what-it-synchronizes).
+- **Reviewables to Flow**: reviewables uploaded in AYON are uploaded to the matching Flow version, see [What it synchronizes](#what-it-synchronizes).
+- **Movie paths**: publishing writes the path of a review file onto the synchronized Flow version, see [Movie paths](#movie-paths).
 
-| AYON | Flow |
-|---|---|
-| AYON server, through the addon settings and the three services | The Flow site set in **ShotGrid URL**, reached with the script name and API key stored as AYON secrets |
-| AYON projects | Flow projects. The field set in **ShotGrid Project Code field name** supplies the AYON project code. |
-| AYON users | Flow users. The addon stores the Flow user id in the AYON user data and exposes an endpoint that returns the AYON user name for a Flow user id. |
+## Setting up
 
-## What it synchronizes
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. In Flow, create a script for AYON, and store its name and API key as [secrets](../../../ayon/web-ui/studio/secrets.md).
+3. In the studio settings, set the Flow site URL and the project code field (see [Connection](settings.md#connection)), and select the two secrets in [Service settings](settings.md#service-settings).
+4. Choose the synchronized entity types and the attribute mapping in the [compatibility settings](settings.md#shotgrid--ayon-compatibility-settings).
+5. Start the `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` services, see [Services](#services).
+6. Synchronize the projects and import the users on the [Shotgrid tab](shotgrid-tab.md), then turn on automatic synchronization, see [Automatic synchronization](#automatic-synchronization).
 
-The entity types that take part are chosen with **ShotGrid Enabled Entities** in the settings. The addon maps them to AYON entities as follows.
+## Frontend
 
-| Flow entity | AYON entity |
-|---|---|
-| Project | Project |
-| Episode, Sequence, Scene, Shot, Asset | Folder |
-| Task | Task |
-| Version | Version |
-| Note, Reply | Comment (see the note below) |
-| Playlist | List |
+- [Shotgrid tab](shotgrid-tab.md), in the Studio Settings: lists the Flow and AYON projects, starts manual synchronizations and imports Flow users.
 
-Each synchronized AYON entity carries the attributes `shotgridId` and `shotgridType`. The addon creates these on the server, together with the project attribute `shotgridPush`, when it starts, and asks for a server restart if it had to create or change them.
+## Pipeline
 
-| Synchronized data | Direction |
-|---|---|
-| Folder, task and version creation, removal and renaming | Both directions |
-| Status of folders, tasks and versions | Both directions |
-| Task assignees | Both directions. Assignees are matched through synchronized users. |
-| Tags | AYON to Flow through the tag change events of folders and tasks. The Flow to AYON direction is handled by the hierarchy synchronization. |
-| Folder attributes | Both directions, through the **Folder Attributes Map** setting |
-| Notes and comments | Both directions when `Note` is enabled |
-| Reviewables | A reviewable created in AYON is uploaded to the matching Flow version |
-| Playlists and AYON lists | Both directions, for both automatic and manual synchronization |
-| Hero versions | Not sent from AYON to Flow (since 0.6.20) |
+### Movie paths
 
-`Reply` is one of the Flow entity types that can be enabled, and the addon listens for reply events.
+The **Integrate event for Flow movie paths** publish plugin writes the local path of a published review file onto the synchronized Flow version:
 
-The addon adds a frontend page (scope `settings`) to the AYON server that lists the Flow and AYON projects. Each row has a **Flow ► AYON** and an **AYON ► Flow** button for manual project synchronization, and a column that shows whether automatic synchronization runs in one direction, both, or neither. The page also has a button that creates AYON users from Flow users. After that, automatic synchronization depends on two switches:
+- It picks the representation by the profiles of [Synchronize movie path information to Flow(SG)](settings.md#synchronize-movie-path-information-to-flowsg), by host, product base type, task type and task name.
+- A single file sets `sg_path_to_movie`. An image sequence sets `sg_path_to_movie` and `sg_path_to_frames`, with `#` for the frame number, and a version with a slate sets `sg_frames_have_slate`.
+- Without a matching profile or representation, the path of the published thumbnail is used, when there is one.
+- Farm instances are skipped.
 
-| Direction | Switch |
-|---|---|
-| Flow to AYON | The **Ayon Auto Sync** checkbox on the Flow project (the field `sg_ayon_auto_sync`) |
-| AYON to Flow | The `shotgridPush` attribute of the AYON project |
+The plugin sends the paths to the server, which emits a `flow.version.mediapath` event for the `ShotgridTransmitter`, see [Events](#events). The addon also registers the representation trait `shotgrid.moviepath.v1` (**Use as sg_path_to_movie**).
 
-On a Flow project the addon creates the custom fields `sg_ayon_id`, `sg_ayon_sync_status`, `sg_ayon_auto_sync`, `sg_ayon_project_code` and `sg_ayon_server_url`.
+### Farm jobs
+
+**Collect Shotgrid farm environment variables** adds `AYON_SG_USERNAME` to the environment of [farm jobs](../../../pipeline/farm.md) submitted from a local publish, when it is set.
 
 ## Services
 
-| Service | What it does |
+The services are started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Shotgrid**, the addon version of the production bundle, and the service. They log in to Flow with the script of the [service settings](settings.md#service-settings), which also set how often they process events.
+
+### `ShotgridLeecher`
+
+Reads the Flow event log for the enabled entity types of the projects that have **Ayon Auto Sync** on, and stores each Flow event in AYON as a `shotgrid.event` event. The leecher and the processor are separate so that the processor can be restarted without losing events.
+
+:::caution Changing the Flow site
+The leecher continues from the last Flow event id stored in AYON. When that id is higher than the latest event of the Flow site, which happens when the site changed, it logs a warning; the earlier `shotgrid.event` events (and their `shotgrid.proc` jobs) then have to be removed in AYON, and the leecher restarted.
+:::
+
+### `ShotgridProcessor`
+
+Processes the stored `shotgrid.event` events one at a time and applies them to AYON. It also runs the manual project synchronizations started on the [Shotgrid tab](shotgrid-tab.md).
+
+### `ShotgridTransmitter`
+
+Listens to AYON events of folders, tasks, versions, lists and reviewables of projects with `shotgridPush` on, and applies them in Flow. It also synchronizes comments. Events caused by the synchronization itself are ignored.
+
+## Server
+
+### Attributes and Flow fields
+
+The addon creates three attributes on the server when it starts, and asks for a server restart when it created or changed them:
+
+- `shotgridId` and `shotgridType`, on projects, folders, tasks and versions: the id and entity type of the matching Flow entity.
+- `shotgridPush`, on projects, off by default: sends the project's AYON changes to Flow.
+
+On a Flow project the synchronization creates the custom fields `sg_ayon_id`, `sg_ayon_sync_status`, `sg_ayon_auto_sync`, `sg_ayon_project_code` and `sg_ayon_server_url`. Imported users keep their Flow user id as `sg_user_id` in the AYON user data.
+
+### What it synchronizes
+
+The entity types that take part are chosen with **ShotGrid Enabled Entities** in the [settings](settings.md#shotgrid--ayon-compatibility-settings):
+
+| Flow entity | AYON entity |
 |---|---|
-| `ShotgridLeecher` | Watches Flow event logs for the enabled entity types of projects that have the auto sync field on, and stores them in AYON as `shotgrid.event` events. |
-| `ShotgridProcessor` | Processes the stored `shotgrid.event` events one at a time and applies them to AYON. It also handles the manual project synchronization requests (project creation, `sync-from-shotgrid`). |
-| `ShotgridTransmitter` | Listens for AYON `entity.*` events and pushes them to Flow. It also synchronizes comments. It ignores events caused by the synchronization itself. |
+| Project | Project, with the code from the field set in **ShotGrid Project Code field name** |
+| Episode, Sequence, Scene, Shot, Asset | Folder, placed by the [folder re-parenting](settings.md#folder-re-parenting) settings |
+| Task | Task |
+| Version | Version |
+| Note, Reply | Comment |
+| Playlist | List |
 
-The Leecher and the Processor are separate so that the Processor can be restarted without losing events. All three use the polling interval from the service settings and read the script credentials from the AYON secrets named in them.
+| Synchronized data | Direction |
+|---|---|
+| Creation, removal and renaming of folders, tasks and versions | Both directions |
+| Statuses of folders, tasks and versions | Both directions |
+| Task assignees | Both directions, matched through the imported users |
+| Tags | AYON to Flow from the tag changes of folders and tasks; Flow to AYON with the hierarchy |
+| Folder attributes | Both directions, through the [Folder Attributes Map](settings.md#folder-attributes-map), including date fields |
+| Notes and comments | Both directions, with `Note` enabled; notes from the Flow Review Notes app included |
+| Reviewables | AYON to Flow: a reviewable created in AYON is uploaded to the matching Flow version |
+| Playlists and lists | Both directions |
 
-## Publishing
+Hero versions are not sent to Flow. A comment that fails to synchronize is logged and skipped, without stopping the others.
 
-| Plugin | Label | What it does |
+### Automatic synchronization
+
+After a first manual synchronization, each direction has its own switch:
+
+- **Flow to AYON**: the **Ayon Auto Sync** checkbox of the Flow project (the field `sg_ayon_auto_sync`).
+- **AYON to Flow**: the `shotgridPush` attribute of the AYON project.
+
+### Endpoints
+
+Under `/api/addons/shotgrid/<version>`:
+
+| Endpoint | What it does |
+|---|---|
+| `GET /get_ayon_name_by_sg_id/{sg_user_id}` | Returns the AYON user name of a Flow user id; used by the services and the [Shotgrid tab](shotgrid-tab.md) |
+| `POST /{project_name}/trigger_mediapath` | Emits the `flow.version.mediapath` event with the movie paths of a publish; used by the [movie path plugin](#movie-paths) |
+
+`trigger_mediapath` needs a signed-in user.
+
+### Events
+
+| Event | When | Used by |
 |---|---|---|
-| `IntegrateMoviePath` | Integrate event for Flow movie paths | After integration, picks a representation by profile (host, product base type, task type, task name) and sends its local path to the server, so the synchronized Flow version gets `sg_path_to_movie`. Image sequences also set `sg_path_to_frames` with `#` padding, and a slate sets `sg_frames_have_slate`. Without a matching representation it falls back to the thumbnail. Farm instances are skipped. |
-| `CollectShotgridJobEnvVars` | Collect Shotgrid farm environment variables | For local publishes, adds `AYON_SG_USERNAME` to the environment of farm jobs, when it is set. |
+| `shotgrid.event` | The leecher reads a Flow event, or the [Shotgrid tab](shotgrid-tab.md) requests a manual synchronization (`shotgrid.event.project.sync`). | The `ShotgridProcessor`, which applies it to AYON. |
+| `shotgrid.proc` | The processor takes a `shotgrid.event`. | The processor, to track the job. |
+| `shotgrid.push` | The transmitter takes an AYON event. | The transmitter, to track the job. |
+| `flow.version.mediapath` | A publish sends movie paths through `trigger_mediapath`. | The `ShotgridTransmitter`, which writes them to the Flow version. |
 
-The addon also registers the trait `shotgrid.moviepath.v1` (**Use as sg_path_to_movie**) that marks a representation as the source of the movie path.
+## Settings
+
+<SettingLocation uri="ayon+settings://shotgrid" scope="studio project" />
+
+The Flow site, project code field, local storage and service settings are studio settings; the SSL validation, anatomy preset, entity mapping, folder attributes, re-parenting and publish settings can be overridden per project. See the [settings page](settings.md).
 
 ## Related
 
-- [Flow (ShotGrid) addon settings](settings.md)
+- [Addon services](../../../ayon/how-ayon-works/services.md)
+- [Creating a project](../../../ayon/how-ayon-works/creating-a-project.md)
+- [Lists](../../../ayon/web-ui/production-tracking/lists.md)

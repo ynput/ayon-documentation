@@ -4,10 +4,9 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Wrap addon with their default values: the workfile builder templates and multiple templates per task. The addon has not been released yet."
 addon: wrap
 addon_repo: ayon-wrap
-addon_version: 0.0.3-dev.1
-addon_scope: pipeline
+addon_version: 0.0.3
 addon_flags: [unreleased]
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-wrap/tree/develop/server/settings
 ---
@@ -16,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Wrap addon](index.md) are in **Studio settings > Wrap**, and can be overridden per project in **Project settings > Wrap**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../../ayon/how-ayon-works/settings.md). The addon has not been released yet; this page describes the development version `0.0.3-dev.1`.
+The settings of the [Wrap addon](index.md) are in **Studio settings > Wrap**, and can be overridden per project in **Project settings > Wrap**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../../ayon/how-ayon-works/settings.md). The addon has not been released yet; this page describes the development version `0.0.3`.
 
 Both groups point to template `.wrap` files. The paths are read on the artist machine when Wrap is launched, so they must be reachable from every artist machine. Each path has a field for **Windows**, **Linux** and **MacOS**, and the one of the current operating system is used.
 

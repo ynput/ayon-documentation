@@ -14,8 +14,6 @@ verified: 2026-11-28
 sources:
   - https://github.com/ynput/ayon-nuke/tree/0.4.24
   - https://github.com/ynput/ayon-nuke/releases
-  - https://help.ayon.app/en/articles/4670584-working-with-nuke-in-ayon
-  - https://help.ayon.app/en/articles/2833967-nuke-addon-settings
 ---
 
 # Nuke addon

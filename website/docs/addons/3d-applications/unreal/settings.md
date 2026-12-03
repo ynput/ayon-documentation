@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON Unreal addon with their defa
 addon: unreal
 addon_repo: ayon-unreal
 addon_version: 0.4.1
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-unreal/tree/0.4.0/server
+  - https://github.com/ynput/ayon-unreal/tree/0.4.1/server
 ---
 
 # Unreal addon settings
@@ -213,29 +212,29 @@ When **Load Layout on Existing Scene** runs, remove the assets of the current la
 
 <SettingLocation uri="ayon+settings://unreal/render_setup" scope="studio project" />
 
-The Movie Render Queue assets and output used when rendering, see [Rendering](index.md#rendering). The assets must exist in the Unreal project.
+The fallback render configuration and the output used when rendering, see [Rendering](pipeline.md#rendering). Render instances normally take the **Render Preset** chosen on the instance; the paths here point to assets in the Unreal project.
 
 <!-- screenshot: settings editor, Render Setup -->
 
 <Settings prefix="render-setup">
 <Setting name="Render Queue Path" default="/Game/Ayon/renderQueue">
 
-Path of the Render Queue asset used for farm publishing.
+Path of a Render Queue asset. Farm publishing builds a render queue of its own for each render instance, so the asset is not loaded or changed.
 
 </Setting>
 <Setting name="Render Config Path" default="/Game/Ayon/DefaultMovieRenderQueueConfig.DefaultMovieRenderQueueConfig">
 
-Path of the render configuration asset used for farm publishing.
+Path of the render configuration used, locally and on the farm, by a render instance without a **Render Preset**.
 
 </Setting>
 <Setting name="Pre-roll frames" default="0">
 
-Number of frames rendered as the initial delay of the render (the Movie Render Queue `initial_delay_frame_count`).
+Number of frames rendered as the initial delay of a local render (the Movie Render Queue `initial_delay_frame_count`).
 
 </Setting>
 <Setting name="Render format" default="EXR">
 
-Output format of renders: **PNG**, **EXR**, **JPG** or **BMP**.
+Output format of renders: **PNG**, **EXR**, **JPG** or **BMP**. A Movie Render Queue preset is set to this format. A Movie Render Graph preset keeps its own output nodes, and for farm renders one of them must save this format, which the publish uses for the expected files.
 
 </Setting>
 </Settings>

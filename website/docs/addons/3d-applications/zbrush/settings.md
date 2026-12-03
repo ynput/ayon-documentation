@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Zbrush addon with their defa
 addon: zbrush
 addon_repo: ayon-zbrush
 addon_version: 0.4.2
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-zbrush/tree/0.4.2/server/settings
 ---

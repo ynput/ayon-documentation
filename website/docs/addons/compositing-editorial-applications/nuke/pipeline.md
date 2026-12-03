@@ -9,8 +9,6 @@ addon_flags: []
 verified: 2026-11-28
 sources:
   - https://github.com/ynput/ayon-nuke/tree/0.4.24
-  - https://help.ayon.app/en/articles/4670584-working-with-nuke-in-ayon
-  - https://help.ayon.app/en/articles/4097838-nuke-workflow-tutorials
 ---
 
 # Nuke pipeline

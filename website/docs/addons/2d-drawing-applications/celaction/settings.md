@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON CelAction addon with their d
 addon: celaction
 addon_repo: ayon-celaction
 addon_version: 0.2.5
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-celaction/tree/0.2.5/server
 ---

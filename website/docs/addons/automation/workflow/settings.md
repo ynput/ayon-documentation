@@ -4,18 +4,19 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Workflow addon with their default values: the dispatch directory and the simple actions that expose workflows in the AYON web app."
 addon: workflow
 addon_repo: ayon-workflow
-addon_version: 0.4.6
-addon_scope: pipeline-server
+addon_version: 0.4.7
 addon_flags: [licensed, studio-only]
 addon_private: true
-verified: 2026-11-20
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-workflow/tree/0.4.7/server/settings.py
 ---
 
 # Workflow addon settings
 
 <AddonInfo />
 
-The settings of the [Workflow addon](index.md) are in **Studio settings > Workflow**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The simple actions are read from the project settings when the action is started in a project, and from the studio settings otherwise. The workflows themselves are not settings: they are registered on the server and edited in the workflow editor, and the event processor that runs them is set up as described in [Event processor](index.md#event-processor).
+The settings of the [Workflow addon](index.md) are in **Studio settings > Workflow**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The simple actions are read from the project settings when the action is started in a project, and from the studio settings otherwise. The workflows themselves are not settings: they are registered on the server and edited in the workflow editor, and the event processor that runs them is set up as described in [`WorkflowEventProcessor`](index.md#workfloweventprocessor).
 
 ## Dispatch directory
 
@@ -48,7 +49,7 @@ The root per platform, so that workers on different operating systems resolve th
 
 <SettingLocation uri="ayon+settings://workflow/simple_actions" scope="studio project" />
 
-Exposes registered workflows as actions of the AYON web app, so they can be started on demand; see [Simple actions](index.md#simple-actions) on the addon page. Both lists are empty by default, and their items have the same fields.
+Exposes registered workflows as actions of the AYON web app, so they can be started on demand; see [Frontend](index.md#frontend) on the addon page. Both lists are empty by default, and their items have the same fields.
 
 <!-- screenshot: settings editor, Simple Actions -->
 

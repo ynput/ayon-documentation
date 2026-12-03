@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "The settings of the Mocha Pro addon: creator plugin settings for tracking points and shapes, default exporters per Mocha version and product type items."
 addon: mocha
 addon_repo: ayon-mocha
-addon_version: 1.1.0
-addon_scope: pipeline
+addon_version: 1.1.1
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-mocha/tree/1.1.0
+  - https://github.com/ynput/ayon-mocha/tree/1.1.1
 ---
 
 # Mocha Pro addon settings

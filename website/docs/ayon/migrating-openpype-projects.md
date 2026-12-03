@@ -5,7 +5,6 @@ sidebar_class_name: addon-archived
 description: "Importing finished OpenPype 3 projects into AYON with the legacy OpenPype Import addon (ayon-openpype-import): its limitations, exporting a project with pack-project (from the executable, from source or from OpenPype's console), installing the addon and its service, importing on the OpenPype Import tab, and what is kept and lost, including how MongoDB IDs are converted to AYON IDs."
 verified: 2026-11-15
 sources:
-  - https://help.ayon.app/en/help/articles/6657894-migrate-openpype-projects-to-ayon
   - https://github.com/ynput/ayon-openpype-import
   - https://github.com/ynput/ayon-openpype-import/blob/develop/package.py
   - https://github.com/ynput/ayon-openpype-import/blob/develop/server/__init__.py

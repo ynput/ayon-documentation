@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Photoshop addon with their default values: extension install, default workfile extension, color management, creator plugins, publish plugins and the workfile builder."
 addon: photoshop
 addon_repo: ayon-photoshop
-addon_version: 0.4.10
-addon_scope: pipeline
+addon_version: 0.4.11
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-photoshop/tree/0.4.10/server/settings
+  - https://github.com/ynput/ayon-photoshop/tree/0.4.11/server/settings
 ---
 
 # Photoshop addon settings

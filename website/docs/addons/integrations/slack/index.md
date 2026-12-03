@@ -2,32 +2,50 @@
 title: Slack addon
 icon: slack
 sidebar_label: Overview
-description: "The AYON Slack addon: it posts notifications to Slack channels when products are published, with profile-based filtering, message templates, user mentions and optional thumbnail and review uploads."
+description: "The AYON Slack addon: it posts notifications to Slack channels when products are published, with profile-based filtering, message templates, user mentions and optional thumbnail and review uploads; the Slack app it needs and its settings."
 addon: slack
 addon_repo: ayon-slack
 addon_version: 1.3.1
-addon_scope: pipeline
+addon_surfaces: [pipeline, settings]
+addon_requires: {core: ">=0.3.0"}
+addon_compatible: {applications: ">=0.2.0"}
 addon_flags: []
-verified: 2026-10-15
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-slack/tree/1.3.1
   - https://github.com/ynput/ayon-slack/releases
-  - https://help.ayon.app/en/articles/8988101-slack
 ---
 
 # Slack addon
 
 <AddonInfo />
 
-The Slack addon sends a message to Slack channels when products are published from AYON. Profiles decide which publish instances produce a notification and which channels receive it. The message is a template filled with publish data, can mention Slack users and groups, and can carry the thumbnail and the review of the instance. The addon runs inside the publishing process of any host and has no service. Its settings are described on the [settings page](settings.md).
+The Slack addon posts a message to Slack channels when products are published from AYON, for teams that follow publishes in Slack. Profiles decide which publish instances produce a notification and which channels receive it; the message is a template filled with publish data, can mention Slack users and groups, and can carry the thumbnail and the review of the instance.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON core addon | 0.3.0 or newer |
-| Applications addon | 0.2.0 or newer (compatible, not required) |
-| Slack app | A Slack app installed in the Slack workspace, created from the `manifest.yml` shipped with the addon, and its bot token |
+- A Slack app installed in the Slack workspace, created from the `manifest.yml` shipped with the addon, and its bot token, see [Slack app](#slack-app).
+
+## Features
+
+- **Notifications on publish**: one message per configured channel for each matching publish instance, see [Publishing](#publishing).
+- **Profiles**: which hosts, tasks and products notify which channels, see [Profile matching](#profile-matching).
+- **Message templates and mentions**: publish data, an artist's additional message, and `@` mentions of Slack users and groups, see [Message content](#message-content).
+- **Thumbnail and review uploads**: files attached to the message, with a size limit for reviews, see [Message content](#message-content).
+
+## Setting up
+
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Create the Slack app from `manifest.yml` and install it in the Slack workspace, see [Slack app](#slack-app).
+3. Enter the bot token in the [Authentication](settings.md#authentication) settings.
+4. Add the notification profiles, with their channels and messages, in [Notification to Slack](settings.md#notification-to-slack).
+5. Add the Slack app to the private channels it should post to.
+
+## Pipeline
+
+The Slack addon runs inside the publishing process of any host and has no service.
+
+### Slack app
 
 The Slack app in `manifest.yml` is named **AyonNotifier**, has a bot user, and requests these bot scopes:
 
@@ -39,20 +57,22 @@ The Slack app in `manifest.yml` is named **AyonNotifier**, has a bot user, and r
 | `files:write` | Uploading thumbnails and reviews. |
 | `channels:read` | Reading channels. |
 
-Private channels need the app to be added to them by a Slack admin. A `not_in_channel` error is reported with a hint to that effect. Looking up users and groups for mentions uses the Slack `users.list` and `usergroups.list` calls; if they fail, the message is still sent and mentions are left as text.
+Private channels need the app to be added to them by a Slack admin; a `not_in_channel` error is reported with a hint to that effect. Looking up users and groups for mentions uses the Slack `users.list` and `usergroups.list` calls; when they fail, the message is still sent and mentions are left as text.
 
-## Publishing
+### Publishing
 
-The addon adds two publish plugins.
+The Slack addon adds two publish plugins to the [Publisher](../../../pipeline/publisher.md):
 
 | Plugin | Order | What it does |
 |---|---|---|
-| **Collect Slack family** | Collector, late (`CollectorOrder + 0.4999`) | Finds the first profile that matches the instance (see below). On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. Also adds the instance attribute **Additional Slack message**. |
+| **Collect Slack family** | Collector, late (`CollectorOrder + 0.4999`) | Finds the first profile that matches the instance. On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. Also adds the instance attribute **Additional Slack message**. |
 | **Integrate Slack Api** | Integrator (`IntegratorOrder + 0.499`) | Runs on instances with the `slack` family. Sends one message per channel configured in the profile. It is optional in the Publisher and is skipped for instances marked to run on the farm. |
+
+<!-- screenshot: a Slack notification posted by AyonNotifier, with thumbnail -->
 
 ### Profile matching
 
-A profile is matched on the host name of the publishing application, the task type and task name of the instance, its product base type (the product type when the instance has none) and its product name. Empty lists match everything. If no profile matches, no notification is sent.
+A profile is matched on the host name of the publishing application, the task type and task name of the instance, its product base type (the product type when the instance has none) and its product name. Empty lists match everything. When no profile matches, no notification is sent.
 
 ### Message content
 
@@ -62,11 +82,17 @@ A profile is matched on the host name of the publishing application, the task ty
 | `{review_filepath}` | Path of the review file of the instance, when it has one. |
 | Additional message | Text the artist writes in **Additional Slack message** in the Publisher. It is put before the profile message and is sent only for instances matched by a profile. |
 | Mentions | A word that starts with `@` is matched, case-insensitively, against the Slack user name, display name and real name, and then against user group names and handles. A match becomes a Slack mention. Names with spaces can be written in quotes. Text that matches nothing is left unchanged. |
-| Thumbnail | If the instance has a thumbnail representation and the channel message has **Upload thumbnail** on, the file is uploaded and linked in the message. |
-| Review | If the instance has a review representation (a burnin version takes precedence) and **Upload review** is on, the file is uploaded when it is not larger than **Upload review maximum file size (MB)**. A larger file is not uploaded, and the message gets a note and the file path. |
+| Thumbnail | When the instance has a thumbnail representation and the channel message has **Upload thumbnail** on, the file is uploaded and linked in the message. |
+| Review | When the instance has a review representation (a burnin version takes precedence) and **Upload review** is on, the file is uploaded when it is not larger than **Upload review maximum file size (MB)**. A larger file is not uploaded, and the message gets a note and the file path. |
 
-Messages are not removed by the addon. Retention of messages and files is managed in Slack.
+The Slack addon does not remove messages. Retention of messages and files is managed in Slack.
+
+## Settings
+
+<SettingLocation uri="ayon+settings://slack" scope="studio project" />
+
+The Slack settings hold the bot token and the notification profiles with their filters, channels, message templates and upload options. Both are read from the project settings during publishing, so they can differ per project. See the [settings page](settings.md).
 
 ## Related
 
-- [Slack addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)

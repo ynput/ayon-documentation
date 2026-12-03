@@ -4,12 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Nuke addon with their default values: general shortcuts, workfile callbacks, color management, directory mapping, menus, creator, publish and loader plugins, and workfile building."
 addon: nuke
 addon_repo: ayon-nuke
-addon_version: 0.4.23
-addon_scope: pipeline
+addon_version: 0.4.24
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-nuke/tree/0.4.23/server/settings
+  - https://github.com/ynput/ayon-nuke/tree/0.4.24/server/settings
 ---
 
 # Nuke addon settings

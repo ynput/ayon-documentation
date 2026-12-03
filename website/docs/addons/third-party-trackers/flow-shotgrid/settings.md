@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON Flow (ShotGrid) addon with t
 addon: shotgrid
 addon_repo: ayon-shotgrid
 addon_version: 0.6.22
-addon_scope: pipeline-server
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-shotgrid/tree/0.6.21/server/settings
+  - https://github.com/ynput/ayon-shotgrid/tree/0.6.22/server/settings
 ---
 
 # Flow (ShotGrid) addon settings
@@ -197,7 +196,7 @@ AYON secret that holds the name of the Flow script.
 
 <SettingLocation uri="ayon+settings://shotgrid/publish" scope="studio project" />
 
-Settings of the publish plugins of the addon. See [Publishing](index.md#publishing).
+Settings of the publish plugins of the addon. See [Movie paths](index.md#movie-paths).
 
 <!-- screenshot: settings editor, Publish plugins -->
 
@@ -210,7 +209,7 @@ Chooses the representation whose path is written to `Version.sg_path_to_movie`.
 <Settings>
 <Setting name="Profiles for selected representations for movie path" default="Empty list">
 
-The profile that matches the publish most specifically is used. Empty filter lists match everything. Without a matching profile, the movie path is not set.
+The profile that matches the publish most specifically is used. Empty filter lists match everything. Without a matching profile or representation, the path of the published `thumbnail` representation is used, when there is one.
 
 <Settings>
 <Setting name="Host names" default="Empty list">

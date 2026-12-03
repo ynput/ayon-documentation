@@ -101,5 +101,5 @@ Managers and admins are never limited by access groups, so their pages show the 
 - [Permissions (studio settings)](../ayon/web-ui/studio/permissions.md)
 - [Project access](../ayon/web-ui/project/project-access.md)
 - [Project permissions](../ayon/web-ui/project/project-permissions.md)
-- [Review addon](../addons/production-tracking/review/index.md#guest-access)
+- [Review addon](../addons/production-tracking/review/review-tab.md#guest-access)
 - [Planner addon](../addons/production-tracking/planner/index.md#access-and-permissions)

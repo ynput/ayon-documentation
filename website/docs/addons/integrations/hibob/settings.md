@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON HiBob addon with their defau
 addon: hibob
 addon_repo: ayon-hibob
 addon_version: 1.1.3
-addon_scope: server
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-hibob/tree/1.1.3/server/settings
 ---

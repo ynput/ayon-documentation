@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON SpeedTree addon with their d
 addon: speedtree
 addon_repo: ayon-speedtree
 addon_version: 0.2.1
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-speedtree/tree/0.2.1/server
 ---
@@ -22,7 +21,7 @@ The settings of the [SpeedTree addon](index.md) are in **Studio settings > Speed
 
 <SettingLocation uri="ayon+settings://speedtree/sdk_directory" scope="studio project" />
 
-The two paths that the launch hooks use when the AYON Launcher starts SpeedTree. The custom template is at `ayon+settings://speedtree/template_path`.
+The two paths that the launch hooks use when the AYON launcher starts SpeedTree. The custom template is at `ayon+settings://speedtree/template_path`.
 
 <!-- screenshot: settings editor, SpeedTree general settings -->
 

@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Maya addon with their defaul
 addon: maya
 addon_repo: ayon-maya
 addon_version: 0.6.16
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-maya/tree/0.6.16/server/settings
 ---
@@ -246,7 +245,7 @@ Overrides of the default for some task types.
 
 <SettingLocation uri="ayon+settings://maya/scriptsmenu" scope="studio project" />
 
-Settings group **Scriptsmenu Settings**. It adds a menu with the studio's own tools to the Maya menu bar; see [AYON menu](index.md#ayon-menu).
+Settings group **Scriptsmenu Settings**. It adds a menu with the studio's own tools to the Maya menu bar; see [Studio scripts menu](pipeline.md#studio-scripts-menu).
 
 <!-- screenshot: settings editor, Scriptsmenu Settings -->
 
@@ -458,7 +457,7 @@ Sample filters to create, such as `PxrCryptomatte` or `PxrWatermarkFilter`.
 
 <SettingLocation uri="ayon+settings://maya/create" scope="studio project" />
 
-The creators of the Publisher. The products they make are described in [Products Maya can create](index.md#products-maya-can-create). Every creator has these fields, unless noted:
+The creators of the Publisher. The products they make are described in [Products](pipeline.md#products). Every creator has these fields, unless noted:
 
 - **Enabled:** the creator is listed in the Publisher.
 - **Default Variants:** the variants offered when an instance is created.
@@ -681,7 +680,7 @@ Artists cannot turn the workfile instance off in the Publisher. Requires core ad
 
 <SettingLocation uri="ayon+settings://maya/publish" scope="studio project" />
 
-Settings group **Publishers**: the collectors, validators and extractors of the Maya publish. What each plugin checks or writes is described in [Publishing](index.md#publishing). Most plugins share three switches:
+Settings group **Publishers**: the collectors, validators and extractors of the Maya publish. What each plugin checks or writes is described in [Publishing](pipeline.md#publishing). Most plugins share three switches:
 
 - **Enabled:** the plugin runs.
 - **Optional:** the artist can turn the plugin off in the Publisher.
@@ -1602,7 +1601,7 @@ Display filters of plugin object types, such as `gpuCacheDisplayFilter`.
 
 <SettingLocation uri="ayon+settings://maya/load" scope="studio project" />
 
-Settings group **Loaders**: the Outliner colors of loaded content, the namespace and group of referenced and imported products, and a switch per loader. Loading is described in [Loading](index.md#loading).
+Settings group **Loaders**: the Outliner colors of loaded content, the namespace and group of referenced and imported products, and a switch per loader. Loading is described in [Loading](pipeline.md#loading).
 
 <!-- screenshot: settings editor, Loaders -->
 
@@ -1773,7 +1772,7 @@ Open the selected workfile from the Workfiles tool with all references unloaded.
 
 <SettingLocation uri="ayon+settings://maya/workfile_build" scope="studio project" />
 
-Settings group **Workfile Build Settings**, used by **Build Workfile (Legacy)** in the AYON menu: which products are loaded into the scene, per task. See [Workfiles and workfile build](index.md#workfiles-and-workfile-build).
+Settings group **Workfile Build Settings**, used by **Build Workfile (Legacy)** in the AYON menu: which products are loaded into the scene, per task. See [Workfile build](pipeline.md#workfile-build).
 
 <!-- screenshot: settings editor, Workfile Build Settings -->
 

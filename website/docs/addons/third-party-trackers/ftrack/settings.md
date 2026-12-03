@@ -5,11 +5,10 @@ description: "Reference of the settings of the AYON ftrack addon with their defa
 addon: ftrack
 addon_repo: ayon-ftrack
 addon_version: 1.6.10
-addon_scope: pipeline-server
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-ftrack/tree/1.6.9/server/settings
+  - https://github.com/ynput/ayon-ftrack/tree/1.6.10/server/settings
 ---
 
 # ftrack addon settings

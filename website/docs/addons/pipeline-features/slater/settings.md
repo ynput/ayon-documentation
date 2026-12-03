@@ -5,10 +5,11 @@ description: "Reference of the settings of the AYON Slater addon with their defa
 addon: slater
 addon_repo: ayon-slater
 addon_version: 1.0.7
-addon_scope: pipeline
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-24
+verified: 2026-12-01
+sources:
+  - https://github.com/ynput/ayon-slater/tree/1.0.7/server/settings
 ---
 
 # Slater addon settings

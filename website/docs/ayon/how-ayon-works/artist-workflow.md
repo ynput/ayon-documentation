@@ -4,9 +4,6 @@ description: "The typical workflow of an artist with the AYON pipeline, followed
 verified: 2026-11-15
 sources:
   - https://help.ayon.app/en/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
-  - https://help.ayon.app/en/articles/6207691-launcher
-  - https://help.ayon.app/en/articles/9624270-workfiles
-  - https://help.ayon.app/en/articles/1075843-creator-publisher
 ---
 
 # Artist workflow

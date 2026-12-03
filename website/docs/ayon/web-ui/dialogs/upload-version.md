@@ -6,7 +6,6 @@ ui_purpose: "Creates a version from media files uploaded in the web app, without
 ui_location: "Details panel > More actions > Upload version, or dropping files on the details panel; right-click menus of the project pages"
 ui_access: "Users who can open the project and create products and versions in it"
 sources:
-  - https://help.ayon.app/en/articles/3889290-create-versions-without-a-pipeline
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/components/VersionUploader/components/UploadVersionDialog.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/components/VersionUploader/components/UploadVersionForm.tsx
   - https://github.com/ynput/ayon-frontend/blob/develop/shared/src/components/VersionUploader/context/version-upload/VersionUploadContext.tsx

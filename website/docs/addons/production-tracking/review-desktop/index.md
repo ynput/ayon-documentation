@@ -2,77 +2,77 @@
 title: Review Desktop addon
 icon: review
 sidebar_label: Overview
-description: "The AYON Review Desktop addon: opens version lists and review sessions in OpenRV with an AYON activity panel for viewing feedback and submitting comments and annotations, with its requirements, actions and behavior."
+description: "The AYON Review Desktop addon: opens version lists and review sessions in OpenRV with an AYON activity panel for viewing feedback and submitting comments and annotations; its requirements, the web action, the launcher hook and command, the activity panel, the event it emits and its settings."
 addon: review_desktop
 addon_repo: ayon-review-desktop
-addon_version: 0.0.5
-addon_scope: pipeline
+addon_version: 0.0.7
+addon_surfaces: [frontend, pipeline, server, settings]
+addon_requires: {server: ">=1.9.0", launcher: ">=1.4.0", applications: ">=1.0.2", review: ">0.0.4", core: ">=1.10.6"}
+addon_compatible: {openrv: ">=1.1.1"}
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-11-21
+verified: 2026-12-01
 sources:
-  - https://help.ayon.app/en/articles/8506818-ayon-desktop-review-addon
+  - https://github.com/ynput/ayon-review-desktop/tree/0.0.7
 ---
 
 # Review Desktop addon
 
 <AddonInfo />
 
-The Review Desktop addon connects AYON's review tools to a desktop video player. A version list on the AYON server can be opened as a session in [OpenRV](https://github.com/AcademySoftwareFoundation/OpenRV), which plays the media at full quality with the player's own color tools. Inside the player an AYON activity panel shows the version's feedback and lets the reviewer comment, draw annotations and change the version status. The addon is a beta release (flags `licensed` and `beta`). Its settings are described on the [settings page](settings.md).
+The Review Desktop addon opens a version list of the AYON server as a session in the desktop player [OpenRV](https://github.com/AcademySoftwareFoundation/OpenRV), which plays the media at full quality with the player's own color tools. Inside the player an AYON activity panel shows the version's feedback and lets the reviewer comment, draw annotations and change the version status. Supervisors use it for reviews that need a desktop player.
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| AYON server | 1.9.0 or newer |
-| AYON launcher | 1.4.0 or newer |
-| Required addons | `applications` 1.0.2 or newer, `review` newer than 0.0.4 (the [Review addon](../review/index.md)), `core` 1.9.8 or newer |
-| Compatible addons | `openrv` 1.1.1 or newer |
-| Software | OpenRV on the user's machine. The executable comes from the application variants defined in the Applications addon settings. |
+- Applications: <Icon name="open-rv" /> OpenRV on the reviewer's machine, as the `openrv` host of the [Applications addon](../../essentials/applications/index.md).
+- The [Review addon](../review/index.md) in the bundle.
 
-The addon uses `ayon_core.ui` and does not depend on the UI Qt addon (release 0.0.4 replaced that dependency).
+## Features
 
-The addon has no services.
+- **Open a list in OpenRV**: a web action that opens a version list or review session in the player, see [Opening a list as a session](#opening-a-list-as-a-session).
+- **Activity panel**: the version's feedback, comments, status and annotations inside the player, see [Activity panel in the player](#activity-panel-in-the-player).
+- **Annotations on comments**: drawings made in the player submitted with a comment, see [Activity panel in the player](#activity-panel-in-the-player).
 
-## What it adds
+## Setting up
 
-| Part | Where | What it does |
-|---|---|---|
-| **Open session on desktop app** action | AYON web app, actions of a list (category **Review**) | Available on lists of versions of the types `version:review-session` and `version:generic`, for one list at a time. Starts the flow described below. |
-| Pre-launch hook `PreReviewToolOpenRV` | AYON launcher, application group `openrv` | Installs the addon's `review_tools` package into OpenRV with `rvpkg` (a copy is cached in the system temp folder, keyed by a hash of the package) and adds it to `RV_SUPPORT_PATH`. |
-| `review_tools` package for OpenRV | Inside OpenRV | Detects new sources and metadata changes of the loaded clips. It reads the OCIO configuration from the `OCIO` environment variable. |
-| Command `show-review-session-on-desktop` | AYON launcher | Launches the player for a session. See [Command line](#command-line). |
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Set the OpenRV variants and their executables for the `openrv` group in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings.
+3. Optionally, set the variant filter and the default representation of the action in the [settings](settings.md#actions).
 
-## Opening a list as a session
+## Frontend
+
+- **Open session on desktop app**, a web action in the actions of a list (category **Review**): available on lists of versions of the types `version:review-session` and `version:generic`, for one list at a time. It starts the flow described under [Opening a list as a session](#opening-a-list-as-a-session).
+
+## Pipeline
+
+### Opening a list as a session
 
 The action collects its choices in the web app in three steps, then hands over to the launcher.
 
 | Step | What is chosen |
 |---|---|
-| Representations | One representation per version in the list. The preselected one is the first representation (in the order the server returns them) whose name matches any pattern of **Default Representation** (see [settings](settings.md)). Versions without representations are left out. |
+| Representations | One representation per version in the list. The preselected one is the first representation (in the order the server returns them) whose name matches any pattern of **Default Representation** (see [settings](settings.md#open-review-session)). Versions without representations are left out. |
 | Desktop app variant | A variant of the application in the Applications addon, listed as `<app>/<variant>`. Variants are filtered by **App Variant Regex**; if none match, all variants are shown. The preselected variant is the one with the highest version number found in its name. If no variant exists, the action reports that variants must be configured in the Applications addon. |
-| Launch | The server records an event with the selection (topic `review_desktop.run_desktop_app_review_session`) and returns a launcher action. The launcher builds an OpenTimelineIO (`.otio`) file of the list in list order with the chosen representations, and starts the application with it. |
+| Launch | The server records an event with the selection and returns a launcher action. The launcher builds an OpenTimelineIO (`.otio`) file of the list in list order with the chosen representations, and starts the application with it. |
 
-When the representations carry a color configuration, its OCIO config path is passed to the player as `OCIO`. The player is started with `AYON_REVIEWER_MODE=1` and the project name in `AYON_PROJECT_NAME`.
+OpenRV gets the AYON activity panel each time it starts from AYON, so nothing has to be installed in OpenRV by hand. When the representations carry a color configuration, OpenRV plays the media with that OCIO config.
 
-## Activity panel in the player
+### Activity panel in the player
 
-The panel follows the clip that is loaded in the player and mirrors the details panel of the AYON web app.
+The panel follows the clip that is loaded in the player and mirrors the details panel of the AYON web app, with the shared activity stream of Core.
 
 | Area | What it shows or does |
 |---|---|
 | Header | Thumbnail, entity path, product and version, with controls for the version **status**, the assignee, tags and the version's web actions. The status list is filtered by entity type. |
-| Activity stream | Switchable between all activity, comments, published versions, checklists and **Details** (the version's attributes). Comment images load when they scroll into view, and user avatars are shown. |
-| Comment editor | Writes a comment with a comment category and mentions of project users. Comments can be edited and deleted from the stream. |
-| Annotations | Annotations drawn in the player are detected per frame (one per frame), exported without the view transform and submitted with the comment. A frame offset keeps frame numbers consistent with the version's start frame. |
-| Live updates | The panel listens to AYON server events for the current version and refreshes the stream when something relevant changes. |
+| Activity stream | Switchable between all activity, comments, published versions, checklists and **Details** (the version's attributes). Comment images load when they scroll into view, also from servers that keep files in cloud storage, and user avatars are shown. |
+| Comment editor | Writes a comment with a comment category and mentions of project users. Comments can be edited and deleted from the stream. While a comment and its annotations are being submitted, a progress bar covers the editor. |
+| Annotations | Annotations drawn in the player are detected per frame (one per frame), exported without the view transform and submitted with the comment. Frame numbers follow the version's frame range, starting at its start frame minus its handles. |
+| Live updates | The panel listens to AYON server events for the current version and refreshes the stream when something relevant changes, and after playback or a change of the loaded source. |
 | Non-AYON sources | When the loaded media does not come from AYON, the panel shows a notice and commenting is disabled. |
 
-## Player support
+The adaptor layer also has an implementation for xSTUDIO, but the launch hook and the list action only handle the `openrv` application group, so OpenRV is the player that sessions are opened in.
 
-The adaptor layer has implementations for OpenRV and for xSTUDIO (the latter imports the `ayon_xstudio` module). The launch hook and the list action only handle the `openrv` application group, so OpenRV is the player that sessions are opened in.
-
-## Command line
+### Command line
 
 The addon adds the command group `addon review_desktop` to the [launcher command line](../../../pipeline/launcher-command-line.md#addon-commands).
 
@@ -80,7 +80,24 @@ The addon adds the command group `addon review_desktop` to the [launcher command
 |---|---|
 | `show-review-session-on-desktop` | Launches the player for a session described by a server event. Options: `--project`, `--event`. The **Open session on desktop app** action starts it; it is not meant for direct use. |
 
+## Server
+
+The server part of the addon provides the **Open session on desktop app** action and records the chosen session as an event, which the launcher reads. It has no endpoints of its own.
+
+### Events
+
+| Event | When | Used by |
+|---|---|---|
+| `review_desktop.run_desktop_app_review_session` | The **Open session on desktop app** action is confirmed. The payload holds the list, the chosen representations and application variant, the project, the user and the bundle. | The `show-review-session-on-desktop` launcher command. |
+
+## Settings
+
+<SettingLocation uri="ayon+settings://review_desktop" scope="studio project" />
+
+The settings turn the addon and its action on or off, and set which application variants the action offers and which representation it preselects. The OpenRV variants themselves are set in the Applications addon. See the [settings page](settings.md).
+
 ## Related
 
-- [Settings](settings.md)
-- [Review addon](../review/index.md): the review sessions that the action can open.
+- [Review addon](../review/index.md)
+- [Open RV addon](../../review-and-media-players/open-rv/index.md)
+- [Launcher command line](../../../pipeline/launcher-command-line.md)

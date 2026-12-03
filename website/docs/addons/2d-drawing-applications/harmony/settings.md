@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Harmony addon with their def
 addon: harmony
 addon_repo: ayon-harmony
 addon_version: 0.5.4
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-harmony/tree/0.5.4/server/settings
 ---

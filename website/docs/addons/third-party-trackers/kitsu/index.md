@@ -13,9 +13,6 @@ verified: 2026-11-28
 sources:
   - https://github.com/ynput/ayon-kitsu/tree/1.2.8
   - https://github.com/ynput/ayon-kitsu/releases
-  - https://help.ayon.app/en/articles/8645549-configure-kitsu-addon
-  - https://help.ayon.app/en/articles/3271341-kitsu-addon-settings
-  - https://help.ayon.app/en/articles/6394498-working-with-kitsu-in-ayon
 ---
 
 # Kitsu addon

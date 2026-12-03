@@ -13,7 +13,9 @@ import apiDocs from "@site/src/data/addon-api-docs.json";
  *   addon_version: 1.1.11       addon version this page was written and checked for
  *   addon_flags: []             flags the Market shows: licensed, studio-only,
  *                               power-feature, beta, cloud-only; unreleased
- *                               shows no license unless licensed or studio-only is set
+ *                               shows no license unless licensed or studio-only is set;
+ *                               power-feature gets no chip of its own: the Pro chip already says it;
+ *                               licensed without power-feature adds "Paid on Pro"
  *   verified: 2026-10-15        date the page was last checked against the code
  *   addon_surfaces: [frontend, pipeline, services, server, settings]
  *                               what the addon adds, one chip per part; each chip
@@ -37,7 +39,11 @@ export function licenseChips(flags = []) {
     if (flags.includes("studio-only")) {
         chips.push("Studio");
     } else if (flags.includes("licensed")) {
+        // Without power-feature a licensed addon is a paid add-on on Pro, included in Studio.
         chips.push("Pro", "Studio");
+        if (!flags.includes("power-feature")) {
+            chips.push("Paid on Pro");
+        }
     } else {
         chips.push("Free");
     }
@@ -54,9 +60,7 @@ function formatDate(value) {
 const EXTRA = {
     alpha: "Alpha",
     beta: "Beta",
-    "power-feature": "Power feature",
     "cloud-only": "Cloud only",
-    "cloud-required": "Cloud required",
     unreleased: "Unreleased",
 };
 
@@ -102,7 +106,7 @@ function addonName(name) {
     return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-// ">=1.1.2" -> "1.1.2+", ">=1.14.0,<2.0.0" -> "1.14.0+, below 2.0.0", "==1.0.0" -> "1.0.0".
+// ">=1.1.2" -> "1.1.2+", ">0.3.2" -> "0.3.3+", ">=1.14.0,<2.0.0" -> "1.14.0+, below 2.0.0", "==1.0.0" -> "1.0.0".
 export function formatSpec(spec) {
     return String(spec)
         .split(",")
@@ -114,7 +118,11 @@ export function formatSpec(spec) {
             if (op === ">=") return `${ver}+`;
             if (op === "<") return `below ${ver}`;
             if (op === "<=") return `up to ${ver}`;
-            if (op === ">") return `above ${ver}`;
+            // ">0.3.2" is the next patch release and newer: "0.3.3+".
+            if (op === ">") {
+                const v = ver.match(/^(\d+)\.(\d+)\.(\d+)$/);
+                return v ? `${v[1]}.${v[2]}.${Number(v[3]) + 1}+` : `above ${ver}`;
+            }
             return ver;
         })
         .join(", ");
@@ -126,6 +134,69 @@ function requirementChips(map, cls) {
             {addonName(name)} {formatSpec(spec)}
         </span>
     ));
+}
+
+/** Chips of what an addon adds (addon_surfaces), or of its type (addon_scope) on older pages.
+ *  On an addon page each surface chip links to its section; elsewhere (`linked` false) it is a label. */
+function surfaceChips(surfaces, scope, linked) {
+    if (surfaces && surfaces.length) {
+        return Object.keys(SURFACES)
+            .filter((key) => surfaces.includes(key))
+            .map((key) =>
+                linked ? (
+                    <a key={key} href={`#${key}`} data-chip={SURFACES[key]} className={`${styles.chip} ${styles.surface}`}>
+                        {SURFACES[key]}
+                    </a>
+                ) : (
+                    <span key={key} data-chip={SURFACES[key]} className={`${styles.chip} ${styles.surface}`}>
+                        {SURFACES[key]}
+                    </span>
+                )
+            );
+    }
+    return scope
+        ? TYPES[scope].chips.map((c) => {
+              const text = c === "server" ? "Server" : "Pipeline";
+              return (
+                  <span key={c} data-chip={text} className={`${styles.chip} ${styles[c]}`}>
+                      {text}
+                  </span>
+              );
+          })
+        : [];
+}
+
+/** License chips (Free, Pro, Studio), then the status chips: archived and the extra flags. */
+function statusChips(flags, archived, license = true) {
+    const chip = (key, text, cls) => (
+        <span key={key} data-chip={text} className={`${styles.chip} ${cls}`}>
+            {text}
+        </span>
+    );
+    return [
+        ...(license ? licenseChips(flags) : []).map((c) => chip(c, c, styles[c.toLowerCase().replace(/\s+/g, "-")])),
+        ...(archived ? [chip("archived", "Archived", styles.archived)] : []),
+        ...flags.filter((f) => EXTRA[f]).map((f) => chip(f, EXTRA[f], styles.flag)),
+    ];
+}
+
+const words = (value) => (Array.isArray(value) ? value : String(value || "").split(/[\s,]+/).filter(Boolean));
+
+/**
+ * The same chips as the box under an addon page title, for tables such as the addon catalogue:
+ *
+ *   <AddonChips adds="frontend server" />            what the addon adds
+ *   <AddonChips scope="pipeline" />                  older pages without addon_surfaces
+ *   <AddonChips flags="licensed alpha" archived />   license and status
+ *   <AddonChips flags="alpha" license={false} />     a status chip alone, as in a legend
+ *   <AddonChips flags="licensed" only="Paid on Pro" />   one chip of the set, by its text
+ */
+export function AddonChips({ adds, scope, flags, archived, license = true, only }) {
+    let chips = adds !== undefined || scope ? surfaceChips(words(adds), scope, false) : statusChips(words(flags), !!archived, license);
+    if (only) {
+        chips = chips.filter((c) => c.props["data-chip"] === only);
+    }
+    return <span className={styles.chips}>{chips}</span>;
 }
 
 export default function AddonInfo() {
@@ -154,7 +225,6 @@ export default function AddonInfo() {
         (repo && !isPrivate && apiDocs.repos.includes(repo)
             ? `https://docs.ayon.dev/${repo}/latest/`
             : null);
-    const extras = flags.filter((f) => EXTRA[f]);
     // package.py marks an incompatible addon with "<0.0.0": no version matches it.
     const worksWith = {};
     const conflicts = {};
@@ -167,57 +237,15 @@ export default function AddonInfo() {
                 <dt>Documented version</dt>
                 <dd>v{version}</dd>
             </div>
-            {surfaces ? (
+            {surfaces || scope ? (
                 <div>
-                    <dt>Adds</dt>
-                    <dd>
-                        {Object.keys(SURFACES)
-                            .filter((key) => surfaces.includes(key))
-                            .map((key) => (
-                                <a
-                                    key={key}
-                                    href={`#${key}`}
-                                    className={`${styles.chip} ${styles.surface}`}
-                                >
-                                    {SURFACES[key]}
-                                </a>
-                            ))}
-                    </dd>
-                </div>
-            ) : scope ? (
-                <div>
-                    <dt>Type</dt>
-                    <dd>
-                        {TYPES[scope].chips.map((c) => (
-                            <span key={c} className={`${styles.chip} ${styles[c]}`}>
-                                {c === "server" ? "Server" : "Pipeline"}
-                            </span>
-                        ))}
-                    </dd>
+                    <dt>{surfaces ? "Adds" : "Type"}</dt>
+                    <dd>{surfaceChips(surfaces, scope, true)}</dd>
                 </div>
             ) : null}
             <div>
                 <dt>License</dt>
-                <dd>
-                    {licenseChips(flags).map((chip) => (
-                        <span
-                            key={chip}
-                            className={`${styles.chip} ${styles[chip.toLowerCase()]}`}
-                        >
-                            {chip}
-                        </span>
-                    ))}
-                    {archived ? (
-                        <span className={`${styles.chip} ${styles.archived}`}>
-                            Archived
-                        </span>
-                    ) : null}
-                    {extras.map((f) => (
-                        <span key={f} className={`${styles.chip} ${styles.flag}`}>
-                            {EXTRA[f]}
-                        </span>
-                    ))}
-                </dd>
+                <dd>{statusChips(flags, archived)}</dd>
             </div>
             {requires && Object.keys(requires).length ? (
                 <div>

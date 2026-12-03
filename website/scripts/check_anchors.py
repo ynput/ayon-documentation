@@ -51,7 +51,8 @@ def setting_anchors(text: str) -> set[str]:
 
 def slug(text: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
-    text = re.sub(r"[`*_]|\[([^\]]*)\]\([^)]*\)", lambda m: m.group(1) or "", text)
+    # Markup goes, but an underscore inside a word (`ayon_sync`) is kept, as Docusaurus does.
+    text = re.sub(r"[`*]|(?<!\w)_|_(?!\w)|\[([^\]]*)\]\([^)]*\)", lambda m: m.group(1) or "", text)
     text = text.lower().strip()
     text = re.sub(r"[^\w\- ]", "", text)
     return text.replace(" ", "-")

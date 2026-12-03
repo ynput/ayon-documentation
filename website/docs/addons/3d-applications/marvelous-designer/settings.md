@@ -5,9 +5,8 @@ description: "Reference of the settings of the AYON Marvelous Designer addon wit
 addon: marvelous_designer
 addon_repo: ayon-marvelous-designer
 addon_version: 1.1.4
-addon_scope: pipeline
 addon_flags: []
-verified: 2026-11-18
+verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-marvelous-designer/tree/1.1.4/server
 ---
@@ -22,7 +21,7 @@ The settings of the [Marvelous Designer addon](index.md) are in **Studio setting
 
 <SettingLocation uri="ayon+settings://marvelous_designer/prelaunch_settings" scope="studio project" />
 
-Folders used by the launch hooks that prepare Marvelous Designer when the AYON Launcher starts it. Each setting holds one path, valid on one operating system, so studios with several operating systems override it per project or keep the same path on every machine. When a folder does not exist, the hook logs a warning and skips its step.
+Folders used by the launch hooks that prepare Marvelous Designer when the AYON launcher starts it. Each setting holds one path, valid on one operating system, so studios with several operating systems override it per project or keep the same path on every machine. When a folder does not exist, the hook logs a warning and skips its step.
 
 <!-- screenshot: settings editor, Prelaunch Settings -->
 

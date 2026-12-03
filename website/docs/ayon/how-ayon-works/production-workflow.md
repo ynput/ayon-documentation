@@ -4,10 +4,6 @@ description: "A typical production in AYON from the producer's side: setting up 
 verified: 2026-11-15
 sources:
   - https://help.ayon.app/en/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
-  - https://help.ayon.app/en/articles/3889290-create-versions-without-a-pipeline
-  - https://help.ayon.app/en/articles/8669165-review-sessions
-  - https://help.ayon.app/en/articles/0795203-planner-addon-overview
-  - https://help.ayon.app/en/articles/1653353-introduction-ayon-batch-delivery
 ---
 
 # Production workflow

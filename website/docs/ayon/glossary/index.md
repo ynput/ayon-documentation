@@ -2,8 +2,6 @@
 title: Glossary
 description: "Alphabetical definitions of the terms used in AYON and in this reference: entities, publishing, bundles and bundle modes, addons, services, settings scopes, sites and site IDs, permissions and access levels, Power features, and the parts of the web app such as the App header, URI bar, details panel and web viewer."
 verified: 2026-11-15
-sources:
-  - https://help.ayon.app/en/help/articles/3030530-ayon-glossary
 ---
 
 # Glossary

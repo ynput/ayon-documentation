@@ -3,8 +3,6 @@ title: Addon services
 description: "Addon services in AYON for administrators: what a service is and why some addons need one, where services come from (a Docker image named by the addon), and the ways to run them: from the Services page with the AYON Service Host (ASH), or as a container managed outside AYON, for example with Docker Compose or Portainer, with what such a container needs."
 verified: 2026-11-15
 sources:
-  - https://help.ayon.app/en/help/articles/7620452-ayon-service-host-ash
-  - https://help.ayon.app/en/help/articles/2668013-ayon-services
   - https://github.com/ynput/ash/blob/main/ash/services.py
   - https://github.com/ynput/ash/blob/main/ash/config.py
   - https://github.com/ynput/ayon-python-api/blob/develop/ayon_api/_api.py

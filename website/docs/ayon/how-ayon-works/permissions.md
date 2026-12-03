@@ -3,9 +3,6 @@ title: Permissions
 description: "How the AYON server decides what a user may do: the access level of the account (admin, manager, user, service, guest) and how a manager differs from an admin, the access groups that apply to the User level only, assigned per project, how several groups combine, how default access groups and project overrides work, and where to check the result."
 verified: 2026-11-15
 sources:
-  - https://help.ayon.app/en/help/articles/2635883-user-permissions-and-project-access-groups
-  - https://help.ayon.app/en/help/articles/6698141-user-management
-  - https://help.ayon.app/en/help/articles/4902206-managing-projects
   - https://github.com/ynput/ayon-backend/blob/develop/api/attributes/attributes.py
   - https://github.com/ynput/ayon-backend/blob/develop/api/system/secrets.py
   - https://github.com/ynput/ayon-backend/blob/develop/api/services/services.py

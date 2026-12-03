@@ -32,11 +32,11 @@ For a client supervisor or a director who reviews regularly, a guest is added by
 </Column>
 </Columns>
 
-Adding and removing guests needs manage access to the session. Removing a guest from a session ends their access to it, and keeps them in the guest list of the project. See [Invited guests](../addons/production-tracking/review/index.md#invited-guests).
+Adding and removing guests needs manage access to the session. Removing a guest from a session ends their access to it, and keeps them in the guest list of the project. See [Invited guests](../addons/production-tracking/review/review-tab.md#invited-guests).
 
 ## Open a link for a wider audience
 
-When a session has to reach people whose email addresses are not known, for example everyone at the client's office, an open link gives anyone who has it access to that one session without signing in. Each visitor is asked for a name before entering the session. A session can have several links, for example one per client team, and removing a link ends the access of everyone using it at once. See [Open links](../addons/production-tracking/review/index.md#open-links).
+When a session has to reach people whose email addresses are not known, for example everyone at the client's office, an open link gives anyone who has it access to that one session without signing in. Each visitor is asked for a name before entering the session. A session can have several links, for example one per client team, and removing a link ends the access of everyone using it at once. See [Open links](../addons/production-tracking/review/review-tab.md#open-links).
 
 ## Decide what clients can write and read
 
@@ -80,7 +80,7 @@ A guest's decision does not change the version status. The producer or superviso
 <Columns widths="45 55">
 <Column>
 
-For a call with the client, the session can be synchronized: one person presents, and everyone who joins the sync, guests included, sees the same frame, comparison and annotations. The **People** tab shows who is synced, who is not, and which invited guests have not opened the session yet. See [Synchronized sessions](../addons/production-tracking/review/index.md#synchronized-sessions).
+For a call with the client, the session can be synchronized: one person presents, and everyone who joins the sync, guests included, sees the same frame, comparison and annotations. The **People** tab shows who is synced, who is not, and which invited guests have not opened the session yet. See [Synchronized sessions](../addons/production-tracking/review/review-tab.md#synchronized-sessions).
 
 </Column>
 <Column>
@@ -92,7 +92,7 @@ For a call with the client, the session can be synchronized: one person presents
 
 ## Related
 
-- [Review addon](../addons/production-tracking/review/index.md#guest-access)
+- [Review addon](../addons/production-tracking/review/review-tab.md#guest-access)
 - [Review and approve](review-and-approve.md)
 - [Keep the conversation in one place](conversations.md)
 - [Comment categories](../ayon/web-ui/details-panel.md#comment-categories)

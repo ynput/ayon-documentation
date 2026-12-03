@@ -64,7 +64,7 @@ def front_matter(text: str) -> dict:
 
 
 def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
-    """The H2s must be a subset of SECTIONS in order, with one per surface."""
+    """The H2s must be a subset of SECTIONS in order, with one per surface; feature H2s go between Setting up and the surface H2s."""
     out = []
     surfaces = [v.strip() for v in surfaces_value.strip("[]").split(",") if v.strip()]
     for s in surfaces:
@@ -73,9 +73,13 @@ def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
     body = re.sub(r"^```.*?^```", "", body, flags=re.M | re.S)
     h2s = re.findall(r"^## (.+?)\s*$", body, re.M)
     last = -1
+    setup = SECTIONS.index("Setting up")
     for h in h2s:
         if h not in SECTIONS:
-            out.append(f"{name}: H2 `{h}` is not one of {', '.join(SECTIONS)}")
+            # A feature H2 of its own, like a content H2 of a web UI page: after
+            # Setting up (or Features) and before the surface H2s.
+            if last > setup or last < SECTIONS.index("Features"):
+                out.append(f"{name}: feature H2 `{h}` must come after `## Setting up` and before the surface H2s")
             continue
         i = SECTIONS.index(h)
         if i < last:
@@ -88,8 +92,8 @@ def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
     return out
 
 
-INSTALL_STEP = ("1. Install the addon and add it to the production bundle",
-                "1. Install the addon from the [Market]")  # the second for addons without a client part
+INSTALL_STEP = ("Install the addon and add it to the production bundle",
+                "Install the addon from the [Market]")  # the second for addons without a client part
 INSTALL_LINK = "bundles.md#adding-an-addon-to-production"
 ENDPOINTS_HEAD = "| Endpoint | What it does |"
 EVENTS_HEAD = "| Event | When | Used by |"
@@ -117,8 +121,13 @@ def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
     setup = sec.get("Setting up")
     if setup is not None:
         first = next((l for l in setup.splitlines() if l.strip()), "")
-        if not first.startswith(INSTALL_STEP) or INSTALL_LINK not in first:
+        steps = re.findall(r"^\d+\. ", setup, re.M)
+        if not first.removeprefix("1. ").startswith(INSTALL_STEP) or INSTALL_LINK not in first:
             out.append(f"{name}: Setting up must start with the install step (`{INSTALL_STEP[0]}`, or `{INSTALL_STEP[1]}` without a client part, linking {INSTALL_LINK})")
+        elif len(steps) == 1:
+            out.append(f"{name}: Setting up has a single step: write it as a sentence, not as a numbered list")
+        elif steps and not first.startswith("1. "):
+            out.append(f"{name}: Setting up with several steps starts with `1. ` (numbered list)")
     server = sec.get("Server")
     if server is not None:
         h3s = re.findall(r"^### (.+?)\s*$", server, re.M)
@@ -195,6 +204,26 @@ def check_scopes(name: str, body: str) -> list[str]:
     return problems
 
 
+def check_tab_layout(name: str, body: str) -> list[str]:
+    """A page of an addon tab follows the web UI page layout: an intro, then what the tab
+    shows (one or more H2s), then `## Controls and interactions`, an optional Power features
+    H2, and `## Related` last."""
+    h2s = [re.sub(r"<Icon[^>]*/>\s*", "", h).strip() for h in re.findall(r"^## (.+?)\s*$", body, re.M)]
+    out = []
+    if not h2s or h2s[-1] != "Related":
+        out.append(f"{name}: a tab page ends with `## Related`")
+    if "Controls and interactions" not in h2s:
+        out.append(f"{name}: a tab page needs `## Controls and interactions` (web UI page layout)")
+        return out
+    i = h2s.index("Controls and interactions")
+    if i == 0:
+        out.append(f"{name}: what the tab shows comes before `## Controls and interactions`")
+    rest = [h for h in h2s[i + 1:] if h != "Related"]
+    if rest not in ([], ["Power features"]):
+        out.append(f"{name}: after `## Controls and interactions` only a Power features H2 and `## Related`, found {rest}")
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--status")
@@ -239,6 +268,8 @@ def main() -> int:
                     line = body[: hit.start()].count("\n") + 1
                     problems.append(f"{name}: wording `{hit.group(0)}` (body line {line})")
                 problems += check_scopes(name, body)
+                if fm.get("ui_location"):
+                    problems += check_tab_layout(name, body)
                 for link in LINK.findall(body):
                     if link.startswith("http"):
                         continue
