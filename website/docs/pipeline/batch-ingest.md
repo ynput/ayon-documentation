@@ -17,7 +17,7 @@ In **Tray Publisher**, choose **Batch Ingest** and select the preset for your de
 - **Media with a cut.** Drop an EDL, Final Cut XML, AAF or OTIO timeline alongside the media. You can also drop just the timeline onto the open table to match the current rows. Batch Ingest looks for matching clip, reel or media names. Hover over the match count to see what it missed.
 - **CSV delivery.** Choose a preset with **CSV input** enabled. Drop the CSV or TSV and, if needed, the folders containing its media. Those folders are searched for files named by the rows. Extra media in them stays out of the batch.
 
-If the CSV headers differ from the preset, use **Fills** to assign each column. In the example below, set **Filename** to **File path**, then map any other required columns. Check the first-row values before clicking **Read the CSV again**. Select **Remember for CSV files with these columns (this computer)** to reuse the mapping with this preset.
+If the CSV is missing a required header or file path column, the mapping dialog opens. To map an optional header, click **Map CSV columns** in the toolbar. Use **Fills** to assign each column. In the example below, set **Filename** to **File path**, then map any other required columns. Check the first-row values before clicking **Read the CSV again**. Select **Remember for CSV files with these columns (this computer)** to reuse the mapping with this preset.
 
 ![Column mapping shows a sample plate filename and a disabled Read the CSV again button until File path is mapped.](assets/batch-ingest/map-columns.webp)
 
