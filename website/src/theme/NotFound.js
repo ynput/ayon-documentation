@@ -1,9 +1,10 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
 import {PageMetadata} from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import SearchBar from '@theme/SearchBar';
+import {track} from '@site/src/components/PageRating';
 
 const sections = [
   ['AYON', '/docs/ayon/introduction'],
@@ -15,6 +16,9 @@ const sections = [
 ];
 
 export default function NotFound() {
+  // Plausible records the path of the event, so the 404 goal lists the missing URLs.
+  useEffect(() => track('404'), []);
+
   return (
     <>
       <PageMetadata
