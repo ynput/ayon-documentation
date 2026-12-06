@@ -1,0 +1,17 @@
+.icon {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.3em;
+    vertical-align: -0.08em;
+    object-fit: contain;
+}
+
+.missing {
+    display: inline-block;
+    padding: 0 0.3em;
+    margin-right: 0.3em;
+    border: 1px dashed var(--ifm-color-danger);
+    color: var(--ifm-color-danger);
+    font-size: 0.7em;
+}

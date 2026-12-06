@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 446" width="680" height="446" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <rect x="0" y="0" width="680" height="446" rx="12" fill="#f3f4f6"/>
+  <!-- menu panel -->
+  <!-- application menu bar with the AYON menu open -->
+  <rect x="24" y="16" width="64" height="26" rx="4" fill="#2f6f99"/>
+  <text x="56" y="34" fill="#ffffff" font-weight="700" text-anchor="middle">AYON</text>
+  <g transform="translate(0,0)">
+  <rect x="24" y="46" width="290" height="384" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+  <!-- 1 context -->
+  <text x="40" y="70" fill="#6e7781" font-style="italic">sq010/sh010 · compositing</text>
+  <line x1="36" y1="84" x2="302" y2="84" stroke="#d0d7de"/>
+  <!-- 2 tools -->
+  <text x="40" y="106" fill="#1f2328">Version Up Workfile</text>
+  <text x="40" y="130" fill="#1f2328">Work Files...</text>
+  <text x="40" y="154" fill="#1f2328">Create...</text>
+  <rect x="30" y="164" width="278" height="22" rx="4" fill="#2f6f99"/>
+  <text x="40" y="179" fill="#ffffff">Publish...</text>
+  <text x="40" y="203" fill="#1f2328">Load...</text>
+  <text x="40" y="227" fill="#1f2328">Manage...</text>
+  <line x1="36" y1="240" x2="302" y2="240" stroke="#d0d7de"/>
+  <!-- 3 workfile actions (varies) -->
+  <rect x="30" y="246" width="278" height="78" rx="4" fill="none" stroke="#b26b00" stroke-dasharray="5 4"/>
+  <text x="40" y="266" fill="#1f2328">Set Frame Range</text>
+  <text x="40" y="290" fill="#1f2328">Set Resolution</text>
+  <text x="40" y="314" fill="#1f2328">Set Colorspace</text>
+  <line x1="36" y1="332" x2="302" y2="332" stroke="#d0d7de"/>
+  <!-- 4 builder -->
+  <text x="40" y="354" fill="#1f2328">Build Workfile</text>
+  <text x="40" y="378" fill="#1f2328">Template Builder</text>
+  <text x="292" y="378" fill="#6e7781" text-anchor="end">▸</text>
+  <line x1="36" y1="390" x2="302" y2="390" stroke="#d0d7de"/>
+  <!-- 5 experimental -->
+  <text x="40" y="412" fill="#1f2328">Experimental tools...</text>
+
+  <!-- brackets and labels -->
+  <g stroke="#8c959f" fill="none">
+    <path d="M330 58 h8 v16 h-8"/>
+    <path d="M330 92 h8 v140 h-8"/>
+    <path d="M330 248 h8 v74 h-8"/>
+    <path d="M330 340 h8 v42 h-8"/>
+    <path d="M330 398 h8 v18 h-8"/>
+  </g>
+  <g fill="#24292f">
+    <text x="352" y="70"><tspan font-weight="700">Context</tspan><tspan fill="#6e7781"> · not in every integration</tspan></text>
+    <text x="352" y="158"><tspan font-weight="700">AYON tools</tspan></text>
+    <text x="352" y="176" fill="#6e7781">Workfiles, Publisher, Loader,</text>
+    <text x="352" y="192" fill="#6e7781">Scene Inventory</text>
+    <text x="352" y="280"><tspan font-weight="700">Workfile actions</tspan></text>
+    <text x="352" y="298" fill="#b26b00">varies per integration, often none</text>
+    <text x="352" y="358"><tspan font-weight="700">Workfile builder</tspan></text>
+    <text x="352" y="376" fill="#6e7781">some integrations only</text>
+    <text x="352" y="412"><tspan font-weight="700">Experimental tools</tspan></text>
+  </g>
+  </g>
+</svg>

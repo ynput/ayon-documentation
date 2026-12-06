@@ -1,0 +1,151 @@
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0 0 1rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--ayon-radius-large);
+    background: var(--md-sys-color-surface-container);
+}
+
+.search {
+    flex: 1 1 14rem;
+    min-width: 10rem;
+    font: inherit;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--ayon-radius);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.field {
+    position: relative;
+}
+
+/* The multi-select, after the dropdowns of the AYON settings. */
+.select {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 8rem;
+    min-height: 2rem;
+    font: inherit;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--ayon-radius);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    text-align: left;
+}
+
+.select[aria-expanded="true"] {
+    border-color: var(--md-sys-color-primary);
+}
+
+.selected {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+/* A chevron drawn with borders: down when closed, up when open. */
+.caret {
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: 0 0.15rem 0.2rem;
+    border-right: 2px solid var(--md-sys-color-on-surface-variant);
+    border-bottom: 2px solid var(--md-sys-color-on-surface-variant);
+    transform: rotate(45deg);
+}
+
+.caretOpen {
+    margin-bottom: -0.2rem;
+    transform: rotate(-135deg);
+}
+
+.menu {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    z-index: 20;
+    min-width: 100%;
+    max-height: 20rem;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    border-radius: var(--ayon-radius);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-high);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    white-space: nowrap;
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+}
+
+.option:hover {
+    background: var(--md-sys-color-surface-container-highest);
+}
+
+/* A chosen value: highlighted, with a cross that removes it. */
+.on {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 22%, transparent);
+}
+
+.on:hover {
+    background: color-mix(in srgb, var(--md-sys-color-primary) 30%, transparent);
+}
+
+.remove {
+    color: var(--md-sys-color-on-surface);
+}
+
+/* A chip copied from the table keeps its own look. */
+.chipValue {
+    display: inline-flex;
+}
+
+.clear {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--ayon-radius);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: transparent;
+    color: var(--md-sys-color-primary);
+    cursor: pointer;
+}
+
+.count {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.summary {
+    flex: 1 1 100%;
+    font-size: 0.85rem;
+    color: var(--md-sys-color-on-surface);
+}

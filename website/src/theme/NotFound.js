@@ -1,24 +1,24 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
 import {PageMetadata} from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
-import {useLocation} from '@docusaurus/router';
-import notFoundNewLinks from './NotFoundLinksTable';
 import Link from '@docusaurus/Link';
+import SearchBar from '@theme/SearchBar';
+import {track} from '@site/src/components/PageRating';
 
+const sections = [
+  ['AYON', '/docs/ayon/introduction'],
+  ['Production tracking', '/docs/production-tracking'],
+  ['Pipeline', '/docs/pipeline'],
+  ['Ynput Cloud', '/docs/ynput-cloud'],
+  ['Addons', '/docs/addons'],
+  ['Developer', '/docs/developer'],
+];
 
 export default function NotFound() {
-  const {pathname} = useLocation();
-  const link = notFoundNewLinks[pathname];
-  const message = link ? (
-    <>
-      This page has been moved to{" "} {link}
-    </>
-  ) : (
-    <>Can't find what you look for? 🙁 <br/>
-    Try searching for it on our New <Link to="https://help.ayon.app/en/help">AYON Help Center</Link>.</>
-  );
-    
+  // Plausible records the path of the event, so the 404 goal lists the missing URLs.
+  useEffect(() => track('404'), []);
+
   return (
     <>
       <PageMetadata
@@ -38,9 +38,17 @@ export default function NotFound() {
                   Page Not Found
                 </Translate>
               </h1>
-              <p>
-                  {message}
-              </p>
+              <p>This page doesn't exist. Search for what you need, or start from one of the sections.</p>
+              <div className="searchBarBox home">
+                <SearchBar avoidKeyboardShortcuts />
+              </div>
+              <ul className="margin-top--lg">
+                {sections.map(([label, to]) => (
+                  <li key={to}>
+                    <Link to={to}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </main>
