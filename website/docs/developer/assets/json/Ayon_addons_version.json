@@ -2,7 +2,6 @@
     "_comment" : " Badges are used to indicate the version of s. The following badges are generated using https://michaelcurrin.github.io/badge-generator/#/generic , Supported icons https://simpleicons.org/",
     "Aftereffects_Badge" : "[![AYON - AfterFX](https://img.shields.io/badge/AYON-AfterEffects-222246?logo=adobeaftereffects)](https://github.com/ynput/ayon-aftereffects)",
     "Applications_Badge" : "[![AYON - Applications](https://img.shields.io/badge/AYON-Applications-00d6a1)](https://github.com/ynput/ayon-applications)",
-    "Aquarium_Badge" : "[![AYON - Aquarium](https://img.shields.io/badge/AYON-Aquarium-339af0)](https://github.com/ynput/ayon-aquarium)",
     "Blender_Badge" : "[![AYON - Blender](https://img.shields.io/badge/AYON-Blender-e87d0d?logo=blender)](https://github.com/ynput/ayon-blender)",
     "Celaction_Badge" : "[![AYON - CelAction](https://img.shields.io/badge/AYON-CelAction-09bef3)](https://github.com/ynput/ayon-celaction)",
     "Cinema4d_Badge" : "[![AYON - Cinema4d](https://img.shields.io/badge/AYON-Cinema4d-011A6A?logo=cinema4d)](https://github.com/ynput/ayon-cinema4d)",
