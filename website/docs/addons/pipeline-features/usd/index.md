@@ -20,7 +20,7 @@ sources:
 
 <AddonInfo />
 
-The USD addon supplies the AYON USD asset resolver to applications, for studios that work with [OpenUSD](../../../pipeline/openusd.md). The resolver is an OpenUSD plugin that turns AYON entity URIs (`ayon://...`) into file paths when a USD stage is opened, so USD files can point to the latest or the hero version of a published product without path edits.
+The USD addon supplies the AYON USD asset resolver to applications, for studios that work with [OpenUSD](../../../pipeline/openusd.md). The resolver is an OpenUSD plugin that turns AYON entity URIs (`ayon://...`) into file paths when a USD stage is opened, so USD files can point to the latest or the hero version of a published product without path edits. The URIs themselves come from the AYON server, not from this addon: the resolver asks the server for the file of each URI.
 
 :::info This addon ships the USD resolver, not the AYON OpenUSD workflow
 The [USD contribution workflow](../../../pipeline/openusd.md#the-contribution-workflow), which combines department layers into `usdAsset` and `usdShot` products, comes from the [Core addon](../../essentials/core/pipeline.md#publishing), with its publish plugins and settings. The creators and loaders that use it in an application come from that application's addon, such as [Houdini](../../3d-applications/houdini/index.md), [Maya](../../3d-applications/maya/index.md) or [Blender](../../3d-applications/blender/index.md). The workflow works without this addon, writing file paths into the layers; this addon is needed only when the layers refer to each other with `ayon://` URIs, see [Paths written into the layers](../../../pipeline/openusd.md#paths-written-into-the-layers).
@@ -32,7 +32,7 @@ The [USD contribution workflow](../../../pipeline/openusd.md#the-contribution-wo
 
 ## Features
 
-- **Entity URIs**: `ayon://` paths in USD files resolved to published files, see [Entity URI](#entity-uri).
+- **Entity URI resolving**: `ayon://` paths in USD files resolved to published files through the AYON server, see [Entity URI](#entity-uri).
 - **Resolver distribution**: the resolver build of the launched application downloaded or found locally, see [Resolver distribution](#resolver-distribution).
 - **Launch setup**: the application environment prepared for the resolver, also on the farm, see [Launch hooks](#launch-hooks).
 - **Publish plugins**: relative asset paths in published USD files, and pinning files for farm renders, see [Publish plugins](#publish-plugins).
@@ -46,24 +46,24 @@ The [USD contribution workflow](../../../pipeline/openusd.md#the-contribution-wo
 
 ### Entity URI
 
-The resolver handles URIs of this form; the scheme `ayon+entity:` is accepted too:
+A USD file refers to a published representation with a URI of the following form (the scheme `ayon+entity://` is accepted too):
 
 ```
 ayon://{project_name}/{folder_path}?product={product_name}&version={version}&representation={representation_name}
 ```
 
-`version` is an integer, a padded value such as `v004`, or the keyword `latest` or `hero`.
+When a USD stage opens, the resolver sends each URI to the server, which returns the file path of the representation for the current site. The version values, such as `latest` and `hero`, and why to use URIs are described in [The AYON USD resolver](../../../pipeline/openusd.md#the-ayon-usd-resolver).
 
 ### Resolver distribution
 
 The resolver comes from one of two distribution types:
 
-- **lakeFS** (default): a zip file on a lakeFS server. The addon looks up the file for the application and platform in **Resolver Application Paths** (or **Resolver Application Overrides**), downloads and extracts it, and downloads it again when the file on the server has a different modified time than the local copy.
-- **Local**: a resolver directory that is already installed, looked up for the application and platform in **Resolver Paths**. Named roots can be defined and used as `{resolver_root}` in these paths.
+- **lakeFS** (default): the addon downloads the resolver zip of the application and platform from a lakeFS server, extracts it, and downloads it again when the file on the server has changed.
+- **Local**: the addon uses a resolver directory that is already installed.
 
-Binary distribution is off by default; then no resolver is set up. When it is on but no resolver is found for the application, the launch continues without it and a warning is logged.
+Binary distribution is off by default; then no resolver is set up. When it is on but no resolver is found for the application, the launch continues without it and a warning is logged. Which build is used for which application, the preset list of builds and the paths of local builds are set on the [settings page](settings.md#binary-distribution).
 
-The preset lakeFS list covers Maya 2024, 2025 and 2026 (Windows, Linux), Houdini 19.5, 20.0, 20.5, 21.0 and 22.0 with several Python variants (Windows, Linux), and Unreal 5.4 (Windows). An **Application Alias** list lets one entry serve other variants, for example the patch versions of one Houdini release. The builds are for these applications only: there is no standalone resolver for other OpenUSD applications, such as usdview.
+The builds are for Maya, Houdini and Unreal only: there is no standalone resolver for other OpenUSD applications, such as usdview.
 
 ### Launch hooks
 
@@ -73,10 +73,8 @@ The preset lakeFS list covers Maya 2024, 2025 and 2026 (Windows, Linux), Houdini
 
 ### Publish plugins
 
-| Plugin | Applications | What it does |
-|---|---|---|
-| Process USD files to use relative paths | All | For `usd` products, rewrites the asset paths of the published USD layer to be relative to the published file, right before integration. |
-| Extract Skeleton Pinning JSON | Houdini | For `usdrender` instances published on the farm, writes a `<name>_pin.json` file next to the exported USD file, listing the file path of every dynamic entity URI, so the farm doesn't resolve them again. It adds the location of the pinning file to the environment of the farm job. |
+- **Process USD files to use relative paths**: for `usd` products in any application, rewrites the asset paths of the published USD layer to be relative to the published file, right before integration. Off by default, see [Publish plugins](settings.md#publish-plugins).
+- **Extract Skeleton Pinning JSON**: in Houdini, for `usdrender` instances published on the farm, writes a `<name>_pin.json` file next to the exported USD file with the file path of every dynamic entity URI, so the farm doesn't resolve them again, and adds the location of the file to the environment of the farm job. See [Pinning on the farm](../../../pipeline/openusd.md#pinning-on-the-farm).
 
 ## Settings
 

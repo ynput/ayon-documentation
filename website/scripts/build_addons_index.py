@@ -151,7 +151,7 @@ def main() -> None:
         '<AddonChips flags="" /> addons are part of every edition, <AddonChips flags="licensed power-feature" /> addons need one of those plans, '
         'and <AddonChips flags="studio-only" /> addons need the Studio plan, as in the AYON Market. '
         '<AddonChips flags="licensed" only="Paid on Pro" /> addons are bought separately on Pro and are included in Studio. '
-        '<AddonChips flags="alpha" license={false} /> addons are experimental, <AddonChips flags="unreleased" /> addons have no release yet, '
+        '<AddonChips flags="alpha" license={false} /> addons are experimental, <AddonChips flags="unreleased" /> addons are not in the AYON Market yet, '
         'and <AddonChips archived license={false} /> addons are no longer developed but still listed in the AYON Market. '
         "See the [plans](../ayon/plans.md).",
         "",

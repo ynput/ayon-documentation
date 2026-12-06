@@ -282,7 +282,7 @@ The USD addon adds two optional publish plugins that change the written files: *
 
 ## The AYON USD resolver
 
-USD finds the files behind asset paths through an *asset resolver* plugin. The AYON USD resolver is such a plugin: it resolves AYON entity URIs to the file of a published representation while the stage opens, and hands plain absolute and relative paths to the default USD resolver.
+USD finds the files behind asset paths through an *asset resolver* plugin. The AYON USD resolver is such a plugin: it resolves AYON entity URIs to the file of a published representation while the stage opens, and hands plain absolute and relative paths to the default USD resolver. Entity URIs are offered by the AYON server, the same addresses the [URI bar](../ayon/web-ui/app-header.md#uri-bar) of the web app copies.
 
 ![Structure of an AYON entity URI: scheme, project name, folder path, product name, version and representation name](assets/openusd/entity-uri-structure.png)
 
@@ -310,7 +310,7 @@ The resolver is off until a studio turns it on. It is compiled per application v
 
 The pre-configured lakeFS list has builds for Maya 2024 to 2026 and Houdini 19.5 to 22.0 on Windows and Linux, and Unreal 5.4 on Windows. The resolver reads the server URL, API key and project from the environment AYON sets for every launched application.
 
-Without the resolver, AYON USD files that use file paths still work; only entity URIs do not resolve. A studio that does not use entity URIs, for example to deliver self-contained USD to another studio, can keep it off, keep the contribution paths on **Filepath** and enable relative paths. Details are on the [USD addon](../addons/pipeline-features/usd/index.md#resolver-distribution) page.
+Without the resolver, AYON USD files that use file paths still work; only entity URIs do not resolve. A studio that does not use entity URIs, for example to deliver self-contained USD to another studio, can keep it off; the settings for that are on the [USD addon settings](../addons/pipeline-features/usd/settings.md#publish-plugins) page.
 
 <!-- screenshot: USD addon settings, Binary Distribution enabled, lakeFS settings with one Resolver Application Paths entry and its Application Alias list -->
 
@@ -385,7 +385,7 @@ Maya publishes through the Autodesk Maya USD plugin. Maya 2023 or later with May
 - **Maya USD Export Layer** publishes one layer of a Maya USD proxy stage as it is. This is how looks, layouts, lighting and other edits made directly in USD are contributed: load the asset or shot into a proxy, add a new layer as its edit target, author the changes under the root prim (for assets), then publish that layer. It publishes the `usd` product type, so naming the variant after the department (`lookMain`) keeps products readable. Textures referenced by such a layer are not copied along.
 - **Model, pointcache and animation** publishes can also write a USD representation of their regular Maya data.
 - **Loaders.** **Load USD to Maya Proxy** is the main loader for continuing work on assets and shots. **Reference Maya USD** imports USD as native Maya nodes through a reference. **Load as Arnold standin** and **Import Redshift Proxy** load USD for rendering.
-- **Multiverse** has its own creators and loaders, off by default: see [Maya plugins](../addons/3d-applications/maya/plugins.md#multiverse).
+- **Multiverse** has its own creators and loaders, off by default: see [Maya third-party plugins](../addons/3d-applications/maya/third-party-plugins.md#multiverse).
 
 See the [Maya addon](../addons/3d-applications/maya/index.md).
 

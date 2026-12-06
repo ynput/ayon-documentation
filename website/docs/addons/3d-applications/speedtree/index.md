@@ -2,7 +2,7 @@
 title: SpeedTree addon
 icon: speedtree
 sidebar_label: Overview
-description: "The AYON integration for SpeedTree: requirements (the SpeedTree Pipeline SDK v10) and setup, the floating AYON tools window, workfiles, the model product published as FBX and XML, workfile loading, launch hooks, and where its settings are."
+description: "The AYON integration for SpeedTree: requirements (the SpeedTree Pipeline SDK v10) and setup, the floating AYON tools window, workfiles, the model product published as FBX and XML, workfile loading, and where its settings are."
 addon: speedtree
 addon_repo: ayon-speedtree
 addon_version: 0.2.1
@@ -27,83 +27,25 @@ The current addon versions require the SpeedTree Pipeline SDK v10, which is no l
 
 ## Requirements
 
-- Applications: <Icon name="speedtree" /> SpeedTree, as the `speedtree` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="speedtree" /> SpeedTree versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - The SpeedTree Pipeline SDK version 10, with its Python bindings folder set in the [Pipeline SDK directory](settings.md#general) setting.
 
 ## Features
 
-- **AYON tools window**: the Loader, Publisher and Workfiles tool in a floating window next to SpeedTree, see [AYON tools window](#ayon-tools-window).
-- **Workfiles**: `.spm` workfiles in their task context, started from a template when there is none, see [Workfiles](#workfiles).
-- **Model publishing**: the scene published as FBX and XML, see [Products](#products) and [Publishing](#publishing).
-- **Workfile loading**: a published workfile opened as the next version of the task's workfile, see [Loading](#loading).
+- **AYON menu**: the AYON tools in a floating window next to SpeedTree, see [AYON menu](pipeline.md#ayon-menu).
+- **Workfiles**: `.spm` workfiles in their task context, started from a template when there is none, see [Workfiles](pipeline.md#workfiles).
+- **Model publishing**: the scene published as FBX and XML, see [Products](pipeline.md#products) and [Publishing](pipeline.md#publishing).
+- **Workfile loading**: a published workfile opened as the next version of the task's workfile, see [Loading](pipeline.md#loading).
 
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the SpeedTree variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the SpeedTree versions are listed in `ayon+settings://applications/applications/speedtree`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Set the **Pipeline SDK directory** to the Python bindings folder of the SDK, and optionally a **Custom Template Path**, in the [General](settings.md#general) settings.
 
 ## Pipeline
 
-### AYON tools window
-
-The tools are shown in a floating window that stays on top, with three buttons. The window cannot be closed with the standard close icon.
-
-| Button | What it opens |
-|---|---|
-| **Load...** | The [Loader](../../../pipeline/loader.md). |
-| **Publish...** | The [Publisher](../../../pipeline/publisher.md), where products are also created. |
-| **Workfile...** | The [Workfiles tool](../../../pipeline/workfiles.md). |
-
-The window has no Scene Inventory button.
-
-<!-- screenshot: the AYON tools window next to SpeedTree -->
-
-### Workfiles
-
-The workfile host uses `.spm` as its only workfile extension. When SpeedTree is launched without a workfile, the addon copies a template `.spm` file to a temporary directory and opens it. The template is the [Custom Template Path](settings.md#general) setting if the file exists, otherwise `tree_templates/Games/Blank.spm` next to the SpeedTree installation. When the launch asks for the last workfile and it exists, or a specific workfile path is given, that file is opened instead.
-
-:::caution Save the temporary copy
-Work that stays in the temporary copy of the template is lost unless it is saved through the Workfiles tool.
-:::
-
-### Products
-
-| Creator | Product base type | What it publishes |
-|---|---|---|
-| Model | `model` | The current scene as FBX and XML |
-| Workfile | `workfile` | The workfile itself, created automatically |
-
-More product types for the Model creator are set in the [Create plugins](settings.md#create-plugins) settings.
-
-### Publishing
-
-How a publish runs is described in [Publishing](../../../pipeline/publishing.md); SpeedTree adds:
-
-- **Extract Model** (`model`): `.fbx` and `.xml` files named after the instance. The extractor saves the scene, reloads the saved file through the SpeedTree SDK and exports it with fixed options: FBX cache compatible, MCX cache format, Maya Y-up axis, smooth bones, with 3D geometry and bones, and wind animation at 30 fps. These options are not in the settings.
-- **Save current file** (`workfile`): saves the workfile as the next version during the publish.
-- **Collect Current File** and **Collect Workfile**: gather the path of the open scene and the workfile instance.
-
-The addon has no validators of its own; Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as usual.
-
-### Loading
-
-| Loader | Loads | Formats |
-|---|---|---|
-| Load Workfile | `workfile` | `.spm` |
-
-The loader saves the published file as a new version of the current task's workfile and makes it the open scene. Other product types cannot be loaded, because of limits of the SpeedTree API.
-
-### Launch hooks
-
-| Hook | What it does |
-|---|---|
-| Startup script (order 10) | Keeps the SpeedTree executable path in `SPTREE_EXE` and launches the addon's launch script through the AYON launcher, with the executable path as argument. |
-| Copy SDK Python binding | Copies the SDK Python bindings folder from the **Pipeline SDK directory** setting into the addon and adds it to `PYTHONPATH`. It syncs the folder with the Perforce addon first, when that addon is available. |
-| Create temp spm file (order 12) | Chooses the workfile to open, as described under [Workfiles](#workfiles), and stores it in `CURRENT_SPM`. |
-| Launch server no window (order 1000) | On Windows, starts the process in a new console, which makes the AYON tools start faster. |
-
-All hooks apply to local launches only.
+How AYON works in SpeedTree, from the launch through the Pipeline SDK and the AYON tools window to publishing models, loading and workfiles, is described on [SpeedTree pipeline](pipeline.md).
 
 ## Settings
 
@@ -113,6 +55,7 @@ The settings are studio settings with project overrides. They cover the Pipeline
 
 ## Related
 
+- [SpeedTree pipeline](pipeline.md)
 - [AYON menu](../../../pipeline/ayon-menu.md)
 - [Product types](../../../pipeline/product-types.md)
 - [Publishing](../../../pipeline/publishing.md)

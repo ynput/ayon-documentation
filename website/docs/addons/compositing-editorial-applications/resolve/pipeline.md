@@ -1,7 +1,7 @@
 ---
 title: DaVinci Resolve pipeline
 sidebar_label: Pipeline
-description: "How AYON works with DaVinci Resolve: the startup and where AYON stores its data, the AYON menu window, editorial publishing of shots, plates and audio, editorial packages, the workfile and the project database, loading media and timelines, color management, launch hooks and troubleshooting."
+description: "How AYON works with DaVinci Resolve: the startup and where AYON stores its data, the AYON menu window, editorial publishing of shots, plates and audio, editorial packages, the workfile and the project database, loading media and timelines, color management and troubleshooting."
 addon: resolve
 addon_repo: ayon-resolve
 addon_version: 0.7.0
@@ -19,30 +19,52 @@ How AYON works in DaVinci Resolve: how the [Resolve addon](index.md) starts with
 
 ## How the integration works
 
-The AYON tools run in a separate Python process next to Resolve, through Resolve's external scripting API. The launcher starts Resolve with environment variables that point it to AYON's startup script (`AYON_RESOLVE_STARTUP_SCRIPT`), to Resolve's scripting API (`RESOLVE_SCRIPT_API`, `RESOLVE_SCRIPT_LIB`) and to the Python home set in `RESOLVE_PYTHON3_HOME`. The startup script runs after Resolve launches, installs the AYON host, optionally opens the last workfile and optionally shows the AYON menu.
+The AYON tools run in a separate Python process next to Resolve, through Resolve's external scripting API. Before Resolve starts, launch hooks set the paths of the scripting API (`RESOLVE_SCRIPT_API`, `RESOLVE_SCRIPT_LIB`), `PYTHONHOME`, `PYTHONPATH` and `PATH` from Resolve's default paths and the Python in `RESOLVE_PYTHON3_HOME`, and the AYON startup script in `AYON_RESOLVE_STARTUP_SCRIPT`. The launch fails when the `RESOLVE_PYTHON3_HOME` folder doesn't exist. When that Python has PySide6, the AYON tools use it. The startup script runs after Resolve launches, installs the AYON host, optionally opens the last workfile and optionally shows the AYON menu.
+
+With **Check Resolve license version compatibility on start** in the [General](settings.md#general) settings, a launch hook reads the version and edition from Resolve's `ReadMe.html` and stops the launch of a free edition of Resolve 21 or newer, which has no external scripting. It does nothing when the version can't be read.
+
+The launch also copies the AYON utility scripts into Resolve's shared Fusion scripts folder, `Fusion/Scripts/Comp` (on Windows under `%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve`, on macOS under `/Library/Application Support/Blackmagic Design/DaVinci Resolve`, on Linux under `/opt/resolve`).
+
+:::caution The scripts folder is emptied at each launch
+Before copying its scripts, the launch removes everything in that `Comp` folder. Studio scripts kept there are deleted; put them in a folder listed in the `RESOLVE_UTILITY_SCRIPTS_SOURCE_DIR` environment variable of the Resolve application instead, and the launch copies them with the AYON scripts.
+:::
 
 ### Where AYON stores its data
 
-| Data | Where it is stored |
-|---|---|
-| Publishable clips (shots, plates, audio) | A marker named `AYONData` on the timeline item, holding the sub-products of the clip. |
-| Loaded clips (containers) | An AYON tag on the timeline item. |
-| Editorial package instances and loaded timelines | The `VFX Notes` metadata of the timeline's media pool item. Its content should not be changed. |
-| Workfile instance | The project setting `colorVersion10Name`, as JSON. |
+- **Publishable clips** (shots, plates, audio): a marker named `AYONData` on the timeline item, holding the sub-products of the clip.
+- **Loaded clips** (containers): an AYON tag on the timeline item.
+- **Editorial package instances and loaded timelines**: the `VFX Notes` metadata of the timeline's media pool item.
+- **Workfile instance**: the project setting `colorVersion10Name`, as JSON.
+
+:::caution Don't edit the AYON data
+Changing the `AYONData` markers or the `VFX Notes` of AYON timelines breaks their publishing and version management.
+:::
 
 During creation, clip colors are used as state: timeline clips colored `Chocolate` are the ones selected for creation, and clips converted to publishable clips are colored `Pink`.
 
-## AYON menu
+## Menus
 
-The Resolve integration shows the [AYON menu](../../../pipeline/ayon-menu.md) as a small always-on-top window. It opens on start with **Launch AYON menu on start of Resolve** in the [General](settings.md#general) settings, and from the `AYON__Menu` utility script that the addon copies into Resolve's scripts folder (**Workspace > Scripts**).
+### AYON menu
 
-<!-- screenshot: the AYON menu window next to Resolve -->
+<Columns widths="60 40">
+<Column>
+
+The Resolve integration shows the [AYON menu](../../../pipeline/ayon-menu.md) as a small always-on-top window. It opens on start with **Launch AYON menu on start of Resolve** in the [General](settings.md#general) settings, and from the `AYON__Menu` utility script in **Workspace > Scripts**. It has the AYON tools, without workfile actions. Resolve adds:
 
 - **Save current file**: saves the current project to its workfile path; when the project has no workfile yet, it opens the Workfiles tool instead.
-- **Workfiles ...**, **Create ...**, **Publish...**, **Load ...** and **Manage...**: the [Workfiles tool](../../../pipeline/workfiles.md), the [Publisher](../../../pipeline/publisher.md) on its create or publish tab, the [Loader](../../../pipeline/loader.md) and the [Scene Inventory](../../../pipeline/scene-inventory.md).
 - **Console...**: AYON's Python console, to run Python with Resolve's API.
 
+</Column>
+<Column>
+
+![The AYON menu window of Resolve: Save current file, Workfiles ..., Create ..., Load ..., Publish ..., Manage ... and Library...](assets/ayon-menu.webp)
+
+</Column>
+</Columns>
+
 ## Products
+
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -57,20 +79,22 @@ How editorial publishing makes folders and shots from a timeline is described in
 
 ## Creating products
 
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create ...** in the AYON menu).
+
 ### Create Publishable Clip
+
+Before opening the Publisher, color the timeline clips to publish `Chocolate`. Naming the tracks after the plates they hold (for example `main`, `review`, `bg01`) helps, since product names are made from the track names: a clip on the track `element` with the product type `plate` becomes `plateElement`. The resulting names are shown in the `AYONData` marker, because Resolve doesn't allow renaming the clips.
 
 The option defaults come from the [Create Shot Clip](settings.md#create-shot-clip) settings. The creator dialog has these groups:
 
-| Group | Options |
-|---|---|
-| Selection | **Use only clips with Chocolate clip color** (on by default). |
-| Shot Template Keywords | The values of the keys `{folder}`, `{episode}`, `{sequence}`, `{track}` and `{shot}`. In `{shot}`, the `#` characters set the number of digits of a running number. |
-| Shot Hierarchy and Rename Settings | **Shot Parent Hierarchy**, **Rename Shots/Clips**, **Rename Template**, **Count Sequence from** and **Stepping Number**. The templates can use the tokens `{_sequence_}` (timeline name), `{_track_}` (track name), `{_clip_}` (clip name), `{_trackIndex_}` and `{_clipIndex_}`. |
-| Vertical Synchronization of Attributes | **Enable Vertical Sync** and **Hero Track**. Clips stacked above the hero track clip share its shot name and attributes. Clips on other tracks can be shorter than the hero clip, not longer. |
-| Clip Publish Settings | **Product Variant**, **Reviewable Source** (none, the clip's media, or a track), **Include audio**, **Source resolution** (the resolution of the source clip instead of the timeline) and the product type of plates and audio. |
-| Shot Attributes | **Workfiles Start Frame**, **Handle Start (head)** and **Handle End (tail)**. |
+- **Selection**: **Use only clips with Chocolate clip color** (on by default).
+- **Shot Template Keywords**: the values of the keys `{folder}`, `{episode}`, `{sequence}`, `{track}` and `{shot}`. In `{shot}`, the `#` characters set the number of digits of a running number.
+- **Shot Hierarchy and Rename Settings**: **Shot Parent Hierarchy**, **Rename Shots/Clips**, **Rename Template**, **Count Sequence from** and **Stepping Number**. The templates use the keywords above and the tokens `{_sequence_}` (timeline name), `{_track_}` (track name), `{_clip_}` (clip name), `{_trackIndex_}` (track position from the bottom) and `{_clipIndex_}` (clip position from the left).
+- **Vertical Synchronization of Attributes**: **Enable Vertical Sync** and **Hero Track**. Clips stacked above the hero track clip share its shot name and attributes, and the hero clip drives the shot's length and resolution. Clips on other tracks can be shorter than the hero clip, not longer. With only a plate track and a review track, vertical sync isn't needed.
+- **Clip Publish Settings**: **Product Variant**, **Reviewable Source** (none, the clip's media, or a track), **Include audio**, **Source resolution** (the resolution of the source clip instead of the timeline) and the product type of plates and audio.
+- **Shot Attributes**: **Workfiles Start Frame**, **Handle Start (head)** and **Handle End (tail)**.
 
-After creation, plate and audio instances have **Linked to** (the track), **Review** and, for plates, **Reviewable Source**. The shot instance has **Set shot resolution from plate**, and fps, frame range, handles and resolution attributes.
+After creation, the clips are colored `Pink` and carry an `AYONData` marker. Plate and audio instances have **Linked to** (the track), **Review** and, for plates, **Reviewable Source**. The shot instance has **Set shot resolution from plate**, and fps, frame range, handles and resolution attributes.
 
 ### Editorial Package
 
@@ -82,6 +106,8 @@ The **Editorial Package** creator publishes the timeline selected in the Media P
 ## Publishing
 
 How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what Resolve adds.
+
+### What a publish does
 
 - **Collect**:
   - **Collect Shots** reads the OTIO clip of the timeline item and the `AYONData` marker. A handle longer than the media before or after the clip is shortened to the available media, with a message in the log. The resolution and pixel aspect come from the timeline, or from the clip with **Source resolution**, and are shared with the plates and audio of the shot.
@@ -109,11 +135,13 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load ...**
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...**) lists the loaded items. Resolve adds **Remove Unused Selected Media**, which removes items loaded with **Load media** that no timeline uses.
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded items, to update or switch them. Resolve adds:
+
+- **Remove Unused Selected Media**: removes the selected items loaded with **Load media** that no timeline uses.
 
 ## Workfiles and project database
 
-Workfiles are `.drp` files exported from the Resolve project. When a workfile is opened, it is imported as a project into Resolve's project database; when the exported file is more recent than the project in the database, a dialog asks whether to import it again. While the last workfile opens at launch, a splash screen is shown.
+Workfiles are `.drp` files exported from the Resolve project. When a workfile is opened, it is imported as a project into Resolve's project database; when the exported file is more recent than the project in the database, a dialog asks whether to import it again. A launch hook passes the workfile to open, a given one or the last workfile when it exists, to the startup script, and a splash screen is shown until it is open. Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
 
 - **Database**: the [Project database override](settings.md#project-database-override) settings choose another database (disk or PostgreSQL) and optionally a folder per project. When the database is not found, a warning is shown and no workfile is opened.
 - **Saving**: a save fails with a message when the open project is not in the current folder of the Project Manager, since Resolve exports projects of that folder only. Open a workfile of the context, or start a new project, before saving.
@@ -124,20 +152,11 @@ Workfiles are `.drp` files exported from the Resolve project. When a workfile is
 
 How AYON chooses the OCIO config and the colorspaces is described in [Color management on launch](../../../pipeline/color-management-on-launch.md) and [Color management in publishing](../../../pipeline/color-management-in-publishing.md). The [Color management](settings.md#color-management-imageio) settings add a table that maps Resolve's native colorspace names to OCIO names, and file rules. **Load media** sets the input colorspace of imported items from the colorspace of the representation, through that table.
 
-## Launch hooks
-
-These hooks run when Resolve is started from the [Launcher](../../../pipeline/launcher.md) on the local machine:
-
-- **Resolve version check**: with **Check Resolve license version compatibility on start**, reads the version and edition from Resolve's `ReadMe.html` and stops the launch of a free edition of Resolve 21 or newer, which has no external scripting. It does nothing when the version can't be read.
-- **Open last workfile**: passes the workfile to open, a given one or the last workfile when it exists, to the startup script.
-- **Resolve setup**: sets the scripting API paths, `PYTHONHOME`, `PYTHONPATH` and `PATH` from Resolve's default paths and `RESOLVE_PYTHON3_HOME`, and fails when that folder does not exist. When the Python there has PySide6, it is used for the AYON tools. The hook empties Resolve's utility scripts folder and copies the AYON scripts into it.
-- **Startup script**: sets `AYON_RESOLVE_STARTUP_SCRIPT`.
-- **Workfile loading splash**: shows a splash screen until the startup script has opened the workfile.
-
 ## Troubleshooting
 
-- **Resolve starts without AYON**: Resolve's **External scripting using** preference must allow local scripting, and `RESOLVE_PYTHON3_HOME` must point to a Python with PySide2 or PySide6 and OpenTimelineIO.
+- **Resolve starts without AYON**: Resolve's **External scripting using** preference must allow local scripting, and `RESOLVE_PYTHON3_HOME` must point to a Python with PySide2 or PySide6 and OpenTimelineIO, see [Installing the Python dependencies](index.md#installing-the-python-dependencies). The **Py3** tab of Resolve's console shows whether Python works in Resolve.
 - **The launch stops with a license message**: the free edition of Resolve 21 and newer has no external Python scripting; use Resolve Studio.
+- **Studio scripts disappeared from the Scripts menu**: the launch empties the `Comp` scripts folder, see [How the integration works](#how-the-integration-works).
 - **Saving fails with a folder message**: the open project is in another Project Manager folder than the current one. Open a workfile of the context or start a new project.
 - **No representations to integrate**: no [Extract Product Resources](settings.md#extract-product-resources) profile matches and the clip's media is offline. Bring the media online or add a profile with an output.
 - **Shorter handles than set**: the source media has fewer frames before or after the clip; the log of **Collect Shots** reports it.

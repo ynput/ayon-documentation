@@ -23,7 +23,7 @@ The Substance Designer addon connects [Substance 3D Designer](https://www.adobe.
 
 ## Requirements
 
-- Applications: <Icon name="substance-designer" /> Substance Designer, as the `substancedesigner` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="substance-designer" /> Substance Designer versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 
 ## Features
 
@@ -37,7 +37,7 @@ The Substance Designer addon connects [Substance 3D Designer](https://www.adobe.
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Substance Designer variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Substance Designer versions are listed in `ayon+settings://applications/applications/substancedesigner`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Optionally, set the graphs of new packages in the [Project creation](settings.md#project-creation) settings.
 
 ## Pipeline

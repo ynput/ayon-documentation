@@ -23,8 +23,8 @@ The Substance Painter addon connects [Substance 3D Painter](https://www.adobe.co
 
 ## Requirements
 
-- Applications: <Icon name="substance-painter" /> Substance Painter, as the `substancepainter` host of the [Applications addon](../../essentials/applications/index.md).
-- The optional **Extract TX** plugin needs OpenImageIO's `maketx`, from the [3rd party binaries addon](../../essentials/3rd-party-binaries/index.md).
+- The <Icon name="substance-painter" /> Substance Painter versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
+- The [3rd party binaries addon](../../essentials/3rd-party-binaries/index.md): OpenImageIO's `maketx`, for the optional **Extract TX** plugin.
 
 ## Features
 
@@ -38,7 +38,7 @@ The Substance Painter addon connects [Substance 3D Painter](https://www.adobe.co
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Substance Painter variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Substance Painter versions are listed in `ayon+settings://applications/applications/substancepainter`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Optionally, set the project templates of the [Load Mesh](settings.md#load-mesh) settings and the studio [Shelves](settings.md#shelves).
 
 ## Pipeline

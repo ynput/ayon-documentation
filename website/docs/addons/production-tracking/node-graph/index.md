@@ -22,7 +22,7 @@ The Node Graph addon adds a **Node Graph** tab to every project of the AYON web 
 
 ## Requirements
 
-- The link types you want to create, in the project anatomy, see [Link types](../../../ayon/web-ui/project/anatomy.md#link-types): the addon creates links only of existing link types and adds no link types of its own. Every project has the link types `breakdown`, `template`, `generative` and `reference`; other types, such as links between tasks, have to be added to the anatomy first.
+- The link types to create, in the project anatomy, see [Link types](../../../ayon/web-ui/project/anatomy.md#link-types): the addon creates links only of existing link types and adds no link types of its own. Every project has the link types `breakdown`, `template`, `generative` and `reference`; other types, such as links between tasks, have to be added to the anatomy first.
 
 ## Features
 

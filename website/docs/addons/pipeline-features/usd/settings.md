@@ -237,7 +237,7 @@ Writes a pinning file next to the published USD file that pins all dynamic entit
 </Setting>
 </Settings>
 
-To deliver self-contained USD with relative paths and without the AYON USD resolver, for example to another studio: disable [Binary distribution](#binary-distribution), disable **Generate USD Resolver Pinning file on publish** and enable **Process USD files to use relative paths**.
+To deliver self-contained USD with relative paths and without the AYON USD resolver, for example to another studio: disable [Binary distribution](#binary-distribution), disable **Generate USD Resolver Pinning file on publish**, enable **Process USD files to use relative paths**, and keep the **Contribution path** of the [USD contributions](../../essentials/core/settings.md#usd-contributions) in the Core settings on **Filepath**.
 
 ## Related
 

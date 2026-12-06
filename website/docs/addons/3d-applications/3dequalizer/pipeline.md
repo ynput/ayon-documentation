@@ -15,108 +15,106 @@ sources:
 
 <AddonInfo />
 
-How AYON works in 3DEqualizer (3DE): the menu the [3DEqualizer addon](index.md) adds, the products it creates, publishes and loads, and what happens when 3DE starts. The shared tools are described on their own pages; only the 3DE-specific behavior is here.
+How AYON works in 3DEqualizer (3DE): the menu the [3DEqualizer addon](index.md) adds, the products it creates, publishes and loads, and its workfiles. The shared tools are described on their own pages; only the 3DE-specific behavior is here.
 
-## AYON menu
+## Menus
 
-The 3DEqualizer addon puts a script for each tool into the **AYON** menu of the 3DE main window. It registers them by adding its startup folder to the `PYTHON_CUSTOM_SCRIPTS_3DE4` environment variable, after the folders already set there, so a studio startup script that replaces that variable removes the menu.
+### AYON menu
 
-| Entry | What it does |
-|---|---|
-| **Create ...** | Opens the [Publisher](../../../pipeline/publisher.md) on its create tab. |
-| **Load ...** | Opens the [Loader](../../../pipeline/loader.md). |
-| **Publish ...** | Opens the Publisher on its publish tab. |
-| **Manage ...** | Opens the [Scene Inventory](../../../pipeline/scene-inventory.md). |
-| **Work files ...** | Opens the [Workfiles tool](../../../pipeline/workfiles.md). |
+<Columns widths="60 40">
+<Column>
 
-The AYON tools run in Qt inside 3DE, which hands control to them at the [Heartbeat Interval](settings.md#general).
+The [AYON menu](../../../pipeline/ayon-menu.md) in the 3DE main window has only the AYON tools: no context line, workfile actions or workfile builder. The tools run in Qt inside 3DE, which hands control to them at the [Heartbeat Interval](settings.md#general). The Qt binding comes from a launch hook, which installs PySide2 into the Python of 3DE (PySide6 for Python newer than 3.10) when it is missing.
 
-<!-- screenshot: the AYON menu in the 3DE main window -->
+</Column>
+<Column>
+
+![The AYON menu in the 3DE main window, next to the Adjustment menu: Create ..., Load ..., Manage ..., Publish ... and Work files ...](assets/ayon-menu.webp)
+
+</Column>
+</Columns>
+
+:::caution Keep `PYTHON_CUSTOM_SCRIPTS_3DE4`
+The addon adds the menu through the `PYTHON_CUSTOM_SCRIPTS_3DE4` environment variable, after the folders already set there. A studio startup script that replaces the variable, instead of adding to it, removes the menu.
+:::
 
 ## Products
 
-| Creator | Product base type | What it publishes |
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+
+| Product base type | Creator | What is published |
 |---|---|---|
-| **Match Move** | `matchmove` | Export scripts of the tracked cameras and models |
-| **Lens Distortion** | `lensDistortion` | A lens distortion node for Nuke, for the current camera |
+| `matchmove` | **Match Move** | Export scripts of the tracked cameras and models, for Maya and Nuke. |
+| `lensDistortion` | **Lens Distortion** | A lens distortion node for Nuke, for the current camera. |
+| `workfile` | Created automatically | The 3DE project itself. |
 
 Each creator can make other product types on the same base type, set in its **Product type items** in the [Creator plugins](settings.md#creator-plugins) settings. See [Product types](../../../pipeline/product-types.md).
 
-The Match Move creator has two instance options.
+## Creating products
 
-| Option | Values | Default |
-|---|---|---|
-| **Camera(s) to publish** | **All Cameras**, **Current Camera**, **Reference Cameras**, **Sequence Cameras**, or one enabled camera by name | **Current Camera** |
-| **Model(s) to publish** | **No 3D Models At All**, **All 3D Models**, or one model by name | **No 3D Models At All** |
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create ...** in the AYON menu). The creators don't use a selection. What a `matchmove` product exports is set with its attributes in the Publisher:
+
+- **Camera(s) to publish**: **All Cameras**, **Current Camera** (the default), **Reference Cameras**, **Sequence Cameras**, or one enabled camera by name.
+- **Model(s) to publish**: **No 3D Models At All** (the default), **All 3D Models**, or one model by name.
+
+A `lensDistortion` product is always made for the current camera.
 
 ## Publishing
 
 How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what 3DE adds.
 
-### Extractors
+### What a publish does
 
-The extractors run the export scripts that ship with 3DE, so the output follows the installed 3DE version.
+- **Collect**: the 3DE installation directory and version, the camera data of the selected cameras (name, enabled state, calculation range, playback range, FOV, FPS and path), and the current project file, which is published as the workfile.
+- **Validate**: a `matchmove` instance needs a point group of type camera in the project (**Validate Camera Point Group**) and collected camera data (**Validate Instance has Camera data**). Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
+- **Extract**: the extractors run the export scripts that ship with 3DE, mostly with their default options, so the output follows the installed 3DE version:
+  - **Extract Maya Script** (`matchmove`, optional): a MEL script (`.mel`) with 3DE 7, a Python script (`.py`) with 3DE 8.
+  - **Extract Nuke Script** (`matchmove`, optional): a Nuke script (`.nk`).
+  - **Extract Lens Distortion Nuke node** (`lensDistortion`): a Nuke script with the lens distortion node (`.nk`), made with 3DE's lens distortion plugin kit (LDPK).
 
-| Extractor | Product base type | Published as | Optional |
-|---|---|---|---|
-| Extract Maya Script | `matchmove` | A MEL script (`.mel`) with 3DE 7, a Python script (`.py`) with 3DE 8 | Yes |
-| Extract Nuke Script | `matchmove` | A Nuke script (`.nk`) | Yes |
-| Extract Lens Distortion Nuke node | `lensDistortion` | A Nuke script with the lens distortion node (`.nk`) | No |
+Switching off one of the two `matchmove` extractors in the Publisher publishes the script for the other application only.
 
-The Maya script extractor has these options in the Publisher. They have no settings and start with the built-in defaults.
+### Export options
 
-| Option | Default | Description |
-|---|---|---|
-| **Hide Reference Frame** | Off | Hides the reference frames in the export. |
-| **Export UV Textures** | Off | Includes UV textures. |
-| **Overscan Width %** | 100 | Overscan width in percent (1 to 1000). |
-| **Overscan Height %** | 100 | Overscan height in percent (1 to 1000). |
-| **Units** | `mm` | One of `mm`, `cm`, `m`, `in`, `ft`, `yd`. |
-| **Export Point Sets** | On | Includes point sets. |
-| **Export 2.5D Points** | On | Includes 2.5D points. |
+The extractors add these options to the Publisher. They have no settings and start with the built-in defaults; which ones apply depends on the 3DE version and its export scripts.
 
-The lens distortion extractor has the option **FOV Mode**: `legacy` (default) or `new (v8+)`.
+- **Extract Maya Script**:
+  - **Hide Reference Frame**: hides the reference frames in the export. Off by default.
+  - **Export UV Textures**: includes UV textures. Off by default.
+  - **Overscan Width %** and **Overscan Height %**: the overscan in percent, 1 to 1000. 100 by default.
+  - **Units**: `mm` (the default), `cm`, `m`, `in`, `ft` or `yd`.
+  - **Export Point Sets** and **Export 2.5D Points**: include point sets and 2.5D points. On by default.
+- **Extract Lens Distortion Nuke node**: **FOV Mode**, `legacy` (the default) or `new (v8+)`, the FOV mode added in 3DE 8.
 
 The published `matchmove` scripts are run in Nuke by its **Run matchmove script** loader, see [Nuke pipeline](../../compositing-editorial-applications/nuke/pipeline.md#loading).
-
-### Validators
-
-| Validator | Checks | Applies to |
-|---|---|---|
-| Validate Camera Point Group | That the project has a point group of type camera | `matchmove` |
-| Validate Instance has Camera data | That camera data was collected for the instance | `matchmove` |
-
-### Collectors
-
-The collectors gather the 3DE installation directory and version, the camera data of the selected cameras (name, enabled state, calculation range, playback range, FOV, FPS and path) and the current project file, which is published as the workfile.
 
 ## Loading
 
 Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load ...** in the AYON menu):
 
-| Loader | Loads | Formats | What it does |
-|---|---|---|---|
-| Load sequence | `imagesequence`, `review`, `render`, `plate`, `image`, `online` | Image formats | Creates a new sequence camera, sets the sequence path, the frame range (including handles), the frame offset and the frame rate. |
-| Load model | `model` | `.obj` | Imports the model into the selected point group. Exactly one point group has to be selected. |
+| Loader | Products | Creates |
+|---|---|---|
+| **Load sequence** | `imagesequence`, `review`, `render`, `plate`, `image`, `online` image sequences | A new sequence camera with the sequence path, the frame range (including handles), the frame offset and the frame rate. |
+| **Load model** | `model` in `.obj` | The model, in the selected point group. Exactly one point group has to be selected. |
 
-Both loaders can update and switch versions in the [Scene Inventory](../../../pipeline/scene-inventory.md).
+### Scene Inventory and project notes
 
-:::caution AYON data in the project notes
-The 3DEqualizer addon stores the loaded containers and the publish instances in the project notes of the 3DE project, in a block delimited by `AYON_CONTEXT::` and `::AYON_CONTEXT_END`. Editing that block can break version management and the publish instances.
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage ...** in the AYON menu) lists the loaded containers; both loaders can update and switch their versions there.
+
+AYON keeps track of the loaded containers and the publish instances in the **Project Notes** of the 3DE project, in a block between `AYON_CONTEXT::` and `::AYON_CONTEXT_END`. The rest of the notes can be used as before.
+
+:::caution Don't edit the AYON block in the project notes
+Changing the `AYON_CONTEXT::` block breaks the version management of the loaded sequences and models, and the publish instances.
 :::
 
 ## Workfiles
 
-3DE projects (`.3de`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work files ...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
+3DE projects (`.3de`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work files ...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). A launch hook then starts 3DE with that project, or with the workfile given to the launch.
 
-## Launch hooks
+## Troubleshooting
 
-| Hook | What it does |
-|---|---|
-| Install Qt Binding | Checks for a Qt binding in 3DE's Python and installs one when it is missing: PySide2 for 3DE Python 3.10 and older, PySide6 for newer versions. |
-| Add last workfile to launch arguments | Starts 3DE with the workfile to open (`-open <path>`): an explicit workfile path, or the last workfile when the launcher is set to start it. |
-
-The Install Qt Binding hook finds 3DE through the `TDE4_ROOT` environment variable, or from the executable path in the applications settings. The installation fails when 3DE is in a protected location, such as a network drive or a folder without write access; the Qt binding then has to be installed into 3DE's Python by hand.
+- **The AYON menu is missing**: a startup script replaced `PYTHON_CUSTOM_SCRIPTS_3DE4`, see [AYON menu](#ayon-menu).
+- **The AYON tools don't open**: the launch hook couldn't install the Qt binding, because 3DE is in a protected location, such as a network drive or a folder without write access. The hook finds 3DE through the `TDE4_ROOT` environment variable, or from the executable in the Applications settings. Install the binding by hand, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
 
 ## Related
 

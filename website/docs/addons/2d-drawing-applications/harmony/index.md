@@ -24,7 +24,7 @@ The Harmony addon connects [Toon Boom Harmony](https://www.toonboom.com/) to AYO
 ## Requirements
 
 - AYON server 1.1.2 or newer.
-- Applications: Harmony as the `harmony` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="harmony" /> Harmony versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 
 ## Features
 
@@ -37,7 +37,7 @@ The Harmony addon connects [Toon Boom Harmony](https://www.toonboom.com/) to AYO
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Harmony variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Harmony versions are listed in `ayon+settings://applications/applications/harmony`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. For farm rendering, set up a farm manager addon such as [Deadline](../../farm-managers/deadline/index.md).
 
 ## Pipeline

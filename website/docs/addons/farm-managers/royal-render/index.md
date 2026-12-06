@@ -2,7 +2,7 @@
 title: Royal Render addon
 icon: royal-render
 sidebar_label: Overview
-description: "The AYON integration for the Royal Render farm manager: its requirements and setup, the render, cache and publish jobs it creates from Maya and Nuke, its publish plugins and job attributes in the Publisher, the files it ships for RR_ROOT, and its settings."
+description: "The AYON integration for the Royal Render farm manager: its requirements and setup, the render, cache and publish jobs it creates from Maya and Nuke, what a publish does, the job attributes in the Publisher, the files it ships for RR_ROOT, and its settings."
 addon: royalrender
 addon_repo: ayon-royalrender
 addon_version: 0.4.1
@@ -30,7 +30,7 @@ The Royal Render addon connects AYON to the Royal Render (RR) render farm manage
 
 - **Farm rendering from Maya and Nuke**: render jobs, Maya cache jobs and a publish job that waits for them, see [What it submits](#what-it-submits).
 - **Job attributes in the Publisher**: priority, chunk size, concurrency and other options per instance, see [Job attributes in the Publisher](#job-attributes-in-the-publisher).
-- **Reviews from rendered sequences**: reviews made in the publish job, see [Publish plugins](#publish-plugins).
+- **Reviews from rendered sequences**: reviews made in the publish job, see [What a publish does](#what-a-publish-does).
 
 ## Setting up
 
@@ -40,57 +40,11 @@ The Royal Render addon connects AYON to the Royal Render (RR) render farm manage
 4. Copy the folder `client/ayon_royalrender/rr_root` of the addon into `RR_ROOT`.
 5. Install the AYON launcher on the render nodes and set its environment variables, see [Requirements](#requirements).
 
-## Pipeline
+## Files for RR_ROOT
 
-How a farm publish works in general is described in [Farm](../../../pipeline/farm.md#royal-render).
+The Royal Render render nodes run AYON jobs through files in `RR_ROOT`, the studio-wide Royal Render installation. They ship inside the addon, in the folder `client/ayon_royalrender/rr_root`, which is an overlay: its content is copied into `RR_ROOT`.
 
-### What it connects
-
-| Part | Role |
-|---|---|
-| Royal Render server | Jobs are submitted through the RR root path, chosen per operating system in the settings. |
-| `RR_ROOT` overlay | The folder `client/ayon_royalrender/rr_root`, copied into `RR_ROOT`. It adds the AYON render application configs, install paths and scripts. |
-| AYON launcher | Started on the render nodes to run the publish command. |
-
-### What it submits
-
-| Job | Created by | Content |
-|---|---|---|
-| Maya render job | `CreateMayaRoyalRenderJob` ("Create Maya Render job in RR") | Renders `renderlayer` instances. |
-| Maya cache job | `CreateMayaCacheRoyalRenderJob` ("Create Maya Cache job in RR") | Exports `pointcache` instances on the farm. |
-| Nuke render job | `CreateNukeRoyalRenderJob` ("Create Nuke Render job in RR") | Renders `render` and `prerender` instances. Optional. |
-| Publish job | `CreatePublishRoyalRenderJob` ("Create publish job in RR") | Waits for the render jobs, then publishes the rendered files from a JSON metadata file. |
-
-The submit plugin gives each job an ID and makes each job wait for the previous one.
-
-### Publish plugins
-
-| Plugin | What it does |
-|---|---|
-| RoyalRender Farm Environment Variables | Passes `AYON_APP_NAME` and `PYBLISHPLUGINPATH` to the jobs, and `AYON_USE_STAGING` when the launcher runs in staging mode. |
-| Collect Royal Render path name from the Instance | For `render`, `prerender`, `renderlayer` and `pointcache` instances, sets the RR root: the first selected RR path that exists on this machine. |
-| Create Maya Render job in RR, Create Maya Cache job in RR, Create Nuke Render job in RR | Create the render jobs listed above. |
-| Create publish job in RR | Creates the publish job for `fusion`, `maya`, `nuke`, `celaction`, `aftereffects` and `harmony` instances. |
-| Submit jobs to RoyalRender | Collects all jobs of the publish session, writes the submission XML and submits it. Fails when no RR root is known. |
-| Collect Rendered Frames | Collects file sequences from the job folder or from the metadata JSON files named in `AYON_PUBLISH_DATA`, and can generate reviews, see [Publish plugins](settings.md#publish-plugins). Runs for the `rr_control` publish target. |
-
-### Job attributes in the Publisher
-
-The render job plugins give the artist these options.
-
-| Attribute | Default | Description |
-|---|---|---|
-| Priority | 50 | Job priority. |
-| Frames Per Task | 1 | Chunk size, 1 to 1000. |
-| Concurrency | 1 | Concurrent tasks, 1 to 10. |
-| Use GPU | On | Use the GPU for rendering. |
-| Suspend publish | Off | Create the publish job suspended. |
-| Use published workfile | On | Render the published workfile. |
-| Cleanup temp renderfolder | On | Delete the temporary render folder afterwards. |
-
-### Files for RR_ROOT
-
-| Item | Purpose |
+| File | What it is |
 |---|---|
 | `E05__Ayon__GenericJob.cfg` | Render application `Ayon` of type Generic. Runs the launcher with the job's environment but without the publish arguments. |
 | `E05__Ayon__PublishJob.cfg` | Render application `Ayon` of type Execute. Runs `publish` headless with the targets `royalrender` and `farm`. |
@@ -98,6 +52,43 @@ The render job plugins give the artist these options.
 | `Ayon.cfg` | Default install paths of the launcher executable (`ayon_console` on Windows and Linux, `ayon` on macOS). |
 | `ayon_inject_envvar.py` | Builds an environment file for a job from its metadata, because the environment list of RR is limited to 2000 characters. |
 | `ayon_remote_publish.py` | Opens a Maya scene in standalone mode and publishes it. |
+
+## Pipeline
+
+How a farm publish works in general is described in [Farm](../../../pipeline/farm.md#royal-render).
+
+### What it connects
+
+- **Royal Render server**: jobs are submitted through the RR root path, chosen per operating system in the settings.
+- **`RR_ROOT` overlay**: the folder `client/ayon_royalrender/rr_root` of the addon, copied into `RR_ROOT`. It adds the AYON render application configs, install paths and scripts, see [Files for RR_ROOT](#files-for-rr_root).
+- **AYON launcher**: started on the render nodes to run the publish command.
+
+### What it submits
+
+- **Maya render job** (**Create Maya Render job in RR**): renders `renderlayer` instances.
+- **Maya cache job** (**Create Maya Cache job in RR**): exports `pointcache` instances on the farm.
+- **Nuke render job** (**Create Nuke Render job in RR**, optional): renders `render` and `prerender` instances.
+- **Publish job** (**Create publish job in RR**): waits for the render jobs, then publishes the rendered files from a JSON metadata file. It is created for instances from Fusion, Maya, Nuke, CelAction, After Effects and Harmony.
+
+Each job gets an ID and waits for the previous one.
+
+### What a publish does
+
+- **Collect**: **RoyalRender Farm Environment Variables** passes `AYON_APP_NAME` and `PYBLISHPLUGINPATH` to the jobs, and `AYON_USE_STAGING` when the launcher runs in staging mode. **Collect Royal Render path name from the Instance** sets the RR root of `render`, `prerender`, `renderlayer` and `pointcache` instances: the first selected RR path that exists on the machine.
+- **Submit**: the job plugins create the jobs listed in [What it submits](#what-it-submits). **Submit jobs to RoyalRender** collects all jobs of the publish session, writes the submission XML and submits it; it fails when no RR root is known.
+- **On the farm**: the publish job runs with the `rr_control` target. **Collect Rendered Frames** collects the file sequences from the job folder, or from the metadata JSON files named in `AYON_PUBLISH_DATA`, and can generate reviews from them, see [Publish plugins](settings.md#publish-plugins).
+
+### Job attributes in the Publisher
+
+The render job plugins add these options to the instances in the [Publisher](../../../pipeline/publisher.md):
+
+- **Priority** (50): the job priority.
+- **Frames Per Task** (1): the chunk size, 1 to 1000.
+- **Concurrency** (1): concurrent tasks, 1 to 10.
+- **Use GPU** (on): renders on the GPU.
+- **Suspend publish** (off): creates the publish job suspended.
+- **Use published workfile** (on): renders the published workfile.
+- **Cleanup temp renderfolder** (on): deletes the temporary render folder afterwards.
 
 ## Settings
 

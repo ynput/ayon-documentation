@@ -1,7 +1,7 @@
 ---
 title: Blender pipeline
 sidebar_label: Pipeline
-description: "How AYON works with Blender: the AYON menu, the products Blender creates, the extractors and validators, loading, linking and version locks, workfiles and context changes, templated workfile build, scene and render setup, color management and launch hooks."
+description: "How AYON works with Blender: the AYON menu, the products Blender creates, the extractors and validators, loading, linking and version locks, workfiles and context changes, templated workfile build, scene and render setup, color management and troubleshooting."
 addon: blender
 addon_repo: ayon-blender
 addon_version: 1.1.13
@@ -17,152 +17,150 @@ sources:
 
 How AYON works in Blender: the menu the [Blender addon](index.md) adds, how products are created, published and loaded, what happens to a scene when it is created, opened or saved, and how renders and colors follow the project. The shared tools are described on their own pages; only the Blender-specific behavior is here.
 
-## AYON menu
+## Menus
 
-The [AYON menu](../../../pipeline/ayon-menu.md) sits in Blender's top bar. Its first entry, disabled, shows the current folder and task.
+### AYON menu
 
-| Entry | What it does |
-|---|---|
-| **Version Up Workfile** | Saves the workfile as the next version. Shown only when the core [Version Up Workfile](../../essentials/core/settings.md#tools-version-up-workfile) setting is on. |
-| **Work Files...** | Opens the [Workfiles tool](../../../pipeline/workfiles.md). |
-| **Create...** | Opens the [Publisher](../../../pipeline/publisher.md) on its create tab. |
-| **Load...** | Opens the [Loader](../../../pipeline/loader.md). |
-| **Publish...** | Opens the Publisher on its publish tab. |
-| **Manage...** | Opens the [Scene Inventory](../../../pipeline/scene-inventory.md), which lists what is loaded in the scene. |
-| **Set Frame Range** | Sets the scene's frame range and frame rate from the current task. |
-| **Set Resolution** | Sets the scene's resolution from the current task. |
-| **Set Unit Scale** | Applies the unit scale of the [Unit scale](settings.md#unit-scale) settings. |
-| **Create Render Setup** | Builds the compositor setup for rendering from the project settings, see [Render setup](#render-setup). |
-| **Templated Workfile** | A submenu for the [templated workfile build](#templated-workfile-build): **Create First Workfile from Template**, **Build Workfile from Template**, **Open Template**, **Create Placeholder** and **Update Placeholder**. |
+<Columns widths="60 40">
+<Column>
 
-<!-- screenshot: the AYON menu in Blender's top bar -->
+The [AYON menu](../../../pipeline/ayon-menu.md) in Blender's top bar has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Set Frame Range** and **Set Resolution**, and the **Templated Workfile** submenu, see [Templated workfile build](#templated-workfile-build). Blender adds:
+
+- **Set Unit Scale**: applies the unit scale of the [Unit scale](settings.md#unit-scale) settings.
+- **Create Render Setup**: builds the compositor setup for rendering from the project settings, see [Render setup](#render-setup).
+
+The menu label can be changed with the `AYON_MENU_LABEL` environment variable.
+
+The integration loads through a startup script that the launch adds to Blender. It needs a Qt binding in Blender's Python, which a launch hook installs when it is missing, see [Troubleshooting](#troubleshooting). On Windows, Blender starts in its own console window, so that its output is visible.
+
+</Column>
+<Column>
+
+![The AYON menu in the Blender top bar: the context /blender/chars/vanguard, rigging, then Create..., Load..., Publish..., Manage..., Library..., Set Frame Range, Set Resolution and Work Files...](assets/ayon-menu.webp)
+
+</Column>
+</Columns>
+
+:::caution Keep `--python-use-system-env`
+A launch hook starts Blender with `--python-use-system-env`, so that it uses the `PYTHONPATH` of the launch. Without the flag, the AYON integration doesn't load and the menu is missing. Keep the hook on in the [Hooks](settings.md#hooks) settings.
+:::
 
 ## Products
 
-Each creator makes one kind of publish instance in the scene.
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
-| Creator | Product base type | What it publishes |
+| Product base type | Creator | What is published |
 |---|---|---|
-| Action | `action` | An action, for example of a character rig |
-| Animation | `animation` | Animation of a character rig |
-| Blender Scene | `blendScene` | A generic `.blend` export of selected data blocks |
-| Camera | `camera` | A single baked camera |
-| Layout | `layout` | A layout of character rigs |
-| Look | `look` | The look of a character |
-| Model | `model` | Static polygonal geometry |
-| Point Cache | `pointcache` | Geometry as a point cache |
-| Render | `render` | Renders, from the compositor **File Output** node |
-| Review | `review` | A viewport render for review |
-| Rig | `rig` | A rig with controls to drive motion |
-| USD | `usd` | A USD export |
-| Workfile | `workfile` | The workfile itself, created automatically |
+| `action` | **Action** | An action, the animation data-block of an object or armature. |
+| `animation` | **Animation** | Animation of a character rig. |
+| `blendScene` | **Blender Scene** | A general `.blend` export of the selected data, with its collections, for a prop, a set, a character rig or an environment. It supports linking. |
+| `camera` | **Camera** | A single baked camera. |
+| `layout` | **Layout** | A layout of loaded products, rigged characters with their animation included. An older product: **Blender Scene** covers the same and supports collections and linking. |
+| `look` | **Look** | The look of a character. |
+| `model` | **Model** | Static polygonal geometry. |
+| `pointcache` | **Point Cache** | Geometry as a point cache. |
+| `render` | **Render** | Renders, from the compositor **File Output** node. |
+| `review` | **Review** | A viewport render for review. |
+| `rig` | **Rig** | A rig with controls to drive motion. |
+| `usd` | **USD** | A USD export. |
+| `workfile` | Created automatically | The scene itself. |
 
 A legacy convertor finds products created by earlier versions of the addon and converts them. The creators are set in the [Creator plugins](settings.md#creator-plugins) settings.
+
+## Creating products
+
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). With **Use selection** on, the default, a creator takes the objects selected in the Outliner.
+
+- **Where instances live**: each instance is an object or a collection inside the `AYON_INSTANCES` collection of the scene. It holds the instance data; don't remove it.
+- **Model**, **Rig**, **Layout**: the selected objects are parented under a new empty that stands for the product. Select only the top-level parent of a hierarchy, so the existing parenting is kept.
+- **Rig**: select the armature, not the geometry it deforms: geometry bound with an Armature modifier comes along. Objects attached to bones with simple parenting (`Ctrl+P`) aren't part of the rig; attach them with constraints and select them with the armature.
+- **Action**: select a single object or armature with animation.
+- **Blender Scene**: different variants give different flavors of the product, such as `blendSceneRig` or `blendSceneEnviro`.
 
 ## Publishing
 
 How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what Blender adds. The settings of each plugin are in [Publish plugins](settings.md#publish-plugins).
 
-### Extractors
+### What a publish does
 
-The extractors decide which representations a product is published as. Most of them are optional and can be turned on or off per studio and project.
+- **Collect**: the current file, the frame range, the review data, the render and its colorspace data, and the files a scene depends on.
+- **Validate**: the checks in [Validators](#validators). Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
+- **Extract**: the scene is saved first, then each product is written. Most extractors are optional and can be turned on or off per studio and project:
+  - `action`, `blendScene`, `look`: `.blend`.
+  - `animation`: Alembic (`.abc`), `.blend` and FBX. `camera`: `.blend`, Alembic and FBX.
+  - `layout`: `.blend` and JSON. `rig`: `.blend` and FBX.
+  - `model`: Alembic, `.blend`, FBX and USD. `pointcache`: Alembic. `usd`: USD.
+  - `render`: the rendered images, rendered locally during the publish, or on the farm, see [Farm rendering](#farm-rendering).
+  - `review`: a viewport playblast and a thumbnail.
 
-| Product base type | Published as |
-|---|---|
-| `action` | `.blend` |
-| `animation` | Alembic (`.abc`), `.blend`, FBX |
-| `blendScene` | `.blend` |
-| `camera` | `.blend`, Alembic, FBX |
-| `layout` | `.blend`, JSON |
-| `look` | `.blend` |
-| `model` | Alembic, `.blend`, FBX, USD |
-| `pointcache` | Alembic |
-| `render` | Rendered images, rendered locally during the publish, or on the render farm through the Deadline addon |
-| `review` | Viewport playblast and thumbnail |
-| `rig` | `.blend`, FBX |
-| `usd` | USD |
+  The images used by materials are packed into the published `.blend`, when [Pack Textures](settings.md#extractors) is on (the default). Only the published file gets them; the open scene is left as it is.
+- **Integrate**: **Increment Workfile Version** saves the workfile as the next version after a publish, for the product base types and the farm renders it covers.
 
 ### Validators
 
-| Validator | Checks | Applies to |
-|---|---|---|
-| Validate Absolute Data Block Paths | That no external data uses an absolute file path | Workfile |
-| Validate Instance is not Empty | That the instance contains something to publish | Model, point cache, rig, camera, layout, Blender scene |
-| Validate Object Mode | That objects are in object mode | Model, rig, layout |
-| Validate Frame Range | That the scene's frame range matches the AYON context | Animation, camera, point cache, render, review |
-| Validate Resolution | That the scene's resolution matches the AYON context | Render, review |
-| Validate Scene Colorspace | That the scene's display, view, exposure, gamma and working space match the [workfile color management](#color-management) settings. Does nothing while they are off; the repair action applies them | The whole publish |
-| Mesh Has UVs | That geometry has a UV set | Model |
-| Mesh UVs named map1 | That the UV set is named `map1` | Model |
-| Mesh No Negative Scale | That no object has a negative scale | Model |
-| Transform Zero | That transforms are zero | Model |
-| No Colons in names | That names contain no `:` | Model, rig |
-| No Animation | That meshes carry no animation data | Blender scene, model, rig |
-| Zero Keyframe | That a camera has a keyframe at frame 0 | Camera |
-| No Action | That the objects have an action with animation data | Action |
-| No Material | That the objects have a material assigned | Look |
-| Validate No Linked Object | That no object is linked from another file | Look |
-| Validate Render Camera Is Set | That a renderable camera exists | Render |
-| Validate Render Inputs | That every image slot of the compositor **File Output** node is connected | Render |
-| Validate Scene Output | That the scene's render output file path is not empty | Render |
-| Validate Output Paths | That the output paths of the File Output node are valid | Render |
-| Validate Render No Compositing | That **Post Processing > Compositing** is on in the render settings, because the render workflow relies on the compositor nodes | Render |
-| Validate Existing Frames | That all files of the representations exist on disk | Local render without rendering |
-| Validate Renderlayer Active | That the view layers are in the state the render instances expect | Render |
+Whether a validator runs, can be skipped or is selected by default is set in the [Publish plugins](settings.md#publish-plugins) settings.
 
-Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
-
-### Other publish plugins
-
-- **Increment Workfile Version** saves the workfile as the next version after a publish, for the product base types and the farm renders it covers.
-- **Save current file** saves the scene before extraction.
-- **Collectors** gather the current file, the frame range, the review data, the render and its colorspace data, and the files a scene depends on.
+- **Workfile and scene**: **Validate Absolute Data Block Paths** fails when external data uses an absolute file path. **Validate Scene Colorspace** fails when the display, view, exposure, gamma or working space of the scene differ from the [workfile color management](#color-management) settings; it does nothing while they are off, and its repair action applies them.
+- **Every instance**: **Validate Instance is not Empty** fails when a model, point cache, rig, camera, layout or Blender scene instance has nothing to publish. **Validate Object Mode** fails when objects of a model, rig or layout aren't in object mode.
+- **Frame range and resolution**: **Validate Frame Range** fails when the frame range of the scene differs from the AYON context, for animations, cameras, point caches, renders and reviews. **Validate Resolution** does the same for the resolution of renders and reviews.
+- **Model**: **Mesh Has UVs** fails on geometry without a UV set, **Mesh UVs named map1** when the UV set isn't named `map1`, **Mesh No Negative Scale** on a negative scale, and **Transform Zero** on transforms that aren't zero. **No Colons in names** fails on `:` in names of models and rigs, and **No Animation** on animation data on meshes of Blender scenes, models and rigs.
+- **Camera**: **Zero Keyframe** fails when a camera has no keyframe at frame 0.
+- **Action**: **No Action** fails when the objects have no action with animation data.
+- **Look**: **No Material** fails when the objects have no material, and **Validate No Linked Object** when an object is linked from another file.
+- **Render**: **Validate Render Camera Is Set** fails without a renderable camera. **Validate Render Inputs** fails when an image slot of the compositor **File Output** node isn't connected, **Validate Scene Output** when the render output path of the scene is empty, and **Validate Output Paths** when the output paths of the File Output node aren't valid. **Validate Render No Compositing** fails when **Post Processing > Compositing** is off, because the render workflow relies on the compositor nodes. **Validate Renderlayer Active** fails when the view layers aren't in the state the render instances expect. **Validate Existing Frames** fails when files are missing for a local render that uses existing frames.
 
 ### Farm rendering
 
-The farm path is described in [Farm](../../../pipeline/farm.md). Render instances set to render on the farm are submitted by the [Deadline addon](../../farm-managers/deadline/index.md).
+The farm path is described in [Farm](../../../pipeline/farm.md). Render instances set to render on the farm are submitted by the [Deadline addon](../../farm-managers/deadline/index.md) as two jobs: the render, and the publish job that integrates the frames and makes the review media.
 
 ## Loading
 
 Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu). The loader options are in the [Loader plugins](settings.md#loader-plugins) settings.
 
-| Loader | Loads | Formats |
+| Loader | Products | Formats |
 |---|---|---|
-| Append Blend | Camera, model, animation, layout, rig | `.blend` |
-| Link Blend Hierarchy | The same types and workfiles, linked | `.blend` |
-| Append Blend (Blender scene) | `blendScene` | `.blend` |
-| Link Blend (Flat) | `blendScene`, as flat objects | `.blend` |
-| Append Workfile | Workfile, unmanaged | `.blend` |
-| Link Action | Action | `.blend` |
-| Load Look | Look, as a material data block | `.blend` |
-| Load Cache | Any product | `.abc`, `.usd`, `.usda`, `.usdc`, `.usdz`, `.obj` |
-| Load FBX | Any product | `.fbx` |
-| Load Camera (ABC) | Camera | `.abc` |
-| Load Camera (FBX) | Camera | `.fbx` |
-| Load Layout | Layout, for example published from Unreal | `.json` |
-| Load Audio | Audio | `.wav` |
-| Load in Compositor | Render, image, plate | Images |
-| Load to Shader Editor | Render, texture, image, plate | Images |
+| **Append Blend** | Camera, model, animation, layout, rig | `.blend` |
+| **Link Blend Hierarchy** | The same products and workfiles, linked | `.blend` |
+| **Append Blend (Blender scene)**, **Link Blend (Flat)** | `blendScene`, appended, or linked as flat objects | `.blend` |
+| **Append Workfile** | Workfile, not tracked in the Scene Inventory | `.blend` |
+| **Link Action** | Action; its **Use Fake User** option, on by default, keeps Blender from deleting an action that nothing uses when the scene is saved | `.blend` |
+| **Load Look** | Look, as a material data-block | `.blend` |
+| **Load Cache** | Any product | `.abc`, `.usd`, `.usda`, `.usdc`, `.usdz`, `.obj` |
+| **Load FBX** | Any product | `.fbx` |
+| **Load Camera (ABC)**, **Load Camera (FBX)** | Camera | `.abc`, `.fbx` |
+| **Load Layout** | Layout, for example published from Unreal | `.json` |
+| **Load Audio** | Audio | `.wav` |
+| **Load in Compositor** | Render, image, plate | Images |
+| **Load to Shader Editor** | Render, texture, image, plate | Images |
 
-Loaded products are tracked, so they can be updated or switched in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...**). Removing a loaded rig there also removes the animation instances made from it. Blender adds the actions **Lock versions** and **Unlock versions**: the lock is stored in the container's AYON data, and a locked container is skipped when versions are updated and by the outdated-content check.
+### Scene Inventory and version locks
+
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them, also when they were appended rather than linked. Removing a loaded rig there also removes the animation instances made from it. Blender adds:
+
+- **Lock versions** and **Unlock versions**: the lock is stored in the AYON data of the container, and a locked container is skipped when versions are updated and by the outdated-content check.
 
 ## Workfiles
 
 Scenes are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...**). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
 
+### New and opened scenes
+
 - **New scene**: the resolution and frame range are set from the task when the [Startup](settings.md#startup) settings say so, the unit scale and the [workfile color management](#color-management) are applied, then the [templated workfile build](#templated-workfile-build) runs when its profile says so.
 - **Opened scene**: the resolution and frame range are set the same way; the unit scale and the workfile color management only when their **Apply on Opening Existing Files** setting is on.
 - **Saved into another folder or task**: when the Workfiles tool saves the scene into another context, a dialog offers to reset the frame range and FPS, the resolution, the colorspace (when the workfile color management is on), and to move the publish instances to the new folder and task.
 
-## Templated workfile build
+### Templated workfile build
 
-The [templated workfile builder](../../../pipeline/template-builder.md) builds a scene from a template set in the [Templated workfile build](settings.md#templated-workfile-build) settings. Profiles select the template by task, folder and other filters. A template can be applied when Blender is launched without an existing workfile, to every new empty scene, or from the **Templated Workfile** menu, and it can save the first workfile version. Placeholders can be created, updated, or kept after the build. The script fields of the Run Python Script placeholder have Python syntax highlighting with core 1.10.8 or newer.
+The [templated workfile builder](../../../pipeline/template-builder.md) builds a scene from a template set in the [Templated workfile build](settings.md#templated-workfile-build) settings. Profiles select the template by task, folder and other filters. A template can be applied when Blender is launched without an existing workfile, to every new empty scene, or from the **Templated Workfile** menu, and it can save the first workfile version. Placeholders can be created, updated, or kept after the build.
+
+The **Templated Workfile** submenu has **Create First Workfile from Template**, **Build Workfile from Template**, **Open Template**, **Create Placeholder** and **Update Placeholder**. The script fields of the Run Python Script placeholder have Python syntax highlighting with core 1.10.8 or newer.
 
 <!-- screenshot: the placeholder dialog of a Blender load placeholder -->
 
 ## Scene setup
 
-The Blender addon can apply the project's values when a scene is created or opened: the resolution, the frame range and frame rate, and the unit scale, see [Workfiles](#workfiles). Handles can be included in or left out of the default playback and render range, per task type or task name, in the [Handles](settings.md#handles) settings.
+- **Values of the task**: the resolution, the frame range and frame rate, and the unit scale, applied when a scene is created or opened, see [New and opened scenes](#new-and-opened-scenes), or with the workfile actions of the AYON menu.
+- **Handles**: included in or left out of the default playback and render range, per task type or task name, in the [Handles](settings.md#handles) settings.
 
 ## Render setup
 
@@ -174,16 +172,10 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 The **Workfile** group of the same settings sets the scene color management: the display, view, look, exposure and gamma, the working space of the blend file (Blender 5.0 and newer) and the colorspace of the Video Sequencer. When it is on, the values are applied to new scenes, optionally to opened ones, and checked by **Validate Scene Colorspace**. Empty text values leave the scene's value as it is.
 
-## Launch hooks
+## Troubleshooting
 
-| Hook | What it does |
-|---|---|
-| Add Python script to launch arguments | Starts Blender with the AYON startup script. |
-| Add `--python-use-system-env` | Starts Blender with `--python-use-system-env`, so that it uses the `PYTHONPATH` of the launch context. Without it the AYON integration does not load. Set in the [Hooks](settings.md#hooks) settings. |
-| Install PySide | Installs a Qt binding into Blender's Python when none is available. Set in the [Hooks](settings.md#hooks) settings. |
-| Blender console (Windows only) | Starts Blender in its own console window, so that its output is visible. |
-
-The Install PySide hook finds Blender's install folder (a version folder such as `5.2` with a `python` folder) next to the executable, below it or in its parent folders, so the executable in the Applications settings can be a wrapper script inside the installation. When no install folder is found, the log explains how to fix the executable path, and the AYON menu does not load.
+- **The AYON menu is missing**: Blender didn't start with `--python-use-system-env`, see [AYON menu](#ayon-menu), or the Qt binding is missing, see below.
+- **The Qt binding isn't installed**: the launch hook looks for Blender's install folder, a version folder such as `4.5` with a `python` folder, next to the executable, below it or in its parent folders, so the executable in the Applications settings can be a wrapper script inside the installation. When no install folder is found, the log explains how to fix the executable path. When the installation fails, for example without write access to the Blender folder, install the binding by hand, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
 
 ## Related
 

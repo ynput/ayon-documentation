@@ -34,7 +34,7 @@ From top to bottom, a menu typically has these groups:
    - **Work Files...**: the [Workfiles](workfiles.md) tool. Some integrations place it first, others last in this group, and its label varies (**Workfiles...**, **Workfile...**).
    - **Version Up Workfile**: saves the open file as the next version. Only shown when [Version Up Workfile](../addons/essentials/core/settings.md#tools-version-up-workfile) is on in the core settings; it sits next to **Work Files...**.
    - **Create...** and **Publish...**: the [Publisher](publisher.md) on its create or publish tab. Integrations without **Create...** create from the Publisher.
-   - **Load...**: the [Loader](loader.md), and in many integrations **Library...**, the Loader for library projects.
+   - **Load...**: the [Loader](loader.md).
    - **Manage...**: the [Scene Inventory](scene-inventory.md).
 3. **Workfile actions**: entries that match the open file to the project and task, such as **Set Frame Range**, **Set Resolution** and **Set Colorspace**. Which ones an integration has, and their names, differ the most; many integrations have none.
 4. **Workfile builder**: **Build Workfile** and the [template builder](template-builder.md) entries, such as **Build Workfile from template**, **Open template** and the placeholder entries. Only some integrations have them.
@@ -45,7 +45,7 @@ From top to bottom, a menu typically has these groups:
 - **The context line**: shown only by integrations whose application allows it; some show the folder or the project only.
 - **The workfile actions**: each integration has its own set, named after what it applies, for example **Set Unit Scale** in 3ds Max and Blender, **Reset Render Settings** in Cinema4D, **Update Houdini Vars** in Houdini or **Apply Colorspace Clips** in Hiero. Many integrations have none.
 - **The workfile builder**: only the integrations that support [templated workfiles](template-builder.md) have it.
-- **Create...**, **Library...** and **Experimental tools...**: not in every integration.
+- **Create...** and **Experimental tools...**: not in every integration.
 - **Their own entries**: see below.
 
 Integrations add their own entries to these groups, such as **Look assigner...** in Maya or **Push to Project** in Nuke; the addon pages describe them. A few integrations also take shortcuts for the menu entries from their settings, such as [Nuke](../addons/compositing-editorial-applications/nuke/settings.md#general).

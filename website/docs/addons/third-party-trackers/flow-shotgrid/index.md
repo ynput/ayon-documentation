@@ -2,7 +2,7 @@
 title: Flow (ShotGrid) addon
 icon: flow-shotgrid
 sidebar_label: Overview
-description: "The AYON integration for Autodesk Flow Production Tracking (ShotGrid): its requirements and setup, the Shotgrid tab of the Studio Settings, the movie path publish plugin, the leecher, processor and transmitter services, what is synchronized between Flow and AYON, and its settings."
+description: "The AYON integration for Autodesk Flow Production Tracking (ShotGrid), a two-way sync between Flow and AYON: its requirements and setup, the Shotgrid tab of the Studio Settings, the movie path publish plugin, the leecher, processor and transmitter services, what is synchronized, and its settings."
 addon: shotgrid
 addon_repo: ayon-shotgrid
 addon_version: 0.6.22
@@ -19,7 +19,7 @@ sources:
 
 <AddonInfo />
 
-The Flow (ShotGrid) addon connects [Autodesk Flow Production Tracking](https://www.autodesk.com/products/flow-production-tracking), formerly ShotGrid, to AYON, for studios that track production in Flow and run the pipeline with AYON. It synchronizes projects, the hierarchy, tasks, statuses, versions, notes and playlists in both directions. The addon keeps the name `shotgrid` in AYON, and its settings and Studio Settings tab are titled **Shotgrid**.
+The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Production Tracking](https://www.autodesk.com/products/flow-production-tracking), formerly ShotGrid, and AYON, for studios that track production in Flow and run the pipeline with AYON. Projects, the hierarchy, tasks, statuses, versions, notes and playlists follow changes on either side; reviewables go from AYON to Flow, see [What it synchronizes](#what-it-synchronizes). The addon keeps the name `shotgrid` in AYON, and its settings and Studio Settings tab are titled **Shotgrid**.
 
 ## Requirements
 
@@ -31,7 +31,7 @@ The Flow (ShotGrid) addon connects [Autodesk Flow Production Tracking](https://w
 - **Project synchronization page**: the Flow and AYON projects side by side, with manual synchronization in either direction and user import, see [Shotgrid tab](shotgrid-tab.md).
 - **Automatic synchronization**: hierarchy, tasks, statuses, assignees, attributes, versions, notes and playlists kept in step in both directions, see [What it synchronizes](#what-it-synchronizes).
 - **Reviewables to Flow**: reviewables uploaded in AYON are uploaded to the matching Flow version, see [What it synchronizes](#what-it-synchronizes).
-- **Movie paths**: publishing writes the path of a review file onto the synchronized Flow version, see [Movie paths](#movie-paths).
+- **Movie paths**: publishing writes the path of a review file onto the synchronized Flow version, see [What a publish does](#what-a-publish-does).
 
 ## Setting up
 
@@ -48,20 +48,19 @@ The Flow (ShotGrid) addon connects [Autodesk Flow Production Tracking](https://w
 
 ## Pipeline
 
-### Movie paths
+### What a publish does
 
-The **Integrate event for Flow movie paths** publish plugin writes the local path of a published review file onto the synchronized Flow version:
+How a publish runs is described in [Publishing](../../../pipeline/publishing.md). The Flow addon adds:
 
-- It picks the representation by the profiles of [Synchronize movie path information to Flow(SG)](settings.md#synchronize-movie-path-information-to-flowsg), by host, product base type, task type and task name.
-- A single file sets `sg_path_to_movie`. An image sequence sets `sg_path_to_movie` and `sg_path_to_frames`, with `#` for the frame number, and a version with a slate sets `sg_frames_have_slate`.
-- Without a matching profile or representation, the path of the published thumbnail is used, when there is one.
-- Farm instances are skipped.
+- **Collect**: **Collect Shotgrid farm environment variables** adds `AYON_SG_USERNAME` to the environment of [farm jobs](../../../pipeline/farm.md) submitted from a local publish, when it is set.
+- **Integrate**: **Integrate event for Flow movie paths** writes the local path of a published review file onto the synchronized Flow version:
+  - It picks the representation by the profiles of [Synchronize movie path information to Flow(SG)](settings.md#synchronize-movie-path-information-to-flowsg), by host, product base type, task type and task name.
+  - A single file sets `sg_path_to_movie`. An image sequence sets `sg_path_to_movie` and `sg_path_to_frames`, with `#` for the frame number, and a version with a slate sets `sg_frames_have_slate`.
+  - Without a matching profile or representation, the path of the published thumbnail is used, when there is one.
+  - Farm instances are skipped.
+  - The plugin sends the paths to the server, which emits a `flow.version.mediapath` event for the `ShotgridTransmitter`, see [Events](#events).
 
-The plugin sends the paths to the server, which emits a `flow.version.mediapath` event for the `ShotgridTransmitter`, see [Events](#events). The addon also registers the representation trait `shotgrid.moviepath.v1` (**Use as sg_path_to_movie**).
-
-### Farm jobs
-
-**Collect Shotgrid farm environment variables** adds `AYON_SG_USERNAME` to the environment of [farm jobs](../../../pipeline/farm.md) submitted from a local publish, when it is set.
+The addon also registers the representation trait `shotgrid.moviepath.v1` (**Use as sg_path_to_movie**).
 
 ## Services
 
@@ -134,7 +133,7 @@ Under `/api/addons/shotgrid/<version>`:
 | Endpoint | What it does |
 |---|---|
 | `GET /get_ayon_name_by_sg_id/{sg_user_id}` | Returns the AYON user name of a Flow user id; used by the services and the [Shotgrid tab](shotgrid-tab.md) |
-| `POST /{project_name}/trigger_mediapath` | Emits the `flow.version.mediapath` event with the movie paths of a publish; used by the [movie path plugin](#movie-paths) |
+| `POST /{project_name}/trigger_mediapath` | Emits the `flow.version.mediapath` event with the movie paths of a publish; used by the [movie path plugin](#what-a-publish-does) |
 
 `trigger_mediapath` needs a signed-in user.
 

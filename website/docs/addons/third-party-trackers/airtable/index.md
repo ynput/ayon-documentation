@@ -2,7 +2,7 @@
 title: Airtable addon
 icon: airtable
 sidebar_label: Overview
-description: "The AYON integration for Airtable: its requirements and setup, the tray entry and the editorial return publish plugins on workstations, the leecher, processor and transmitter services, the version status synchronization between AYON and an Airtable table, and its settings."
+description: "The AYON integration for Airtable, a two-way sync of version statuses between AYON and an Airtable table: its requirements and setup, the tray entry and the editorial return publish plugins on workstations, the leecher, processor and transmitter services, what is synchronized, and its settings."
 addon: airtable
 addon_repo: ayon-airtable
 addon_version: 0.1.1
@@ -19,7 +19,7 @@ sources:
 
 <AddonInfo />
 
-The Airtable addon connects AYON to one table of an [Airtable](https://www.airtable.com/) base, for studios that track versions in Airtable. Its services keep the status of AYON versions and the matching Airtable records in step, and its publish plugins write an editorial return back into the table.
+The Airtable addon provides a two-way sync of version statuses between one table of an [Airtable](https://www.airtable.com/) base and AYON, for studios that track versions in Airtable: a status change on either side updates the other, see [What it synchronizes](#what-it-synchronizes). Its publish plugins also write an editorial return back into the table.
 
 ## Requirements
 
@@ -30,8 +30,8 @@ The Airtable addon connects AYON to one table of an [Airtable](https://www.airta
 
 - **Version status synchronization**: version statuses kept in step between AYON and Airtable in both directions, see [What it synchronizes](#what-it-synchronizes).
 - **Version records**: an Airtable record created for each new AYON version, see [What it synchronizes](#what-it-synchronizes).
-- **Editorial return**: editorial publishes write their name into the Airtable records of the products picked in the Publisher, see [Editorial return](#editorial-return).
-- **Token check**: the tray shows whether the Airtable token is valid, see [Tray](#tray).
+- **Editorial return**: editorial publishes write their name into the Airtable records of the products picked in the Publisher, see [What a publish does](#what-a-publish-does).
+- **Token check**: the tray shows whether the Airtable token is valid, see [Tray menu](#tray-menu).
 
 ## Setting up
 
@@ -43,23 +43,20 @@ The Airtable addon connects AYON to one table of an [Airtable](https://www.airta
 
 ## Pipeline
 
-### Tray
+### Tray menu
 
 The addon adds an **Airtable** menu to the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu) with one disabled entry, **Airtable API Key: Valid** or **Airtable API Key: Invalid**, from a request to the Airtable API with the token of the settings. The tray also runs a local web server through which the publish plugins read the Airtable table.
 
 Applications launched from AYON get the token, the base and table names and the mapped project, product name and version fields in their environment, for the publish plugins.
 
-### Editorial return
+### What a publish does
 
-The publish plugins run for `editorial` and `editorial_pkg` instances:
+How a publish runs is described in [Publishing](../../../pipeline/publishing.md). For `editorial` and `editorial_pkg` instances, the Airtable addon writes the editorial return into Airtable:
 
-| Plugin | What it does |
-|---|---|
-| Collect Airtable API | Collects the token, base and table names and the mapped fields from the environment set by the addon. |
-| Collect Product Name For Editorial Return (Airtable) | Reads the product names of the current project from the Airtable table and offers them in the [Publisher](../../../pipeline/publisher.md) as the multi-selection **Product Name for Editorial Return**. The publish fails when the table can't be reached. |
-| Collect Editorial Return | After integration, writes the name of the instance into the field `Editorial_Return` of the Airtable record of each selected product name. |
-
-The `Editorial_Return` field name is fixed: the table must have a field with this name.
+- **Collect**:
+  - **Collect Airtable API** collects the token, base and table names and the mapped fields from the environment set by the addon.
+  - **Collect Product Name For Editorial Return (Airtable)** reads the product names of the current project from the Airtable table and offers them in the [Publisher](../../../pipeline/publisher.md) as the multi-selection **Product Name for Editorial Return**. The publish fails when the table can't be reached.
+- **Integrate**: after core's integration, **Collect Editorial Return** writes the name of the instance into the field `Editorial_Return` of the Airtable record of each selected product name. The field name is fixed: the table must have a field with this name.
 
 ## Services
 

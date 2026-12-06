@@ -108,7 +108,7 @@ Whether the matching tasks include the handles.
 <Settings>
 <Setting name="Execute PySide hook" default="Enabled">
 
-When no Qt binding is found at launch, install PySide into the Python of Blender. This may need administrator rights. See [Launch hooks](pipeline.md#launch-hooks).
+When no Qt binding is found at launch, install PySide into the Python of Blender. This may need administrator rights. See [Troubleshooting](pipeline.md#troubleshooting).
 
 </Setting>
 <Setting name="Add --python-use-system-env argument" default="Enabled">

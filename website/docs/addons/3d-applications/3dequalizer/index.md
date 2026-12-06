@@ -15,6 +15,9 @@ sources:
   - https://github.com/ynput/ayon-equalizer/releases
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # 3DEqualizer addon
 
 <AddonInfo />
@@ -23,8 +26,8 @@ The 3DEqualizer addon (addon name `equalizer`) connects 3DEqualizer (3DE) to AYO
 
 ## Requirements
 
-- 3DEqualizer as the `equalizer` host of the [Applications addon](../../essentials/applications/index.md).
-- PySide2 or PySide6 in 3DE's Python. A launch hook installs it when it is missing, see [Launch hooks](pipeline.md#launch-hooks).
+- The <Icon name="3dequalizer" /> 3DEqualizer versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
+- PySide2 or PySide6 in 3DE's Python. A launch hook installs it when it is missing, see [AYON menu](pipeline.md#ayon-menu).
 
 ## Features
 
@@ -37,8 +40,35 @@ The 3DEqualizer addon (addon name `equalizer`) connects 3DEqualizer (3DE) to AYO
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the 3DEqualizer variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
-3. When 3DE is installed where its Python can't be written to, such as a network drive, install PySide2 or PySide6 into 3DE's Python by hand, see [Launch hooks](pipeline.md#launch-hooks).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the 3DEqualizer versions are listed in `ayon+settings://applications/applications/equalizer`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+3. When 3DE is installed where its Python can't be written to, such as a network drive, install PySide2 or PySide6 into 3DE's Python by hand, see [Troubleshooting](pipeline.md#troubleshooting).
+
+### Installing the Qt binding by hand
+
+1. Find the Python of 3DE: the folder `sys_data/py3<N>_inst` in the 3DE installation folder, where `<N>` is the minor Python version, such as `py311_inst` for Python 3.11. It holds `python.exe` on Windows, and `python` or `python3.<N>m` on Linux and macOS.
+2. Choose the binding: PySide2 for Python 3.10 and older, PySide6 for Python 3.11 and newer.
+3. From a terminal that can write to the 3DE installation folder (on Windows, run it as administrator), change to the folder of that Python and install the binding. `--ignore-installed` puts the binding into the site-packages of 3DE, as the launch hook does:
+
+<Tabs groupId="os">
+<TabItem value="windows" label="Windows" default>
+
+```bat
+cd "<3DE folder>\sys_data\py3<N>_inst"
+python.exe -m pip install --ignore-installed PySide6
+```
+
+</TabItem>
+<TabItem value="unix" label="Linux & macOS">
+
+```bash
+cd "<3DE folder>/sys_data/py3<N>_inst"
+./python -m pip install --ignore-installed PySide6
+```
+
+</TabItem>
+</Tabs>
+
+When the command fails with `No module named pip`, run the same Python with `-m ensurepip` first, then install again.
 
 ## Pipeline
 

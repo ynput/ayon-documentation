@@ -86,7 +86,7 @@ Uses a custom Python executable, for a ComfyUI taken from its git repository.
 </Setting>
 <Setting name="Use managed virtual environment with python" id="local-entry-managed-venv" default="Enabled">
 
-Outside Windows, creates a virtual environment in the AYON folder and installs the dependencies from ComfyUI's `requirements.txt` into it, based on the custom Python or the default `python`. Keeping it on is recommended.
+Outside Windows, creates a virtual environment in the AYON folder and installs the dependencies from ComfyUI's `requirements.txt` into it, based on the custom Python or the default `python`. Keeping it on is recommended, so that ComfyUI's dependencies don't fill the site-packages of that Python. The `python_embeded` of a portable build can't be used for it, since it has no `venv` module.
 
 </Setting>
 <Setting name="Windows" id="local-entry-python-windows" default="Empty">
@@ -111,7 +111,7 @@ Launch arguments and extra directories of the profile.
 <Settings>
 <Setting name="Is windows path a 'portable windows' build?" id="local-entry-windows-portable" default="Enabled">
 
-On Windows, takes Python from `python_embeded` and adds the `--windows-portable` flag to the launch arguments.
+On Windows, takes Python from `python_embeded` and adds the `--windows-standalone-build` flag first in the launch arguments, so the flag doesn't need to be in the launch arguments below.
 
 </Setting>
 <Setting name="Omit included plugin (use for developing)" id="local-entry-omit-plugin" default="Disabled">
@@ -121,7 +121,7 @@ Does not use the `ayon_menu` plugin included in the addon. A **Custom Nodes** ex
 </Setting>
 <Setting name="Launch arguments for Windows" id="local-entry-launch-args-windows" default="Empty list">
 
-Extra launch arguments on Windows, as **Key** and **Value (can be empty)** pairs.
+Extra launch arguments on Windows, as **Key** and **Value (can be empty)** pairs. A flag without a value leaves **Value** empty. The `.bat` files of a portable build show useful arguments, for example `--fast fp16_accumulation` in `run_nvidia_gpu_fast_fp16_accumulation.bat`.
 
 </Setting>
 <Setting name="Launch arguments for Linux" id="local-entry-launch-args-linux" default="Empty list">

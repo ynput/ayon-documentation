@@ -23,8 +23,8 @@ The Premiere Pro addon connects Adobe Premiere Pro to AYON, for editors who work
 
 ## Requirements
 
-- Applications: <Icon name="premiere-pro" /> Premiere Pro 11.0 or newer, as the `premiere` host of the [Applications addon](../../essentials/applications/index.md).
-- The AYON extension in Premiere Pro on each machine, installed by the launcher or by hand, see [Launch hooks](pipeline.md#launch-hooks).
+- The <Icon name="premiere-pro" /> Premiere Pro versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up). Premiere Pro 11.0 or newer is supported.
+- The AYON extension in Premiere Pro on each machine, installed by the launcher or by hand, see [AYON panel](pipeline.md#ayon-panel).
 
 ## Features
 
@@ -35,7 +35,7 @@ The Premiere Pro addon connects Adobe Premiere Pro to AYON, for editors who work
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Premiere Pro variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Premiere Pro versions are listed in `ayon+settings://applications/applications/premiere`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Keep **Install AYON Extension** on in the [settings](settings.md#extension-installation), or deploy the extension another way.
 
 ## Pipeline

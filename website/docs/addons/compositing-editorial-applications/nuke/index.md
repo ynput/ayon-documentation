@@ -24,7 +24,7 @@ The Nuke addon connects [Nuke](https://www.foundry.com/products/nuke-family/nuke
 
 ## Requirements
 
-- Applications: <Icon name="nuke" /> Nuke, <Icon name="nukex" /> NukeX and Nuke Assist, all as the `nuke` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="nuke" /> Nuke, <Icon name="nukex" /> NukeX and Nuke Assist versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - Nuke 14.0 or newer with a commercial Nuke license; the other licenses lack the full Python API.
 - The slate generation option needs the [Slater addon](../../pipeline-features/slater/index.md).
 
@@ -43,7 +43,7 @@ The Nuke addon connects [Nuke](https://www.foundry.com/products/nuke-family/nuke
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Nuke variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings (Nuke, and Nuke Assist for its reduced mode), and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Nuke, NukeX and Nuke Assist versions are listed in `ayon+settings://applications/applications/nuke`, `ayon+settings://applications/applications/nukex` and `ayon+settings://applications/applications/nukeassist`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. For farm rendering, set up a farm manager addon such as [Deadline](../../farm-managers/deadline/index.md).
 
 ## Pipeline

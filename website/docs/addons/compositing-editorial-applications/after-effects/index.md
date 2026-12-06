@@ -24,15 +24,15 @@ The After Effects addon connects [Adobe After Effects](https://www.adobe.com/pro
 
 ## Requirements
 
-- Applications: <Icon name="after-effects" /> After Effects, as the `aftereffects` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="after-effects" /> After Effects versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - One running After Effects instance at a time: the AYON panel connects to the launcher through a local WebSocket server.
 - Farm rendering needs a farm manager addon, such as [Deadline](../../farm-managers/deadline/index.md).
 
 ## Features
 
 - **AYON panel**: the pipeline tools, the task's resolution and frame range, workfile templates and scripts, in a panel inside After Effects, see [AYON panel](pipeline.md#ayon-panel).
-- **Render products from compositions**: one render instance per composition, rendered through the Render Queue locally, on the farm or from existing frames, see [Creating render products](pipeline.md#creating-render-products) and [Render targets](pipeline.md#render-targets).
-- **Render Queue sync**: compositions queued in After Effects become render instances, see [Creating render products](pipeline.md#creating-render-products).
+- **Render products from compositions**: one render instance per composition, rendered through the Render Queue locally, on the farm or from existing frames, see [Creating render products](pipeline.md#creating-products) and [Render targets](pipeline.md#render-targets).
+- **Render Queue sync**: compositions queued in After Effects become render instances, see [Creating render products](pipeline.md#creating-products).
 - **Load and lock versions**: footage, renders, audio and backgrounds, updated, switched or locked in the Scene Inventory, see [Loading](pipeline.md#loading).
 - **Workfile templates**: new projects from a template per task type or from placeholders, see [Workfile templates](pipeline.md#workfile-templates).
 - **Scripts**: studio `.js` and `.jsx` scripts run on open or by hand, see [Scripts](pipeline.md#scripts).
@@ -40,7 +40,7 @@ The After Effects addon connects [Adobe After Effects](https://www.adobe.com/pro
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the After Effects variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the After Effects versions are listed in `ayon+settings://applications/applications/aftereffects`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Keep **Install AYON Extension** on in the [General](settings.md#general) settings, so the launcher installs the AYON panel.
 4. For farm rendering, set up a farm manager addon such as [Deadline](../../farm-managers/deadline/index.md).
 

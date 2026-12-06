@@ -26,7 +26,7 @@ The addon has not been released yet. This page describes the development version
 
 ## Requirements
 
-- Applications: <Icon name="wrap" /> Wrap, as the `wrap` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="wrap" /> Wrap versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - The [Tray Publisher addon](../../essentials/traypublisher/index.md), which shows the Wrap creator and runs the Wrap publish plugins.
 - The command line executable `WrapCmd` next to the Wrap executable, which computes the workfile during publishing.
 
@@ -40,7 +40,7 @@ The addon has not been released yet. This page describes the development version
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Wrap variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Wrap versions are listed in `ayon+settings://applications/applications/wrap`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Prepare template `.wrap` files with load placeholders and `AYON_` write nodes, and set them in the [Workfile builder](settings.md#workfile-builder) or [Multiple templates per task](settings.md#multiple-templates-per-task) settings.
 
 ## Pipeline

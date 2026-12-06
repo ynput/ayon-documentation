@@ -41,7 +41,7 @@ Everything else, the table, the filters, the views and the general actions such 
 
 | Item | Value |
 |---|---|
-| Inside an application | **Load...** in the AYON menu (and **Library...** in integrations that have it). The window title is **AYON Browser**, followed by the host name. |
+| Inside an application | **Load...** in the AYON menu. The window title is **AYON Browser**, followed by the host name. |
 | Tray menu | **Browser**. See [Tray and Launcher window](tray-and-launcher-window.md). The window title is **AYON Browser**. |
 | Command line | `ayon browser` (`ayon_console.exe browser` on Windows). |
 

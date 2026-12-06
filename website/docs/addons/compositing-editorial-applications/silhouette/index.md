@@ -23,7 +23,7 @@ The Silhouette addon connects Boris FX Silhouette to AYON, for roto and paint ar
 
 ## Requirements
 
-- Applications: <Icon name="silhouette" /> Silhouette, as the `silhouette` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="silhouette" /> Silhouette versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - Silhouette 2023.5 or newer, since the integration is loaded through `SFX_SCRIPT_IMPORTS`. Silhouette 2024.5.0 to 2024.5.3 crash on a Qt bug; 2024.5.4 or newer is recommended.
 
 ## Features
@@ -37,7 +37,7 @@ The Silhouette addon connects Boris FX Silhouette to AYON, for roto and paint ar
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Silhouette variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Silhouette versions are listed in `ayon+settings://applications/applications/silhouette`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 
 ## Pipeline
 

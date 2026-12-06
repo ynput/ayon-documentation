@@ -2,7 +2,7 @@
 title: ftrack addon
 icon: ftrack
 sidebar_label: Overview
-description: "The AYON integration for ftrack: its requirements and setup, the tray, launcher, user actions, publish plugins and launch hook on workstations, the leecher, processor and transmitter services with their server actions and status automation, what is synchronized between ftrack and AYON, and its settings."
+description: "The AYON integration for ftrack, a two-way sync between an ftrack server and AYON: its requirements and setup, the user and server actions in ftrack, the tray, launcher and publish plugins on workstations, the leecher, processor and transmitter services with their status automation, what is synchronized, and its settings."
 addon: ftrack
 addon_repo: ayon-ftrack
 addon_version: 1.6.10
@@ -20,22 +20,24 @@ sources:
 
 <AddonInfo />
 
-The ftrack addon connects an [ftrack](https://www.ftrack.com/) server to AYON, for studios that track production in ftrack and run the pipeline with AYON. It keeps the hierarchy, tasks, statuses, users, thumbnails, comments and attributes of both in step, adds ftrack actions that launch applications and administer the pipeline, and publishes asset versions, components, notes and status changes to ftrack.
+The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.com/) server and AYON, for studios that track production in ftrack and run the pipeline with AYON. The hierarchy, tasks, attributes, users and notes come from ftrack; changes to entities, statuses, assignees, thumbnails, comments, lists and reviewables in AYON go back to ftrack, see [What it synchronizes](#what-it-synchronizes). The addon also adds ftrack actions that launch applications and administer the pipeline, and publishes asset versions, components, notes and status changes to ftrack.
 
 ## Requirements
 
 - An ftrack user and its API key for the services, stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md). A dedicated user makes the changes of the services easy to tell apart.
 - The [Applications addon](../../essentials/applications/index.md) in the bundle, for the application actions in ftrack.
+- The [Timers Manager addon](../../integrations/timers-manager/index.md), optional: needed for ftrack timers that start when an application is launched or the task changes.
 - ftrack entity names with letters, numbers and underscores only, unique names within a project, and no tasks directly on the project.
 
 ## Features
 
 - **Synchronization**: the ftrack hierarchy, tasks, attributes, users, comments and links in AYON, and AYON changes back in ftrack, see [What it synchronizes](#what-it-synchronizes).
 - **Status automation**: statuses that follow each other between tasks, parents, versions and the next task, see [Status automation](#status-automation).
-- **Server actions**: project preparation, synchronization, review sessions, notes, daily lists and more, run from ftrack by the `processor`, see [Server actions](#server-actions).
-- **User actions**: application launch, folders, tasks, delivery and review media from ftrack, run on the artist's machine, see [User actions](#user-actions).
-- **Publishing to ftrack**: asset versions, components, review media, notes and task statuses, see [Publishing](#publishing).
-- **Tray and launcher**: ftrack login, the action server and **Show in ftrack**, see [Tray and launcher](#tray-and-launcher).
+- **ftrack actions**: actions in the ftrack **Actions** menu, see [ftrack actions](#ftrack-actions):
+  - **User actions**: application launch, folders, tasks, delivery, review media and administration, run by the AYON tray of the user who clicks them.
+  - **Server actions**: project preparation, synchronization, review sessions, notes, daily lists and more, run by the `processor`.
+- **Publishing to ftrack**: asset versions, components, review media, notes and task statuses, see [What a publish does](#what-a-publish-does).
+- **Tray and launcher**: ftrack login, the action server and the **Show in ftrack** action of the AYON launcher, see [Tray and launcher](#tray-and-launcher).
 
 ## Setting up
 
@@ -43,9 +45,64 @@ The ftrack addon connects an [ftrack](https://www.ftrack.com/) server to AYON, f
 2. Store the ftrack user name and API key of the services as [secrets](../../../ayon/web-ui/studio/secrets.md).
 3. In the studio settings, set the ftrack server URL (see [General](settings.md#general)) and select the secrets in [Service settings](settings.md#service-settings).
 4. Start the `leecher`, `processor` and `transmitter` services, see [Services](#services).
-5. In ftrack, run **AYON Admin > Create/Update Custom Attributes**, see [Custom attributes](#custom-attributes).
-6. Run **Prepare Project** on each ftrack project, then **Sync to AYON**, see [Server actions](#server-actions).
+5. With AYON running and signed in to ftrack in the tray, run **AYON Admin > Create/Update Custom Attributes** in ftrack. It is a [user action](#user-actions), run by the tray of the administrator. See [Custom attributes](#custom-attributes).
+6. In ftrack, run **AYON Admin > Prepare Project for AYON** on each project, then **AYON Admin > Sync to AYON**, see [Server actions](#server-actions).
 7. Artists sign in to ftrack once with **Credentials** in the tray menu, see [Tray and launcher](#tray-and-launcher).
+
+## ftrack actions
+
+The addon adds actions to the **Actions** menu of ftrack, on the selected entities in the ftrack web app. They are separate from the actions in AYON itself, such as **Show in ftrack** in the launcher, see [Tray and launcher](#tray-and-launcher).
+
+The actions come in two kinds, which differ in what runs them:
+
+| | User actions | Server actions |
+|---|---|---|
+| Run by | The action server of the AYON tray of the user who clicks the action, on their machine | The [`processor`](#processor) service |
+| Shown when | AYON runs on the user's machine and the user is signed in to ftrack in the tray | The `processor` runs |
+| Settings | [User actions and events](settings.md#user-actions-and-events) | [Server actions and events](settings.md#server-actions-and-events) |
+
+Several actions of both kinds are grouped under **AYON Admin** in the menu. Actions with roles in the settings are shown only to users with one of these ftrack roles; an empty role list shows the action to every user. Most actions are also shown only on some entity types, such as tasks, asset versions or the project.
+
+:::tip The ftrack Actions menu is empty
+When the menu shows none of the user actions, AYON isn't running on the user's machine, or the user isn't signed in to ftrack in the tray (**ftrack > Credentials**). **Action server > Reset action server** in the tray menu restarts the action server.
+:::
+
+### User actions
+
+| Action in ftrack | Default roles | What it does |
+|---|---|---|
+| Application actions | All | Launch an application for the selected task and start the ftrack timer. The [Applications addon](../../essentials/applications/index.md) decides which applications a project offers; versions of one application are grouped in one action. |
+| **AYON Admin > Create/Update Custom Attributes** | Administrator | Creates the custom attributes AYON needs in ftrack, see [Custom attributes](#custom-attributes). |
+| **AYON Admin > Clean hierarchical custom attributes** | Administrator, Project manager | On the project: unsets the empty values of hierarchical custom attributes. |
+| **AYON Admin > Job Killer** | Administrator | Marks the selected running ftrack jobs as failed, for jobs left running by a failed action. |
+| **AYON Admin > Where I run** | All | Shows the machines where the user's AYON runs. |
+| **Create Project Structure** | All | On the project: creates the folders of Core's project folder structure setting, and ftrack entities for the keys that ask for them. |
+| **Create Folders** | All | Creates the work folders of the selected entities. |
+| **Batch Task Create** | All | Creates tasks on several entities. |
+| **Delivery** | Administrator, Project manager | Copies the components of the selected versions to a delivery folder. |
+| **Download Review Media** | All | Downloads the review media of the selected versions. |
+| **Multiple Notes** | All | Adds one note to several asset versions. |
+| **Sort Review** | All | Sorts the asset versions of a review session. |
+| **Open File** | All | Opens the folder of a file component. |
+| **Thumbnail > to Parent**, **Thumbnail > to Children** | All | Passes the thumbnail of the selected entity to its parent or to its children. |
+
+### Server actions
+
+| Action in ftrack | Default roles | What it does |
+|---|---|---|
+| **AYON Admin > Prepare Project for AYON** | Administrator, Project manager | Sets the attributes AYON needs on an ftrack project. |
+| **AYON Admin > Sync to AYON** | Administrator, Project manager | Synchronizes the selected entities and their children to AYON. |
+| **AYON Admin > Sync users to AYON** | Administrator, Project manager | Creates and updates AYON users from ftrack users. |
+| **AYON Admin > Push Hierarchical values To Non-Hierarchical** | Administrator, Project manager | Copies the values of hierarchical attributes to the attributes of the same name on the entity types of [Sync Hierarchical and Entity Attributes](settings.md#sync-hierarchical-and-entity-attributes), and to their tasks. |
+| **AYON Admin > Transfer values between 2 custom attributes** | Administrator, Project manager | Moves the values of one hierarchical attribute to another, with conversion between numbers and text. |
+| **AYON Admin > Create Daily Lists (Server)** | Administrator, Project manager | Creates lists of asset versions by filter, on demand or on a schedule. Off by default. |
+| **AYON Admin > Calculate project component sizes** | Administrator, Project manager | Calculates the size of the components of a project. |
+| **Clone Review Session (AYON)** | Administrator, Project manager | Clones a review session. |
+| **Delete Folders/Products** | All | Deletes or archives AYON folders and products together with their ftrack entities. |
+| **Multiple Notes (Server - AYON)** | All | Adds one note to several asset versions. |
+| **Missing permissions (AYON)** | All | Shown on a private project that the ftrack user of the services can't access. |
+
+The settings also list **Delete old versions** and **Fill workfile Custom attribute**, whose handlers the addon doesn't load.
 
 ## Pipeline
 
@@ -53,56 +110,36 @@ The ftrack addon connects an [ftrack](https://www.ftrack.com/) server to AYON, f
 
 The addon adds an **ftrack** menu to the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu) with **Credentials** (the artist's ftrack login), **Action server** (**Run action server**, **Reset action server**, **Stop action server**) and **Open ftrack...**.
 
-A **Show in ftrack** action in the [launcher](../../../pipeline/tray-and-launcher-window.md#actions-pane) opens the selected project in ftrack.
+A **Show in ftrack** action in the AYON [launcher](../../../pipeline/tray-and-launcher-window.md#actions-pane) opens the selected project, folder or task in ftrack. The **Action server** runs the [user actions](#user-actions) shown in ftrack; it starts with the tray when the stored ftrack login is valid, or when the user signs in.
 
 The addon connects to the [Timers Manager](../../integrations/timers-manager/index.md): it starts and stops ftrack timers and reads the time logged on a task.
 
-### User actions
+Launching an application locally changes the status of the launched task by the [Status change on application launch](settings.md#status-change-on-application-launch) mapping, when ftrack is enabled for the project and the ftrack server, user and API key are in the environment.
 
-User actions run in the action server started by the tray, on the artist's machine. Their visibility depends on the entity type and on the roles of the [user actions settings](settings.md#user-actions-and-events).
+### What a publish does
 
-| Action | What it does |
-|---|---|
-| Application actions | Launch applications for a task; the [Applications addon](../../essentials/applications/index.md) decides which applications a project offers. |
-| **AYON Admin** group | **Create/Update Custom Attributes**, cleaning of hierarchical custom attributes, **Job Killer** (marks running ftrack jobs as failed), and an action that shows the machine where AYON runs. |
-| Create Project Structure | Creates the folders of Core's project folder structure setting, and ftrack entities for the keys that ask for them. |
-| Create Folders | Creates the work folders of the selected entities. |
-| Batch Task Create | Creates tasks on several entities. |
-| Delivery | Copies the components of the selected versions to a delivery folder. |
-| Download Review Media | Downloads the review media of the selected versions. |
-| Multiple Notes | Adds one note to several asset versions. |
-| Sort Review | Sorts the asset versions of a review session. |
-| Open File | Opens the folder of a file component. |
-| Thumbnail | Passes a thumbnail to the parent or to the children. |
+How a publish runs is described in [Publishing](../../../pipeline/publishing.md). An instance is published to ftrack when it has the `ftrack` family. The ftrack addon adds:
 
-### Publishing
+- **Collect**:
+  - **Collect ftrack Family** adds the `ftrack` family by the profiles of [Collect ftrack Family](settings.md#collect-ftrack-family), by host, product base type, task type and task name.
+  - **Collect local ftrack credentials** gets the artist's credentials for a local publish. **Collect ftrack credentials for Webpublisher** matches the uploader's email to an ftrack user instead, for the `webpublisher` and `photoshop` hosts.
+  - **Collect ftrack Api** opens an ftrack session and finds the current ftrack task.
+  - **Collect ftrack farm environment variables** adds the ftrack variables to the environment of [farm jobs](../../../pipeline/farm.md).
+  - **Collect ftrack Custom Attribute Data** stores ftrack custom attribute values in the instance data, for templates.
+  - **Collect ftrack Task Statuses** collects the task statuses of the project. **ftrack Task Status Local Publish** and **Ftrack Task Status On Farm Status** collect the task status to set after a local integration or after the integration on the farm.
+- **Validate**: see [Validators](#validators).
+- **Integrate**:
+  - **Integrate Hierarchy To ftrack** creates ftrack entities from the shot data of editorial publishes (Hiero, Resolve, Flame, Tray Publisher), with an initial task status by profile.
+  - **Integrate ftrack Component** prepares the components of an instance, with the asset type from the product base type and the asset version status. Representations tagged `ftrackreview` become review components. **Overwrite ftrack created versions**, optional, overwrites the components of `clip` instances.
+  - **Integrate ftrack Api** commits the components and asset versions to ftrack.
+  - **Integrate ftrack description** sets the description of the asset versions from a template, and **Integrate ftrack note** creates a note with labels from a template.
+  - **Integrate ftrack Farm Status** sets the task status when a product is submitted to a farm, and **Integrate ftrack Task Status** applies the collected task statuses.
 
-An instance is published to ftrack when it has the `ftrack` family, which **Collect ftrack Family** adds by profiles of host, product base type, task type and task name. The publish plugins of the addon:
+### Validators
 
-| Plugin | What it does |
-|---|---|
-| Collect ftrack Api | Opens an ftrack session and finds the current ftrack task. |
-| Collect local ftrack credentials | Gets the artist's credentials for a local publish. |
-| Collect ftrack credentials for Webpublisher | Matches the uploader's email to an ftrack user, for the `webpublisher` and `photoshop` hosts. |
-| Collect ftrack farm environment variables | Adds the ftrack variables to the environment of [farm jobs](../../../pipeline/farm.md). |
-| Collect ftrack Custom Attribute Data | Stores ftrack custom attribute values in the instance data, for templates. |
-| Collect ftrack Task Statuses | Collects the task statuses of the project. |
-| Validate Custom ftrack Attributes | Optional: compares ftrack attributes with the values in the scene, in Blender, Fusion, Harmony, Houdini, Maya, Nuke, Hiero, Photoshop, Premiere, Resolve and Unreal. |
-| Integrate Hierarchy To ftrack | Creates ftrack entities from the shot data of editorial publishes (Hiero, Resolve, Flame, Tray Publisher), with an initial task status by profile. |
-| Integrate ftrack Component | Prepares the components of an instance, with the asset type from the product base type and the asset version status. |
-| Integrate ftrack Api | Commits the components and asset versions to ftrack. |
-| Integrate ftrack description | Sets the description of the asset versions from a template. |
-| Integrate ftrack note | Creates a note with labels from a template. |
-| Overwrite ftrack created versions | Optional: overwrites the components of `clip` instances. |
-| Integrate ftrack Farm Status | Sets the task status when a product is submitted to a farm. |
-| ftrack Task Status Local Publish, Ftrack Task Status On Farm Status | Collect the task status to set after a local integration or after the integration on the farm. |
-| Integrate ftrack Task Status | Applies the collected task statuses. |
+The [shared validators](../../essentials/core/pipeline.md#shared-validators) of the core addon run too. The ftrack addon adds:
 
-Representations tagged `ftrackreview` are uploaded as review components. The [Publisher](../../../pipeline/publisher.md) page covers publishing in general.
-
-### Launch hook
-
-When an application is launched locally and ftrack is enabled for the project, with the ftrack server, user and API key in the environment, the launch hook changes the status of the launched task by the [Status change on application launch](settings.md#status-change-on-application-launch) mapping.
+- **Validate Custom ftrack Attributes** (optional; Blender, Fusion, Harmony, Houdini, Maya, Nuke, Hiero, Photoshop, Premiere, Resolve and Unreal): fails when a custom attribute of the parent of the ftrack task doesn't match the value read from the scene by a check of [Validate ftrack Attributes](settings.md#validate-ftrack-attributes), or when a check returns no value. Without checks for the host, it passes.
 
 ## Services
 
@@ -155,26 +192,7 @@ The status handlers run in the `processor` and are set in the [server actions se
 | Sync status from Version to Task | Copies a version status to its task by a mapping, filtered by asset type, optionally only for the latest version of the asset. |
 | Update status on next task | Sets the status of the next task when a task gets a status of the mapping. |
 
-The [launch hook](#launch-hook) and the status publish plugins change statuses on the workstation.
-
-### Server actions
-
-Server actions appear in ftrack and run in the `processor`, without AYON running on the user's machine:
-
-| Action | What it does |
-|---|---|
-| **Prepare Project** | Sets the attributes AYON needs on an ftrack project. |
-| **Sync to AYON** | Synchronizes the selected entities and their children to AYON. |
-| **Sync Users to AYON** | Creates and updates AYON users from ftrack users. |
-| **Sync Hierarchical and Entity Attributes** | Synchronizes hierarchical attributes. |
-| **Clone Review Session (AYON)** | Clones a review session. |
-| **Delete Folders/Products** | Deletes or archives AYON folders and products together with their ftrack entities. |
-| **Multiple Notes (Server - AYON)** | Adds one note to several asset versions. |
-| **Create daily lists** | Creates lists of asset versions by filter, on demand or on a schedule. |
-| **Calculate project component sizes** | Calculates the size of the components of a project. |
-| **Action to transfer hierarchical attribute values** | Moves hierarchical attribute values to non-hierarchical attributes. |
-
-The settings also list **Delete old versions** and **Fill workfile Custom attribute**, whose handlers the addon doesn't load.
+The [status change on application launch](#tray-and-launcher) and the status publish plugins change statuses on the workstation.
 
 ### Endpoints
 

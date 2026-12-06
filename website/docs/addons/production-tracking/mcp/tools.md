@@ -1,11 +1,11 @@
 ---
 title: MCP tools
 sidebar_label: MCP tools
-description: "The tools the AYON MCP server addon gives AI assistants: curated tools for projects, entities, events, attributes and settings, the AYON REST API as tools, tools declared by other addons, the discovery tool surface with its confirmation for changes, and the guardrails and read-only mode."
+description: "The tools the AYON MCP server addon, not released yet, gives AI assistants: curated tools for projects, entities, events, attributes and settings, the AYON REST API as tools, tools declared by other addons, the discovery tool surface with its confirmation for changes, and the guardrails and read-only mode."
 addon: mcp
 addon_repo: ayon-mcp
 addon_version: 0.3.0
-addon_flags: [alpha]
+addon_flags: [alpha, unreleased]
 verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-mcp/tree/v0.3.0/services/mcp

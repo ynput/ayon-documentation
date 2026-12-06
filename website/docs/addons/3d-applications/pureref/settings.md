@@ -1,11 +1,11 @@
 ---
 title: PureRef addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON PureRef addon with their default values: the options of the Extract Image publish plugin."
+description: "Reference of the settings of the AYON PureRef addon, not released yet, with their default values: the options of the Extract Image publish plugin."
 addon: pureref
 addon_repo: ayon-pureref
 addon_version: 0.1.0
-addon_flags: []
+addon_flags: [unreleased]
 verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-pureref/tree/0.1.0/server
@@ -21,7 +21,7 @@ The settings of the [PureRef addon](index.md) are in **Studio settings > PureRef
 
 <SettingLocation uri="ayon+settings://pureref/publish/ExtractImage" scope="studio project" />
 
-Defaults of the Extract Image plugin, which exports the board of the workfile as the image of an `image` product (see [Publishing](index.md#publishing)). The Publisher shows the resolution and the three on/off options per instance, starting from these values; the image extension is used as set here.
+Defaults of the Extract Image plugin, which exports the board of the workfile as the image of an `image` product (see [Publishing](pipeline.md#publishing)). The Publisher shows the resolution and the three on/off options per instance, starting from these values; the image extension is used as set here.
 
 <!-- screenshot: settings editor, Extract Image -->
 
