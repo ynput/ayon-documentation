@@ -474,7 +474,8 @@ foreignObject .material-symbols-outlined {
 }
 
 /* Ynput bar above the navbar: the logo with dark letters on the light theme. */
-[data-theme="light"] #brand-logo {
+[data-theme="light"] #brand-logo,
+[data-theme="light"] #brand-logo-topbar {
     content: url("/img/ynput_logo_small_BG.svg");
 }
 
@@ -646,5 +647,96 @@ foreignObject .material-symbols-outlined {
    not require(), so they survive the ideal-image plugin of the production build (see README). */
 [data-theme="dark"] .theme-image--light,
 [data-theme="light"] .theme-image--dark {
+    display: none;
+}
+
+/* ---------- Prototype: docs rail (src/components/NavRail) ----------
+   The layout of the AYON web app's new navigation (ynput/ayon-frontend#2779): a frame in
+   surface-container-low round the sidebar sheet and the page; in the frame, the top bar (Ynput's
+   links on the left, the AYONpedia logo in the centre, search and the theme on the right); the
+   page is a panel in the background colour, 6px from the sidebar, rounded at its top-left corner,
+   with the tab row at its top and the page list and the page inside it. The navbar shows only the
+   tabs of the active rail item (html[data-rail]). On narrow screens there is no rail: the Ynput bar
+   and the navbar are as before, and the menu lists every tab. */
+:root {
+    --ayon-rail-width: 72px;
+    --ayon-topbar-height: 48px;
+    --ayon-tabrow-height: 46px;
+}
+@media (min-width: 997px) {
+    html[data-rail] {
+        --ifm-navbar-height: calc(var(--ayon-topbar-height) + var(--ayon-tabrow-height));
+    }
+    html[data-rail] body {
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+    /* the top bar runs the full width; the sidebar sheet starts under it, level with the tab
+       row, and the tab row and the page start after the sheet and its gaps */
+    html[data-rail] {
+        --ayon-page-left: calc(var(--ayon-rail-width) + 12px);
+    }
+    .ynput-bar-standalone {
+        display: none;
+    }
+
+    /* the navbar: the top bar (frame) on top, the tab row (the panel's top) below */
+    html[data-rail] .navbar {
+        height: var(--ifm-navbar-height);
+        padding: 0;
+        display: block;
+        background-color: var(--md-sys-color-surface-container-low);
+        border-bottom: none;
+        box-shadow: none;
+    }
+    html[data-rail] .navbar__inner {
+        position: absolute;
+        left: var(--ayon-page-left);
+        right: 0;
+        /* Infima's width: 100% would win over left and right */
+        width: auto;
+        bottom: 0;
+        height: var(--ayon-tabrow-height);
+        padding: 0 12px;
+        background-color: var(--md-sys-color-background);
+        border-top-left-radius: 12px;
+        border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+    /* the AYONpedia logo in the centre of the top bar, like the studio logo in the app */
+    html[data-rail] .navbar__items > .custom-logo {
+        position: absolute;
+        top: calc(-1 * var(--ayon-topbar-height));
+        /* the centre of the window, not of the tab row */
+        left: calc(50% - var(--ayon-page-left) / 2);
+        transform: translateX(-50%);
+        height: var(--ayon-topbar-height);
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+    /* search and the theme picker at the top bar's right */
+    html[data-rail] .navbar__items--right {
+        position: absolute;
+        top: calc(-1 * var(--ayon-topbar-height));
+        right: 8px;
+        height: var(--ayon-topbar-height);
+        align-items: center;
+    }
+    /* the page continues the panel under the tab row */
+    html[data-rail] .main-wrapper {
+        margin-left: var(--ayon-page-left);
+        background-color: var(--md-sys-color-background);
+    }
+    html[data-rail] .footer {
+        margin-left: var(--ayon-page-left);
+    }
+
+    html[data-rail="ayonpedia"] .navbar .rail-tab:not(.rail-ayonpedia),
+    html[data-rail="dev"] .navbar .rail-tab:not(.rail-dev),
+    html[data-rail="api"] .navbar .rail-tab:not(.rail-api) {
+        display: none;
+    }
+}
+/* the other docs.ayon.dev sites open in the same tab, so no external-link arrow */
+.navbar .rail-site svg {
     display: none;
 }

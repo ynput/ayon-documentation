@@ -10,7 +10,19 @@
 // Note: type annotations allow type checking and IDEs autocompletion
 
 /** @type {import('@docusaurus/types').Config} */
+// Base URL of the other docs.ayon.dev sites (the mkdocs API docs), for the rail and the API tabs.
+// For a local prototype, point it at the mkdocs server: DOCS_SITES_URL=http://localhost:8000/
+const DOCS_SITES_URL = process.env.DOCS_SITES_URL || "https://docs.ayon.dev/";
+
 const config = {
+    customFields: {
+        docsSitesUrl: DOCS_SITES_URL,
+        // where the live API sites shown under the API tabs come from
+        apiSitesUrl: process.env.API_SITES_URL || "https://docs.ayon.dev/",
+        // local test of the mkdocs side: every addon card on the Addons tab opens this one site
+        // (mkdocs serve has it at the root), e.g. ADDON_DOCS_URL=http://localhost:8000/
+        addonDocsUrl: process.env.ADDON_DOCS_URL || "",
+    },
     title: "AYONpedia",
     tagline:
         "A reference for AYON, the production management and pipeline platform for creative studios",
@@ -102,51 +114,82 @@ const config = {
                     {
                         type: "docSidebar",
                         sidebarId: "Ayon",
+                        className: "rail-tab rail-ayonpedia",
                         label: "AYON",
                         position: "left",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "ProductionTracking",
+                        className: "rail-tab rail-ayonpedia",
                         label: "Production tracking",
                         position: "left",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "Pipeline",
+                        className: "rail-tab rail-ayonpedia",
                         label: "Pipeline",
                         position: "left",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "YnputCloud",
+                        className: "rail-tab rail-ayonpedia",
                         label: "Ynput Cloud",
                         position: "left",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "Addons",
+                        className: "rail-tab rail-ayonpedia",
                         label: "Addons",
                         position: "left",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "Developer",
+                        className: "rail-tab rail-dev",
                         label: "Developer",
                         position: "left",
+                    },
+                    {
+                        // the API's first tab: every addon's API docs, a catalogue, then the addon's
+                        // site shown live (src/pages/api/addons.js, rail prototype)
+                        to: "/api/addons",
+                        label: "Addons",
+                        position: "left",
+                        className: "rail-tab rail-api",
                     },
                     {
                         // Interactive REST API reference (redocusaurus, route /api)
                         to: "/api",
                         label: "REST API",
                         position: "left",
+                        // only /api itself: the live API sites are under /api/ too
+                        activeBaseRegex: "^/api/?$",
+                        className: "rail-tab rail-api",
                     },
                     {
                         // GraphQL API reference (generated docs, routeBasePath /graphql)
                         to: "/graphql",
                         label: "GraphQL API",
                         position: "left",
+                        className: "rail-tab rail-api",
                     },
+                    // The API references published as their own sites (mkdocs, Storybook), shown
+                    // live in a page under the API tabs (src/pages/api/, rail prototype).
+                    ...[
+                        ["Python API", "/api/python"],
+                        ["C++ API", "/api/cpp"],
+                        ["USD resolver", "/api/usd-resolver"],
+                        ["React components", "/api/react-components"],
+                    ].map(([label, to]) => ({
+                        to,
+                        label,
+                        position: "left",
+                        className: "rail-tab rail-api",
+                    })),
                     {
                         type: "search",
                         position: "right",

@@ -9,8 +9,8 @@ the sidebar: a new addon shows up after it is added to sidebars.js and this scri
 runs. Needs Node.js to read sidebars.js. The page is written completely; do not
 edit docs/addons/index.md by hand.
 
-Also fills the addon API reference table of docs/developer/index.md (between its
-addon-api-docs markers) from src/data/addon-api-docs.json.
+Also writes src/data/addon-api-catalogue.json, the addons with API docs (from
+src/data/addon-api-docs.json), for the Addons tab of the API (src/pages/api/addons.js).
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ from pathlib import Path
 WEBSITE = Path(__file__).resolve().parent.parent
 ADDONS = WEBSITE / "docs" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
-DEV_INDEX = WEBSITE / "docs" / "developer" / "index.md"
+API_CATALOGUE = WEBSITE / "src" / "data" / "addon-api-catalogue.json"
 ADDON_DOC = re.compile(r"^addons/([^/]+)/([^/]+)/index$")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
@@ -169,46 +169,37 @@ def main() -> None:
     ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"{total} addons -> docs/addons/index.md")
-    build_dev_api_table(addon_labels)
+    build_api_catalogue(addon_labels)
 
 
-def build_dev_api_table(addon_labels: dict) -> None:
-    """Fill the addon table of docs/developer/index.md between its markers: every addon, with its API docs when it has them."""
+def build_api_catalogue(addon_labels: dict) -> None:
+    """Write src/data/addon-api-catalogue.json: the addons with API docs, for the Addons tab of the API (src/pages/api/addons.js)."""
     api = json.loads(API_DOCS.read_text(encoding="utf-8"))
     urls = {repo: f"https://docs.ayon.dev/{repo}/latest/" for repo in api["repos"]}
     urls.update(api.get("other", {}))
-    text = DEV_INDEX.read_text(encoding="utf-8")
-    start = text.index("<!-- addon-api-docs:start")
-    start = text.index("\n", start) + 1
-    end = text.index("<!-- addon-api-docs:end -->")
-    rows = []
+    catalogue = []
+    repos = set()
     for idx in ADDONS.glob("*/*/index.md"):
-        repo = front_matter(idx).get("addon_repo", "")
+        fm = front_matter(idx)
+        repo = fm.get("addon_repo", "")
+        repos.add(repo)
+        if repo not in urls:
+            continue
         cat, slug = idx.parent.parent.name, idx.parent.name
-        label = addon_labels.get((cat, slug), slug).replace(" (archived)", "")
-        docs = "—"
-        if repo in urls:
-            site = urls[repo].split("://", 1)[1].rstrip("/").removesuffix("/latest")
-            docs = f"[{site}]({urls[repo]})"
-        rows.append((label.lower(), f"| {label} | [{label} addon](../addons/{cat}/{slug}/index.md) | {docs} |"))
-    missing = set(urls) - {r for r in (front_matter(i).get("addon_repo", "") for i in ADDONS.glob("*/*/index.md"))}
+        catalogue.append({
+            "label": addon_labels.get((cat, slug), slug).replace(" (archived)", ""),
+            "repo": repo,
+            "icon": fm.get("icon", ""),
+            "category": cat,
+            "page": f"/docs/addons/{cat}/{slug}",
+            "url": urls[repo],
+        })
+    missing = set(urls) - repos
     if missing:
         raise SystemExit(f"no addon page for {sorted(missing)} in {API_DOCS.name}")
-    # HTML comments as markers: MDX v1 drops them, while it prints a {/* */} comment as text
-    table = [
-        "",
-        '<TableFilter columns={[]} placeholder="Search the addons">',
-        "",
-        "| Addon | Page here | API docs |",
-        "|---|---|---|",
-        *(row for _key, row in sorted(rows)),
-        "",
-        "</TableFilter>",
-        "",
-    ]
-    DEV_INDEX.write_text(text[:start] + "\n".join(table) + "\n" + text[end:], encoding="utf-8", newline="\n")
-    print(f"{len(rows)} addons, {sum(1 for _k, r in rows if not r.endswith('| — |'))} with API docs -> docs/developer/index.md")
-
+    catalogue.sort(key=lambda e: e["label"].lower())
+    API_CATALOGUE.write_text(json.dumps(catalogue, indent=4) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(catalogue)} addons with API docs -> {API_CATALOGUE.relative_to(WEBSITE).as_posix()}")
 
 if __name__ == "__main__":
     main()

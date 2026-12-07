@@ -8,7 +8,7 @@ description: "Developer guides for specific AYON addons: how to work with them i
 
 This group has developer guides for specific addons. They explain how to work with an addon in code and what developers can do with it, with examples, such as writing custom nodes for the Workflow addon.
 
-- **The generated reference** of an addon's Python code is linked from the [addons table](../index.md#addons) on the Developer page.
+- **The generated reference** of an addon's Python code is under **API** > [Addons](/api/addons) in the sidebar on the left.
 - **What an addon does** and how to set it up is on its page in the [addons catalogue](../../addons/index.md).
 - **Building an addon** of one's own is described in [Addon development](../addon-development/overview.md).
 

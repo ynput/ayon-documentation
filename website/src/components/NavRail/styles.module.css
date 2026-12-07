@@ -1,0 +1,168 @@
+/* The sidebar of the AYON web app (ynput/ayon-frontend#2779, NavRail.styled.ts): a sheet beside
+   the page, inset from the window's edges, with rounded corners; icons with a small label under
+   them; the selected item on the highest surface with its icon filled in the primary colour.
+   Hidden on narrow screens, where the navbar's menu lists every tab. */
+.rail {
+    display: none;
+}
+
+@media (min-width: 997px) {
+    .rail {
+        position: fixed;
+        /* under the full-width top bar, level with the tab row */
+        top: var(--ayon-topbar-height);
+        left: 6px;
+        bottom: 6px;
+        z-index: calc(var(--ifm-z-index-fixed) + 1);
+        width: var(--ayon-rail-width);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 4px 4px 8px;
+        border-radius: 12px;
+        background-color: var(--md-sys-color-background);
+        overflow: hidden;
+    }
+}
+
+.item {
+    position: relative;
+    flex-shrink: 0;
+    width: calc(var(--ayon-rail-width) - 8px);
+    min-height: 52px;
+    padding: 6px 1px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 8px;
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: none;
+    user-select: none;
+}
+
+.item:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+}
+
+.item:active {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+}
+
+.item:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: -2px;
+}
+
+.active,
+.active:hover {
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+}
+
+.icon {
+    font-size: 22px;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.active .icon {
+    color: var(--md-sys-color-primary);
+    font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+/* the top bar's left side: Ynput's logo and links, small and quiet like the app's top bar */
+.topBar {
+    display: none;
+}
+
+@media (min-width: 997px) {
+    .topBar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: var(--ayon-topbar-height);
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        padding: 0 8px;
+    }
+}
+
+.ynput {
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 2px;
+}
+
+.ynputLogo {
+    height: 22px;
+}
+
+.topLink,
+.topIcon {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 8px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.topLink:hover,
+.topIcon:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+}
+
+.topIcon svg {
+    height: 15px;
+    width: 15px;
+    fill: currentColor;
+}
+
+/* the links would run into the centred logo on smaller windows: only the logo and icons stay */
+@media (max-width: 1399px) {
+    .topLink {
+        display: none;
+    }
+}
+
+/* a live API site: the frame fills the page panel under the tab row */
+.apiSite {
+    height: calc(100vh - var(--ifm-navbar-height) - 6px);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* the Embed box (the last child; a bar may come before it) takes the rest of the height */
+.apiSite > div:last-child {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.apiSite iframe {
+    flex: 1;
+}
