@@ -26,6 +26,11 @@ Run from `website/`, before a PR and when reviewing one. Each prints its problem
 | `python scripts/check_anchors.py` | headings or links changed |
 | `python scripts/check_sidebars.py` | a page was added (after `yarn build`) |
 | `python scripts/build_addons_index.py` | an addon's version, flags, surfaces or description changed (regenerates `docs/addons/index.md`) |
+| `yarn build` | redirects, `src/` components or theme files changed; the dev server doesn't apply redirects, and new theme files need a restart |
+
+## Moving or renaming a page
+
+A page that is published on docs.ayon.dev (the site is deployed from `main`) keeps its old URL working: add `{ from: "<old URL>", to: "<new URL>" }` to `plugin-client-redirects` in `website/docusaurus.config.js`, and update the links to it. Pages that only existed on a branch get no redirect. The old flat URLs of the dev docs and of the pages moved to the help center in 2025 are already there.
 
 ## Updating an addon page after a release
 

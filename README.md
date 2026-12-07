@@ -1,10 +1,8 @@
-# AYON Developer Portal Official Documentation
+# AYONpedia
 
-AYON Developer Portal is where developers can find documentaiton about AYON development, backend, frontend, launcher desktop app or addons.
+AYONpedia is the reference for AYON: running a server, tracking a production, the pipeline, Ynput Cloud, every addon, and developing for AYON. Every page is checked against the code of the released versions.
 
-:books: View the live [AYON Developer Portal](https://docs.ayon.dev).
-
-:open_book: Need to learn about using AYON as an artist or admin? Visit the [AYON Help Center](https://help.ayon.app/en/help).
+:books: Read it at [docs.ayon.dev](https://docs.ayon.dev).
 
 :family: Join our community discussions in the [Ynput Forums](https://community.ynput.io).
 
@@ -16,7 +14,7 @@ AYON Developer Portal is where developers can find documentaiton about AYON deve
 
 ## Contribute
 
-If you spot something incorrect or just think a page could do with some improvement, help us out!
+If you spot something incorrect or think a page could be better, help us out! Readers can also rate a page and reach AYON Feedback from the box at the bottom of every page.
 
 1. Make the changes to the relevant markdown file.
 2. Make a PR documenting the changes.
@@ -139,7 +137,7 @@ sources:                         # the tag the facts come from; not help.ayon.ap
 
 `index.md` has these H2s, in this order, plus optional feature sections after Setting up. A surface H2 is there if and only if the surface is in `addon_surfaces`; the other H2s are left out when they have nothing to say.
 
-1. **Intro** (no heading): one or two sentences: what the addon connects or adds, and who uses it.
+1. **Intro** (no heading): one or two sentences: what the addon connects or adds, and who uses it. An addon that synchronizes with another tool says in its first sentence whether the sync is one-way or two-way, and in which direction ("The Kitsu addon provides a one-way sync from Kitsu to AYON"), and the same in its `description`.
 2. **Requirements**: bullets, not a table, one line each. Only what isn't obvious, and only what matters for AYON; details are linked, not repeated. A paid Pro addon lists:
    - The [Power Pack](../power-pack/index.md) in the production bundle.
    - On AYON Pro, <Addon> is bought as a paid addon, see [Plans](../../../ayon/plans.md).
@@ -148,9 +146,10 @@ sources:                         # the tag the facts come from; not help.ayon.ap
 3. **Features**: bullets that start with a bold label and end with a `see [...]` link to where the feature is described.
 4. **Setting up**: numbered steps. Step 1 is always `1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).`
    For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page. When the install step is the only step, it is a sentence without the `1. `, so the section doesn't read as a list with missing steps.
-**Feature sections** (optional): a feature that needs more explanation than a Features bullet, and spans several surfaces, gets an H2 of its own here, named after the feature (SiteSync's `## Sync`), like the content H2s of a web UI page. Its Features bullet links to it. A feature that belongs to one surface stays under that surface's H2, and a large one gets its own page instead (see Subpages).
+   Anything to install or set up outside AYON belongs here, as a step or as an H3 below the steps: installing a Qt binding or Python dependencies by hand (Blender, Resolve), per-version environment variables (Fusion), a plugin built from the addon (Unreal). Commands come in `<Tabs groupId="os">` with a `windows` and a `unix` ("Linux & macOS") tab, `cd` into the folder first (no `cd /d`), and use placeholders instead of versions in paths (`<Blender folder>\<version>\python\bin`, `py3<N>_inst`).
+**Feature sections** (optional): a feature that needs more explanation than a Features bullet, and spans several surfaces, gets an H2 of its own here, named after the feature (SiteSync's `## Sync`), like the content H2s of a web UI page. Its Features bullet links to it. Files that go outside AYON, such as the plug-ins of a farm manager's repository, get an H2 of their own here too (Deadline's `## Deadline repository plug-ins`, Royal Render's `## Files for RR_ROOT`). A feature that belongs to one surface stays under that surface's H2, and a large one gets its own page instead (see Subpages).
 5. **Frontend**: a link to each tab page, then the smaller additions (menu entries, web actions) as bullets.
-6. **Pipeline**: how the addon works in the pipeline. For an application integration with a `pipeline.md`, one line that links it. Launcher commands go in a `### Command line` H3: one line naming the command group, then a table `| Command | What it does |` with the options in the description.
+6. **Pipeline**: how the addon works in the pipeline, in the style of `pipeline.md` (see Subpages) where it applies: menus in prose, `### What a publish does` and `### Validators` as bullets. With a `pipeline.md`, one line that links it. Launcher commands go in a `### Command line` H3: one line naming the command group, then a table `| Command | What it does |` with the options in the description.
 7. **Services**: one H3 per service: what it does and how it is started.
 8. **Server**: free H3s first (what it stores, synchronizes or automates), then:
    - `### Endpoints`: a table `| Endpoint | What it does |`, the base path (`/api/addons/<addon>/<version>`) above it, and one line under it with who may call them. Check the handlers: an endpoint without `CurrentUser` needs no sign-in.
@@ -169,7 +168,14 @@ Next to `index.md`, only these:
   3. `## Controls and interactions`: H3s for the toolbars, menus, dialogs, keyboard shortcuts and other actions.
   4. `## <Icon name="power-pack" /> Power features`, only for additions that need the Power Pack.
   5. `## Related`.
-- `pipeline.md` for application integrations (title `<App> pipeline`, sidebar label `Pipeline`): menus, products, creating, publishing, loading, workfiles, color management and troubleshooting, in reference style.
+- `pipeline.md` for application integrations, and for other addons whose pipeline part is too large for the index (Deadline Cloud), with the title `<App> pipeline` and the sidebar label `Pipeline`. Nuke's page is the model:
+  - `## Menus` > `### AYON menu`: prose that links the [AYON menu](website/docs/pipeline/ayon-menu.md) page and says only what differs for the application; no list of the tools.
+  - `## Products`: a table `| Product base type | Creator | What is published |`.
+  - `## Creating products`: the creators' options as bullets.
+  - `## Publishing` > `### What a publish does`: Collect, Validate, Extract and Integrate as bold-label bullets; then `### Validators`, one bullet per validator saying when it fails.
+  - `## Loading`: a table with the loader names in bold, then `### Scene Inventory`.
+  - `## Workfiles`, color management when the addon has it, and `## Troubleshooting`.
+  - No launch hook section and no plugin tables; what a launch hook does is told where it matters (Setting up, Workfiles). Lookup tables (files, command options, a mapping per application) are fine.
 - A page for a feature too large for the index, such as `power-pack/calculated-attributes.md`.
 
 The addon gets a sidebar category with the index as its link, then the tab pages, `pipeline.md`, feature pages and `settings.md`.
@@ -205,8 +211,10 @@ Read them from the addon's settings models: a field's `scope=[...]`, where no `s
 - Screenshots: webp in the page's `assets/` folder. A small screenshot next to the point it shows goes in `<Columns widths="60 40">`, saved at the size it should show. Screenshots not taken yet are an HTML comment: `<!-- screenshot: what it shows -->`.
 - Notes that matter go in admonitions (`:::tip`, `:::note`, `:::caution`, `:::info`), not in plain text.
 - Written for admins and artists, not developers: no class names, internal ids (action identifiers, creator identifiers, families, numeric access levels), storage or transport details (Redis, WebSockets, temp folders), or URL formats. Name a plugin by the label users see, such as **Extract burnins (Premium)**.
-- Requirements list only what the reader has to provide, one short line each: another addon and what it is for ("The 3rd party binaries addon, for FFmpeg"), an application, credentials. Python libraries come with the bundle's dependency package: say so and ask for a recent one, since users can't check its contents. A requirement of another addon on this one belongs on that other page.
+- Requirements list only what the reader has to provide, one short line each, without "tested with" versions; an optional addon says "optional:" and what it is needed for: another addon and what it is for ("The 3rd party binaries addon, for FFmpeg"), an application, credentials. Python libraries come with the bundle's dependency package: say so and ask for a recent one, since users can't check its contents. A requirement of another addon on this one belongs on that other page.
 - Publish plugins are bold-label bullets of what happens (Collect, Validate, Extract…), like Core's [Publishing](website/docs/addons/essentials/core/pipeline.md#publishing), not plugin tables. Launcher commands are a `| Command | What it does |` table.
 - Settings that appear in the project settings but are read only from the studio settings get a `:::note Project settings have no effect` (see SSO, Keycloak, 3rd party binaries). No "off by default" notes: the settings page shows the defaults.
 - A setting, page or term that is deprecated goes in a section of its own with a `:::danger` or `:::caution` (see Applications > Legacy application and tool attributes).
+- A feature that is in the released code but doesn't work stays documented, with a `:::warning` that says what fails and the workaround (see Clockify > ftrack actions), and gets an issue in the addon's repo.
+- Links to the AYON Help Center only for its user guides (AYON Playground, the AYON on Cloud walkthrough); everything else has its page here.
 - Unreleased addons: `addon_flags: [unreleased]` and a "Not released yet" note; versions without `-dev` or `+dev`. An addon counts as released once it is available in the AYON Market: a GitHub release alone does not count (PureRef 0.1.0 is on GitHub only, so it is `unreleased`; `sources:` can still point to its tag). When the addon is released, drop both and point `sources:` to the tag.
