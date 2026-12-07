@@ -84,7 +84,7 @@ const config = {
                     //     position: "left",
                     //     logo: "/img/yn_symbol_BG_sa.svg",
                     //     logoInverted: "/img/yn_symbol_W_sa.svg",
-                    //     to: "https://ynput.io/ayon/",
+                    //     to: "https://ayon.app/",
                     //     title: "Ynput",
                     // },
                     {

@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./styles.module.scss";
 import clsx from "clsx";
-import { Github, XIcon } from "../Icons";
+import { Discord, Github, XIcon } from "../Icons";
 
 const YnputNavbar = () => {
     return (
@@ -9,7 +9,7 @@ const YnputNavbar = () => {
             <div className={styles.wrap}>
                 <div className={clsx(styles.contents, styles.clearfix)}>
                     <div className={styles.title}>
-                        <a href="https://ynput.io" target="_blank" rel="noopener noreferrer">
+                        <a href="https://ayon.app/" target="_blank" rel="noopener noreferrer">
                             <img
                                 src="/img/ynput_logo_small_W.svg"
                                 alt="Ynput Logo"
@@ -27,6 +27,11 @@ const YnputNavbar = () => {
                             <li>
                                 <a href="https://github.com/ynput" target="_blank" rel="noopener noreferrer">
                                     <Github className={styles.svgIcon} />
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://discord.gg/ynput" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                                    <Discord className={styles.svgIcon} />
                                 </a>
                             </li>
                         </ul>
@@ -50,18 +55,9 @@ const YnputNavbar = () => {
                                 </a>
                             </li>
                             <li>
-                                <a href="https://ayon.app/services" target="_blank" rel="noopener noreferrer">Services</a>
-                            </li>
-                            <li>
-                                <a href="https://ynput.io/community/" target="_blank" rel="noopener noreferrer">
+                                <a href="https://community.ynput.io/" target="_blank" rel="noopener noreferrer">
                                     Community
                                 </a>
-                            </li>
-                            <li>
-                                <a href="https://ayon.app/about-us" target="_blank" rel="noopener noreferrer">Company</a>
-                            </li>
-                            <li>
-                                <a href="https://ayon.app/contact" target="_blank" rel="noopener noreferrer">Contact</a>
                             </li>
                         </ul>
                     </nav>

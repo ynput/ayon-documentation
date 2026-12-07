@@ -6,9 +6,9 @@ AYONpedia is the reference for AYON: running a server, tracking a production, th
 
 :family: Join our community discussions in the [Ynput Forums](https://community.ynput.io).
 
-:phone: Want to know even more about AYON? Get in [Contact](https://ynput.io/contact).
+:phone: Want to know even more about AYON? Get in [Contact](https://ayon.app/contact).
 
-:raising_hand: Need support or want something custom? Explore our [Services](https://ynput.io/services/).
+:raising_hand: Need support or want something custom? Explore our [Services](https://ayon.app/services).
 
 :bulb: Have ideas or requests? Share them on our [Feedback Portal](https://feedback.ayon.app/).
 

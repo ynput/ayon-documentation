@@ -264,7 +264,8 @@ $hover: #f0f4fe !default;
         white-space: nowrap;
     }
 
-    @media screen and (max-width: 1100px) {
+    // five links fit down to about 800px; below, Community goes first
+    @media screen and (max-width: 800px) {
         .navPills > li:nth-child(n + 5) {
             display: none;
         }
