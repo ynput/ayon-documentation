@@ -1,6 +1,7 @@
 import React from "react";
 import MDXComponents from "@theme-original/MDXComponents";
 import AddonInfo, { AddonChips } from "@site/src/components/AddonInfo";
+import { AddonCard, AddonCards } from "@site/src/components/AddonCards";
 import PageInfo from "@site/src/components/PageInfo";
 import { Card, Cards } from "@site/src/components/Cards";
 import Embed from "@site/src/components/Embed";
@@ -49,6 +50,8 @@ export default {
     a: Anchor,
     h1: H1,
     img: ZoomableImage,
+    AddonCard,
+    AddonCards,
     AddonChips,
     AddonInfo,
     Card,

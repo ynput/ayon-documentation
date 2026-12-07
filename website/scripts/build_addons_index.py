@@ -49,14 +49,6 @@ def license_text(flags: str) -> str:
     return "Free"
 
 
-def short(text: str, limit: int = 150) -> str:
-    text = " ".join(text.split())
-    if len(text) <= limit:
-        return text
-    cut = text[: limit - 1].rsplit(" ", 1)[0]
-    return cut + "..."
-
-
 def sidebar_labels() -> tuple[dict, dict]:
     """Labels of the addons and of the addon categories, from the Addons sidebar.
 
@@ -117,6 +109,7 @@ def main() -> None:
             rows.append((label.replace(" (archived)", ""), addon.name, fm))
         cats.append((0, cat.name, cj, rows))
     cats.sort()
+    cat_labels = {name: cj["label"] for _p, name, cj, _rows in cats}
 
     total = sum(len(c[3]) for c in cats)
     rows = sorted(((label, cat_folder, slug, fm) for _p, cat_folder, _cj, crows in cats
@@ -125,60 +118,55 @@ def main() -> None:
         "---",
         "title: Addons",
         "sidebar_position: 0",
-        'description: "A catalogue of all AYON addons in one table: for each addon what it adds to AYON (frontend, pipeline, services, server), its documented version, its license and status, and what it is."',
+        'description: "A catalogue of all AYON addons as cards: for each addon what it adds to AYON (frontend, pipeline, services, server), its license and its status, with a search and filters by category, what it adds and license."',
         "---",
         "",
         "# Addons",
         "",
         "AYON is modular: integrations with applications, trackers, render farms and review tools, "
-        "production management features and many pipeline features are addons. This catalogue lists "
-        "the official AYON addons in one table. Each row shows the same chips as the box under the title of the addon page: "
-        "what the addon adds and its license.",
+        "production management features and many pipeline features are addons. Each card shows the chips of the "
+        "addon page:",
         "",
-        "| Adds | What the addon adds to AYON |",
-        "|---|---|",
-        '| <AddonChips adds="frontend" /> | Pages, tabs, menu entries or web actions in the AYON web app. |',
-        '| <AddonChips adds="pipeline" /> | Client code that runs on workstations: an integration in an application, tools, publish plugins or launcher actions. |',
-        '| <AddonChips adds="services" /> | Services that run next to the AYON server. |',
-        '| <AddonChips adds="server" /> | Server code: endpoints, events, and data it stores or changes. |',
+        '- **What it adds:** <AddonChips adds="frontend" /> pages, tabs or web actions in the AYON web app, '
+        '<AddonChips adds="pipeline" /> client code on workstations, '
+        '<AddonChips adds="services" /> services next to the AYON server, '
+        '<AddonChips adds="server" /> endpoints, events and stored data.',
+        '- **License and status:** <AddonChips flags="" /> every edition, '
+        '<AddonChips flags="licensed power-feature" /> the Pro or Studio plan, '
+        '<AddonChips flags="studio-only" /> the Studio plan, '
+        '<AddonChips flags="licensed" only="Paid on Pro" /> bought separately on Pro, '
+        '<AddonChips flags="cloud-only" license={false} /> Ynput Cloud only, '
+        '<AddonChips flags="alpha" license={false} /> experimental, '
+        '<AddonChips flags="unreleased" license={false} /> not in the AYON Market yet, '
+        '<AddonChips archived license={false} /> no longer developed.',
         "",
-        "Almost every addon also has settings, so the table leaves the Settings chip out.",
-        "",
-        "An addon that adds a pipeline part is part of a bundle's pipeline side, and its Python dependencies end up in the "
-        "bundle's dependency package, so it needs more care when a bundle is put together, and mixing "
-        "addon versions needs attention. An addon without a pipeline part adds nothing to that package.",
-        "",
-        '<AddonChips flags="" /> addons are part of every edition, <AddonChips flags="licensed power-feature" /> addons need one of those plans, '
-        'and <AddonChips flags="studio-only" /> addons need the Studio plan, as in the AYON Market. '
-        '<AddonChips flags="licensed" only="Paid on Pro" /> addons are bought separately on Pro and are included in Studio. '
-        '<AddonChips flags="alpha" license={false} /> addons are experimental, <AddonChips flags="unreleased" /> addons are not in the AYON Market yet, '
-        'and <AddonChips archived license={false} /> addons are no longer developed but still listed in the AYON Market. '
-        "See the [plans](../ayon/plans.md).",
-        "",
-        "Every addon page states the addon version it was written and checked for, so a page can be "
-        "compared with the latest release of the addon. How addons are installed, activated and configured is described in "
-        "[how AYON works](../ayon/how-ayon-works/index.md).",
-        "",
-        '<TableFilter columns={["Adds", "License"]} placeholder="Search the addons">',
-        "",
-        "| Addon | Adds | Version | License | What it is |",
-        "|---|---|---|---|---|",
+        '<TableFilter columns={["Category", "Adds", "License"]} noun="addons" placeholder="Search the addons">',
+        "<AddonCards>",
     ]
     for addon_label, folder, slug, fm in rows:
-        link = f"{folder}/{slug}/index.md"
-        icon = f'<Icon name="{fm["icon"]}" /> ' if fm.get("icon") else ""
+        icon = f'icon="{fm["icon"]}" ' if fm.get("icon") else ""
         surfaces = [v.strip() for v in fm.get("addon_surfaces", "").strip("[]").split(",") if v.strip()]
         if surfaces:
             # Settings are left out: nearly every addon has them.
-            adds = f'<AddonChips adds="{" ".join(v for v in surfaces if v != "settings") or "settings"}" />'
+            adds = f'adds="{" ".join(v for v in surfaces if v != "settings") or "settings"}"'
         else:
-            adds = f'<AddonChips scope="{fm.get("addon_scope", "pipeline")}" />'
+            adds = f'scope="{fm.get("addon_scope", "pipeline")}"'
         flags = " ".join(v.strip() for v in fm.get("addon_flags", "").strip("[]").split(",") if v.strip())
         archived = " archived" if fm.get("addon_archived", "").lower() == "true" else ""
-        lic = f'<AddonChips flags="{flags}"{archived} />'
-        what = short(fm.get("description", ""))
-        out.append(f"| {icon}[{addon_label}]({link}) | {adds} | {fm.get('addon_version', '')} | {lic} | {what} |")
-    out += ["", "</TableFilter>", ""]
+        out.append(f'<AddonCard to="/docs/addons/{folder}/{slug}" {icon}name="{addon_label}" '
+                   f'category="{cat_labels[folder]}" {adds} flags="{flags}"{archived} />')
+    out += [
+        "</AddonCards>",
+        "</TableFilter>",
+        "",
+        "Almost every addon also has settings, so the cards leave the Settings chip out. An addon with a pipeline part "
+        "adds its Python dependencies to the bundle's dependency package, so it needs more care when a bundle is put "
+        "together. The licenses follow the "
+        "AYON Market, see the [plans](../ayon/plans.md). Every addon page states the addon version it was written and "
+        "checked for. How addons are installed, activated and configured is described in "
+        "[how AYON works](../ayon/how-ayon-works/index.md).",
+        "",
+    ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"{total} addons -> docs/addons/index.md")
     build_dev_api_table(addon_labels)

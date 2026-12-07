@@ -20,7 +20,17 @@ import styles from "./styles.module.css";
  * so the filter "Pro" matches a cell with the chips Pro and Studio, and the filter menu
  * shows the chips themselves. Each filter takes several values: a row matches when its
  * cell has any of them, and it has to match every filter.
+ *
+ * Cards work the same way instead of tables: an element with data-filter-row is a row,
+ * and its descendants with data-filter-col="<name>" are its cells (see <AddonCard />).
  */
+
+const ROWS = "table tbody tr, [data-filter-row]";
+
+/** The cell of a row for a filter: the column of a table row, or the named cell of a card. */
+function cellOf(row, f) {
+    return row.matches("tr") ? row.children[f.index] : row.querySelector(`[data-filter-col="${f.name}"]`);
+}
 
 /** The values of a cell: its chips, or else its text. */
 function cellValues(cell) {
@@ -108,7 +118,14 @@ function MultiSelect({ filter, label, selected, onChange, optionLabels }) {
     );
 }
 
-export default function TableFilter({ children, columns, placeholder = "Search the tables", labels = {}, optionLabels = {} }) {
+export default function TableFilter({
+    children,
+    columns,
+    placeholder = "Search the tables",
+    labels = {},
+    optionLabels = {},
+    noun = "rows",
+}) {
     const root = useRef(null);
     const [filters, setFilters] = useState([]);
     const [query, setQuery] = useState("");
@@ -118,10 +135,13 @@ export default function TableFilter({ children, columns, placeholder = "Search t
     // Read the tables once after the first render: build one filter per suitable column.
     useEffect(() => {
         const tables = [...root.current.querySelectorAll("table")];
-        if (!tables.length) {
+        const cards = [...root.current.querySelectorAll("[data-filter-row]")];
+        if (!tables.length && !cards.length) {
             return;
         }
-        const headers = [...tables[0].querySelectorAll("thead th")].map((th) => th.textContent.trim());
+        const headers = tables.length
+            ? [...tables[0].querySelectorAll("thead th")].map((th) => th.textContent.trim())
+            : [...new Set(cards.flatMap((c) => [...c.querySelectorAll("[data-filter-col]")].map((el) => el.dataset.filterCol)))];
         const found = [];
         headers.forEach((name, index) => {
             if (columns && !columns.includes(name)) {
@@ -130,17 +150,15 @@ export default function TableFilter({ children, columns, placeholder = "Search t
             // rank: the earliest place of a value in a cell, so license chips come before status chips
             const rank = new Map();
             const chips = {};
-            tables.forEach((t) =>
-                t.querySelectorAll("tbody tr").forEach((tr) => {
-                    const cell = tr.children[index];
+            [...root.current.querySelectorAll(ROWS)].forEach((tr) => {
+                    const cell = cellOf(tr, { name, index });
                     if (cell) {
                         cellValues(cell).forEach((v, i) => rank.set(v, Math.min(i, rank.has(v) ? rank.get(v) : i)));
                         cell.querySelectorAll("[data-chip]").forEach((el) => {
                             chips[el.dataset.chip] = chips[el.dataset.chip] || el.outerHTML;
                         });
                     }
-                })
-            );
+                });
             const list = [...rank.keys()].filter(Boolean).sort((a, b) => rank.get(a) - rank.get(b) || a.localeCompare(b));
             const short = list.every((v) => v.length < 40);
             if (list.length >= 2 && (columns || list.length <= 12) && short) {
@@ -158,13 +176,13 @@ export default function TableFilter({ children, columns, placeholder = "Search t
         const needle = query.trim().toLowerCase();
         let shown = 0;
         let total = 0;
-        root.current.querySelectorAll("table tbody tr").forEach((tr) => {
+        root.current.querySelectorAll(ROWS).forEach((tr) => {
             total += 1;
             let ok = !needle || tr.textContent.toLowerCase().includes(needle);
             filters.forEach((f) => {
                 const wanted = values[f.name] || [];
                 if (ok && wanted.length) {
-                    const cell = tr.children[f.index];
+                    const cell = cellOf(tr, f);
                     ok = !!cell && cellValues(cell).some((v) => wanted.includes(v));
                 }
             });
@@ -232,7 +250,7 @@ export default function TableFilter({ children, columns, placeholder = "Search t
         .forEach((f) =>
             clauses.push(`where ${labels[f.name] || f.name} has ${values[f.name].map((v) => optionLabels[v] || v).join(" or ")}`)
         );
-    const summaryText = `Showing the rows ${clauses.join(" and ")}.`;
+    const summaryText = `Showing the ${noun} ${clauses.join(" and ")}.`;
 
     return (
         <div ref={root}>
@@ -269,7 +287,7 @@ export default function TableFilter({ children, columns, placeholder = "Search t
                         </button>
                     )}
                     <span className={styles.count} aria-live="polite">
-                        {counts.total ? `${counts.shown} of ${counts.total} rows` : ""}
+                        {counts.total ? `${counts.shown} of ${counts.total} ${noun}` : ""}
                     </span>
                     {active && (
                         <div className={styles.summary} aria-live="polite">
