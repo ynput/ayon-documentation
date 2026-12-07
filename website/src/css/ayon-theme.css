@@ -334,6 +334,11 @@ body {
 .menu__link--active:not(.menu__link--sublist) {
     background-color: var(--ayon-selected);
 }
+/* a category whose own page is open (a generated index, such as GraphQL > Types): the same
+   selected colour as a page, not Infima's grey */
+.theme-doc-sidebar-menu .menu__list-item-collapsible--active {
+    background-color: var(--ayon-selected);
+}
 
 /* Admonitions: raised surface with a brand-coloured edge. */
 .alert {
@@ -662,6 +667,8 @@ foreignObject .material-symbols-outlined {
     --ayon-rail-width: 72px;
     --ayon-topbar-height: 48px;
     --ayon-tabrow-height: 46px;
+    /* where the top bar's links end (src/components/NavRail/TopBarLinks.js), measured */
+    --ayon-topbar-end: 610px;
 }
 @media (min-width: 997px) {
     html[data-rail] {
@@ -700,13 +707,21 @@ foreignObject .material-symbols-outlined {
         background-color: var(--md-sys-color-background);
         border-top-left-radius: 12px;
         border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        /* the panel's left edge, a line from the tab row down the page */
+        border-left: 1px solid var(--md-sys-color-outline-variant);
+        border-top: 1px solid var(--md-sys-color-outline-variant);
     }
     /* the AYONpedia logo in the centre of the top bar, like the studio logo in the app */
     html[data-rail] .navbar__items > .custom-logo {
         position: absolute;
         top: calc(-1 * var(--ayon-topbar-height));
-        /* the centre of the window, not of the tab row */
-        left: calc(50% - var(--ayon-page-left) / 2);
+        /* the centre of the window, not of the tab row; on a narrow window, just after the top
+           bar's links (--ayon-topbar-end: where they end; 55px: half the logo) so it never
+           covers them */
+        left: max(
+            calc(50% - var(--ayon-page-left) / 2),
+            calc(var(--ayon-topbar-end) + 16px + 55px - var(--ayon-page-left))
+        );
         transform: translateX(-50%);
         height: var(--ayon-topbar-height);
         margin: 0;
@@ -725,9 +740,62 @@ foreignObject .material-symbols-outlined {
     html[data-rail] .main-wrapper {
         margin-left: var(--ayon-page-left);
         background-color: var(--md-sys-color-background);
+        border-left: 1px solid var(--md-sys-color-outline-variant);
     }
     html[data-rail] .footer {
         margin-left: var(--ayon-page-left);
+    }
+
+    /* the page list as a card inside the panel, like the lists of the AYON web app's pages
+       (Projects on Home): inset from the panel's edges, rounded, a step darker than the panel */
+    html[data-rail] .theme-doc-sidebar-container {
+        background-color: transparent;
+        border-right: none;
+    }
+    html[data-rail] .theme-doc-sidebar-container .menu {
+        margin: 8px 0 8px 8px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+
+    /* the page and its table of contents as two more cards, like the settings area and the
+       Changes column of the AYON web app: the panel shows as 8px gaps round and between them */
+    html[data-rail] main[class*="docMainContainer"] > .container {
+        max-width: none;
+        /* over Infima's padding-top--md and padding-bottom--lg, which are !important */
+        padding: 8px !important;
+    }
+    html[data-rail] main[class*="docMainContainer"] > .container > .row {
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin: 0;
+    }
+    html[data-rail] main[class*="docMainContainer"] [class*="docItemCol"] {
+        flex: 1 1 0;
+        min-width: 0;
+        /* over Docusaurus's 75% (!important), which keeps room for a table of contents even when
+           the page has none: then the page takes the whole width */
+        max-width: none !important;
+        padding: 16px 32px 32px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+    html[data-rail] main[class*="docMainContainer"] > .container > .row > .col--3 {
+        flex: 0 0 260px;
+        max-width: 260px;
+        padding: 16px 8px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+    html[data-rail] main[class*="docMainContainer"] .table-of-contents {
+        border-left: none;
+    }
+    /* a category's generated index page (its cards of pages): the same card as a page, full width */
+    html[data-rail] main[class*="docMainContainer"] [class*="generatedIndexPage"] {
+        max-width: none !important;
+        padding: 16px 32px 32px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
     }
 
     html[data-rail="ayonpedia"] .navbar .rail-tab:not(.rail-ayonpedia),

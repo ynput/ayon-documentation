@@ -1,6 +1,11 @@
+/* a card in the page panel, like the content of the doc pages (src/css/ayon-theme.css): 8px
+   from the panel's edges, rounded, a step darker, at least as tall as the panel */
 .page {
-    max-width: 1200px;
+    margin: 8px;
+    min-height: calc(100vh - var(--ifm-navbar-height) - 16px);
     padding: 2rem 2rem 3rem;
+    border-radius: 8px;
+    background-color: var(--md-sys-color-surface-container-low);
 }
 
 .intro {

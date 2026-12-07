@@ -139,12 +139,6 @@
     fill: currentColor;
 }
 
-/* the links would run into the centred logo on smaller windows: only the logo and icons stay */
-@media (max-width: 1399px) {
-    .topLink {
-        display: none;
-    }
-}
 
 /* a live API site: the frame fills the page panel under the tab row */
 .apiSite {
