@@ -1,7 +1,8 @@
 /**
  * Files for AI agents, written into the build after `docusaurus build` (the llmstxt.org format):
  *
- *   /llms.txt         every doc page by section, in sidebar order: title, link, description
+ *   /llms.txt         every doc page by section, in sidebar order: title, link, description; then the
+ *                     API references, with the llms.txt of each addon's API site
  *   /llms-full.txt    the text of every doc page in one file, same order
  *   /docs/<page>.md   a Markdown copy of each doc page: the page URL plus ".md"
  *
@@ -101,7 +102,25 @@ module.exports = function llmsPlugin(context) {
                 "",
                 `- [REST API](${siteUrl}/api): the AYON server REST API, generated from its OpenAPI schema`,
                 `- [GraphQL API](${siteUrl}/graphql): the AYON server GraphQL schema`,
-                `- [Python API](${siteUrl}/ayon-python-api/): ayon-python-api, the Python client of the server`,
+                `- [Python API](${siteUrl}/ayon-python-api/): ayon-python-api, the Python client of the server`
+            );
+            // the API sites of the addons (mkdocs, ops-repo-automation), each with its own llms.txt
+            const apiDocs = require(path.join(siteDir, "src/data/addon-api-docs.json"));
+            const addonTitle = (repo) => {
+                const d = docs.find((x) => x.frontMatter.addon_repo === repo && /\/index$/.test(x.id));
+                return d ? d.title : repo;
+            };
+            const apiSites = [
+                ...apiDocs.repos.map((repo) => [repo, `${siteUrl}/${repo}/latest/llms.txt`]),
+                ...Object.entries(apiDocs.other || {}),
+            ].sort((a, b) => addonTitle(a[0]).localeCompare(addonTitle(b[0])));
+            lines.push(
+                "",
+                "## Addon API references",
+                "",
+                "The API reference of each addon, generated from its code. Each link is the llms.txt of the addon's API site, or the site itself when it has none.",
+                "",
+                ...apiSites.map(([repo, url]) => `- [${addonTitle(repo)}: ${repo}](${url})`),
                 ""
             );
             fs.writeFileSync(path.join(outDir, "llms.txt"), lines.join("\n"), "utf8");
