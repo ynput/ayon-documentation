@@ -80,5 +80,5 @@ The settings choose, per tool group, between the builds downloaded from the serv
 ## Related
 
 - [Core addon](../core/index.md)
-- [Review media](../../../pipeline/publishing.md#review-media)
+- [Review media](../../../pipeline/review-generation.md)
 - [OCIO configs addon](../ocio/index.md)

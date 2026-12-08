@@ -293,6 +293,7 @@ const sidebars = {
             label: "Workflows",
             items: [
                 "pipeline/template-builder",
+                "pipeline/review-generation",
                 "pipeline/editorial-publishing",
                 "pipeline/openusd",
             ],

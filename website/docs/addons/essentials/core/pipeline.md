@@ -46,7 +46,7 @@ Core holds the publish framework and the plugins that run in every application; 
 
 - **The publish process**: instances, stages, publish directories, version numbers and hero versions. See [Publishing](../../../pipeline/publishing.md).
 - **Product types** and product names. See [Product types](../../../pipeline/product-types.md).
-- **Review media, thumbnails and burn-ins**, made with FFmpeg and OpenImageIO. See [Review media](../../../pipeline/publishing.md#review-media).
+- **Review media, thumbnails and burn-ins**, made with FFmpeg and OpenImageIO. See [Review media](../../../pipeline/review-generation.md).
 - **OpenUSD contributions**: department layers combined into `usdAsset` and `usdShot`. See [OpenUSD](../../../pipeline/openusd.md#the-contribution-workflow).
 - **Editorial**: OTIO-based collectors and extractors for shots, plates and review tracks. See [Editorial publishing](../../../pipeline/editorial-publishing.md).
 - **Farm publishing**: the publish job after a farm render, and clean-up of its staging folders. See [Farm](../../../pipeline/farm.md#how-a-farm-publish-works).

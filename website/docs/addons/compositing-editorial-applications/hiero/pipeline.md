@@ -103,7 +103,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
   - **Extract Frames**: frames of the source media, with OpenImageIO.
   - **Extract Thumbnail**: a thumbnail of `plate` and `take` clips.
   - **Extract Workfile**: the Hiero project and a thumbnail of the sequence window.
-  - The review media of plates are made by the core addon, see [Review media](../../../pipeline/publishing.md#review-media).
+  - The review media of plates are made by the core addon, see [Review media](../../../pipeline/review-generation.md).
 - **Integrate**: after the publish, the optional **Version-up Workfile** saves the next workfile version.
 
 The data of the Publisher context is stored in the Hiero project and restored when it is opened again.

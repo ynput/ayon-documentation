@@ -170,4 +170,4 @@ The keyboard shortcuts of the Slate Editor window:
 
 - [Slater addon](index.md)
 - [Slater settings](settings.md)
-- [Review media](../../../pipeline/publishing.md#review-media)
+- [Review media](../../../pipeline/review-generation.md)

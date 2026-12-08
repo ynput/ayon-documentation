@@ -148,7 +148,7 @@ Retimes on a clip are taken into account: the plate covers the source frames the
 |---|---|
 | `shot` | No files. Creates or updates the shot folder, its parents and tasks. |
 | `plate` | The clip's source media for the shot range plus handles. Image sequences are published frame by frame; movies are trimmed to the range. How each timeline host produces them is in [Differences between the hosts](#differences-between-the-hosts). |
-| `review` | A movie for review, from the [review track](#review-track) or the clip's own media. The frames are encoded by the [review steps of the publish](publishing.md#review-media), and uploaded as reviewable of the shot's plate version. |
+| `review` | A movie for review, from the [review track](#review-track) or the clip's own media. The frames are encoded by the [review steps of the publish](review-generation.md), and uploaded as reviewable of the shot's plate version. |
 | `audio` | The audio of the timeline for the shot's range, as a `wav` file. It can also be used as the soundtrack of the review movie. |
 | `workfile` | The editing project itself. Hiero, Resolve and Flame add an `otio` representation of the timeline, so the edit can be read by other tools. The Tray Publisher publishes the edit file under the `editorial` product of the context folder. |
 

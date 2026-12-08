@@ -70,13 +70,14 @@ flowchart LR
 | **Open or create a work file** | [Workfiles](workfiles.md) · [Naming conventions](naming-conventions.md) · [Templated workfile builder](template-builder.md) |
 | **Bring in published work** | [Loader](loader.md) · [Scene Inventory](scene-inventory.md) · [Look Assigner](look-assigner.md) |
 | **Render** locally in the application, or on the farm: the render creators offer both targets | [Farm](farm.md#how-a-farm-publish-works) |
-| **Publish**, with review media and colorspace conversions | [Publishing](publishing.md) · [Publisher](publisher.md) · [Product types](product-types.md) · [Review media](publishing.md#review-media) · [Color management in publishing](color-management-in-publishing.md) |
+| **Publish**, with review media and colorspace conversions | [Publishing](publishing.md) · [Publisher](publisher.md) · [Product types](product-types.md) · [Review generation](review-generation.md) · [Color management in publishing](color-management-in-publishing.md) |
 
 ## Workflows
 
 Workflows here are ways of working that run through several pipeline tools. The node graphs of the [Workflow addon](../addons/automation/workflow/index.md), also called workflows, are a different thing.
 
 - [Templated workfile builder](template-builder.md): new work files built from a template, with the right published work already loaded.
+- [Review generation](review-generation.md): review movies with color conversion, burnins and slates made while publishing, and uploaded to the server to play in the web app. The color side is in [Color management in publishing](color-management-in-publishing.md#review-media).
 - [Editorial publishing](editorial-publishing.md): from an edit to shots, plates and review media.
 - [OpenUSD](openusd.md): department contributions layered into asset and shot USD files, and the AYON USD resolver.
 
