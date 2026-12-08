@@ -28,6 +28,10 @@ Run from `website/`, before a PR and when reviewing one. Each prints its problem
 | `python scripts/build_addons_index.py` | an addon's version, flags, surfaces or description changed (regenerates `docs/addons/index.md`) |
 | `yarn build` | redirects, `src/` components or theme files changed; the dev server doesn't apply redirects, and new theme files need a restart |
 
+## Files for AI agents
+
+`yarn build` also writes `llms.txt`, `llms-full.txt` and a Markdown copy of every doc page (its URL plus `.md`) into the build, from `website/src/plugins/llms/`. Nothing is committed, and the dev server doesn't make them. A new component used in pages needs a rule in `src/plugins/llms/markdown.js`, or its tag ends up in the Markdown copies: add one, then build and check a page that uses it. `website/static/robots.txt` is written by hand.
+
 ## Moving or renaming a page
 
 A page that is published on docs.ayon.dev (the site is deployed from `main`) keeps its old URL working: add `{ from: "<old URL>", to: "<new URL>" }` to `plugin-client-redirects` in `website/docusaurus.config.js`, and update the links to it. Pages that only existed on a branch get no redirect. The old flat URLs of the dev docs and of the pages moved to the help center in 2025 are already there.
