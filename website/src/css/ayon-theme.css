@@ -479,8 +479,7 @@ foreignObject .material-symbols-outlined {
 }
 
 /* Ynput bar above the navbar: the logo with dark letters on the light theme. */
-[data-theme="light"] #brand-logo,
-[data-theme="light"] #brand-logo-topbar {
+[data-theme="light"] #brand-logo {
     content: url("/img/ynput_logo_small_BG.svg");
 }
 
@@ -662,12 +661,15 @@ foreignObject .material-symbols-outlined {
    page is a panel in the background colour, 6px from the sidebar, rounded at its top-left corner,
    with the tab row at its top and the page list and the page inside it. The navbar shows only the
    tabs of the active rail item (html[data-rail]). On narrow screens there is no rail: the Ynput bar
-   and the navbar are as before, and the menu lists every tab. */
+   and the navbar are as before, and the menu lists every tab.
+   The top bar is the Ynput bar itself (src/components/YnputNavbar, its links unchanged), moved and
+   restyled here; the navbar is the tab row under it, and its logo, search and theme picker sit in
+   the Ynput bar's row. */
 :root {
     --ayon-rail-width: 72px;
     --ayon-topbar-height: 48px;
     --ayon-tabrow-height: 46px;
-    /* where the top bar's links end (src/components/NavRail/TopBarLinks.js), measured */
+    /* where the Ynput bar's links end in the top bar, measured */
     --ayon-topbar-end: 610px;
 }
 @media (min-width: 997px) {
@@ -682,13 +684,89 @@ foreignObject .material-symbols-outlined {
     html[data-rail] {
         --ayon-page-left: calc(var(--ayon-rail-width) + 12px);
     }
-    .ynput-bar-standalone {
+    /* the Ynput bar is the top bar: it stays at the top, its logo, links and icons in one row on
+       the left, small and quiet like the AYON web app's top bar */
+    html[data-rail] [class*="bHeader_"] {
+        position: sticky;
+        top: 0;
+        /* under the navbar, whose logo, search and theme picker sit in this row */
+        z-index: calc(var(--ifm-z-index-fixed) - 1);
+        height: var(--ayon-topbar-height);
+        border-bottom: none;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="wrap_"] {
+        padding: 0 8px;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="contents_"] {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: var(--ayon-topbar-height);
+        margin: 0;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="contents_"]::before,
+    html[data-rail] [class*="bHeader_"] [class*="contents_"]::after {
         display: none;
     }
+    html[data-rail] [class*="bHeader_"] [class*="title_"] {
+        display: flex;
+        margin: 0 8px 0 2px;
+    }
+    /* the logo's link as a box, so the logo sits on the bar's centre line like the links
+       (inline, it took the line's height and the logo sat at its top) */
+    html[data-rail] [class*="bHeader_"] [class*="title_"] a {
+        display: flex;
+        align-items: center;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="title_"] img {
+        height: 22px;
+    }
+    html[data-rail] [class*="bHeader_"] nav[class*="links_"] {
+        order: 1;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="panel_"] {
+        order: 2;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="navPills_"] {
+        gap: 2px;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="navPills_"] > li {
+        margin: 0;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="navPills_"] > li > a,
+    html[data-rail] [class*="bHeader_"] ul[class*="icons_"] a {
+        display: flex;
+        align-items: center;
+        width: auto;
+        height: 32px;
+        min-height: 0;
+        margin: 0;
+        padding: 0 8px;
+        border-radius: 8px;
+        color: var(--md-sys-color-on-surface-variant) !important;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+    }
+    html[data-rail] [class*="bHeader_"] ul[class*="icons_"] {
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+    html[data-rail] [class*="bHeader_"] ul[class*="icons_"] a {
+        font-size: 15px;
+    }
+    html[data-rail] [class*="bHeader_"] [class*="navPills_"] > li > a:hover,
+    html[data-rail] [class*="bHeader_"] ul[class*="icons_"] a:hover {
+        background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
+        color: var(--md-sys-color-on-surface) !important;
+    }
 
-    /* the navbar: the top bar (frame) on top, the tab row (the panel's top) below */
+    /* the navbar: the tab row (the panel's top), under the top bar */
     html[data-rail] .navbar {
-        height: var(--ifm-navbar-height);
+        top: var(--ayon-topbar-height);
+        height: var(--ayon-tabrow-height);
         padding: 0;
         display: block;
         background-color: var(--md-sys-color-surface-container-low);
@@ -716,17 +794,22 @@ foreignObject .material-symbols-outlined {
         position: absolute;
         top: calc(-1 * var(--ayon-topbar-height));
         /* the centre of the window, not of the tab row; on a narrow window, just after the top
-           bar's links (--ayon-topbar-end: where they end; 55px: half the logo) so it never
-           covers them */
+           bar's links (--ayon-topbar-end: where they end; 87px: half the logo, as on the API
+           sites) so it never covers them */
         left: max(
             calc(50% - var(--ayon-page-left) / 2),
-            calc(var(--ayon-topbar-end) + 16px + 55px - var(--ayon-page-left))
+            calc(var(--ayon-topbar-end) + 16px + 87px - var(--ayon-page-left))
         );
         transform: translateX(-50%);
         height: var(--ayon-topbar-height);
         margin: 0;
         display: flex;
         align-items: center;
+    }
+    /* no gap after the logo (Infima's navbar__brand has one), so the image itself is centred,
+       as on the API sites */
+    html[data-rail] .navbar__items > .custom-logo .navbar__brand {
+        margin-right: 0;
     }
     /* search and the theme picker at the top bar's right */
     html[data-rail] .navbar__items--right {

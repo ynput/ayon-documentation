@@ -85,61 +85,6 @@
     letter-spacing: -0.01em;
 }
 
-/* the top bar's left side: Ynput's logo and links, small and quiet like the app's top bar */
-.topBar {
-    display: none;
-}
-
-@media (min-width: 997px) {
-    .topBar {
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: var(--ayon-topbar-height);
-        display: flex;
-        align-items: center;
-        gap: 2px;
-        padding: 0 8px;
-    }
-}
-
-.ynput {
-    display: flex;
-    align-items: center;
-    padding: 0 8px 0 2px;
-}
-
-.ynputLogo {
-    height: 22px;
-}
-
-.topLink,
-.topIcon {
-    display: flex;
-    align-items: center;
-    height: 32px;
-    padding: 0 8px;
-    border-radius: 8px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: 13px;
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-.topLink:hover,
-.topIcon:hover {
-    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent);
-    color: var(--md-sys-color-on-surface);
-    text-decoration: none;
-}
-
-.topIcon svg {
-    height: 15px;
-    width: 15px;
-    fill: currentColor;
-}
-
-
 /* a live API site: the frame fills the page panel under the tab row */
 .apiSite {
     height: calc(100vh - var(--ifm-navbar-height) - 6px);
