@@ -303,6 +303,8 @@ const config = {
         ]),
     ],
     plugins: [
+        // llms.txt, llms-full.txt and a Markdown copy of every doc page, for AI agents (written after the build)
+        require.resolve("./src/plugins/llms"),
         [
             // GraphQL API reference, generated into ./graphql by `docusaurus graphql-to-doc` (run before start and
             // build, see package.json) from the playground's /schema.graphql, read at build time like the REST API

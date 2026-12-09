@@ -97,23 +97,7 @@ The order in which the version number is chosen is described in [Version numbers
 
 ## Review media
 
-During a publish, the Core addon turns the frames or movie a host produced (a playblast, a flipbook, a render, a plate) into review media that plays in the browser and in review tools, with consistent color and burnins. The steps are Pyblish plugins that run on the representations of an instance:
-
-1. **Media from the host.** The host writes an image sequence or a movie, such as a playblast or a render.
-2. **Transcode color spaces** (`ExtractOIIOTranscode`) converts the colorspace with OpenImageIO, for example from scene linear to a display colorspace. It is redundant when the host already writes display-referred output with OCIO, and essential for output that is not color managed. See [Color management in publishing](color-management-in-publishing.md).
-3. **OIIO Post Process** (`ExtractOIIOPostProcess`) runs further `oiiotool` operations, such as resizing or cropping, for matching profiles.
-4. **Extract Review** (`ExtractReview`) encodes the review outputs with FFmpeg, for example an H.264 `mp4`, as new representations.
-5. **Extract Burnin** (`ExtractBurnin`) overlays text such as the frame number, the shot name or the date onto the review movie with FFmpeg.
-
-Other addons can add steps. The [Slater](../addons/pipeline-features/slater/index.md) addon, for example, adds a slate frame before the review is encoded. The thumbnail of the version is made from the same media by **Extract Thumbnail**.
-
-The review representations are published to the studio storage like any other representation. A representation tagged `webreview` is also uploaded to the AYON server by **Integrate AYON Review**, which makes it a [reviewable](../ayon/web-ui/details-panel.md#version-files-tab) that plays in the [web viewer](../ayon/web-ui/web-viewer.md) and in review sessions. The default `h264` and `png` outputs of Extract Review carry this tag. The outputs, tags, burnins and profiles are set in the [Core addon settings](../addons/essentials/core/settings.md#extract-review).
-
-:::note
-A reviewable on disk is not always on the server. When a version has review files but the web app shows no reviewable, the representation was published without the `webreview` tag, or the upload failed.
-:::
-
-A version can also get a reviewable without the pipeline, by [uploading a file](../ayon/web-ui/dialogs/upload-version.md) in the web app. Such an upload is used as it is: no transcoding, color conversion or burnins are applied.
+During a publish, the Core addon also turns the frames or movie a host produced into review media, with color conversion and burnins, and uploads it to the AYON server as the reviewable of the version. See [Review generation](review-generation.md).
 
 ## Entry points
 
@@ -157,6 +141,7 @@ Artists also switch instances off, stop a publish or only validate in the [Publi
 - [Product types](product-types.md)
 - [Publisher](publisher.md)
 - [Naming conventions](naming-conventions.md)
+- [Review generation](review-generation.md)
 - [Color management in publishing](color-management-in-publishing.md)
 - [Editorial publishing](editorial-publishing.md)
 - [Farm](farm.md)

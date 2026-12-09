@@ -28,7 +28,7 @@ A version holds its media as [reviewables](../ayon/web-ui/details-panel.md#versi
 
 Reviewables come from two sources:
 
-- **The pipeline:** with the [pipeline](pipeline.md), publishing makes the review media. A movie is encoded from the rendered or exported files, optionally with burnins, and uploaded to the version as a reviewable, so artists do not export and upload previews by hand. See [Review media](../pipeline/color-management-in-publishing.md#review-media). Pipeline uploads the reviewable and it's processed and saved on the sever and it's separate from the file in the pipeline.
+- **The pipeline:** with the [pipeline](pipeline.md), publishing makes the review media. A movie is encoded from the rendered or exported files, optionally with burnins, and uploaded to the version as a reviewable, so artists do not export and upload previews by hand. The server processes and stores the reviewable itself, separate from the published files on the studio storage. See [Review generation](../pipeline/review-generation.md).
 - **An upload:** without the pipeline, an artist drops a movie or images on the task in the web app, which creates a version with that media. See [Versions without a pipeline](track-work-without-a-pipeline.md).
 
 ## Check one submission
