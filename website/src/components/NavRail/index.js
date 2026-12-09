@@ -19,7 +19,11 @@ export function railGroup(pathname) {
     return "ayonpedia";
 }
 
-export default function NavRail() {
+/**
+ * `drawer`: the same places as a row at the top of the navbar's menu on narrow screens, where
+ * the rail is hidden (see theme/Navbar/MobileSidebar/Header).
+ */
+export default function NavRail({ drawer = false }) {
     const { pathname } = useLocation();
     const group = railGroup(pathname);
     const items = [
@@ -30,10 +34,12 @@ export default function NavRail() {
 
     return (
         <>
-            <Head>
-                <html data-rail={group} />
-            </Head>
-            <nav className={styles.rail} aria-label="Docs sites">
+            {!drawer && (
+                <Head>
+                    <html data-rail={group} />
+                </Head>
+            )}
+            <nav className={drawer ? styles.drawerRow : styles.rail} aria-label="Docs sites">
                 {items.map((item) => {
                     const content = (
                         <>

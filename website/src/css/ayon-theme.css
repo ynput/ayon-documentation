@@ -881,11 +881,12 @@ foreignObject .material-symbols-outlined {
         background-color: var(--md-sys-color-surface-container-low);
     }
 
-    html[data-rail="ayonpedia"] .navbar .rail-tab:not(.rail-ayonpedia),
-    html[data-rail="dev"] .navbar .rail-tab:not(.rail-dev),
-    html[data-rail="api"] .navbar .rail-tab:not(.rail-api) {
-        display: none;
-    }
+}
+/* the navbar (and, on narrow screens, its menu) shows only the tabs of the active place */
+html[data-rail="ayonpedia"] .navbar .rail-tab:not(.rail-ayonpedia),
+html[data-rail="dev"] .navbar .rail-tab:not(.rail-dev),
+html[data-rail="api"] .navbar .rail-tab:not(.rail-api) {
+    display: none;
 }
 /* the other docs.ayon.dev sites open in the same tab, so no external-link arrow */
 .navbar .rail-site svg {

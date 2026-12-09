@@ -105,3 +105,33 @@
 .apiSite iframe {
     flex: 1;
 }
+
+/* narrow screens: the places as a row at the top of the navbar's menu, under its theme and
+   close buttons */
+.drawerRow {
+    display: flex;
+    gap: 4px;
+    padding: 4px 8px 8px;
+    border-bottom: 1px solid var(--ifm-toc-border-color);
+}
+
+.drawerRow .item {
+    flex: 1;
+    width: auto;
+}
+
+/* the menu's pages fill what is left under the row (Infima sizes them for the header alone) */
+:global(.navbar-sidebar):has(.drawerRow) {
+    display: flex;
+    flex-direction: column;
+}
+
+:global(.navbar-sidebar):has(.drawerRow) :global(.navbar-sidebar__brand) {
+    flex: none;
+}
+
+:global(.navbar-sidebar):has(.drawerRow) :global(.navbar-sidebar__items) {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+}
