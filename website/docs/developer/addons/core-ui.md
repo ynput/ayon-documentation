@@ -105,41 +105,45 @@ def fetch_page_batch(
 
 All modules are in `client/ayon_core/ui/components/`.
 
+<TableFilter columns={["Group"]} placeholder="Search the components">
+
 | Group | Module | Main classes |
 |---|---|---|
-| Core widgets | `buttons.py` | `AYButton`, `AYButtonMenu` |
-| | `check_box.py` | `AYCheckBox` |
-| | `combo_box.py` | `AYComboBox`, `AYComboBoxModel` |
-| | `line_edit.py` | `AYLineEdit` |
-| | `text_edit.py` | `AYTextEdit` |
-| | `text_box.py` | `AYTextBox`, `AYTextEditor` |
-| | `label.py` | `AYLabel` |
-| | `frame.py` | `AYFrame` |
-| | `container.py` | `AYContainer` |
-| | `scroll_area.py` | `AYScrollArea`, `AYScrollBar` |
-| Views and models | `table_model.py` | `PaginatedTableModel`, `TableColumn`, `BatchFetchRequest` |
-| | `table_view.py` | `AYTableView`, `AYTableHeader` |
-| | `table_filter.py` | `AYTableFilter`, `AYTableFilterProxyModel` |
-| | `tree_model.py` | `LazyTreeModel`, `TreeNode` |
-| | `tree_view.py` | `AYTreeView` |
-| | `card_view.py` | `AYCardView` |
-| Entities and content | `entity_card.py` | `AYEntityCard` |
-| | `entity_path.py` | `AYEntityPath`, `AYEntityPathSegment` |
-| | `entity_thumbnail.py` | `AYEntityThumbnail` |
-| | `comment.py` | `AYComment` and the comment widgets |
-| | `comment_completion.py` | Completion of mentions in comments |
-| | `gallery_dialog.py` | `GalleryDialog` |
-| | `user_image.py` | `AYUserImage` |
-| Filters, tags and selection | `filter.py` | `AYFilter`, `AYFilterByCategory`, `FilterItem` |
-| | `filterable_list.py` | `FilterableList` |
-| | `tag.py` | `AYTag` |
-| | `tag_selector.py` | `AYTagSelector`, `TagData` |
-| | `dropdown.py` | `AYDropdownPopup` |
-| Layouts and utilities | `layouts.py` | `AYHBoxLayout`, `AYVBoxLayout`, `AYGridLayout`, `AYFlowLayout` |
-| | `task_queue.py` | `AsyncTaskQueue`, `AsyncTask` |
-| | `task_queue_monitor.py` | `AsyncTaskQueueMonitor` |
-| | `checkbox_handler.py` | `CheckboxHandler`: Markdown check boxes in a `QTextEdit` |
-| | `screenshot_capture.py` | `ScreenshotHandler`, `ScreenMarquee`: capturing a region of the screen |
+| <Chip label="Core widgets" /> | `buttons.py` | `AYButton`, `AYButtonMenu` |
+| <Chip label="Core widgets" /> | `check_box.py` | `AYCheckBox` |
+| <Chip label="Core widgets" /> | `combo_box.py` | `AYComboBox`, `AYComboBoxModel` |
+| <Chip label="Core widgets" /> | `line_edit.py` | `AYLineEdit` |
+| <Chip label="Core widgets" /> | `text_edit.py` | `AYTextEdit` |
+| <Chip label="Core widgets" /> | `text_box.py` | `AYTextBox`, `AYTextEditor` |
+| <Chip label="Core widgets" /> | `label.py` | `AYLabel` |
+| <Chip label="Core widgets" /> | `frame.py` | `AYFrame` |
+| <Chip label="Core widgets" /> | `container.py` | `AYContainer` |
+| <Chip label="Core widgets" /> | `scroll_area.py` | `AYScrollArea`, `AYScrollBar` |
+| <Chip label="Views and models" /> | `table_model.py` | `PaginatedTableModel`, `TableColumn`, `BatchFetchRequest` |
+| <Chip label="Views and models" /> | `table_view.py` | `AYTableView`, `AYTableHeader` |
+| <Chip label="Views and models" /> | `table_filter.py` | `AYTableFilter`, `AYTableFilterProxyModel` |
+| <Chip label="Views and models" /> | `tree_model.py` | `LazyTreeModel`, `TreeNode` |
+| <Chip label="Views and models" /> | `tree_view.py` | `AYTreeView` |
+| <Chip label="Views and models" /> | `card_view.py` | `AYCardView` |
+| <Chip label="Entities and content" /> | `entity_card.py` | `AYEntityCard` |
+| <Chip label="Entities and content" /> | `entity_path.py` | `AYEntityPath`, `AYEntityPathSegment` |
+| <Chip label="Entities and content" /> | `entity_thumbnail.py` | `AYEntityThumbnail` |
+| <Chip label="Entities and content" /> | `comment.py` | `AYComment` and the comment widgets |
+| <Chip label="Entities and content" /> | `comment_completion.py` | Completion of mentions in comments |
+| <Chip label="Entities and content" /> | `gallery_dialog.py` | `GalleryDialog` |
+| <Chip label="Entities and content" /> | `user_image.py` | `AYUserImage` |
+| <Chip label="Filters, tags and selection" /> | `filter.py` | `AYFilter`, `AYFilterByCategory`, `FilterItem` |
+| <Chip label="Filters, tags and selection" /> | `filterable_list.py` | `FilterableList` |
+| <Chip label="Filters, tags and selection" /> | `tag.py` | `AYTag` |
+| <Chip label="Filters, tags and selection" /> | `tag_selector.py` | `AYTagSelector`, `TagData` |
+| <Chip label="Filters, tags and selection" /> | `dropdown.py` | `AYDropdownPopup` |
+| <Chip label="Layouts and utilities" /> | `layouts.py` | `AYHBoxLayout`, `AYVBoxLayout`, `AYGridLayout`, `AYFlowLayout` |
+| <Chip label="Layouts and utilities" /> | `task_queue.py` | `AsyncTaskQueue`, `AsyncTask` |
+| <Chip label="Layouts and utilities" /> | `task_queue_monitor.py` | `AsyncTaskQueueMonitor` |
+| <Chip label="Layouts and utilities" /> | `checkbox_handler.py` | `CheckboxHandler`: Markdown check boxes in a `QTextEdit` |
+| <Chip label="Layouts and utilities" /> | `screenshot_capture.py` | `ScreenshotHandler`, `ScreenMarquee`: capturing a region of the screen |
+
+</TableFilter>
 
 The visual tests of the components are described in [Core UI tests](core-ui-testing.md).
 

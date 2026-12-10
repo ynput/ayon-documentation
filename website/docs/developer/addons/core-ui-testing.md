@@ -101,9 +101,18 @@ class MyWidgetTest(WidgetTest):
 
 ## Failed comparisons
 
+<Columns widths="55 45">
+<Column>
+
 With `--show-images`, a window opens after the run with each failed comparison. It runs in its own process without the offscreen platform, so it shows on the screen. Each comparison has its test name, a **Show reference** switch between the new screenshot and the reference image, and **Accept test**, which copies the new screenshot over the reference image in `test_visual/` and then turns itself off.
 
+</Column>
+<Column>
+
 ![The Image Comparison window for the failed test checkbox initial: a Show reference switch, an Accept test button and the screenshot of the check boxes](assets/core-ui-testing/show-images.webp)
+
+</Column>
+</Columns>
 
 ## Reference images
 
@@ -113,7 +122,11 @@ All reference images can be looked at without running the tests, in the same vie
 uv run python tests/client/ayon_core/ui/visual_utils.py --show-refs
 ```
 
+<div style={{maxWidth: "50%"}}>
+
 ![The Image Comparison window with all reference images: a search field, then ButtonMenuTest and ButtonTest images with their names, each with Show reference and Accept test](assets/core-ui-testing/show-refs.webp)
+
+</div>
 
 ## Related
 
