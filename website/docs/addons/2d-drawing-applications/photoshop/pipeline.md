@@ -31,12 +31,25 @@ The AYON panel (**Window > Extensions > AYON**) holds the AYON tools in two grou
 </Column>
 <Column>
 
-![The AYON panel in Photoshop: Workfiles..., Load..., Publish..., Manage... and Experimental Tools...](assets/ayon-panel.webp)
+![The AYON panel in Photoshop: the Pipeline group with Workfiles..., Load..., Publish... and Manage..., and the Scripts group with Script Editor... and Experimental Tools...](assets/ayon-panel.webp)
 
 </Column>
 </Columns>
 
-The Workfiles tool opens when Photoshop starts, unless `AYON_PHOTOSHOP_WORKFILES_ON_LAUNCH` turns it off. The panel talks to the AYON process through a local web socket server. While it isn't connected, it shows **Not connected to Photoshop.** with a **Retry now** button, and it also reconnects on its own every few seconds.
+The Workfiles tool opens when Photoshop starts, unless `AYON_PHOTOSHOP_WORKFILES_ON_LAUNCH` turns it off. The panel remembers which groups are collapsed.
+
+<Columns widths="60 40">
+<Column>
+
+The panel talks to the AYON process through a local web socket server. While it isn't connected, it shows **Not connected to Photoshop.** with a **Retry now** button, and it also reconnects on its own every few seconds. A clicked button reads **Opening...** and can't be clicked again until its tool has opened; when the tool can't be opened, the error shows in a red bar at the bottom of the panel.
+
+</Column>
+<Column>
+
+![The AYON panel while it isn't connected: Load... reads Opening..., the bar Not connected to Photoshop. with a Retry now button, and the red bar Failed to open Workfiles: connection refused](assets/ayon-panel-states.webp)
+
+</Column>
+</Columns>
 
 The panel is the CEP extension `extension.zxp` (extension id `io.ynput.PS.panel`) that ships with the addon. When **Install AYON Extension** is on in the [General](settings.md#general) settings, a launch hook installs it into the user's Adobe CEP extensions folder (`Adobe/CEP/extensions/io.ynput.PS.panel` in the user's application data), and replaces it when its version differs from the bundled one. The launch then starts Photoshop through the AYON launch script, with the workfile given to it.
 

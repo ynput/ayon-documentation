@@ -1,7 +1,7 @@
 ---
 title: Addons
 sidebar_label: Overview
-description: "Developer guides for specific AYON addons: how to work with them in code and extend them, with examples such as scripting workflows, writing custom nodes and event-triggered workflows for the Workflow addon."
+description: "Developer guides for specific AYON addons: how to work with them in code and extend them, such as the Qt widget library of the core addon and its visual tests, and scripting workflows, writing custom nodes and event-triggered workflows for the Workflow addon."
 ---
 
 # Addons
@@ -11,6 +11,13 @@ This group has developer guides for specific addons. They explain how to work wi
 - **The generated reference** of an addon's Python code is linked from the [addons table](../index.md#addons) on the Developer page.
 - **What an addon does** and how to set it up is on its page in the [addons catalogue](../../addons/index.md).
 - **Building an addon** of one's own is described in [Addon development](../addon-development/overview.md).
+
+## Core
+
+The [core addon](../../addons/essentials/core/index.md) is the base of the pipeline, and also has the Qt widget library of the AYON desktop tools.
+
+- [UI library](core-ui.md): the AYON style, variants, the paginated table model and the components of `ayon_core.ui`.
+- [UI tests](core-ui-testing.md): the visual regression tests of the components, and writing one for a new component.
 
 ## Workflow
 

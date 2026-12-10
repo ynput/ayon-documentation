@@ -332,6 +332,22 @@ When hundreds of farm tasks open the same stage, live resolving sends thousands 
 
 With **Generate USD Resolver Pinning file on publish** enabled in the [USD addon settings](../addons/pipeline-features/usd/settings.md), **Extract Skeleton Pinning JSON** writes the pinning file (`<name>_pin.json`, for example `__render___pin.json`) next to the exported USD file and adds `AYON_USD_RESOLVER_ENABLE_PINNING` and `AYON_USD_RESOLVER_PINNING_FILE` to the farm job environment. A farm launch hook then maps the roots in the file to the worker's platform. Because the pinning file records what `latest` was at submission, every task renders the same versions, and an admin can retarget a broken version for the whole job by editing the pinning file instead of the USD files. See the [Deadline addon](../addons/farm-managers/deadline/index.md) for the farm side.
 
+A pinning file can also be written outside a publish, for example for a farm job submitted by a studio tool, with the function the extractor uses. It runs where the AYON USD resolver is set up, in a session started from the launcher:
+
+```python
+import ayon_api
+from ayon_usd.standalone.usd.pinning import generate_pinning_file
+
+project_roots = ayon_api.get_project_roots_by_site_id("my_project")
+generate_pinning_file(
+    "ayon+entity://my_project/shots/sh010?product=usdShot&version=latest&representation=usd",
+    project_roots,
+    "/path/to/sh010_pin.json",
+)
+```
+
+The file has to be loaded with the same entry point it was made from: a stage pinned from an entity URI is opened with that URI, and one pinned from a file path with that path. The entry point is stored in the file under `ayon_pinning_data_entry_scene`. An entity URI is the better choice, since it holds no path of a platform.
+
 ### Dynamic mapping
 
 Independently of pinning, a resolver context can carry a **mapping file** that redirects URIs or paths before they are resolved, for example to swap a product, to hold `latest` at a specific version, or to point a production URI to a local test file. The file is a USD layer with a `mappingPairs` string array in its `customLayerData`, or a JSON file with a `mappingPairs` object. In Houdini it is applied as the **Resolver Context Asset** of a Configure Stage LOP.

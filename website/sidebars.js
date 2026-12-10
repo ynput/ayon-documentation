@@ -1230,6 +1230,14 @@ const sidebars = {
             items: [
                 {
                     type: "category",
+                    label: "Core",
+                    items: [
+                        "developer/addons/core-ui",
+                        "developer/addons/core-ui-testing",
+                    ],
+                },
+                {
+                    type: "category",
                     label: "Workflow",
                     items: [
                         "developer/addons/workflow-scripting",
