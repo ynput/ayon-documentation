@@ -1,0 +1,161 @@
+.info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    background: var(--md-sys-color-surface-container);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--ayon-radius-large);
+}
+
+.info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.info dt {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.info dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-items: center;
+    font-weight: 600;
+}
+
+.chip {
+    display: inline-block;
+    padding: 0 0.5rem;
+    border-radius: var(--ayon-radius);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+    color: #16191d;
+}
+
+/* The AYON Market colors: Pro mint, Studio yellow. */
+.pro {
+    background: var(--ayon-brand-mint);
+}
+
+.studio {
+    background: var(--ayon-brand-yellow);
+}
+
+/* A paid add-on on Pro: bought separately there, included in Studio. Magenta, apart
+   from the mint and yellow plan chips and the violet site-settings scope chip. */
+.paid-on-pro {
+    --paid-color: #ff4df7;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--paid-color);
+}
+
+:global([data-theme="light"]) .paid-on-pro {
+    --paid-color: #c21cbc;
+}
+
+.free {
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+}
+
+.flag {
+    background: transparent;
+    border: 1px solid var(--md-sys-color-outline);
+    color: var(--md-sys-color-on-surface);
+}
+
+.note {
+    font-weight: 400;
+    font-size: 0.85rem;
+    max-width: 32rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Archived addons: development has stopped. Greyed out, like in the sidebar. */
+.archived {
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface-variant);
+    border: 1px dashed var(--md-sys-color-outline);
+}
+
+.info[data-archived="true"] {
+    border-style: dashed;
+    background: var(--md-sys-color-surface-container-low);
+}
+
+/* Addon type: pipeline addons (client part on workstations) vs server-only addons. */
+.pipeline {
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--ayon-brand-mint);
+}
+
+.server {
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--ayon-brand-blue);
+}
+
+.hint {
+    font-size: 0.85em;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Note and status take a full row of their own below the other cells. */
+.info > .grow {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.info .hint {
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+/* A full-width row of its own (API docs). */
+.info > .row {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+/* What the addon adds (addon_surfaces): each chip links to its page section. */
+a.surface {
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--ayon-brand-mint);
+    text-decoration: none;
+}
+
+a.surface:hover {
+    background: var(--md-sys-color-surface-container-highest);
+    text-decoration: none;
+}
+
+/* Requirements from package.py. */
+.requirement {
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 600;
+}
+
+/* AddonChips in a table cell: the chips wrap, with the same gap as in the box. */
+.chips {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+/* A surface chip outside an addon page is a label, not a link. */
+span.surface {
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    border: 1px solid var(--ayon-brand-mint);
+}
