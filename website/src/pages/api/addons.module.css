@@ -1,0 +1,77 @@
+/* a card in the page panel, like the content of the doc pages (src/css/ayon-theme.css): 8px
+   from the panel's edges, rounded, a step darker, at least as tall as the panel */
+.page {
+    margin: 8px;
+    min-height: calc(100vh - var(--ifm-navbar-height) - 16px);
+    padding: 2rem 2rem 3rem;
+    border-radius: 8px;
+    background-color: var(--md-sys-color-surface-container-low);
+}
+
+.intro {
+    color: var(--md-sys-color-on-surface-variant);
+    max-width: 60rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.search {
+    width: min(28rem, 100%);
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 8px;
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    font: inherit;
+}
+
+.group h2 {
+    font-size: 1.1rem;
+    margin: 1.5rem 0 0.75rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.5rem;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 8px;
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    font-size: 1.25rem;
+}
+
+.card:hover {
+    border-color: var(--md-sys-color-primary);
+    text-decoration: none;
+    color: var(--md-sys-color-on-surface);
+}
+
+.card > :first-child {
+    grid-row: 1 / span 2;
+}
+
+.name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.repo {
+    font-size: 0.75rem;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--ifm-font-family-monospace);
+}
