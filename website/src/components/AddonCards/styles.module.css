@@ -1,0 +1,74 @@
+/* The addon catalogue cards: the look of the cards of the addon API list. */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.5rem;
+    margin-bottom: var(--ifm-leading);
+}
+
+/* the icon on the left, big, as the compact <Cards />; the name and the chips beside it */
+.card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "icon name"
+        "icon chips";
+    gap: 0.3rem 0.75rem;
+    align-items: center;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: 8px;
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+}
+
+/* TableFilter hides a card with the hidden attribute, which display: grid would override */
+.card[hidden] {
+    display: none;
+}
+
+.card:hover {
+    border-color: var(--md-sys-color-primary);
+    text-decoration: none;
+    color: var(--md-sys-color-on-surface);
+}
+
+.icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    font-size: 2.25rem;
+}
+
+.name {
+    grid-area: name;
+    align-self: end;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* the chips under the name, what the addon adds then its license, smaller than on a page */
+.chips {
+    grid-area: chips;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+}
+
+.chips > span,
+.chips > span > span {
+    display: contents;
+}
+
+.chips [data-chip] {
+    padding: 0 0.35rem;
+    font-size: 0.68rem;
+    line-height: 1.15rem;
+}
+
+/* read by the filter and the search, not shown */
+.category {
+    display: none;
+}

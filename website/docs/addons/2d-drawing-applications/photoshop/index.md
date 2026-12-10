@@ -24,7 +24,7 @@ The Photoshop addon connects [Adobe Photoshop](https://www.adobe.com/products/ph
 ## Requirements
 
 - AYON server 1.1.2 or newer.
-- Applications: Photoshop as the `photoshop` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="photoshop" /> Photoshop versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - The AYON extension in Photoshop, installed by the launch hook when **Install AYON Extension** is on, see [General](settings.md#general).
 
 ## Features
@@ -39,7 +39,7 @@ The Photoshop addon connects [Adobe Photoshop](https://www.adobe.com/products/ph
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Photoshop variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Photoshop versions are listed in `ayon+settings://applications/applications/photoshop`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Leave **Install AYON Extension** on in the [General](settings.md#general) settings, or install the extension on the workstations another way.
 
 ## Pipeline

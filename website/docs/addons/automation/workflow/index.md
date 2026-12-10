@@ -15,6 +15,9 @@ sources:
   - https://github.com/ynput/ayon-workflow/tree/0.4.7
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Workflow addon
 
 <AddonInfo />
@@ -48,7 +51,7 @@ The Workflow addon is in initial development: backwards incompatible changes are
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Set up Blender and Nuke in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) when workflows use the application nodes, and a farm manager addon for farm submission.
 3. For dispatched workflows, set a [dispatch directory](settings.md#dispatch-directory) that the dispatching machine and the farm machines can reach.
-4. Start one event processor, as the `WorkflowEventProcessor` service or from a workstation, see [`WorkflowEventProcessor`](#workfloweventprocessor).
+4. Start one event processor, in Light Server Mode (the `WorkflowEventProcessor` service) or in Full Pipeline Mode (from a workstation), see [`WorkflowEventProcessor`](#workfloweventprocessor).
 5. Register workflows from the editor, and expose them as [simple actions](settings.md#simple-actions) where needed.
 
 ## Frontend
@@ -59,11 +62,7 @@ The Workflow addon is in initial development: backwards incompatible changes are
 
 ### Workflow editor
 
-The **Workflow editor** entry of the AYON [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu), or the command `ayon addon workflow editor`, starts a local web editor backend and opens it in the browser, where workflows are authored, saved, loaded, registered and executed. The first start from the tray installs the editor's Python packages, with a progress dialog; quitting the tray stops the editor backend.
-
-<!-- screenshot: the workflow editor in the browser with a small graph -->
-
-The editor palette lists the built-in nodes, described on [Workflow nodes](nodes.md); any addon can register more. Dispatch graphs, also made in the editor, split a workflow into jobs for a farm: the dispatch types are Generic (AYON), Deadline Thinkbox and RoyalRender, with optional chunking of a node input.
+The [Workflow editor](workflow-editor.md) builds workflows in the browser, runs them, submits them to a farm through dispatch graphs, and registers them on the server. It is opened from **Workflow editor** in the AYON [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu), or with `ayon addon workflow editor`. The editor palette lists the built-in nodes, described on [Workflow nodes](nodes.md); any addon can register more.
 
 ### Execution modes
 
@@ -137,8 +136,30 @@ The event processor runs the registered workflows whose trigger fires. It scans 
 
 The event processor can run in two ways, and only one should run at a time:
 
-- **As the AYON service** `WorkflowEventProcessor`, started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Workflow** and service **WorkflowEventProcessor**. Its image is `forge.ynput.io/ayon-studio/ayon-workflow/event-processor`, tagged with the addon version. It runs workflows in memory next to the server; the nodes `NukeRender`, `BlenderRender`, `BlenderWorkfile`, `Publish` and `Representation` are not available there.
-- **From a workstation**, with `ayon addon workflow event-processor --token <key>` in an AYON environment. It supports all nodes and farm submission. The token is a service API key.
+**Light Server Mode**: the AYON service `WorkflowEventProcessor`, started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Workflow** and service **WorkflowEventProcessor**. It runs workflows in memory next to the server; the nodes `NukeRender`, `BlenderRender`, `BlenderWorkfile`, `Publish` and `Representation` are not available there.
+
+:::note Credentials for the service
+The service image needs credentials to be pulled. Reach out to Ynput to get them before spawning the service.
+:::
+
+**Full Pipeline Mode**: the event processor started on a machine with the [AYON launcher](../../../pipeline/launcher-command-line.md) installed, from the folder of the launcher. It supports all nodes and farm submission. The launcher never starts it by itself: start it by hand, or set it up as a system service of the machine, such as a Windows service or a systemd unit, so it starts with the machine and keeps running. Run it with a service API key as the token:
+
+<Tabs groupId="os">
+<TabItem value="windows" label="Windows" default>
+
+```powershell
+ayon_console.exe addon workflow event-processor --token <key>
+```
+
+</TabItem>
+<TabItem value="unix" label="Linux & macOS">
+
+```bash
+ayon addon workflow event-processor --token <key>
+```
+
+</TabItem>
+</Tabs>
 
 ## Server
 

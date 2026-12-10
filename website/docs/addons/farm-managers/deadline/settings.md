@@ -84,7 +84,7 @@ One of the server names defined in the studio settings.
 
 <SettingLocation uri="ayon+settings://deadline/publish" scope="studio project" />
 
-Job parameters of the submissions, host-specific options and the validators of the addon. The plugins are described in [Collectors and other publish plugins](index.md#collectors-and-other-publish-plugins) and [Validators](index.md#validators).
+Job parameters of the submissions, host-specific options and the validators of the addon. The plugins are described in [What a publish does](index.md#what-a-publish-does) and [Validators](index.md#validators).
 
 The validators share three switches:
 

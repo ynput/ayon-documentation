@@ -1,13 +1,13 @@
 ---
 title: AYON MCP server addon
 sidebar_label: Overview
-description: "The AYON MCP server addon (mcp): what it gives AI assistants through the Model Context Protocol, its requirements, connecting an assistant with an API key, the mcp service with its transports and configuration, and the MCP endpoint and tunnel it adds to the server."
+description: "The AYON MCP server addon (mcp), not released yet: what it gives AI assistants through the Model Context Protocol, its requirements, connecting an assistant with an API key, the mcp service with its transports and configuration, and the MCP endpoint and tunnel it adds to the server."
 addon: mcp
 addon_repo: ayon-mcp
 addon_version: 0.3.0
 addon_surfaces: [services, server]
 addon_requires: {server: ">=1.17.0,<2.0.0"}
-addon_flags: [alpha]
+addon_flags: [alpha, unreleased]
 verified: 2026-12-01
 sources:
   - https://github.com/ynput/ayon-mcp/tree/v0.3.0
@@ -22,7 +22,7 @@ The AYON MCP server addon is experimental (alpha) and is **not recommended for p
 
 - An AI assistant can call the wrong tool, or call the right tool with wrong arguments.
 - Write tools go through the AYON operations endpoint with the real permissions of the user the assistant acts as. A mistake can change or delete production data.
-- Use a restricted API key (or a user with a read-only access group) and prefer a non-production AYON server until the behavior is validated for your workflow.
+- Use a restricted API key (or a user with a read-only access group) and prefer a non-production AYON server until the behavior is validated for the studio's workflow.
 - The [guardrails](tools.md#guardrails) are defense in depth. They are not a substitute for these precautions.
 :::
 
@@ -46,7 +46,7 @@ The AYON MCP server addon (addon name `mcp`) exposes an AYON server to AI assist
 
 ## Setting up
 
-1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle. Its version can be set directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. On the [Services](../../../ayon/web-ui/services.md) page, add a service: the AYON Service Host, the **AYON MCP server** addon, its version and the service `mcp`. A service run by the Service Host uses [tunnel mode](#tunnel-mode).
 3. Each person who connects gets an API key, see [API keys](#api-keys).
 4. Each person adds the server address `https://<ayon-server>/api/mcp` and their key to their assistant, see [Assistant configuration](#assistant-configuration).
@@ -74,15 +74,15 @@ Without the Power Pack, a person creates a key of their own with two requests: s
 ```bash
 AYON=https://ayon.example.com
 TOKEN=$(curl -s -X POST "$AYON/api/auth/login" -H 'content-type: application/json' \
-  -d '{"name": "<you>", "password": "<password>"}' | jq -r .token)
+  -d '{"name": "<username>", "password": "<password>"}' | jq -r .token)
 KEY=$(openssl rand -hex 16)
-curl -X POST "$AYON/api/users/<you>/apikeys" \
+curl -X POST "$AYON/api/users/<username>/apikeys" \
   -H "Authorization: Bearer $TOKEN" -H 'content-type: application/json' \
   -d "{\"label\": \"mcp-laptop\", \"key\": \"$KEY\", \"expires\": $(( $(date +%s) + 90 * 86400 ))}"
 echo "$KEY"
 ```
 
-The key expires after the time set in `expires`, here 90 days. It is shown only by the last command, because AYON stores only its hash. To revoke it, `DELETE $AYON/api/users/<you>/apikeys/<id>`, with the id listed by `GET $AYON/api/users/<you>/apikeys`. The same steps are in the README of the [ayon-mcp repository](https://github.com/ynput/ayon-mcp#getting-your-api-key).
+The key expires after the time set in `expires`, here 90 days. It is shown only by the last command, because AYON stores only its hash. To revoke it, `DELETE $AYON/api/users/<username>/apikeys/<id>`, with the id listed by `GET $AYON/api/users/<username>/apikeys`. The same steps are in the README of the [ayon-mcp repository](https://github.com/ynput/ayon-mcp#getting-your-api-key).
 
 ### Assistant configuration
 

@@ -1,7 +1,7 @@
 ---
 title: Cinema4D pipeline
 sidebar_label: Pipeline
-description: "How AYON works with Cinema 4D: the AYON menu, the products Cinema 4D creates, render takes and the default render settings, the extractors and validators, loading, workfiles, color management and troubleshooting."
+description: "How AYON works with Cinema 4D: the AYON menu, the products Cinema 4D creates, creating products and render takes, what a publish does, loading, workfiles, color management and troubleshooting."
 addon: cinema4d
 addon_repo: ayon-cinema4d
 addon_version: 0.2.2
@@ -17,44 +17,55 @@ sources:
 
 How AYON works in Cinema 4D: the menu the [Cinema4D addon](index.md) adds, how products are created, published and loaded, how render takes are sent to the farm, and how colors follow the project. The shared tools are described on their own pages; only the Cinema 4D-specific behavior is here.
 
-## AYON menu
+## Menus
 
-The [AYON menu](../../../pipeline/ayon-menu.md) sits in Cinema 4D's main menu bar. Its first entry is a label with the current folder path and task name.
+### AYON menu
 
-| Entry | What it does |
-|---|---|
-| **Version Up Workfile** | Saves the workfile as the next version. Shown only when the core [Version Up Workfile](../../essentials/core/settings.md#tools-version-up-workfile) setting is on. |
-| **Create...** | Opens the [Publisher](../../../pipeline/publisher.md) on its create tab. |
-| **Load...** | Opens the [Loader](../../../pipeline/loader.md). |
-| **Publish...** | Opens the Publisher on its publish tab. |
-| **Manage...** | Opens the [Scene Inventory](../../../pipeline/scene-inventory.md), which lists what is loaded in the scene. |
-| **Workfiles...** | Opens the [Workfiles tool](../../../pipeline/workfiles.md). |
-| **Reset Frame Range** | Sets the scene's frame range and frame rate from the current task. |
-| **Reset Scene Resolution** | Sets the render resolution from the current task. |
-| **Reset Colorspace** | Sets the document's color management, see [Color management](#color-management). |
-| **Reset Render Settings** | Applies a default render setup, see [Render takes](#render-takes). |
-| **Experimental Tools** | Opens the [experimental tools](../../../pipeline/experimental-tools.md) dialog. |
+<Columns widths="60 40">
+<Column>
 
-<!-- screenshot: the AYON menu in Cinema 4D -->
+The [AYON menu](../../../pipeline/ayon-menu.md) in Cinema 4D's main menu bar, after the Extensions menu, has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Reset Frame Range**, **Reset Scene Resolution** and **Reset Colorspace**, and **Experimental Tools**. Cinema 4D adds:
+
+- **Reset Render Settings**: applies the default render setup, see [Render takes](#render-takes).
+
+The integration loads through a startup plugin that the launch adds to the `g_additionalModulePath` environment variable, before the folders already set there. It needs a Qt binding in Cinema 4D's Python, which the addon doesn't install, see [Troubleshooting](#troubleshooting).
+
+</Column>
+<Column>
+
+![The AYON menu in Cinema 4D, before the Window menu: the context /assets/props/antennaA, Modeling, then Create..., Load..., Publish..., Manage..., Library..., Workfiles..., Reset Frame Range, Reset Scene Resolution, Reset Colorspace and Experimental Tools](assets/ayon-menu.webp)
+
+</Column>
+</Columns>
+
+:::caution Keep `g_additionalModulePath`
+A studio setup that replaces `g_additionalModulePath` in the environment of the launch, instead of adding to it, removes the AYON menu.
+:::
 
 ## Products
 
-| Creator | Product base type | What it publishes |
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+
+| Product base type | Creator | What is published |
 |---|---|---|
-| Camera | `camera` | A single baked camera. Has the option **Bake to World Space** (on by default); when off, the parent hierarchy is included in the baked result. |
-| Pointcache | `pointcache` | Geometry as an Alembic point cache |
-| Redshift Proxy | `redshiftproxy` | A Redshift proxy |
-| Render | `render` | Renders, one instance for each take, see [Render takes](#render-takes) |
-| Review | `review` | A viewport render for review |
-| Workfile | `workfile` | The workfile itself, created automatically |
+| `camera` | **Camera** | A single baked camera, as Alembic. |
+| `pointcache` | **Pointcache** | Geometry as an Alembic point cache. |
+| `redshiftproxy` | **Redshift Proxy** | Objects as a Redshift proxy. |
+| `render` | **Render** | Renders, one instance for each take, see [Render takes](#render-takes). |
+| `review` | **Review** | A viewport playblast for review. |
+| `workfile` | Created automatically | The scene itself. |
 
 The creators are set in the [Create plugins](settings.md#create-plugins) settings.
 
-## Render takes
+## Creating products
 
-The Render creator works on Cinema 4D takes. Creating a render instance adds a take named after the variant, or marks an existing take with that name. After the first render instance exists, every take in the scene is collected as a render instance. Each take can override render settings, so the frame range, renderer and output paths are read from the take's effective render data.
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). With **Use selection**, the instance holds the selected objects. Each instance is a selection object under a null named `AYON` in the Object Manager.
 
-Render instances are farm instances, submitted by the [Deadline addon](../../farm-managers/deadline/index.md); see [Farm](../../../pipeline/farm.md). The collector computes the expected output files, supports the Redshift renderer, and records the scene's OCIO config, display, view and render colorspace for the published renders.
+- **Camera**: **Bake to World Space**, on by default, bakes the camera in world space; when it is off, the parent hierarchy is included in the baked result.
+
+### Render takes
+
+The **Render** creator works on Cinema 4D takes. Creating a render instance adds a take named after the variant, or marks an existing take with that name. After the first render instance exists, every take in the scene is collected as a render instance. Each take can override render settings, so the frame range, renderer and output paths are read from the take's effective render data.
 
 **Reset Render Settings** sets Redshift as the renderer, saves only the multi-pass image (the regular image is not saved), uses the output path `./renders/cinema4d/$prj/$take/$pass` with a pass-name suffix, turns on a multi-layer file and sets its format to EXR.
 
@@ -62,52 +73,50 @@ Render instances are farm instances, submitted by the [Deadline addon](../../far
 
 How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what Cinema 4D adds. The settings of the plugins are in [Publish plugins](settings.md#publish-plugins).
 
-### Extractors
+### What a publish does
 
-| Product base type | Published as |
-|---|---|
-| `camera` | Alembic (`.abc`) |
-| `pointcache` | Alembic (`.abc`) |
-| `redshiftproxy` | Redshift proxy (`.rs`), with frame numbers added to the file names |
-| `review` | `.mp4` viewport playblast over the frame range including handles |
-| `render` | Rendered images, produced by the render farm |
+- **Collect**: the active document, the current file, the instances, the workfile and the render data. For renders, the expected output files are computed (with Redshift support), and the scene's OCIO config, display, view and render colorspace are recorded for the published renders.
+- **Validate**: the checks in [Validators](#validators). Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
+- **Extract**: the scene is saved first, then each product is written:
+  - `camera`, `pointcache`: Alembic (`.abc`).
+  - `redshiftproxy`: a Redshift proxy (`.rs`), with frame numbers added to the file names.
+  - `review`: an `.mp4` viewport playblast over the frame range including handles.
+  - `render`: the rendered images, produced on the farm, see [Farm rendering](#farm-rendering).
+- **Integrate**: after a publish, **Increment current file**, which is optional, saves the workfile as the next version.
 
 ### Validators
 
-| Validator | Checks | Applies to | Optional |
-|---|---|---|---|
-| Validate Frame Range | That the instance's frame start, frame end and handles equal those of the task (or folder). The repair action resets the frame range. | Camera, pointcache, Redshift proxy, render, review | Yes |
-| Validate Resolution | That the take's render width, height and pixel aspect equal the values of the AYON context. The repair action fixes it. | Render | Yes |
-| Validate Render Relative Paths | That the regular image path and the multi-pass image path (when those outputs are saved) are absolute, because the scene renders from the published location and a relative path would send the output to the publish folder. | Render | No (not configurable in settings) |
+- **Validate Frame Range** (camera, point cache, Redshift proxy, render, review; optional) fails when the frame start, frame end or handles of the instance differ from those of the task (or folder). The repair action resets the frame range.
+- **Validate Resolution** (render; optional) fails when the render width, height or pixel aspect of the take differ from the task's. The repair action fixes them.
+- **Validate Render Relative Paths** (render) fails when the regular image path, or the multi-pass image path when that output is saved, is relative. The scene renders from its published location, so a relative path would send the output into the publish folder.
 
-Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
+### Farm rendering
 
-### Other publish plugins
-
-- **Increment current file** saves the workfile as the next version after a publish. It is optional.
-- **Save current file** saves the scene before extraction.
-- **Collectors** gather the active document, the current file, the instances, the workfile data and the render data.
+The farm path is described in [Farm](../../../pipeline/farm.md). Render instances are always farm instances, submitted by the [Deadline addon](../../farm-managers/deadline/index.md).
 
 ## Loading
 
 Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
 
-| Loader | Loads | Formats |
+| Loader | Products | Formats |
 |---|---|---|
-| Load Alembic | Any product | `.abc` |
-| Load Camera | `camera` | `.abc` |
-| Load Redshift Proxy | Any product | `.rs` |
-| Load VDB to Redshift | Any product | `.vdb`, as a Redshift volume |
-| Load VDB to Volume Loader | Any product | `.vdb`, as a Cinema 4D volume loader |
-| Load XRef | Any product | `.c4d`, `.fbx`, `.abc`, as an XRef object |
-| Set frame range | Animation, camera, pointcache, vdbcache, usd, render, plate, mayaScene, review | Any; sets the frame range without handles |
-| Set frame range (with handles) | The same products | Any; sets the frame range including handles |
+| **Load Alembic** | Any product | `.abc` |
+| **Load Camera** | Camera | `.abc` |
+| **Load Redshift Proxy** | Any product | `.rs` |
+| **Load VDB to Redshift** | Any product, as a Redshift volume | `.vdb` |
+| **Load VDB to Volume Loader** | Any product, as a Cinema 4D volume loader | `.vdb` |
+| **Load XRef** | Any product, as an XRef object | `.c4d`, `.fbx`, `.abc` |
+| **Set frame range**, **Set frame range (with handles)** | Animation, camera, point cache, VDB cache, USD, render, plate, Maya scene, review; sets the scene's frame range from the version, without or with handles | Any |
 
-Loaded products are tracked on a containers layer, so they can be updated or removed in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...**). Each container stores the project it was loaded from.
+A loaded Alembic can be made editable (Cinema 4D shortcut <kbd>C</kbd>) and its version can still be updated.
+
+### Scene Inventory
+
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update, switch or remove them. The containers are kept on a hidden, locked layer named `AYON_CONTAINERS`, and each one stores the project it was loaded from.
 
 ## Workfiles
 
-Cinema 4D scenes (`.c4d`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...**). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). The scene's frame range, resolution and colorspace are not changed when a scene is opened; the **Reset** entries of the AYON menu apply them.
+Cinema 4D scenes (`.c4d`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). The scene's frame range, resolution and colorspace are not changed when a scene is opened; the **Reset** entries of the AYON menu apply them. When the task changes, the context line of the menu follows.
 
 ## Color management
 
@@ -117,8 +126,15 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 ## Troubleshooting
 
-- **The AYON tools do not open**: Cinema 4D's Python has no Qt binding. Install a `PySide6` or `PySide2` package that matches its Python version.
-- **The Redshift render view is scaled wrongly on a high DPI monitor**: Qt scaling variables that AYON sets affect it. Set `QT_AUTO_SCREEN_SCALE_FACTOR` to `0` in the environment of the Cinema 4D application.
+- **The AYON menu is missing or the AYON tools don't open**: Cinema 4D's Python has no Qt binding, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand), or a studio setup replaced `g_additionalModulePath`, see [AYON menu](#ayon-menu).
+- **The Redshift render view is scaled wrongly on a high DPI monitor**: Qt scaling variables that AYON sets affect it. Set `QT_AUTO_SCREEN_SCALE_FACTOR` to `0` in the environment of the Cinema 4D application in the Applications addon:
+
+  ```json
+  {
+    "QT_AUTO_SCREEN_SCALE_FACTOR": "0"
+  }
+  ```
+
 - **Validate Render Relative Paths fails**: the regular or multi-pass image path of the take is relative. Set absolute output paths, since the farm renders the scene from its published location.
 
 ## Related

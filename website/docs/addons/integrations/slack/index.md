@@ -28,7 +28,7 @@ The Slack addon posts a message to Slack channels when products are published fr
 
 ## Features
 
-- **Notifications on publish**: one message per configured channel for each matching publish instance, see [Publishing](#publishing).
+- **Notifications on publish**: one message per configured channel for each matching publish instance, see [What a publish does](#what-a-publish-does).
 - **Profiles**: which hosts, tasks and products notify which channels, see [Profile matching](#profile-matching).
 - **Message templates and mentions**: publish data, an artist's additional message, and `@` mentions of Slack users and groups, see [Message content](#message-content).
 - **Thumbnail and review uploads**: files attached to the message, with a size limit for reviews, see [Message content](#message-content).
@@ -40,10 +40,6 @@ The Slack addon posts a message to Slack channels when products are published fr
 3. Enter the bot token in the [Authentication](settings.md#authentication) settings.
 4. Add the notification profiles, with their channels and messages, in [Notification to Slack](settings.md#notification-to-slack).
 5. Add the Slack app to the private channels it should post to.
-
-## Pipeline
-
-The Slack addon runs inside the publishing process of any host and has no service.
 
 ### Slack app
 
@@ -59,14 +55,16 @@ The Slack app in `manifest.yml` is named **AyonNotifier**, has a bot user, and r
 
 Private channels need the app to be added to them by a Slack admin; a `not_in_channel` error is reported with a hint to that effect. Looking up users and groups for mentions uses the Slack `users.list` and `usergroups.list` calls; when they fail, the message is still sent and mentions are left as text.
 
-### Publishing
+## Pipeline
 
-The Slack addon adds two publish plugins to the [Publisher](../../../pipeline/publisher.md):
+The Slack addon runs inside the publishing process of any host and has no service.
 
-| Plugin | Order | What it does |
-|---|---|---|
-| **Collect Slack family** | Collector, late (`CollectorOrder + 0.4999`) | Finds the first profile that matches the instance. On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. Also adds the instance attribute **Additional Slack message**. |
-| **Integrate Slack Api** | Integrator (`IntegratorOrder + 0.499`) | Runs on instances with the `slack` family. Sends one message per channel configured in the profile. It is optional in the Publisher and is skipped for instances marked to run on the farm. |
+### What a publish does
+
+How a publish runs is described in [Publishing](../../../pipeline/publishing.md). The Slack addon adds:
+
+- **Collect**: **Collect Slack family** finds the first profile that matches the instance, see [Profile matching](#profile-matching). On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. It also adds the instance attribute **Additional Slack message** to the [Publisher](../../../pipeline/publisher.md).
+- **Integrate**: **Integrate Slack Api**, optional, sends one message per channel of the profile for instances with the `slack` family, see [Message content](#message-content). It is skipped for instances marked to run on the farm.
 
 <!-- screenshot: a Slack notification posted by AyonNotifier, with thumbnail -->
 

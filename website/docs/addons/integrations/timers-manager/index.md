@@ -2,7 +2,7 @@
 title: Timers Manager addon
 icon: ayon
 sidebar_label: Overview
-description: "The AYON Timers Manager addon: a tray service that starts and stops timers in connected time tracking addons on application launch, task change and publishing, stops them after user inactivity, and offers a local REST API; the connector interface and its settings."
+description: "The AYON Timers Manager addon: the shared timer service in the AYON tray for the ftrack and Clockify addons, with no function on its own. It starts and stops their timers on application launch, task change and publishing, stops them after user inactivity, and offers a local REST API; the connector interface and its settings."
 addon: timers_manager
 addon_repo: ayon-timers-manager
 addon_version: 0.2.0
@@ -18,11 +18,14 @@ sources:
 
 <AddonInfo />
 
-The Timers Manager addon gives time tracking addons, such as the [Clockify addon](../clockify/index.md), one shared interface in the AYON tray. It starts a timer when an artist launches an application or changes task, relays timers started or stopped in one connected addon to the others, and can stop timers after a period of user inactivity.
+The Timers Manager addon does nothing on its own: it is the shared timer service in the AYON tray for the addons that track time, the [ftrack addon](../../third-party-trackers/ftrack/index.md) and the [Clockify addon](../clockify/index.md). Add it to the bundle when one of them should start and stop its timers with the artist's work. It starts a timer when an artist launches an application or changes task, relays timers started or stopped in one connected addon to the others, and can stop timers after a period of user inactivity.
+
+:::tip Not the Time Tracker addon
+The [Time Tracker addon](../../production-tracking/time-tracker/index.md) is separate: artists track time in the AYON web app, and the time is logged in AYON on tasks, folders and other entities. With the Timers Manager, the timers of ftrack or Clockify start and stop with the artist's work, when an application is launched from a task or the task changes, and the time is logged there.
+:::
 
 ## Requirements
 
-- At least one timer connector addon, such as the [Clockify addon](../clockify/index.md). By itself the Timers Manager tracks no time.
 - The [Applications addon](../../essentials/applications/index.md), for timers that start on application launch: the launch hook imports it.
 
 ## Features
@@ -35,7 +38,7 @@ The Timers Manager addon gives time tracking addons, such as the [Clockify addon
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Add a timer connector addon, such as the [Clockify addon](../clockify/index.md), to the same bundle and set it up.
+2. Add the [ftrack addon](../../third-party-trackers/ftrack/index.md) or the [Clockify addon](../clockify/index.md) to the same bundle and set it up.
 3. Optionally, change the idle times or turn on **Disregard publishing** in the [settings](settings.md#timers).
 
 ## Pipeline
@@ -46,12 +49,13 @@ The Timers Manager addon has no service of its own: it runs inside the AYON tray
 
 | Trigger | Behavior |
 |---|---|
-| Application launch (local launches) | The post-launch hook `PostStartTimerHook` starts a timer for the launch context. It is skipped when the project, folder path or task name is missing, or when the addon is disabled. |
-| Task change in a host | The manager registers a `taskChanged` callback on host install and starts a timer for the new task. |
+| Application launch (local launches) | A timer starts for the launch context. Nothing starts when the project, folder path or task name is missing, or when the addon is disabled. |
+| Task change in an application | A timer starts for the new task. |
+| Application exit (TVPaint, ZBrush) | The application stops all timers when it closes, with **Stop timer on application exit** on in its settings. |
 | Inactivity | Stops all timers, when **Auto stop timer** is on. See [Idle detection](#idle-detection). |
 | Publishing | The publish plugins **Start Timer** and **Stop Timer** stop the timers when publishing starts and start them again after integration. They act only when **Disregard publishing** is on. |
 
-Hooks and publish plugins reach the manager through its local REST API, which needs the AYON tray running (the `AYON_WEBSERVER_URL` environment variable). Without it the request is logged as a warning and skipped.
+The application launch and the publish plugins reach the manager through its local REST API, which needs the AYON tray running (the `AYON_WEBSERVER_URL` environment variable). Without it the request is logged as a warning and skipped.
 
 ### Idle detection
 
@@ -94,5 +98,6 @@ The Timers Manager settings turn idle detection on and set its timing, and decid
 
 ## Related
 
+- [ftrack addon](../../third-party-trackers/ftrack/index.md)
 - [Clockify addon](../clockify/index.md)
 - [Tray and Launcher window](../../../pipeline/tray-and-launcher-window.md)

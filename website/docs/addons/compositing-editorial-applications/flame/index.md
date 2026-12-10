@@ -23,7 +23,7 @@ The Flame addon connects Autodesk Flame to AYON, for editors and finishing artis
 
 ## Requirements
 
-- Applications: <Icon name="flame" /> Flame, <Icon name="flame-assist" /> Flame Assist and <Icon name="flare" /> Flare, all as the `flame` host of the [Applications addon](../../essentials/applications/index.md) (1.4.10 or newer for Flame Assist and Flare).
+- The <Icon name="flame" /> Flame, <Icon name="flame-assist" /> Flame Assist and <Icon name="flare" /> Flare versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up). Flame Assist and Flare need the Applications addon 1.4.10 or newer.
 - Flame runs on Linux and macOS; the addon launches it on the local machine only.
 - Wiretap environment variables on the Flame application variant, for the project setup, see [Project setup](pipeline.md#project-setup).
 
@@ -39,7 +39,7 @@ The Flame addon connects Autodesk Flame to AYON, for editors and finishing artis
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Flame variants, their executables and the Wiretap environment variables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Flame, Flame Assist and Flare versions are listed in `ayon+settings://applications/applications/flame`, `ayon+settings://applications/applications/flameassist` and `ayon+settings://applications/applications/flare`, and add missing ones as variants with their executables. The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup. Set the Wiretap environment variables on the variants, see [Project setup](pipeline.md#project-setup). Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. Set where the Flame projects are stored for each variant in the [Flame project roots](settings.md#flame-project-roots) settings, for the bookmarks and export presets.
 
 ## Pipeline

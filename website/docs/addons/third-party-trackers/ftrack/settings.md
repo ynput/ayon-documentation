@@ -404,7 +404,7 @@ It cannot be turned off per project.
 
 <SettingLocation uri="ayon+settings://ftrack/post_launch_hook" scope="studio project" />
 
-Changes the status of a task when an application is launched for it through AYON. See [Launch hook](index.md#launch-hook).
+Changes the status of a task when an application is launched for it through AYON. See [Tray and launcher](index.md#tray-and-launcher).
 
 <!-- screenshot: settings editor, Status change on application launch -->
 
@@ -490,7 +490,7 @@ The release does not load the handler of this action.
 
 <SettingLocation uri="ayon+settings://ftrack/publish" scope="studio project" />
 
-Publish plugins that send published versions, statuses and notes to ftrack. An instance is sent to ftrack when it has the `ftrack` family. What every publish plugin does is listed in [Publishing](index.md#publishing).
+Publish plugins that send published versions, statuses and notes to ftrack. An instance is sent to ftrack when it has the `ftrack` family. What every publish plugin does is listed in [What a publish does](index.md#what-a-publish-does).
 
 <!-- screenshot: settings editor, Publish plugins -->
 

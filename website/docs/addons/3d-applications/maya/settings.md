@@ -1898,7 +1898,7 @@ Save the built scene as the first version of the workfile.
 
 - [Maya addon](index.md)
 - [Rendering and renderers](rendering.md)
-- [Hair, fur and USD plugins](plugins.md)
+- [Third-party plugins](third-party-plugins.md)
 - [Color management on launch](../../../pipeline/color-management-on-launch.md)
 - [Template builder](../../../pipeline/template-builder.md)
 - [Core addon settings](../../essentials/core/settings.md)

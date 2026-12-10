@@ -24,7 +24,7 @@ The Clockify addon connects AYON to [Clockify](https://clockify.me/), a time tra
 
 - A Clockify workspace, and a Clockify account with a personal API key for each user.
 - The [Timers Manager addon](../timers-manager/index.md), optional: needed for timers that start when an application is launched or the task changes.
-- The ftrack addon, optional: needed only for the [ftrack actions](#ftrack-actions).
+- The [ftrack addon](../../third-party-trackers/ftrack/index.md), optional: needed only for the [ftrack actions](#ftrack-actions).
 
 ## Features
 
@@ -62,10 +62,9 @@ A Clockify project must already exist for a time entry to start. When the projec
 
 The Clockify addon adds a **Clockify** submenu to the AYON [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu). When no API key is stored, the tray opens the settings window when it starts.
 
-| Entry | What it does |
-|---|---|
-| **Settings** | Opens the **Clockify settings** window, where the user enters their Clockify API key. The key is validated against Clockify before it is accepted. |
-| **Stop timer** | Finishes the running Clockify time entry. Only visible while a timer is running. |
+
+- **Settings**: opens the **Clockify settings** window, where the user enters their Clockify API key. The key is validated against Clockify before it is accepted.
+- **Stop timer**: finishes the running Clockify time entry. Only visible while a timer is running.
 
 <!-- screenshot: the Clockify submenu of the tray and the Clockify settings window -->
 
@@ -84,12 +83,16 @@ The Clockify addon adds two actions to the [launcher](../../../pipeline/tray-and
 
 ### ftrack actions
 
-When the ftrack addon is enabled, the Clockify addon provides two ftrack actions for the roles Administrator and project Manager. They sync the ftrack project name and task type names to Clockify in the same way as the launcher action.
+When the [ftrack addon](../../third-party-trackers/ftrack/index.md) is enabled, the Clockify addon provides two [ftrack actions](../../third-party-trackers/ftrack/index.md#ftrack-actions) on a selected project. They sync the ftrack project name and task type names to Clockify in the same way as the launcher action.
 
-| Action | Where it runs |
+| Action in ftrack | Kind |
 |---|---|
-| **Sync To Clockify** | In the user's ftrack action menu, on a selected project. Uses the user's API key. |
-| **Sync To Clockify (server)** | In the ftrack event server. Reads the `CLOCKIFY_API_KEY` environment variable. |
+| **Sync To Clockify** | [User action](../../third-party-trackers/ftrack/index.md#user-actions), run by the AYON tray of the user who clicks it. Uses the user's API key. |
+| **Sync To Clockify (server)** | [Server action](../../third-party-trackers/ftrack/index.md#server-actions). Reads the `CLOCKIFY_API_KEY` environment variable. |
+
+:::warning The ftrack actions don't load
+With ftrack addon 1.6.10, neither action appears in ftrack: **Sync To Clockify** fails to load in the action server of the tray, which logs a warning, and the ftrack addon doesn't load server actions from other addons. Use the **Sync to Clockify** launcher action instead, see [Launcher actions](#launcher-actions).
+:::
 
 ### Timers Manager connection
 

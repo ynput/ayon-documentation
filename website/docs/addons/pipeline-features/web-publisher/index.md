@@ -25,9 +25,9 @@ The Web Publisher addon lets users publish files from the AYON web app, without 
 ## Requirements
 
 - AYON server 1.8.4 or newer.
-- A license that includes Web Publisher. Without it, the server rejects batch requests.
-- The `Webpublisher` service with direct access to the studio storage that holds the project roots, best on an on-premises [AYON Service Host](../../../ayon/how-ayon-works/services.md) worker with the storages mapped in the service settings. When it starts, the service checks that at least one project directory can be found and stops with an error otherwise.
-- The [TVPaint addon](../../2d-drawing-applications/tvpaint/index.md), only for the TVPaint plugins.
+- On AYON Pro, Web Publisher is bought as a paid addon, see [Plans](../../../ayon/plans.md). Without it, the Web Publisher tab can't list or create batches, and the server answers with "Webpublisher is unlicensed."
+- An [ASH worker hosted in the studio network](../../../ayon/deployment/ash.md#in-a-separate-stack), with the studio storage mounted, to run the `Webpublisher` service, also when the AYON server is on Ynput Cloud. See [Services](#services).
+- The TVPaint [publish plugins](#publish-plugins) require the [TVPaint addon](../../2d-drawing-applications/tvpaint/index.md).
 
 ## Features
 
@@ -58,16 +58,19 @@ The service also cleans up: uploaded files and batch records older than the **Re
 
 ### Publish plugins
 
-| Plugin | Type | What it does |
-|---|---|---|
-| Collect batch data | Collector | Loads the batch information from the batch folder. |
-| Collect uploaded files | Collector | Creates an instance per uploaded job from the task type mapping: product base type, families and tags. With **Sync next publish version**, all products get the same next version. Target `filespublish`. |
-| Collect fps | Collector | Copies the fps of the context to each instance, for the review extractor. |
-| Collect TVPaint Workfile data | Collector | Reads layer and scene data of a TVPaint workfile. Target `tvpaint_worker`. |
-| Collect TVPaint Instances | Collector | Creates workfile, review, render layer and render pass instances from TVPaint layers, with the **Layer name regex**. Target `tvpaint_worker`. |
-| Extract TVPaint Sequences | Extractor | Renders TVPaint layers to image sequences for the review, render pass and render layer instances. Target `tvpaint_worker`. |
-| Validate Workfile Data | Validator | Fails when the TVPaint mark in and out range doesn't equal the expected frame count (frame range plus handles). Target `tvpaint_worker`. |
-| Clean Up Job Root | Integrator | Removes the staging folder of the job after a successful publish. Optional, active by default. |
+For every batch:
+
+- **Collect batch data**: loads the batch information from the batch folder.
+- **Collect uploaded files**: creates an instance per uploaded job from the task type mapping, with its product base type, families and tags. With **Sync next publish version**, all products get the same next version. See [Collect published files](settings.md#collect-published-files).
+- **Collect fps**: copies the fps of the context to each instance, for the review.
+- **Clean Up Job Root**: removes the staging folder of the job after a successful publish. Optional, on by default.
+
+For TVPaint workfiles processed in the studio (the `.tvpp` processing path, see [Processing](#processing)):
+
+- **Collect TVPaint Workfile data**: reads the layer and scene data of the workfile.
+- **Collect TVPaint Instances**: creates workfile, review, render layer and render pass instances from the TVPaint layers, with the **Layer name regex**. See [Collect TVPaint instances](settings.md#collect-tvpaint-instances).
+- **Validate Workfile Data**: fails when the mark in and mark out range of the workfile doesn't match the expected frame count, the frame range plus handles.
+- **Extract TVPaint Sequences**: renders the TVPaint layers to image sequences for the review, render layer and render pass instances.
 
 ### Command line
 
@@ -84,7 +87,30 @@ The addon adds the command group `addon webpublisher` to the [launcher command l
 
 ### `Webpublisher`
 
-Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Webpublisher**, the addon version of the production bundle, and service **Webpublisher** (image `ynput/ayon-webpublisher:1.1.0`). It runs the `listen` command: it takes each uploaded batch, publishes it and cleans up, see [Processing](#processing).
+:::caution Run it on an ASH worker in the studio
+The service publishes to the studio storage, so it needs an [ASH worker](../../../ayon/deployment/ash.md) hosted in the studio network, with that storage mounted. A server on Ynput Cloud comes with an ASH worker in the cloud, but that worker can't reach the studio storage, so it can't run this service: select the studio's own worker as **Host**.
+:::
+
+<Columns widths="55 45">
+<Column>
+
+Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**, on the studio's ASH worker: addon **Webpublisher**, the addon version of the production bundle, and service **Webpublisher** (image `ynput/ayon-webpublisher:1.1.0`). It runs the `listen` command: it takes each uploaded batch, publishes it and cleans up, see [Processing](#processing).
+
+:::info Mount the studio storage
+In the advanced settings, **Storages** mounts the studio storage into the container, as `<path on the worker>:<path in the container>`. The service runs on Linux, so the path in the container is the Linux path of the project roots, for example `/mnt/share/projects:/mnt/share/projects` on a Linux worker, or `//c/projects:/mnt/share/projects` on a Windows worker with WSL.
+:::
+
+</Column>
+<Column>
+
+![The Spawn a new service dialog with host worker, addon Webpublisher, service Webpublisher, the Production settings variant, and a storage mapping in Storages](assets/spawn-service.png "Spawn a new service")
+
+</Column>
+</Columns>
+
+When it starts, the service checks that at least one project directory can be found, and stops with an error otherwise. It downloads the Linux AYON launcher of the bundle of its settings variant into `/etc/ayon_launcher` in the container, so that launcher version needs a Linux installer on the server; without one, the service stops. The addons and the dependency package are downloaded to `/root/.local/share/AYON` in the container.
+
+The log of each publish is written in the container to `<Upload directory>/<batch id>.log`, where the batch id is the id of the `webpublisher.upload` event in the [Event Viewer](../../../ayon/web-ui/event-viewer.md). To read it, open a shell in the container on the worker with `docker exec -it aysvc_webpublisher bash`, or copy the logs of failed publishes to a studio folder with **Copy failed logs to studio drive** in the [settings](settings.md#general).
 
 ## Server
 

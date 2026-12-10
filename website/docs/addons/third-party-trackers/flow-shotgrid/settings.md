@@ -196,7 +196,7 @@ AYON secret that holds the name of the Flow script.
 
 <SettingLocation uri="ayon+settings://shotgrid/publish" scope="studio project" />
 
-Settings of the publish plugins of the addon. See [Movie paths](index.md#movie-paths).
+Settings of the publish plugins of the addon. See [What a publish does](index.md#what-a-publish-does).
 
 <!-- screenshot: settings editor, Publish plugins -->
 

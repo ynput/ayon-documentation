@@ -23,8 +23,8 @@ The Mocha Pro addon connects the standalone [Mocha Pro](https://borisfx.com/prod
 
 ## Requirements
 
-- Applications: <Icon name="mocha-pro" /> Mocha Pro, as the `mochapro` host of the [Applications addon](../../essentials/applications/index.md).
-- The standalone Mocha Pro application, 2024.5 or 2025; the Mocha Pro plugins inside other applications are not supported.
+- The <Icon name="mocha-pro" /> Mocha Pro versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
+- The standalone Mocha Pro application; the Mocha Pro plugins inside other applications are not supported.
 - The project notes of a Mocha project hold the AYON data, so they can't be used for anything else, see [Where AYON stores its data](pipeline.md#where-ayon-stores-its-data).
 
 ## Features
@@ -36,7 +36,7 @@ The Mocha Pro addon connects the standalone [Mocha Pro](https://borisfx.com/prod
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Mocha Pro variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Mocha Pro versions are listed in `ayon+settings://applications/applications/mochapro`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 
 ## Pipeline
 

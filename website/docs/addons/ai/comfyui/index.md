@@ -21,9 +21,9 @@ The ComfyUI addon connects [ComfyUI](https://github.com/Comfy-Org/ComfyUI), a no
 
 ## Requirements
 
-- Applications: <Icon name="comfyui" /> ComfyUI, as an application with the name and host name `comfyui` (lowercase) in the [Applications addon](../../essentials/applications/index.md).
-- ComfyUI: the plugin was tested with the ComfyUI Windows standalone build 0.18.1.
-- A remote ComfyUI server needs the addon's `ayon_menu` plugin in its `custom_nodes` folder, see [Launch and connection](pipeline.md#launch-and-connection).
+- The <Icon name="comfyui" /> ComfyUI application in the [Applications addon](../../essentials/applications/index.md), with the name and host name `comfyui` (lowercase).
+- For local launches, ComfyUI installed on the workstation, with its folder set in the [ComfyUI local launch options](settings.md#comfyui-local-launch-options). The addon adds its `ayon_menu` plugin at launch.
+- For a remote ComfyUI server, the addon's `ayon_menu` plugin copied into the `custom_nodes` folder of the server, see [The `ayon_menu` plugin](pipeline.md#the-ayon_menu-plugin).
 
 ## Features
 

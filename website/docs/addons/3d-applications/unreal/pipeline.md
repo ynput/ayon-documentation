@@ -1,7 +1,7 @@
 ---
 title: Unreal pipeline
 sidebar_label: Pipeline
-description: "How AYON works with Unreal Engine: project preparation at launch, the AYON tools window, publish instances, the products Unreal creates and publishes, validators, loaders and Scene Inventory actions, local and farm rendering with Movie Render Queue and Movie Render Graph, Perforce and color management."
+description: "How AYON works with Unreal Engine: project preparation at launch, the AYON tools window, the products Unreal creates, what a publish does, loading and the Scene Inventory, local and farm rendering with Movie Render Queue and Movie Render Graph, the project as workfile, Perforce, color management and troubleshooting."
 addon: unreal
 addon_repo: ayon-unreal
 addon_version: 0.4.1
@@ -19,40 +19,49 @@ How AYON works in Unreal Engine: how the [Unreal addon](index.md) prepares the p
 
 ## Launch and project preparation
 
-Launching Unreal through AYON runs these steps:
+Unreal is started from the AYON launcher, not from the Epic Games Launcher. The launch prepares the engine and the project:
 
-| Step | What happens |
-|---|---|
-| **Plugin** | When the environment variable `AYON_BUILT_UNREAL_PLUGIN` points to a compiled AYON plugin, it is copied into the engine. Otherwise `AYON_UNREAL_PLUGIN` points to the plugin source, by default the `integration/UE_<major>.<minor>` folder of the addon, or the closest compatible one. When the engine has no AYON plugin yet, the addon builds it, with a progress splash screen. |
-| **Project** | The Unreal project is the workfile, a `.uproject` file in the work folder of the task. When it does not exist and **Allow project creation** is on, the addon copies the project of **Use Existing UProject for Project Creation** when that folder holds a `.uproject`, sets its engine version and renames it, or generates a new project. |
-| **Missing project** | When project creation is off and **Force existing project** is on, the launch stops with an error. When both are off, Unreal starts without a project. |
-| **Project name** | A name longer than 20 characters stops the launch. A name that does not start with a letter gets a `P` prefix. |
-| **Qt binding** | A launch hook installs PySide into Unreal's Python when none is available, see the [Prelaunch settings](settings.md#prelaunch-settings). |
+- **Plugin**: the AYON plugin lives in the engine, in `Engine/Plugins/Marketplace/Ayon`, and is also available from Fab. When the environment variable `AYON_BUILT_UNREAL_PLUGIN` points to a compiled AYON plugin, it is copied into the engine, which suits a studio-wide setup. Otherwise `AYON_UNREAL_PLUGIN` points to the plugin source, by default the `integration/UE_<major>.<minor>` folder of the addon, or the closest compatible one. When the engine has no compiled AYON plugin yet, the addon builds it with the engine's `RunUAT BuildPlugin`, with a progress splash screen; this needs the C++ build tools of Unreal and write access to the engine folder.
+- **Project**: the Unreal project is the workfile, a `.uproject` file in the work folder of the task, see [Workfiles](#workfiles). When it doesn't exist and **Allow project creation** is on, the addon copies the project of **Use Existing UProject for Project Creation** when that folder holds a `.uproject`, sets its engine version and renames it, or generates a new project.
+- **Missing project**: when project creation is off and **Force existing project** is on, the launch stops with an error. When both are off, Unreal starts without a project.
+- **Project name**: a name longer than 20 characters stops the launch. A name that doesn't start with a letter gets a `P` prefix.
+- **Qt binding**: a launch hook installs PySide into Unreal's Python when none is available, see the [Prelaunch settings](settings.md#prelaunch-settings) and [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
 
 These options are in the [Project setup](settings.md#project-setup) settings. The addon sets the environment variables `AYON_UNREAL_PLUGIN`, `AYON_UNREAL_VERSION`, `AYON_LOG_NO_COLORS` and `UE_PYTHONPATH` when they are not set already; `AYON_UNREAL_VERSION` is set for farm launches too.
 
-## AYON tools
+## Menus
 
-The AYON Unreal plugin opens an AYON tools window in the editor, listed as a tools window in the [AYON menu](../../../pipeline/ayon-menu.md) matrix:
+### AYON tools
 
-| Entry | What it does |
-|---|---|
-| Context button | Shows the current folder and task, and opens the context dialog to change them. |
-| **Load...** | Opens the [Loader](../../../pipeline/loader.md). |
-| **Publish...** | Opens the [Publisher](../../../pipeline/publisher.md), which also holds the creators. |
-| **Manage...** | Opens the [Scene Inventory](../../../pipeline/scene-inventory.md). |
-| **Render...** | Renders the selected render instances locally, see [Rendering](#rendering). |
-| **Build sequence hierarchy...** | Builds maps and level sequences from the folder hierarchy of the AYON project. |
-| **Console...** | Opens a Python script editor for Unreal. |
-| **Experimental tools...** | Opens the [Experimental tools](../../../pipeline/experimental-tools.md). |
+<Columns widths="60 40">
+<Column>
 
-<!-- screenshot: the AYON tools window in the Unreal editor -->
+The AYON Unreal plugin opens an AYON tools window in the editor, listed as a tools window in the [AYON menu](../../../pipeline/ayon-menu.md) matrix. It has a context button with the current folder and task, which opens the context dialog to change them, the AYON tools (the creators are in the Publisher, and there is no Workfiles entry) and **Experimental tools...**. Unreal adds:
 
-The publish context of the project is stored in a file in the project's content folder. With the [Perforce addon](../../pipeline-features/perforce/index.md) enabled, that file is opened for edit and submitted when AYON writes it, so it does not show up as an uncommitted change.
+- **Render...**: renders the selected render instances locally, see [Local rendering](#local-rendering).
+- **Build sequence hierarchy...**: asks for folders of the AYON project and builds a map and a level sequence for each, plus level sequences in their parent folders that hold the level visibility of the maps and the subsequences.
+- **Console...**: opens a Python script editor for Unreal.
+
+</Column>
+<Column>
+
+![The AYON tools window in the Unreal editor: Load..., Publisher..., Manage..., Render..., Build sequence hierarchy... and Experimental tools...](assets/ayon-tools.webp)
+
+</Column>
+</Columns>
+
+### AYON content folder
+
+AYON keeps its data in the `/Game/Ayon` folder of the Content Browser (`/Content/Ayon` on disk), created the first time an instance is created or a product is loaded. Its subfolders follow the AYON project hierarchy, and loaded assets go to `/Game/Ayon/Assets` by default, see the [Import settings](settings.md#import-settings). AYON adds two asset types that hold only its metadata and aren't used in the levels:
+
+- `AyonPublishInstance`, with the `_INS` suffix, in `/Game/Ayon/AyonPublishInstances`: a publish instance.
+- `AyonAssetContainer`, with the `_CON` suffix: the container of a loaded product.
+
+The publish context of the project is stored in `Ayon/context.json` in the project's content folder. With the [Perforce addon](../../pipeline-features/perforce/index.md) enabled, that file is opened for edit and submitted when AYON writes it, so it doesn't show up as an uncommitted change.
 
 ## Products
 
-Each creator makes a publish instance, stored as an `AyonPublishInstance` asset in the project and named after the folder and the product, for example `sh010_renderMain`. The creators make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -60,57 +69,57 @@ Each creator makes a publish instance, stored as an `AyonPublishInstance` asset 
 | `layout` | **Layout** | The selected actors of a level, as a layout of loaded assets. |
 | `render` | **Render** | A level sequence rendered locally or on the farm. |
 | `staticMesh` | **Static Mesh (FBX)** | Static meshes, as FBX. |
-| `uasset` | **UAsset** | A single `.uasset` file. |
+| `uasset` | **UAsset** | A single `.uasset` file, without dependencies. |
 | `uasset` | **Level** | A single `.umap` file. |
 
 The variants and **Product Type Items** of each creator are in the [Creators](settings.md#creators) settings, see [Product types](../../../pipeline/product-types.md).
 
+## Creating products
+
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON tools window). With **Use selection**, the instance holds the assets selected in the Content Browser. Each instance is an `AyonPublishInstance` asset named after the folder and the product, for example `sh010_renderMain`.
+
 - **Layout**: the pre-create option **Export to Blender** makes the layout reference the `.blend` representation of its assets.
-- **Render**: the creator renders a selected level sequence, with **Use Hierarchy** for its subsequences, or creates a new level sequence from a start and end frame with **Create a new Level Sequence**, which saves the current level and creates a new master level. Its instance attributes are **Render target** (**Local machine rendering** or **Farm rendering**), **Render Preset** and **Generate review**. The creator stops with an error when the project has no render preset.
+- **Render**: renders a selected level sequence, with **Use Hierarchy** for its subsequences, or creates a new level sequence from a start and end frame with **Create a new Level Sequence**, which saves the current level and creates a new master level. Its instance attributes are **Render target** (**Local machine rendering** or **Farm rendering**), **Render Preset** and **Generate review**. The creator stops with an error when the project has no render preset.
+
+Since one Unreal project serves many shots and assets, the folder path and task of an instance can be changed on the publish tab, to publish a render or a layout to another folder of the project.
+
+UAsset and level products are published with the `unrealuasset` publish template, chosen by the core template name profiles. The default anatomy has it; a project with an anatomy of its own needs it too.
 
 ## Publishing
 
 How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what Unreal adds.
 
-### Extractors
+### What a publish does
 
-| Extractor | Product base type | Published as |
-|---|---|---|
-| **Extract Camera** (optional) | `camera` | FBX, exported from the level sequence. |
-| **Extract Fbx (Static Mesh)** | `staticMesh` | FBX. |
-| **Extract Layout** (optional) | `layout` | JSON with the transform and the source representation of each actor. |
-| **Extract UAsset** (optional) | `uasset`, `umap` | The `.uasset` or `.umap` file, copied from disk. Only one asset per instance. |
-| **Extract Media Render Queue as Manifest** | Farm renders | The render queue of the instance, saved as a manifest file in the work folder for the farm job. |
+- **Collect**: the current project file, the frame range of camera instances, the members of camera, static mesh and UAsset instances, and the rendered files of local renders. **Switch Render Targets** marks a render instance as local or farm from its **Render target** attribute; **Create Farm Render Instances** and **Collect Remote Render Files** prepare the farm jobs and their expected files. **Remove Marked Instances** drops the instances that the collectors flagged for removal.
+- **Validate**: the checks in [Validators](#validators). Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
+- **Extract**:
+  - `camera`: **Extract Camera** (optional), FBX exported from the level sequence.
+  - `staticMesh`: **Extract Fbx (Static Mesh)**, FBX.
+  - `layout`: **Extract Layout** (optional), JSON with the transform and the source representation of each actor.
+  - `uasset`, `umap`: **Extract UAsset** (optional), the `.uasset` or `.umap` file copied from disk. Only one asset per instance.
+  - Farm renders: **Extract Media Render Queue as Manifest** saves the render queue of the instance as a manifest file in the work folder for the farm job.
 
-A local `render` instance has no extractor: the publish collects the frames that **Render...** wrote, see [Rendering](#rendering).
+  A local `render` instance has no extractor: the publish collects the frames that **Render...** wrote, see [Rendering](#rendering).
 
 ### Validators
 
-| Validator | Checks | Applies to |
-|---|---|---|
-| **Layout Actors Existing in Scene** | That the actors of the instance exist in the level. The repair action sets the selected actors as members. | Layout |
-| **Validate Camera Tracks** | That the members are level sequences with a camera cut track. The repair action adds the track. | Camera |
-| **Validate Frame Range** | That the clip in and out of the instance match the frame range of the folder, including handles. The repair action sets the camera cut section range. | Camera |
-| **Validate Model Content** | That all members are static meshes. | Static mesh |
-| **Check no dependencies** (optional) | That the asset has no hard references to other assets under `/Game/`. | UAsset |
-| **Validate Sequence Frames** (optional) | That the rendered files form one complete sequence matching the frame range of the folder. | Local render |
-| **Validate Media Render Queue** | That no map or content package has unsaved changes, and that the maps of the jobs can be loaded by an external process. It only reports: save and check in the work before publishing. | Farm render |
-| **Validate Movie Render Graph Output** | For a Movie Render Graph preset: that the graph exposes the `OutputDirectory` and `FileNameFormat` variables, and that one image sequence output node saves the **Render format** of the settings. The **Show Render Graph** action selects the graph in the Content Browser. | Farm render |
-
-Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
-
-### Other publish plugins
-
-- **Collectors** gather the current project file, the frame range of camera instances, the members of camera, static mesh and UAsset instances, and the rendered files of local renders.
-- **Switch Render Targets** marks a render instance as local or farm from its **Render target** attribute.
-- **Create Farm Render Instances** and **Collect Remote Render Files** prepare the farm jobs and their expected files.
-- **Remove Marked Instances** drops the instances that the collectors flagged for removal.
+- **Camera**:
+  - **Validate Camera Tracks** fails when a member isn't a level sequence with a camera cut track. The repair action adds the track.
+  - **Validate Frame Range** fails when the clip in and out of the instance differ from the frame range of the folder, including handles. The repair action sets the camera cut section range.
+- **Layout**: **Layout Actors Existing in Scene** fails when an actor of the instance is missing from the level. The repair action sets the selected actors as members.
+- **Static mesh**: **Validate Model Content** fails when a member isn't a static mesh.
+- **UAsset**: **Check no dependencies** (optional) fails when the asset has hard references to other assets under `/Game/`.
+- **Local render**: **Validate Sequence Frames** (optional) fails when the rendered files aren't one complete sequence matching the frame range of the folder.
+- **Farm render**:
+  - **Validate Media Render Queue** fails when a map or content package has unsaved changes, or the maps of the jobs can't be loaded by an external process. It only reports: save and check in the work before publishing.
+  - **Validate Movie Render Graph Output** fails, for a Movie Render Graph preset, when the graph doesn't expose the `OutputDirectory` and `FileNameFormat` variables, or no image sequence output node saves the **Render format** of the settings. The **Show Render Graph** action selects the graph in the Content Browser.
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...**):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON tools window):
 
-| Loader | Products | Format |
+| Loader | Products | Formats |
 |---|---|---|
 | **Import Alembic Static Mesh** | `model`, `staticMesh` | `.abc` |
 | **Import FBX Static Mesh** | `model`, `staticMesh` | `.fbx` |
@@ -121,7 +130,7 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...**)
 | **Import FBX Animation** | `animation` | `.fbx` |
 | **Load Camera** | `camera` | `.fbx` |
 | **Load Layout** | `layout` | `.json` |
-| **Load Layout on Existing Scene** | `layout`, matched to assets already in the project | `.json` |
+| **Load Layout on Existing Scene** | `layout`, matched to assets already in the project, also ones imported by hand | `.json` |
 | **Import image texture 2d** | `image`, `texture`, `render` | `.png`, `.jpg`, `.tiff`, `.exr` |
 | **Load UAsset** | `uasset` | `.uasset` |
 | **Load Level** | `uasset` | `.umap` |
@@ -129,18 +138,18 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...**)
 
 Every loaded product gets an `AyonAssetContainer` asset in its folder, which holds the data the Scene Inventory uses. The Alembic loaders offer a conversion preset for UV and transform. **Load Layout** creates level sequences for the layout when **Generate level sequences when loading layouts** is on. The [Import settings](settings.md#import-settings) set the target folders, names and these options.
 
+:::caution Update the layout, not its assets
+The rigs and models that a layout loaded come with the layout's version. In the Scene Inventory, update the layout and leave the rigs and models it loaded as they are.
+:::
+
 ### Scene Inventory actions
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...**) has these Unreal actions:
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON tools window) lists the loaded containers, to update, switch or remove them. An update to a version that wasn't loaded before gets its own version folder, with its level sequence and map. Unreal adds, in the **Actions** submenu:
 
-| Action | What it does |
-|---|---|
-| **Connect Fbx Animation to Level Sequence** | Adds a loaded animation to the level sequence of a layout. |
-| **Connect Alembic Animation to Level Sequence** | The same, for an Alembic animation. |
-| **Replace all Actors in level to this version** | Updates all actors in the current level to the selected version. |
-| **Replace selected Actors in level to this version** | Updates only the selected actors. |
-| **Delete Unused Assets** | Deletes the loaded assets that no level uses. |
-| **Update Container Path** | Updates the container path of assets that move to the content plugin. |
+- **Connect Fbx Animation to Level Sequence** and **Connect Alembic Animation to Level Sequence**: add a loaded animation, and a loaded camera, to the level sequence of a layout. It doesn't work on a level sequence that already has a camera cut track; remove the track first.
+- **Replace all Actors in level to this version** and **Replace selected Actors in level to this version**: update all actors, or only the selected ones, in the current level to the selected version.
+- **Delete Unused Assets**: deletes the loaded assets that no level uses.
+- **Update Container Path**: updates the container path of assets that move to the content plugin.
 
 ## Rendering
 
@@ -162,12 +171,30 @@ With **Farm rendering**, the publish builds a render queue with one job for each
 Both properties need their override checkbox on, and one image sequence output node has to save the **Render format** of the settings, which the publish uses for the expected files. Only the nodes of the top-level graph are checked.
 
 :::caution Save and check in before a farm publish
-The farm opens the project from disk or source control. **Validate Media Render Queue** fails when maps or assets have unsaved changes, and does not save them for the artist.
+The farm opens the project from disk or source control. **Validate Media Render Queue** fails when maps or assets have unsaved changes, and doesn't save them for the artist.
 :::
+
+## Workfiles
+
+### One project per AYON project
+
+The Unreal project (`.uproject`) is the workfile of the task it is launched from, and it holds the content of the whole project, so one Unreal project serves the AYON project, also for episodic work. A task dedicated to Unreal keeps it in one place; renders and other products go to their folders through the folder path of each instance, see [Creating products](#creating-products). There is no Workfiles tool entry: the project isn't versioned up like the workfiles of other applications.
+
+### Versioning with Perforce
+
+The states of the project are kept with source control: with the [Perforce addon](../../pipeline-features/perforce/index.md), each state is a Perforce submit, and the farm takes the project from Perforce.
 
 ## Color management
 
-When [color management](settings.md#color-management-imageio) is enabled, Unreal follows the global color management, with an optional OCIO config and file rules of its own, see [Color management on launch](../../../pipeline/color-management-on-launch.md).
+When [color management](settings.md#color-management-imageio) is on, Unreal follows the global color management, with an optional OCIO config and file rules of its own, see [Color management on launch](../../../pipeline/color-management-on-launch.md).
+
+## Troubleshooting
+
+- **The launch fails while building the AYON plugin**: the engine has no compiled AYON plugin, so the launch builds it, which needs the C++ build tools of Unreal and write access to the engine folder. Install the plugin from Fab, or point `AYON_BUILT_UNREAL_PLUGIN` to a compiled plugin, see [Launch and project preparation](#launch-and-project-preparation).
+- **Unreal warns that PySide6 is missing, and the AYON tools don't open**: the Qt binding install of the launch failed, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
+- **The launch stops with a project name error**: the project name is longer than 20 characters. See [Launch and project preparation](#launch-and-project-preparation).
+- **The Render creator stops with an error**: the project has no render preset. Create a Movie Render Queue configuration or a Movie Render Graph in the project, or set the **Render Config Path** in the [Render setup](settings.md#render-setup) settings.
+- **Validate Media Render Queue fails**: maps or assets have unsaved changes. Save them, and check them in when the project is under source control, then publish again.
 
 ## Related
 

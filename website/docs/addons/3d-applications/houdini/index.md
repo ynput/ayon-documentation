@@ -24,15 +24,15 @@ The Houdini addon connects [Houdini](https://www.sidefx.com/products/houdini/) t
 
 ## Requirements
 
-- Houdini as the `houdini` host of the [Applications addon](../../essentials/applications/index.md).
-- Houdini 19.5 or newer; the addon includes the Python libraries up to Houdini 22. The Copernicus creator and loader, and the Flipbook node type of the Review creator, need Houdini 20.5 or newer.
+- The <Icon name="houdini" /> Houdini versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
+- Houdini 19.5 or newer. The Copernicus creator and loader, and the Flipbook node type of the Review creator, need Houdini 20.5 or newer.
 - The Arnold, Redshift and V-Ray creators need their renderer, and the PRT point cloud creator needs the `PRT_ROPDriver` node.
 - An Apprentice license can't export Alembic and scrambles USD files, so publishing those products needs another license, see [Validators](pipeline.md#validators).
 - Farm rendering and caching need the [Deadline addon](../../farm-managers/deadline/index.md), version 0.7.6 or newer.
 
 ## Features
 
-- **AYON menu and integration points**: the pipeline tools, the TAB menu creators, node and parameter context menus, shelves and USD output processors, see [Menus and integration points](pipeline.md#menus-and-integration-points).
+- **AYON menu and integration points**: the pipeline tools, the TAB menu creators, node and parameter context menus, shelves and USD output processors, see [Menus and integration points](pipeline.md#menus).
 - **ROP-based products**: caches, models, cameras, digital assets, reviews, renders and USD layers, each made from a ROP node, see [Products](pipeline.md#products).
 - **Renders and AOVs**: Arnold, Karma, Mantra, Redshift, V-Ray and USD Render ROPs, rendered locally or on the farm and published as one product per AOV, see [Render products and AOV names](pipeline.md#render-products-and-aov-names).
 - **USD in Solaris**: USD assets, looks, assemblies, Component Builder output and value clips, see [Products](pipeline.md#products) and [Loading](pipeline.md#loading).
@@ -44,7 +44,7 @@ The Houdini addon connects [Houdini](https://www.sidefx.com/products/houdini/) t
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Houdini variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Houdini versions are listed in `ayon+settings://applications/applications/houdini`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. For farm rendering and caching, set up the [Deadline addon](../../farm-managers/deadline/index.md).
 
 ## Pipeline

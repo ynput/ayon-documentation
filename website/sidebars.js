@@ -293,6 +293,7 @@ const sidebars = {
             label: "Workflows",
             items: [
                 "pipeline/template-builder",
+                "pipeline/review-generation",
                 "pipeline/editorial-publishing",
                 "pipeline/openusd",
             ],
@@ -663,6 +664,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/marvelous-designer/index" },
                             items: [
+                                "addons/3d-applications/marvelous-designer/pipeline",
                                 "addons/3d-applications/marvelous-designer/settings",
                             ],
                         },
@@ -673,7 +675,7 @@ const sidebars = {
                             link: { type: "doc", id: "addons/3d-applications/maya/index" },
                             items: [
                                 "addons/3d-applications/maya/pipeline",
-                                "addons/3d-applications/maya/plugins",
+                                "addons/3d-applications/maya/third-party-plugins",
                                 "addons/3d-applications/maya/rendering",
                                 "addons/3d-applications/maya/settings",
                             ],
@@ -684,6 +686,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/motionbuilder/index" },
                             items: [
+                                "addons/3d-applications/motionbuilder/pipeline",
                                 "addons/3d-applications/motionbuilder/settings",
                             ],
                         },
@@ -693,6 +696,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/pureref/index" },
                             items: [
+                                "addons/3d-applications/pureref/pipeline",
                                 "addons/3d-applications/pureref/settings",
                             ],
                         },
@@ -702,6 +706,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/speedtree/index" },
                             items: [
+                                "addons/3d-applications/speedtree/pipeline",
                                 "addons/3d-applications/speedtree/settings",
                             ],
                         },
@@ -751,6 +756,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/3d-applications/zbrush/index" },
                             items: [
+                                "addons/3d-applications/zbrush/pipeline",
                                 "addons/3d-applications/zbrush/settings",
                             ],
                         },
@@ -773,6 +779,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/2d-drawing-applications/celaction/index" },
                             items: [
+                                "addons/2d-drawing-applications/celaction/pipeline",
                                 "addons/2d-drawing-applications/celaction/settings",
                             ],
                         },
@@ -937,6 +944,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/review-and-media-players/open-rv/index" },
                             items: [
+                                "addons/review-and-media-players/open-rv/pipeline",
                                 "addons/review-and-media-players/open-rv/settings",
                             ],
                         },
@@ -986,6 +994,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/farm-managers/deadline-cloud/index" },
                             items: [
+                                "addons/farm-managers/deadline-cloud/pipeline",
                                 "addons/farm-managers/deadline-cloud/settings",
                             ],
                         },
@@ -1017,6 +1026,7 @@ const sidebars = {
                             collapsed: true,
                             link: { type: "doc", id: "addons/automation/workflow/index" },
                             items: [
+                                "addons/automation/workflow/workflow-editor",
                                 "addons/automation/workflow/nodes",
                                 "addons/automation/workflow/settings",
                             ],

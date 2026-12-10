@@ -23,7 +23,7 @@ The Hiero addon connects [Hiero](https://www.foundry.com/products/nuke-family/hi
 
 ## Requirements
 
-- Applications: <Icon name="hiero" /> Hiero and <Icon name="nuke-studio" /> Nuke Studio, both as the `hiero` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="hiero" /> Hiero and <Icon name="nuke-studio" /> Nuke Studio versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - Hiero or Nuke Studio 11.0 or newer; the **Editorial Package** creator needs 16.0 or newer.
 
 ## Features
@@ -39,7 +39,7 @@ The Hiero addon connects [Hiero](https://www.foundry.com/products/nuke-family/hi
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Hiero and Nuke Studio variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Hiero and Nuke Studio versions are listed in `ayon+settings://applications/applications/hiero` and `ayon+settings://applications/applications/nukestudio`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters). The environment of both applications sets `WORKFILES_STARTUP` to `0` by default; set it to `1` to open the [Workfiles tool](../../../pipeline/workfiles.md) when Hiero starts, see [Workfiles](pipeline.md#workfiles).
 
 ## Pipeline
 

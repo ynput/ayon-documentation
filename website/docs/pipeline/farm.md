@@ -187,7 +187,7 @@ The storage profile of the workstation decides the path. Roots marked LOCAL go t
 - **Task environment:** the render steps do not run the environment extraction above. Their software comes from Conda packages that the queue installs for each job, which on AWS-managed workers come from the `deadline-cloud` channel of AWS; the addon detects the packages from the scene. The publishing step passes the bundle names of the submitting session.
 - **On the farm:** a Deadline Cloud farm and queue with storage profiles matching the project roots; render workers, which can be managed by AWS; a publishing worker of a customer-managed fleet with the AYON launcher, a connection to the AYON server and access to the project roots; the Deadline Cloud submitter and credentials on each workstation; and the addon in the production bundle.
 
-The steps, the worker roles, the queue environment change and the Conda packages are described in [Setting up](../addons/farm-managers/deadline-cloud/index.md#setting-up) and [Conda packages](../addons/farm-managers/deadline-cloud/index.md#conda-packages) on the addon page.
+The steps, the worker roles, the queue environment change and the Conda packages are described in [Setting up](../addons/farm-managers/deadline-cloud/index.md#setting-up) and [Conda packages](../addons/farm-managers/deadline-cloud/pipeline.md#conda-packages) on the addon page.
 
 ### Royal Render
 

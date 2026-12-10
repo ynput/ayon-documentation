@@ -15,123 +15,127 @@ sources:
 
 <AddonInfo />
 
-How AYON works in Adobe Photoshop: how the [Photoshop addon](index.md) starts Photoshop, the AYON panel, how workfiles are saved, and how images are created, published and loaded. The shared tools are described on their own pages; only the Photoshop-specific behavior is here.
+How AYON works in Adobe Photoshop: the panel the [Photoshop addon](index.md) adds, how images are created, published and loaded, how workfiles are saved, and how colors follow the project. The shared tools are described on their own pages; only the Photoshop-specific behavior is here.
 
-## Launch
+## Menus
 
-The launch hooks apply to local launches only:
+### AYON panel
 
-| Hook | Order | What it does |
-|---|---|---|
-| Install AYON extension | 1 | Installs or updates the AYON extension when **Install AYON Extension** is on in the [General](settings.md#general) settings. |
-| Launch arguments | 20 | Starts Photoshop through the AYON launch script, and passes the workfile path given to it. |
+<Columns widths="60 40">
+<Column>
 
-The Photoshop addon ships the CEP extension `extension.zxp` (extension id `io.ynput.PS.panel`). The install hook compares the installed and the bundled extension versions and replaces the installed one in the user's Adobe CEP extensions folder when they differ. The panel talks to the addon through a local web socket server.
+The AYON panel (**Window > Extensions > AYON**) holds the AYON tools in two groups that can be collapsed: **Pipeline**, with the AYON tools, and **Scripts**, with **Experimental Tools...**. Photoshop adds:
 
-## AYON panel
+- **Script Editor...**, in the Scripts group: opens the script editor tool.
 
-<!-- screenshot: the AYON panel in Photoshop with its Pipeline and Scripts groups -->
+</Column>
+<Column>
 
-The AYON panel of the extension holds the AYON tools in two groups that can be collapsed:
+![The AYON panel in Photoshop: Workfiles..., Load..., Publish..., Manage... and Experimental Tools...](assets/ayon-panel.webp)
 
-| Group | Button | What it does |
-|---|---|---|
-| Pipeline | **Workfiles...** | Opens the [Workfiles tool](../../../pipeline/workfiles.md). |
-| Pipeline | **Load...** | Opens the [Loader](../../../pipeline/loader.md). |
-| Pipeline | **Publish...** | Opens the [Publisher](../../../pipeline/publisher.md). |
-| Pipeline | **Manage...** | Opens the [Scene Inventory](../../../pipeline/scene-inventory.md), which lists what is loaded in the document. |
-| Scripts | **Script Editor...** | Opens the script editor tool. |
-| Scripts | **Experimental Tools...** | Opens the [Experimental tools](../../../pipeline/experimental-tools.md). |
+</Column>
+</Columns>
 
-While the panel is not connected to the AYON process, it shows **Not connected to Photoshop.** with a **Retry now** button. It also reconnects on its own every few seconds.
+The Workfiles tool opens when Photoshop starts, unless `AYON_PHOTOSHOP_WORKFILES_ON_LAUNCH` turns it off. The panel talks to the AYON process through a local web socket server. While it isn't connected, it shows **Not connected to Photoshop.** with a **Retry now** button, and it also reconnects on its own every few seconds.
 
-## Workfiles
-
-Workfiles are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md).
-
-- **PSD and PSB**: workfiles can have the extension `.psd` or `.psb`. The **Default workfile extension** in the [General](settings.md#general) settings decides which of the two is used first.
-- **Large documents**: a document with a side above 30000 pixels doesn't fit the PSD format, so it is saved as `.psb`, and the workfile is registered with the `.psb` path. When Photoshop itself falls back to PSB for another reason, such as the 2 GB file size limit, the path Photoshop wrote is used and a warning is logged.
-- **Saved into another folder or task**: a dialog offers to move the publish instances of the document to the new folder and task.
+The panel is the CEP extension `extension.zxp` (extension id `io.ynput.PS.panel`) that ships with the addon. When **Install AYON Extension** is on in the [General](settings.md#general) settings, a launch hook installs it into the user's Adobe CEP extensions folder (`Adobe/CEP/extensions/io.ynput.PS.panel` in the user's application data), and replaces it when its version differs from the bundled one. The launch then starts Photoshop through the AYON launch script, with the workfile given to it.
 
 ## Products
 
 The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
-| Creator | Product base type | What it publishes |
+| Product base type | Creator | What is published |
 |---|---|---|
-| **Image** | `image` | The visible content of a layer or layer group, or of the whole document. |
-| **Flatten Image** | `image` | One image of all visible layers, created automatically. Off by default. |
-| **Review** | `review` | A flattened preview of all published images, or of all visible layers when no image exists. Created automatically; the artist can disable it. |
-| **Workfile** | `workfile` | The Photoshop document itself. Created automatically. |
+| `image` | **Image** | The visible content of a layer or layer group, or of the whole document. |
+| `image` | **Flatten Image** | One image of all visible layers, created automatically. Off by default. |
+| `review` | **Review** | A flattened preview of all published images, or of all visible layers when no image exists. Created automatically; it can be disabled in the Publisher. |
+| `workfile` | Created automatically | The Photoshop document itself. |
 
-The **Image** creator marks layers with the publish icon. It has these options:
+## Creating products
 
-| Option | Default | Meaning |
-|---|---|---|
-| **Create only for selected** | On | Use the selected layers. When off, all visible layers are wrapped in one group. |
-| **Create separate instance for each selected** | On | One image per selected layer or group. When off, the selected layers are grouped into one image. |
-| **Use layer name in product** | From [Use Layer Name](settings.md#creator-plugins), on by default | Adds the layer name to the product name, unless it is the same as the product name entered. It is always added when several images are created at once, and when **Enforce Layer Name** is on, which also hides the option. The position follows the `{layer}` placeholder of the product name templates. |
-| **Create separate review** | Off | Also marks the image for a review of its own. |
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON panel). The **Image** creator marks layers with the publish icon (℗) and has these options:
 
-Selected layers that are not groups are wrapped into a new group each; the product name uses the name of the original layer. Removing an image instance also removes the group that the creator made for it, and keeps groups that existed before.
+- **Create only for selected** (on by default): uses the selected layers. When it is off, all visible layers are wrapped in one group.
+- **Create separate instance for each selected** (on by default): one image per selected layer or group. When it is off, the selected layers are grouped into one image.
+- **Use layer name in product** (from [Use Layer Name](settings.md#creator-plugins), on by default): adds the layer name to the product name, unless it is the same as the product name entered. It is always added when several images are created at once, and when **Enforce Layer Name** is on, which also hides the option. The position follows the `{layer}` placeholder of the product name templates.
+- **Create separate review** (off by default): also marks the image for a review of its own.
+
+Selected layers that are not groups are wrapped into a new group each; the product name uses the name of the original layer. Removing an image instance also removes the group that the creator made for it, and keeps groups that existed before. The workfile instance is created again automatically; to skip it, switch it off in the Publisher.
 
 ## Publishing
 
-How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what Photoshop adds.
+How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what Photoshop adds. The settings of the plugins are in [Publish plugins](settings.md#publish-plugins).
+
+### What a publish does
+
+- **Collect**: the installed extension version (**Collect extension version**, optional; an extension too old to report its version stops the publish), the layer data of the images, the current document, the review data, and the review family of instances marked for review. **Collect Version**, off by default, gives images, reviews and the workfile the version of the next published workfile.
+- **Validate**: the checks in [Validators](#validators). Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
+- **Extract**: see [Extractors](#extractors).
+- **Integrate**: after a successful publish, **Increment Workfile**, which is optional, saves the workfile as the next version.
 
 ### Extractors
 
-| Extractor | Applies to | What it produces |
-|---|---|---|
-| Extract Image | `image` | One file per instance and per configured format: `png`, `jpg`, `tga`, `tif` or `exr`. The document's color profile is remapped to an OCIO colorspace and stored with the representation. |
-| Extract Layers | `image` (not the flatten image) | A copy of the document that holds only the instance's layers, saved as `psd` or `psb`. A document that doesn't fit the PSD format is extracted as `psb`. Off by default. |
-| Extract Sources for Review | `review`, and `image` with a separate review | A flattened `jpg`, downscaled to the [Max Review Source Dimension](settings.md#extractors) on its longest side, that the core review extraction turns into the review; or an image sequence of all images when that option is on. |
-| Extract Save Scene | `workfile` | Saves the document before the workfile is published, following the PSD to PSB switch of large documents. |
+- **Extract Image** (`image`): one file per instance and per configured format: `png`, `jpg`, `tga`, `tif` or `exr`. The document's color profile is remapped to an OCIO colorspace and stored with the representation, see [Color management](#color-management).
+- **Extract Layers** (`image`, not the flatten image; off by default): a copy of the document that holds only the instance's layers, saved as `psd`, or `psb` for a document that doesn't fit the PSD format.
+- **Extract Sources for Review** (`review`, and `image` with a separate review): a flattened `jpg`, downscaled to the [Max Review Source Dimension](settings.md#extractors) on its longest side, that the core review extraction turns into the review; or an image sequence of all images when that option is on.
+- **Extract Save Scene** (`workfile`): saves the document before the workfile is published, following the PSD to PSB switch of large documents.
 
 ### Validators
 
-| Validator | Checks | Applies to |
-|---|---|---|
-| Validate Naming | That layer and product names contain no invalid characters (a configurable regex). Has a **Repair** action. | Image |
-| Validate Instance Folder | That the instance's folder is the current context folder. Has a **Repair** action. Optional. | Instances |
-| Validate Smart Object Links | That no Smart Object layer has a broken or missing link, for local files and for CC Libraries assets. The **Repair** action rasterizes the broken layers and embeds them again, which replaces the linked content. | Document |
-| Validate Document Settings | That the resolution (DPI), color mode and bit depth match the expected values. Has a **Repair** action that can lose information, for example when converting from CMYK to RGB. Off by default. | Document |
-
-Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
-
-### Other publish plugins
-
-| Plugin | What it does |
-|---|---|
-| Collect Review | Adds the review family to instances marked for review. |
-| Collect Version | Gives images, reviews and the workfile the version of the next published workfile. Off by default. |
-| Collect Image, Collect Workfile, Collect Review Data | Gather the layer data of images, the current document and the data a review needs. |
-| Increment Workfile | After a successful publish, saves the workfile as the next version. Optional. |
-| Collect extension version | Compares the installed extension with the version of the addon. Optional. |
+- **Validate Naming** (image) fails when a layer or product name contains invalid characters, set by a regex in the settings. The **Repair** action renames them.
+- **Validate Instance Folder** (all instances; optional) fails when the folder of the instance isn't the current context folder. The **Repair** action updates it.
+- **Validate Smart Object Links** (document) fails when a Smart Object layer has a broken or missing link, for local files and for CC Libraries assets. The **Repair** action rasterizes the broken layers and embeds them again, which replaces the linked content.
+- **Validate Document Settings** (document; off by default) fails when the resolution (DPI), color mode or bit depth differs from the expected values. The **Repair** action can lose information, for example when converting from CMYK to RGB.
 
 ### Remote publishing
 
-For publishing that is started without an artist, such as the [Web Publisher](../../pipeline-features/web-publisher/index.md), the Photoshop addon can create instances without the Publisher. Collectors read the batch data from `AYON_PUBLISH_DATA`, and run only for automated publishes.
+For publishing that is started without an artist, such as the [Web Publisher](../../pipeline-features/web-publisher/index.md), the Photoshop addon can create instances without the Publisher. Collectors read the batch data from `AYON_PUBLISH_DATA`, and run only for automated publishes:
 
-| Plugin | What it does |
-|---|---|
-| Collect Color-coded Instances | Creates an instance for each visible top level layer marked with a configured color, using the product base type and product name template of its mapping. Can also create a flattened image of all marked layers. |
-| Collect Auto Image, Collect Auto Review, Collect Auto Workfile | Create the image, review and workfile instances that an artist would have in the Publisher. |
-| Close PS | Closes Photoshop after the publish. |
+- **Collect Color-coded Instances**: creates an instance for each visible top level layer marked with a configured color, using the product base type and product name template of its mapping. It can also create a flattened image of all marked layers.
+- **Collect Auto Image**, **Collect Auto Review**, **Collect Auto Workfile**: create the image, review and workfile instances that an artist would have in the Publisher.
+- **Collect published version**: takes the version from the last published workfile plus one, since the file name of a remote workfile may not follow the naming.
+- **Close PS**: closes Photoshop after the publish.
 
 ## Loading
 
 Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON panel):
 
-| Loader | Loads | Notes |
+| Loader | Products | What it does |
 |---|---|---|
-| **Load image** | `image`, `render` | Imports the file as a layer named after the folder and product. Tracked as a container, so it can be updated or replaced in the [Scene Inventory](../../../pipeline/scene-inventory.md). |
-| **Load reference** | `image`, `render` | Imports a reference image as a layer, tracked as a container. |
-| **Load image from sequence** | `render` | Asks for one frame of a sequence and imports that frame. It does not create a container. |
+| **Load image** | Image, render | Imports the file as a layer named after the folder and product. |
+| **Load reference** | Image, render | Imports a reference image as a layer. |
+| **Load image from sequence** | Render | Asks for one frame of a sequence and imports that frame, without a container. |
+
+### Scene Inventory
+
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON panel) lists the layers loaded with **Load image** and **Load reference**, to update or switch them.
+
+## Workfiles
+
+Workfiles are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel), which names and places them by the project's templates. <kbd>Ctrl</kbd>+<kbd>S</kbd> still saves the current workfile.
+
+### PSD and PSB
+
+- **Extension**: workfiles can have the extension `.psd` or `.psb`. The **Default workfile extension** in the [General](settings.md#general) settings decides which of the two is used first.
+- **Large documents**: a document with a side above 30000 pixels doesn't fit the PSD format, so it is saved as `.psb`, and the workfile is registered with the `.psb` path. When Photoshop itself falls back to PSB for another reason, such as the 2 GB file size limit, the path Photoshop wrote is used and a warning is logged.
+
+### Saving into another folder or task
+
+When the Workfiles tool saves the document into another folder or task, a dialog offers to move the publish instances of the document to the new folder and task.
+
+### First workfile from a template
+
+With **Create first workfile** on in the [Workfile Builder](settings.md#workfile-builder) settings, a launch without a workfile copies the template of the task type's profile as the first workfile.
 
 ## Color management
 
 When enabled in the [OCIO config](settings.md#ocio-config) settings, Photoshop follows the global color management of the core addon, see [Color management on launch](../../../pipeline/color-management-on-launch.md). The document's native color profile name is mapped to an OCIO colorspace through the remapping rules, and that colorspace is stored on the extracted images. File rules of the host are optional.
+
+## Troubleshooting
+
+- **The AYON panel is missing**: the extension isn't installed. Turn on **Install AYON Extension** in the [General](settings.md#general) settings, or install `extension.zxp` by hand with an extension manager such as Anastasiy's Extension Manager or ZXPInstaller. The file is in the addon folder of the launcher's user data: `ayon_photoshop/api/extension.zxp` in `%LOCALAPPDATA%\Ynput\AYON\addons\photoshop_<version>` on Windows, `~/Library/Application Support/Ynput/AYON/addons/photoshop_<version>` on macOS and `~/.local/share/Ynput/AYON/addons/photoshop_<version>` on Linux.
+- **The panel shows Not connected to Photoshop.**: Photoshop wasn't started from the launcher, or the AYON process stopped. Start Photoshop from the launcher again.
+- **Collect extension version fails**: the installed extension is too old to report its version. Install the bundled extension again.
 
 ## Related
 

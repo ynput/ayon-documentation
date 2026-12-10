@@ -21,15 +21,21 @@ How AYON works in Hiero and Nuke Studio: the menus the [Hiero addon](index.md) a
 
 ### AYON menu
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in Hiero's menu bar starts with the current context, which is not clickable, then has:
+<Columns widths="60 40">
+<Column>
 
-- **Work Files...**, **Create...**, **Publish...**, **Load...** and **Manage...**: the [Workfiles tool](../../../pipeline/workfiles.md), the [Publisher](../../../pipeline/publisher.md) on its create or publish tab, the [Loader](../../../pipeline/loader.md) and the [Scene Inventory](../../../pipeline/scene-inventory.md).
-- **Create Default Tags**: recreates the AYON tags in the project's tags bin and resets them to their default values.
-- **Apply Colorspace Project** and **Apply Colorspace Clips**: see [Color management](#color-management).
+The [AYON menu](../../../pipeline/ayon-menu.md) in Hiero's menu bar has the context line, the AYON tools, the workfile actions **Apply Colorspace Project** and **Apply Colorspace Clips**, see [Color management](#color-management), and **Experimental tools...**. Hiero adds:
+
+- **Create Default Tags**: recreates the AYON tags in the project's tags bin and resets them to their default values. The tags are also added each time a project is created or opened; the entry restores them after they were deleted or changed.
 - **Reload pipeline**: shown only in dev mode.
-- **Experimental tools...**: the [Experimental tools](../../../pipeline/experimental-tools.md) window.
 
-<!-- screenshot: the AYON menu in Hiero -->
+</Column>
+<Column>
+
+![The AYON menu in Hiero, before the Custom Tools menu: the context /Hiero, editorial, then Work Files..., Create Default Tags, Create..., Publish..., Load..., Manage..., Library..., Reload pipeline, Apply Colorspace Project, Apply Colorspace Clips and Experimental tools...](assets/ayon-menu.webp)
+
+</Column>
+</Columns>
 
 ### Custom tools menu
 
@@ -37,7 +43,7 @@ A second menu in the menu bar, named by the [Scripts menu definition](settings.m
 
 ## Products
 
-Instances are stored as AYON tags on the timeline clips, or on the project for the workfile.
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -53,18 +59,27 @@ How editorial publishing makes folders and shots from a timeline is described in
 
 ## Creating products
 
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). Instances are stored as AYON tags on the timeline clips, or on the project for the workfile.
+
+### Preparing the timeline
+
+Media isn't converted during the publish, so raw camera sources and other formats that 2D and 3D work can't use are best converted first and the converted media used in the timeline. Then:
+
+1. Merge tracks that can be one, so there are as few as possible.
+2. Name the tracks after the plates they hold, without spaces or the characters `[-/_.,%&*]`: the track name becomes part of the product name, for example `plateMain` or `plateFg01` from the tracks `main` and `fg01`.
+3. Set the **Set Media Color Transform** of every clip. It is published with the plate and used to load it with the right colorspace.
+4. Put the reviewable media, such as an offline edit, on a track named `review`. It can match the clips of the main track or be one long clip below them, since the publish trims it to each shot.
+
 ### Create Publishable Clip
 
-The creator has options for the shot hierarchy and naming, vertical sync, publishing and the shot attributes. Their defaults come from the [Creator plugins](settings.md#creator-plugins) settings.
+The creator tags the selected clips. Its options cover the shot hierarchy and naming, vertical sync, publishing and the shot attributes, with defaults from the [Creator plugins](settings.md#creator-plugins) settings:
 
-| Group | Options |
-|---|---|
-| Selection | **Use only selected clip(s).** |
-| Shot hierarchy and rename | **Shot Parent Hierarchy**, **Rename clips**, **Clip Name Template**, **Count sequence from**, **Stepping number**. |
-| Shot template keywords | `{folder}`, `{episode}`, `{sequence}`, `{track}` and `{shot}`. In the track and shot values, `{_track_}` and `{_shot_}` give the original Hiero names. Hashes in `{shot}` become the padded number. |
-| Vertical sync | **Enable Vertical Sync** and **Hero track**. Clips on the other tracks that sit above a clip of the hero track share its shot, so one shot can publish several plates. Clips can be shorter than the hero clip, not longer. |
-| Publish | **Product Variant**, **Plate Product Type**, **Reviewable Source**, **Review track regex pattern**, **Include audio**, **Source resolution**. |
-| Shot attributes | **Workfiles Start Frame**, **Handle start (head)**, **Handle end (tail)**. |
+- **Selection**: **Use only selected clip(s).**
+- **Shot hierarchy and rename**: **Shot Parent Hierarchy**, **Rename clips**, **Clip Name Template**, **Count sequence from**, **Stepping number**.
+- **Shot template keywords**: `{folder}`, `{episode}`, `{sequence}`, `{track}` and `{shot}`. In the track and shot values, `{_track_}` and `{_shot_}` give the original Hiero names. Hashes in `{shot}` become the padded number.
+- **Vertical sync**: **Enable Vertical Sync** and **Hero track**. Clips on the other tracks that sit above a clip of the hero track share its shot, so one shot can publish several plates; the hero clip drives the shot's length and resolution. Clips can be shorter than the hero clip, not longer. With only a plate track and a review track, vertical sync isn't needed.
+- **Publish**: **Product Variant**, **Plate Product Type**, **Reviewable Source**, **Review track regex pattern**, **Include audio**, **Source resolution**.
+- **Shot attributes**: **Workfiles Start Frame**, **Handle start (head)**, **Handle end (tail)**.
 
 **Reviewable Source** is none, **[ Clip's media ]**, **[ Review track regex pattern ]** or a named track. The regex pattern matches track names, so vertically aligned clips can have several review tracks.
 
@@ -78,15 +93,17 @@ The **Editorial Package** creator, available in Hiero 16.0 or newer because it u
 
 How a publish runs is described in [Publishing](../../../pipeline/publishing.md); this section covers what Hiero adds.
 
+### What a publish does
+
 - **Collect**: the current project and its OpenTimelineIO timeline; shot, plate and audio instances; tasks from the tags of the clips; comments from the tags of clips and their sources; frames marked by tags as `frame` products; the soft effects of each clip, not of audio clips, as `effect` products; editorial package instances and the workfile.
-- **Validate**: **Validate Collected Timeline Clip** checks that each `shot`, `audio`, `plate` and `take` instance is linked to a clip of the active timeline; it fails when a clip was copied from another sequence, and its repair action relinks the instance. Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
+- **Validate**: **Validate Collected Timeline Clip** fails when a `shot`, `audio`, `plate` or `take` instance isn't linked to a clip of the active timeline, which happens when a clip was copied from another sequence. Its repair action relinks the instance. Core's [shared validators](../../essentials/core/pipeline.md#shared-validators) run as well.
 - **Extract**:
   - **Export Clip Effects**: the effects of a clip as JSON, which the Nuke loaders can recreate.
   - **Extract Editorial Package**: the intermediate media of the package.
   - **Extract Frames**: frames of the source media, with OpenImageIO.
   - **Extract Thumbnail**: a thumbnail of `plate` and `take` clips.
   - **Extract Workfile**: the Hiero project and a thumbnail of the sequence window.
-  - The review media of plates are made by the core addon, see [Review media](../../../pipeline/publishing.md#review-media).
+  - The review media of plates are made by the core addon, see [Review media](../../../pipeline/review-generation.md).
 - **Integrate**: after the publish, the optional **Version-up Workfile** saves the next workfile version.
 
 The data of the Publisher context is stored in the Hiero project and restored when it is opened again.
@@ -101,11 +118,18 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 | **Load as Timeline** | `editorial_pkg` as `.otio` | A timeline imported from the package, in a bin named after it. |
 | **Load Effects** | `effect` as `.json` | The soft effects, as sub-track items on the active track. |
 
-Loaded clips are listed in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...**), where they can be updated or switched.
+### Scene Inventory
+
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded clips, to update or switch them.
 
 ## Workfiles
 
-Hiero projects are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...**).
+Hiero projects (`.hrox`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). At launch, core's [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch) opens the last workfile of the task, on by default. Hiero doesn't follow core's [Open workfile tool on launch](../../essentials/core/settings.md#workfiles-open-workfile-tool-on-launch); `WORKFILES_STARTUP` in the environment of the application does that job instead, see [Setting up](index.md#setting-up). With it set to `1`, the Workfiles tool opens once per session, when Hiero starts with a new project: when no workfile is opened at launch, because the task has none yet or the last workfile setting is off. It doesn't override the last workfile setting.
+
+### New and opened projects
+
+- **New project**: the project directory is set to the work root of the AYON project, the output format gets the resolution and pixel aspect of the AYON project (named after the project code) and the frame rate follows the project. Then the AYON tags and the [path mappings](#path-mapping) are added and **Apply Colorspace Project** runs.
+- **Opened project**: the project directory, output format and frame rate are synced the same way, and the AYON tags and path mappings are added.
 
 ## Path mapping
 
@@ -115,7 +139,7 @@ At startup and when a project opens, the addon adds the mappings of the [Path ma
 
 How AYON chooses the OCIO config and the colorspaces is described in [Color management on launch](../../../pipeline/color-management-on-launch.md) and [Color management in publishing](../../../pipeline/color-management-in-publishing.md). The [Color management](settings.md#color-management-imageio) settings are applied with two entries of the AYON menu:
 
-- **Apply Colorspace Project**: writes the workfile colorspace settings of the project into the color management settings of the Hiero project.
+- **Apply Colorspace Project**: writes the workfile colorspace settings of the project into the color management settings of the Hiero project. It also runs when a new project is created.
 - **Apply Colorspace Clips**: sets the media color transform of the clips in the active timeline whose source path matches a rule of **Assign colorspace to clips via rules**.
 
 ## Troubleshooting

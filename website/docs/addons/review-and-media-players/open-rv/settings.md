@@ -35,7 +35,7 @@ The enable switch of the settings. The client part of version 1.2.7 doesn't read
 
 <SettingLocation uri="ayon+settings://openrv/network" scope="studio project" />
 
-The connection that the **Open in RV** and **Open in Existing RV** loader actions, the **Open in RV** web action and the `openrv` commands use to talk to Open RV on the local machine; see [Open in RV from other applications](index.md#open-in-rv-from-other-applications). The client reads these values from the studio settings, so project overrides of this section have no effect.
+The connection that the **Open in RV** and **Open in Existing RV** loader actions, the **Open in RV** web action and the `openrv` commands use to talk to Open RV on the local machine; see [Open in RV from other applications](pipeline.md#open-in-rv-from-other-applications). The client reads these values from the studio settings, so project overrides of this section have no effect.
 
 <!-- screenshot: settings editor, Network Settings -->
 

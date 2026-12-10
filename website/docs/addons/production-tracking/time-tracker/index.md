@@ -36,7 +36,7 @@ The Time Tracker addon records the time people spend on a production, as time lo
 
 ## Setting up
 
-1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle. Its version can be set directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Optionally, set whether artists may log time by hand and the edit lock in the [settings](settings.md#time-logs).
 
 ## Frontend

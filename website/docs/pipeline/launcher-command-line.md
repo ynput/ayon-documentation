@@ -146,15 +146,15 @@ ayon addon <addon name> <command> [options]
 | [Applications](../addons/essentials/applications/index.md#command-line) | `applications` |
 | [ArchivalTool](../addons/pipeline-features/archival-tool/index.md#command-line) | `archival_tool` |
 | [Batch delivery](../addons/pipeline-features/batch-delivery/index.md#command-line) | `batchdelivery` |
-| [Deadline Cloud](../addons/farm-managers/deadline-cloud/index.md#command-line) | `deadline_cloud` |
-| [Open RV](../addons/review-and-media-players/open-rv/index.md#command-line) | `openrv` |
+| [Deadline Cloud](../addons/farm-managers/deadline-cloud/pipeline.md#command-line) | `deadline_cloud` |
+| [Open RV](../addons/review-and-media-players/open-rv/pipeline.md#command-line) | `openrv` |
 | [Review Desktop](../addons/production-tracking/review-desktop/index.md#command-line) | `review_desktop` |
 | [SiteSync](../addons/pipeline-features/sitesync/index.md#command-line) | `sitesync` |
 | [Slater](../addons/pipeline-features/slater/index.md#command-line) | `slater` |
 | [TrayPublisher](../addons/essentials/traypublisher/pipeline.md#command-line) | `traypublisher` |
 | [Web Publisher](../addons/pipeline-features/web-publisher/index.md#command-line) | `webpublisher` |
 | [Workflow](../addons/automation/workflow/index.md#command-line) | `workflow` |
-| [ZBrush](../addons/3d-applications/zbrush/index.md#command-line) | `zbrush` |
+| [ZBrush](../addons/3d-applications/zbrush/pipeline.md#command-line) | `zbrush` |
 
 For example, the Applications addon starts an application in a context:
 

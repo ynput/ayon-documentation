@@ -2,7 +2,7 @@
 title: Kitsu addon
 icon: kitsu
 sidebar_label: Overview
-description: "The AYON integration for Kitsu: its requirements and setup, the pairing page in the Studio Settings, the tray login, launcher action and publishing to Kitsu on workstations, the processor service, what the server synchronizes from Kitsu to AYON, and its settings."
+description: "The AYON integration for Kitsu, a one-way sync from Kitsu to AYON: its requirements and setup, the pairing page in the Studio Settings, the tray login, launcher action and publishing to Kitsu on workstations, the processor service, what is synchronized, and its settings."
 addon: kitsu
 addon_repo: ayon-kitsu
 addon_version: 1.2.8
@@ -19,7 +19,7 @@ sources:
 
 <AddonInfo />
 
-The Kitsu addon connects a [Kitsu](https://www.cg-wire.com/kitsu) production tracker to AYON, for studios that track production in Kitsu and run the pipeline with AYON. Synchronization goes from Kitsu to AYON only.
+The Kitsu addon provides a one-way sync from a [Kitsu](https://www.cg-wire.com/kitsu) production tracker to AYON, for studios that track production in Kitsu and run the pipeline with AYON. Changes made in AYON are not sent to Kitsu, see [What it synchronizes](#what-it-synchronizes); only publishing writes to Kitsu, with notes and previews on the Kitsu tasks.
 
 ## Requirements
 
@@ -30,7 +30,7 @@ The Kitsu addon connects a [Kitsu](https://www.cg-wire.com/kitsu) production tra
 
 - **Project pairing**: pairs a Kitsu project with an AYON project and creates the AYON project from it, see [Kitsu tab](kitsu-tab.md).
 - **Synchronization**: keeps the Kitsu structure in sync in AYON: episodes, sequences, shots, assets, edits, concepts, tasks, users and casting, see [What it synchronizes](#what-it-synchronizes).
-- **Publishing to Kitsu**: posts publish comments as notes on the Kitsu tasks, with status changes and review files, see [Publishing to Kitsu](#publishing-to-kitsu).
+- **Publishing to Kitsu**: posts publish comments as notes on the Kitsu tasks, with status changes and review files, see [What a publish does](#what-a-publish-does).
 - **Show in Kitsu**: opens a project, folder or task in Kitsu from the launcher, see [Show in Kitsu](#show-in-kitsu).
 - **Kitsu login**: signs artists in to Kitsu from the tray, and checks the login before an application starts, see [Kitsu login](#kitsu-login).
 
@@ -61,13 +61,17 @@ When Kitsu is enabled for the project, launching an application from AYON (or fr
 
 A **Show in Kitsu** action in the [launcher](../../../pipeline/tray-and-launcher-window.md#actions-pane) opens the selected project, folder or task in Kitsu in the web browser. Folders and tasks must have been synchronized from Kitsu.
 
-### Publishing to Kitsu
+### What a publish does
 
-Publishing sends a product to the Kitsu task of its AYON task in three steps:
+How a publish runs is described in [Publishing](../../../pipeline/publishing.md). Publishing sends a product to the Kitsu task of its AYON task. The Kitsu addon adds:
 
-1. **Pick the products.** A product goes to Kitsu when it matches a profile of [Collect Kitsu Family](settings.md#collect-kitsu-family), by application, product type and task, with **Add Kitsu Family** on. The other products are published to AYON only.
-2. **Post a note.** Each picked product posts a note on its Kitsu task, with the publish comment as the text, or the [custom comment template](settings.md#integrate-kitsu-note) when it is enabled. The note is posted even without a comment. It keeps the task status, unless **Set status on note** is on: then it sets the status of the **Note shortname** (by default `wfa`), when the status change conditions allow it.
-3. **Upload the review.** The product's representations tagged `kitsureview` are uploaded as previews of that note; by default the preview revision is the AYON version number (see [Integrate Kitsu Review](settings.md#integrate-kitsu-review)). The tag comes from the review outputs of [Extract Review](../../essentials/core/settings.md#extract-review), whose defaults add it for `render` and `review` products. A product without such a representation, such as a model published without a review, gets the note without a preview.
+- **Collect**:
+  - **Collect Kitsu Family** picks the products: a product goes to Kitsu when it matches a profile of [Collect Kitsu Family](settings.md#collect-kitsu-family), by application, product type and task, with **Add Kitsu Family** on. The other products are published to AYON only.
+  - **Kitsu user session** signs in to Kitsu with the artist's Kitsu login, and **Kitsu entities** finds the Kitsu project, entity and task of each instance. The publish fails when the AYON project isn't paired or the Kitsu entity can't be found.
+  - **Collect Kitsu farm environment variables** adds the Kitsu server and the artist's Kitsu login to the environment of [farm jobs](../../../pipeline/farm.md).
+- **Integrate**:
+  - **Kitsu Note and Status** posts, for each picked product, a note on its Kitsu task, with the publish comment as the text, or the [custom comment template](settings.md#integrate-kitsu-note) when it is enabled. The note is posted even without a comment. It keeps the task status, unless **Set status on note** is on: then it sets the status of the **Note shortname** (by default `wfa`), when the status change conditions allow it.
+  - **Kitsu Review** uploads the product's representations tagged `kitsureview` as previews of that note; by default the preview revision is the AYON version number (see [Integrate Kitsu Review](settings.md#integrate-kitsu-review)). The tag comes from the review outputs of [Extract Review](../../essentials/core/settings.md#extract-review), whose defaults add it for `render` and `review` products. A product without such a representation, such as a model published without a review, gets the note without a preview.
 
 <Columns widths="60 40">
 <Column>
@@ -87,8 +91,6 @@ Publishing sends a product to the Kitsu task of its AYON task in three steps:
 :::caution Kitsu revisions are not AYON versions
 AYON versions belong to a product; Kitsu revisions belong to a task. With [Match version number](settings.md#match-version-number) on (the default), the revisions follow the versions as long as only one product is published to the task and nobody uploads previews in Kitsu directly; such an upload can also make later publishes fail. When several products are published to the same task, their version numbers mix in the task's revisions and no longer match; a [comment template](settings.md#integrate-kitsu-note) with `{name}` and `{version}` shows which product and version each note belongs to.
 :::
-
-Publishing fails when the AYON project isn't paired or the Kitsu entity can't be found. The [Publisher](../../../pipeline/publisher.md) page covers publishing in general.
 
 ## Services
 

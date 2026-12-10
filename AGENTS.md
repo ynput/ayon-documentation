@@ -26,13 +26,22 @@ Run from `website/`, before a PR and when reviewing one. Each prints its problem
 | `python scripts/check_anchors.py` | headings or links changed |
 | `python scripts/check_sidebars.py` | a page was added (after `yarn build`) |
 | `python scripts/build_addons_index.py` | an addon's version, flags, surfaces or description changed (regenerates `docs/addons/index.md`) |
+| `yarn build` | redirects, `src/` components or theme files changed; the dev server doesn't apply redirects, and new theme files need a restart |
+
+## Files for AI agents
+
+`yarn build` also writes `llms.txt`, `llms-full.txt` and a Markdown copy of every doc page (its URL plus `.md`) into the build, from `website/src/plugins/llms/`. Nothing is committed, and the dev server doesn't make them. A new component used in pages needs a rule in `src/plugins/llms/markdown.js`, or its tag ends up in the Markdown copies: add one, then build and check a page that uses it. `website/static/robots.txt` is written by hand.
+
+## Moving or renaming a page
+
+A page that is published on docs.ayon.dev (the site is deployed from `main`) keeps its old URL working: add `{ from: "<old URL>", to: "<new URL>" }` to `plugin-client-redirects` in `website/docusaurus.config.js`, and update the links to it. Pages that only existed on a branch get no redirect. The old flat URLs of the dev docs and of the pages moved to the help center in 2025 are already there.
 
 ## Updating an addon page after a release
 
 The addon pages describe one released version, `addon_version` in the front matter of every page of the addon folder. When an addon is released:
 
 1. **Find what changed** between the documented version and the new tag of `github.com/ynput/<addon_repo>`: the release notes, `git diff <old>..<new>`, and in it `package.py` (requirements), `server/settings/` (settings and their `scope`), the client plugins and the frontend. Only released tags count: not `develop`, not open PRs.
-2. **Update the front matter of every page in the folder**: `addon_version`, `verified` (today), the tag in each `sources:` URL, and `addon_requires` / `addon_compatible` copied as is from `package.py`. Drop `unreleased` from `addon_flags` when the addon has its first release.
+2. **Update the front matter of every page in the folder**: `addon_version`, `verified` (today), the tag in each `sources:` URL, and `addon_requires` / `addon_compatible` copied as is from `package.py`. Drop `unreleased` from `addon_flags` when the addon is first available in the AYON Market; a GitHub release alone keeps it `unreleased`.
 3. **Update the text** that the changes touch: settings in `settings.md` (README > Addon pages > Scope for the chips), behavior in `index.md`, `pipeline.md` and the tab pages. Follow README > Addon pages > Writing.
 4. **New pages** (a new web app tab, a new tool) go in `website/sidebars.js`, in the addon's category.
 5. **Regenerate the catalogue** with `python scripts/build_addons_index.py` from `website/` (it rewrites `docs/addons/index.md`; don't edit that file by hand), then run the checks below.

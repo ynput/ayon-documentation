@@ -19,9 +19,9 @@ sources:
 
 <PageInfo />
 
-<!-- screenshot: Web Publisher tab with the batch form and published batches -->
+![The Web Publisher tab: Create New Batch on the left with the task /shots/000_logo/000_0010: lighting, the variant Main, an empty comment and version, a green workfile box that allows a single .tvp or .psd upload and a red render box that allows a single .png, .exr, .tiff or .tif sequence, with Clear and Start publishing below; Published Batches on the right with the All users switch](assets/web-publisher-tab.webp)
 
-The Web Publisher addon adds this tab to every project. Users publish files from the web app here, without the AYON launcher or access to the studio storage: they pick a task, add files and upload them as a batch, which the `Webpublisher` service publishes, see [Processing](index.md#processing). The **Publish to Web Publisher** web action on a task opens the tab with that task selected.
+The tab has the batch form on the left, where a user uploads files for a task as a batch, and the published batches on the right. How the batches are published is described in the [Web Publisher addon](index.md). The **Publish to Web Publisher** web action on a task opens the tab with that task selected.
 
 ## Published batches
 
@@ -37,7 +37,7 @@ The Web Publisher addon adds this tab to every project. Users publish files from
 - **Variant**: the variant of the created products.
 - **Comment**: the comment stored with the publish.
 - **Version (optional)**: a fixed version number instead of the next free one. Shown to administrators only.
-- **Jobs**: upload boxes. Each job has a type and takes the files of that type, for example a workfile box and a render box; the type becomes the product base type of the result. **Add job** and **Delete job** add and remove boxes.
+- **Jobs**: upload boxes. Each job has a type and takes the files of that type, for example a workfile box and a render box; the type becomes the product base type of the result. Below each box, **Allowed** lists what it accepts. A required box is marked **(required)**; the others have **Delete job**, which removes the box from the batch.
 
 The boxes shown for a task come from the **Task type to product base type mapping** of [Collect published files](settings.md#collect-published-files): the entry of the task type of the selected task, or `default_task_type` when none matches. Each entry defines one box: the allowed extensions, whether a sequence or any files are accepted, whether it is required, and its color.
 

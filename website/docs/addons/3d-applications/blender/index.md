@@ -15,6 +15,9 @@ sources:
   - https://github.com/ynput/ayon-blender/releases
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Blender addon
 
 <AddonInfo />
@@ -23,9 +26,9 @@ The Blender addon connects [Blender](https://www.blender.org/) to AYON, for arti
 
 ## Requirements
 
-- Blender as the `blender` host of the [Applications addon](../../essentials/applications/index.md).
+- The <Icon name="blender" /> Blender versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up).
 - Blender 4 or 5. A few options depend on the version: the Composite output of a render setup exists only up to Blender 4, and the blend file working space only from Blender 5.0.
-- A Qt binding in Blender's Python. A launch hook installs PySide when it is missing, see [Launch hooks](pipeline.md#launch-hooks).
+- A Qt binding in Blender's Python. A launch hook installs PySide when it is missing, see [AYON menu](pipeline.md#ayon-menu).
 
 ## Features
 
@@ -40,8 +43,35 @@ The Blender addon connects [Blender](https://www.blender.org/) to AYON, for arti
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the Blender variants and their executables in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
+2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Blender versions are listed in `ayon+settings://applications/applications/blender`, and add missing ones as variants with their executables. The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. For farm rendering, set up a farm manager addon such as [Deadline](../../farm-managers/deadline/index.md).
+
+### Installing the Qt binding by hand
+
+1. Find Blender's Python: `<version>/python/bin` in the Blender installation folder, where `<version>` is the Blender version, such as `4.5`. It holds `python.exe` on Windows, and `python3.<N>` on Linux and macOS. In Blender, `import sys; print(sys.executable)` in the Python console shows the path too.
+2. Choose the binding: PySide6 for Blender 4 and newer (the launch hook installs version 6.10.2), PySide2 for Blender 3.
+3. From a terminal that can write to the Blender installation folder (on Windows, run it as administrator), change to the folder of that Python and install the binding:
+
+<Tabs groupId="os">
+<TabItem value="windows" label="Windows" default>
+
+```bat
+cd "<Blender folder>\<version>\python\bin"
+python.exe -m pip install --ignore-installed PySide6==6.10.2 --target "..\lib\site-packages"
+```
+
+</TabItem>
+<TabItem value="unix" label="Linux & macOS">
+
+```bash
+cd "<Blender folder>/<version>/python/bin"
+./python3.<N> -m pip install --ignore-installed PySide6==6.10.2
+```
+
+</TabItem>
+</Tabs>
+
+When the command fails with `No module named pip`, run the same Python with `-m ensurepip` first, then install again. Some Linux builds of Blender use the system Python; then install the binding into that Python.
 
 ## Pipeline
 
