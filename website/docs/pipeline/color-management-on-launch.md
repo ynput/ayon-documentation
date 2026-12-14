@@ -91,6 +91,10 @@ A profile has filters and a source. The filters are **Host names**, **Task types
 - **Version configs.** The config path used at publish time is stored with every published representation (see [Color management in publishing](color-management-in-publishing.md#colorspacedata)). A published config product gives versioning for free; for configs kept as files, the folder that holds all versions of a config must keep a stable path so that the stored paths stay valid.
 - **Document changes in the config.** An OCIO config file is YAML. Its `description` field can hold a multi-line text when written with a trailing `|`, which suits change notes.
 
+:::tip Changing the ACES version
+Moving a project from ACES 1.2 to an ACES 1.3 or 2.0 config is more than switching the profile, because the newer configs need OCIO v2 in every application of the project and name their colorspaces, displays and views differently, for example `ACES - ACEScg` becomes `ACEScg`. Check every setting that holds a colorspace name: the [file rules](#file-rules), the [host color settings](#host-color-settings), and the output definitions of the [OIIO transcode](color-management-in-publishing.md#output-definitions). Versions published before the change keep the config and the names they were published with. Switch per project, at the start of a production, and try it in a Staging bundle first.
+:::
+
 ## Launch hook
 
 The `OCIOEnvHook` pre-launch hook of the Core addon sets the environment variable. It runs at order 0, before most other hooks of the launch, for local and farm launches.

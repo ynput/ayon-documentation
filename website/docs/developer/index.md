@@ -45,6 +45,9 @@ The references are under **API** in the sidebar on the left.
 <Card icon="package_2" title="Addon API" href="/api/addons">
 The API reference of each addon, generated from its code.
 </Card>
+<Card icon="library_books" title="Libraries" href="/api/libraries">
+Libraries maintained by Ynput that addons use, such as LabLib.
+</Card>
 <Card icon="api" title="REST API" href="/api">
 Every endpoint of the AYON server.
 </Card>

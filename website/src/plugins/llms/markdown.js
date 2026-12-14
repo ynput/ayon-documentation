@@ -283,6 +283,7 @@ function toMarkdown(file, ctx, seen = new Set()) {
         t = replaceTags(t, ["TabItem"], (_n, a, kind) => (kind === "close" ? "" : `**${typeof a.label === "string" ? a.label : a.value}:**`));
         t = replaceTags(t, ["Card"], (_n, a, kind) => (kind === "close" ? "" : `**[${a.title}](${link(a.href || "")})**`));
         t = replaceTags(t, ["Embed"], (_n, a) => (a.src ? `[${a.title || a.src}](${a.src})` : ""));
+        t = replaceTags(t, ["Chip"], (_n, a) => (a.label ? `**${a.label}**` : ""));
         t = replaceTags(t, ["AddonChips"], (_n, a) => {
             const list =
                 a.adds !== undefined || a.scope

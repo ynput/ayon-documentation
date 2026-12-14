@@ -106,6 +106,20 @@ The entity types that take part are chosen with **ShotGrid Enabled Entities** in
 | Note, Reply | Comment |
 | Playlist | List |
 
+The AYON entities are named after a Flow field:
+
+- **Projects**: the field set in [ShotGrid Project Code field name](settings.md#connection).
+- **Tasks**: the **Task Name**, or the pipeline step when it is empty.
+- **Folders, versions and lists**: the code. The folder type is the Flow entity type, for example `Shot`.
+
+The label keeps the Flow value as it is. The name is made valid for AYON:
+
+- accents become plain letters;
+- spaces and characters such as `-`, `.` or `/` become `_`;
+- other characters are removed.
+
+So the shot `SH010-a` gets the name `SH010_a`. Where the folders go in the hierarchy, including the folders that group assets by asset type, is set in [Folder re-parenting](settings.md#folder-re-parenting).
+
 | Synchronized data | Direction |
 |---|---|
 | Creation, removal and renaming of folders, tasks and versions | Both directions |

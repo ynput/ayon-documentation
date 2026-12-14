@@ -166,6 +166,20 @@ def main() -> None:
         "checked for. How addons are installed, activated and configured is described in "
         "[how AYON works](../ayon/how-ayon-works/index.md).",
         "",
+        "## Community addons",
+        "",
+        "The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not "
+        "described here. They are downloaded from their repositories, packaged as described in their README, and "
+        "installed with **Upload Addons** on the [Bundles](../ayon/web-ui/studio/bundles.md#toolbar) page. Their "
+        "authors support them.",
+        "",
+        "For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its "
+        "[default applications](essentials/applications/settings.md#default-applications). The integration most in "
+        "use is [RVXStudio/ayon-gaffer](https://github.com/RVXStudio/ayon-gaffer), which RVX uses in production. It "
+        "follows the way of working of that studio, with its own render layer nodes, and needs Deadline to render. "
+        "Questions and experience with it are shared in the "
+        "[gaffer](https://community.ynput.io/tag/gaffer/54) tag of the community forum.",
+        "",
     ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"{total} addons -> docs/addons/index.md")

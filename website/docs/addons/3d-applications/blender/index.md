@@ -46,6 +46,14 @@ The Blender addon connects [Blender](https://www.blender.org/) to AYON, for arti
 2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Blender versions are listed in `ayon+settings://applications/applications/blender`, and add missing ones as variants with their executables. The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters).
 3. For farm rendering, set up a farm manager addon such as [Deadline](../../farm-managers/deadline/index.md).
 
+:::tip Adding a Blender version
+Blender versions are variants of the Blender definition in the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, at `ayon+settings://applications/applications/blender/variants`. A variant added by hand misses what the default variants have, so copy an existing variant instead of starting from an empty one, set its name, label and executables, and check:
+
+- **Arguments**: `--python-use-system-env`. The [Hooks](settings.md#hooks) setting adds it at launch when it is missing; with the hook off, put it in the arguments of each platform.
+- **Environment**: for Blender 4.4 and newer, `"AYON_BLENDER_USE_SYSTEM_PATH": "1"`, as in the default 4.4 and 5.0 variants. The addon then registers its startup scripts through `BLENDER_SYSTEM_SCRIPTS`, which works from Blender 4.4, instead of replacing `BLENDER_USER_SCRIPTS`.
+- **Redirect output to Process Monitor**: when on, the output goes to the [Process Monitor](../../../pipeline/process-monitor.md) and not to Blender's system console. Turn it off on the variant to keep the logs in Blender.
+:::
+
 ### Installing the Qt binding by hand
 
 1. Find Blender's Python: `<version>/python/bin` in the Blender installation folder, where `<version>` is the Blender version, such as `4.5`. It holds `python.exe` on Windows, and `python3.<N>` on Linux and macOS. In Blender, `import sys; print(sys.executable)` in the Python console shows the path too.

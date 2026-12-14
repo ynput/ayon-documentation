@@ -87,3 +87,4 @@ Core holds the studio-wide pipeline settings: tools, version start, color manage
 - [Applications addon](../applications/index.md)
 - [Tray Publisher addon](../traypublisher/index.md)
 - [Host integration and pipeline plugins](../../../developer/addon-development/host-integration.md)
+- [Core UI library](../../../developer/addons/core-ui.md) (developer)

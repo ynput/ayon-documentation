@@ -123,6 +123,19 @@ module.exports = function llmsPlugin(context) {
                 ...apiSites.map(([repo, url]) => `- [${addonTitle(repo)}: ${repo}](${url})`),
                 ""
             );
+            // libraries of Ynput that addons use, each with its own API docs
+            const libraries = require(path.join(siteDir, "src/data/library-api-docs.json")).libraries;
+            lines.push(
+                "## Libraries",
+                "",
+                "Libraries maintained by Ynput that addons use, each with its own API docs.",
+                "",
+                ...libraries.map((l) => {
+                    const used = (l.used_by || []).map((u) => u.label).join(", ");
+                    return `- [${l.name}](${l.url}): ${l.description}${used ? ` Used by ${used}.` : ""}`;
+                }),
+                ""
+            );
             fs.writeFileSync(path.join(outDir, "llms.txt"), lines.join("\n"), "utf8");
 
             const full = [`# ${siteConfig.title}`, "", `> ${siteConfig.tagline}`];

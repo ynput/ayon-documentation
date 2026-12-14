@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON BatchIngest addon with their default values: presets with product and representation rules, ignored path patterns, folder hierarchy from file paths and attributes control."
 addon: batchingest
 addon_repo: ayon-batch-ingest
-addon_version: 0.3.1
+addon_version: 0.3.2
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-03
 sources:
-  - https://github.com/ynput/ayon-batch-ingest/tree/0.3.1/server/settings
+  - https://github.com/ynput/ayon-batch-ingest/tree/0.3.2/server/settings
 ---
 
 # BatchIngest addon settings
@@ -25,6 +25,10 @@ The settings of the [BatchIngest addon](index.md) are in **Studio settings > Bat
 Named rule sets offered in the **Preset** field of the **Batch Ingest** creator of the Tray Publisher. Each preset holds its own product rules, so different kinds of deliveries can use different presets. The default list has one preset named `default`.
 
 <!-- screenshot: settings editor, Presets -->
+
+:::note Path patterns use `/`
+The ignored path patterns, the file patterns of products and representations and the token regexes use `/` as the folder separator on every platform. A pattern that matches a backslash is refused when the settings are saved; saved patterns are converted.
+:::
 
 <Settings>
 <Setting name="Presets" id="presets-list" default="One preset, default">
@@ -42,7 +46,7 @@ The products files can be published as, with the representations each accepts, d
 </Setting>
 <Setting name="Ignored path patterns" default="(^|/)\.">
 
-Regexes searched in the file path relative to the dropped folder. Matching files and folders are skipped. The default skips hidden files and folders, whose names start with a dot, such as `.DS_Store`.
+Regexes searched in the file path relative to the dropped folder; for a dropped file, the name of its folder and its file name. Matching files and folders are skipped. The default skips hidden files and folders, whose names start with a dot, such as `.DS_Store`.
 
 </Setting>
 <Setting name="Folder hierarchy" default="Disabled">
@@ -84,7 +88,7 @@ Product base type of the created instance, picked from a list of common types.
 </Setting>
 <Setting name="File pattern" default="Empty">
 
-Regex searched in the path relative to the dropped folder. Empty matches all files.
+Regex searched in the full path of the file, then in its path relative to the dropped folder. Empty matches all files.
 
 </Setting>
 <Setting name="Default task" default="Empty">
@@ -134,7 +138,7 @@ Extensions with a leading dot, such as `.exr`; they are stored in lower case. An
 </Setting>
 <Setting name="File pattern" default="Empty">
 
-Regex searched in the path relative to the dropped folder, to tell files of one extension apart, for example by folder (`(^|/)edit/`) or by file suffix (`_h264burnin`). Text matched inside the file name is not part of the product name. Empty matches all files.
+Regex searched in the full path of the file, then in its path relative to the dropped folder, to tell files of one extension apart, for example by folder (`(^|/)edit/`) or by file suffix (`_h264burnin`). Text matched inside the file name is not part of the product name. Empty matches all files.
 
 </Setting>
 <Setting name="Tags" default="Empty list">
@@ -155,15 +159,17 @@ Additional tags used to filter representations in the output definitions of Extr
 The default preset has these definitions. Each has the product base type of its name, starts disabled, parses its variant and version from the file, and has no default task. None of the representations has a file pattern, tags or the **Required** toggle, unless noted:
 
 - `model`: file pattern `(^|/)fbx/`; `fbx` (`.fbx`)
-- `reference`: `review` (`.mov`, `.mp4`, tag `review`), `video` (`.mxf`, `.avi`, `.wmv`)
-- `render`: `exr` (`.exr`), `dpx` (`.dpx`), `tiff` (`.tif`, `.tiff`), `jpg` (`.jpg`, `.jpeg`), `review` (`.mov`, `.mp4`, tag `review`)
+- `reference`: `review` (`.mp4`, tags `webreview` and `passing`), `video` (`.mov`, `.mxf`, `.avi`, `.wmv`)
+- `render`: `exr` (`.exr`), `dpx` (`.dpx`), `tiff` (`.tif`, `.tiff`), `jpg` (`.jpg`, `.jpeg`), `review` (`.mp4`, tags `webreview` and `passing`), `review_mov` (`.mov`, tag `review`)
 - `pointcache`: `abc` (`.abc`)
 - `camera`: `abc` (`.abc`), `fbx` (`.fbx`)
 - `workfile`: `nk` (`.nk`), `ma` (`.ma`), `mb` (`.mb`), `hip` (`.hip`), `sfx` (`.sfx`), `mocha` (`.mocha`), `psd` (`.psd`)
 
+An `.mp4` is published as it is as the web review of the version (`webreview`), without Extract Review encoding it again (`passing`). A `.mov` can hold any codec, so the `render` product gets it with the `review` tag and Extract Review makes the web review from it; in `reference` it is a `video`.
+
 ## Folder hierarchy
 
-Builds the folder path of each product from the path of its files, relative to the dropped folder. Tokens capture values from the path, the folder name template names the folder of the product, and the parent path template places it under its parent folders.
+Builds the folder path of each product from the full path of its first file. Tokens capture values from the path, the folder name template names the folder of the product, and the parent path template places it under its parent folders.
 
 <!-- screenshot: settings editor, Folder hierarchy -->
 
@@ -185,7 +191,7 @@ Name used in the templates, such as `shot` for `{shot}`.
 </Setting>
 <Setting name="Token regex" default="Empty">
 
-Regex searched in the file path relative to the dropped folder, such as `(sh\d+)`. The token is the first group, or the whole match when the regex has no group.
+Regex searched in the full path of the file from the file name up: the file name first, then the path from each folder above it. The first part that matches gives the value, such as `(sh\d+)` or `sq010/([^/]+)/work/`. The token is the first group, or the whole match when the regex has no group.
 
 </Setting>
 </Settings>

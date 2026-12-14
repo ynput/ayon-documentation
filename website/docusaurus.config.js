@@ -162,6 +162,13 @@ const config = {
                         className: "rail-tab rail-api",
                     },
                     {
+                        // the libraries that addons use, each with its own API site (src/pages/api/libraries.js)
+                        to: "/api/libraries",
+                        label: "Libraries",
+                        position: "left",
+                        className: "rail-tab rail-api",
+                    },
+                    {
                         // Interactive REST API reference (redocusaurus, route /api)
                         to: "/api",
                         label: "REST API",

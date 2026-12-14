@@ -79,7 +79,9 @@ Workflows here are ways of working that run through several pipeline tools. The 
 - [Templated workfile builder](template-builder.md): new work files built from a template, with the right published work already loaded.
 - [Review generation](review-generation.md): review movies with color conversion, burnins and slates made while publishing, and uploaded to the server to play in the web app. The color side is in [Color management in publishing](color-management-in-publishing.md#review-media).
 - [Editorial publishing](editorial-publishing.md): from an edit to shots, plates and review media.
+- [Multi-shot workflow](multi-shot-workflow.md): several shots worked on from one shot in one timeline, each published into its own shot.
 - [OpenUSD](openusd.md): department contributions layered into asset and shot USD files, and the AYON USD resolver.
+- [OpenAssetIO](openassetio.md): the experimental AYON manager plugin that resolves AYON URIs in applications that support OpenAssetIO, such as Nuke.
 
 ## Beyond the workstation
 

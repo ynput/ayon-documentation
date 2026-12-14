@@ -4,6 +4,7 @@ import AddonInfo, { AddonChips } from "@site/src/components/AddonInfo";
 import { AddonCard, AddonCards } from "@site/src/components/AddonCards";
 import PageInfo from "@site/src/components/PageInfo";
 import { Card, Cards } from "@site/src/components/Cards";
+import Chip from "@site/src/components/Chip";
 import Embed from "@site/src/components/Embed";
 import FlowTrace from "@site/src/components/FlowTrace";
 import Gallery from "@site/src/components/Gallery";
@@ -56,6 +57,7 @@ export default {
     AddonInfo,
     Card,
     Cards,
+    Chip,
     Column,
     Columns,
     Embed,

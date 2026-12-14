@@ -346,7 +346,7 @@ Recalculate the shot frame range for retimed clips.
 </Setting>
 <Setting name="Exposed Overrides" default="All attributes">
 
-Which of the attributes above the artist can change when publishing. The options are the labels of the attributes above (**Rename Clips** for **Rename clips**).
+Which of the attributes above the artist can change when publishing; a hidden attribute takes its value from these settings. The options are the labels of the attributes above (**Rename Clips** for **Rename clips**). Some options of the creator are always shown, see [Publishable clips](pipeline.md#publishable-clips).
 
 </Setting>
 <Setting name="Plate product types" default="Empty list">

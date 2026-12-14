@@ -14,7 +14,7 @@ sources:
 
 # Addon overview and packaging
 
-An addon extends AYON. Every integration, such as Maya or Deadline, and most features are addons. This page describes what an addon is made of, the `package.py` file that describes it, and how it is packaged and installed. The [server side](server.md), [client side](client.md), [host integration](host-integration.md), [frontend](frontend.md), [services](services.md) and [files](files.md) pages cover each part in detail.
+An addon extends AYON. Every integration, such as Maya or Deadline, and most features are addons. This page describes what an addon is made of, the `package.py` file that describes it, and how it is packaged and installed. The [server side](server.md), [client side](client.md), [host integration](host-integration.md), [representation traits](traits.md), [frontend](frontend.md), [services](services.md) and [files](files.md) pages cover each part in detail.
 
 ## Parts of an addon
 
@@ -142,6 +142,7 @@ The tools for developing an addon are listed in [Requirements](../requirements.m
 - [Server side](server.md)
 - [Client side](client.md)
 - [Host integration](host-integration.md)
+- [Representation traits](traits.md)
 - [Frontend](frontend.md)
 - [Services](services.md)
 - [Files](files.md)

@@ -142,6 +142,10 @@ Every loaded product gets an `AyonAssetContainer` asset in its folder, which hol
 The rigs and models that a layout loaded come with the layout's version. In the Scene Inventory, update the layout and leave the rigs and models it loaded as they are.
 :::
 
+:::note Layouts from Maya
+The JSON layout is also how scenes move from Maya to Unreal. A [Maya layout](../maya/pipeline.md#layout-and-set-dress) stores the loaded assets with their transforms and the axis conversion; **Load Layout** loads the same assets in Unreal from their FBX or Alembic representations, so publish the models and rigs with the [Unreal creators](../maya/pipeline.md#products) or with these representations. Animation and cameras published from Maya are then added to the layout's level sequence with the **Connect Fbx Animation to Level Sequence** and **Connect Alembic Animation to Level Sequence** actions. This workflow is specific to Maya and Unreal and to AYON's own layout format.
+:::
+
 ### Scene Inventory actions
 
 The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON tools window) lists the loaded containers, to update, switch or remove them. An update to a version that wasn't loaded before gets its own version folder, with its level sequence and map. Unreal adds, in the **Actions** submenu:
