@@ -238,6 +238,8 @@ The generic loader has the parameters **Project**, **Folder Path**, **Folder Nam
 
 The loaders **Load Asset (LOPs)** and **Load Shot (LOPs)** create these nodes in `/stage`, and **Load filepath to node** creates a generic loader in the AYON container network in `/obj`.
 
+For a multi-shot workflow, Houdini's context options can hold the shot: an expression on the **Folder Path** of an AYON Load Shot node that reads a context option, such as `shot`, loads the USD of the shot that the option is set to. A USD ROP publishes its stage with the context options set on the ROP, so each ROP can publish one shot.
+
 ## Workfiles
 
 Scenes are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). Houdini starts with the work directory as its current directory.

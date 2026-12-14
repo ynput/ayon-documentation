@@ -59,3 +59,7 @@ In ayon-core, `./tools/manage.sh create-env` creates the environment and install
 | Pull request description | The ayon-backend template has a checklist (description, linked issue) and the sections **Description of changes**, **Technical details** and **Additional context** |
 
 The frontend `CONTRIBUTING.md` also asks to keep a pull request as a draft while work is in progress and has UI rules. [ayon-docker](https://github.com/ynput/ayon-docker), which builds the server image, uses `main` as its default branch.
+
+## Documentation
+
+AYONpedia, this site, is built from [ynput/ayon-documentation](https://github.com/ynput/ayon-documentation). Report a mistake or a missing topic as an [issue](https://github.com/ynput/ayon-documentation/issues), or send the change as a pull request to `main`. The **Edit this page** link at the bottom of every page opens its Markdown file on GitHub. The repository [README](https://github.com/ynput/ayon-documentation#readme) describes how to make a change, run the site locally and lay out addon pages; `AGENTS.md` lists the style rules and the checks to run before a pull request.

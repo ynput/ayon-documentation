@@ -38,7 +38,7 @@ Turns off hostname matching validation for SSL certificates.
 </Setting>
 <Setting name="ShotGrid Project Code field name" default="code">
 
-Field of the Flow `Project` entity that supplies the project code when AYON projects are created, such as `sg_code`.
+Field of the Flow `Project` entity that supplies the project code when AYON projects are created, such as `sg_code`. The AYON project gets its label from this field and its name from the same value made valid for AYON, so `My Show-2` becomes `My_Show_2`.
 
 </Setting>
 <Setting name="Enable ShotGrid Local Storage." default="Enabled">
@@ -120,7 +120,7 @@ The Flow entity types the mapping applies to, from the same options as **ShotGri
 
 <SettingLocation uri="ayon+settings://shotgrid/compatibility_settings/folder_parenting" scope="studio project" />
 
-Where AYON folders for synchronized Flow entities are placed in the hierarchy. When a group is enabled but has no preset, the default behavior is used.
+Where AYON folders for synchronized Flow entities are placed in the hierarchy. When a group is enabled but has no preset, the default behavior is used: the folders follow the hierarchy of the Flow project, set in its Project Tracking Settings. When that hierarchy groups assets by asset type, the assets go under folders of type `AssetCategory`, with the asset type as label and, in lowercase, as name, so assets of type `Prop` go under `prop`; the presets then do not apply to assets.
 
 <Settings>
 <Setting name="Root relocation" default="Disabled, no presets">

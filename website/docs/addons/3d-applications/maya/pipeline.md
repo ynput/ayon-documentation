@@ -132,13 +132,17 @@ The Alembic options of the extractor that the Publisher shows are set in **Extra
 
 Loaded assets placed in a scene are published with **Layout** or **Set Dress**, as a grouped package that loads back as one scene.
 
-- **Layout**: the JSON layout stores one static transform per loaded asset, sampled at the start frame of the folder, so a publish doesn't depend on the position of the playhead. **Sample at Playhead** samples at the current frame instead, and **Include Children Transforms** adds the transforms of the objects. The Maya scene published with the layout keeps its animation keys either way.
+- **Layout**: the JSON layout stores one static transform per loaded asset, sampled at the start frame of the folder, so a publish doesn't depend on the position of the playhead. **Sample at Playhead** samples at the current frame instead, and **Include Children Transforms** adds the transforms of the objects. The Maya scene published with the layout keeps its animation keys either way. The JSON layout also loads in Unreal, see [Layouts from Maya](../unreal/pipeline.md#loading).
 - **Multi-shot Layout**: creates a layout instance for each shot under the **Shot Parent Folder**, ordered by their clip in and clip out, and sets up shots in the Camera Sequencer with those times. **Associated Task Name** (`layout` by default) is the task of the instances; an instance whose shot has no such task is marked invalid.
 - **Set Dress**: **Exact Set Members Only** and **Include shader**.
 
 ### Review
 
 The **Review** creator publishes a playblast of the selected camera. Its attributes set the review width and height, **Keep Images**, **Isolate render members of instance**, **Show Image Plane**, **Transparency**, camera pan and zoom and **Display Lights**. A product instance (its object set) placed inside the review set gets the review attached instead of a separate review product; only one product can be attached.
+
+:::tip Isolating the geometry of a review
+**Isolate render members of instance** isolates the direct members of the review set, the camera and the nodes added next to it. Object sets inside the review set are not expanded, because that is how a review is attached to a product. To isolate geometry, for example one model of several in a scene, add the geometry itself to the review set; a review per model needs a review set per model.
+:::
 
 ### Other creators
 

@@ -83,7 +83,7 @@ Interfaces are mixin classes from `ayon_core.addon` that an addon class inherits
 | `ITrayService` | A service shown in the **Services** submenu with a running, idle or failed icon. | `label`, `tray_init`, `tray_start`, `tray_exit` |
 | `IPluginPaths` | Adds folders of pipeline plugins and actions. | Any of the methods below |
 | `IHostAddon` | The addon integrates an application. See [Host integration](host-integration.md). | `host_name`, optionally `get_workfile_extensions` |
-| `ITraits` | Adds trait classes. | `get_addon_traits` |
+| `ITraits` | Adds trait classes, see [Traits](traits.md). | `get_addon_traits` |
 
 `ITrayAction` and `ITrayService` inherit `ITrayAddon` and add the menu item themselves. The full signatures are in [interfaces.py](https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/addon/interfaces.py).
 

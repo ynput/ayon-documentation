@@ -65,6 +65,31 @@ The header of each addon panel shows badges for the project name, the site ID an
 
 The right-click menu of a field pins or removes an override at the level of the open page, and copies or pastes its value; the editor and its menus are described in [Studio settings](../web-ui/studio/studio-settings.md#field-right-click-menu). Admins also have a **Low-level editor**, which edits the stored overrides of one addon directly, without validation.
 
+## Context profile filters
+
+Many settings are lists of profiles that select their values by context, for example in the publish plugins of the Core addon or in the [OCIO config profiles](../../pipeline/color-management-on-launch.md#ocio-config-profiles). Each profile has filters on the context, such as the host and the task, and AYON uses one profile for the current context:
+
+- A profile with a filter that does not match the context is skipped.
+- Of the remaining profiles, the one with the most matching filters is used.
+- When profiles match equally, the first in the list is used.
+
+The common filters are:
+
+- **Host names**: the [host names](../glossary/index.md) the profile applies to. A host name is not always the application's name: 3ds Max is `max`, Substance 3D Painter is `substancepainter`, and Flame, Flame Assist and Flare share `flame`.
+- **Task types** and **Task names**.
+
+A setting adds other filters when it needs them, such as folder types, folder paths, product types, product names or representation names. An empty filter matches everything.
+
+:::tip Finding a host name
+Check the **Host name** of the application group in the [Applications addon](../../addons/essentials/applications/settings.md#applications-definitions) settings, or the `AYON_HOST_NAME` environment variable in an application launched from AYON.
+
+Tools without an application have their own:
+
+- [Tray Publisher](../../addons/essentials/traypublisher/index.md): `traypublisher`
+- [Web Publisher](../../addons/pipeline-features/web-publisher/index.md): `webpublisher`
+- [Batch Ingest](../../addons/pipeline-features/batch-ingest/index.md): `batchingest`
+:::
+
 ## Site IDs
 
 Both site scopes are stored per site ID, the ID of one workstation that the launcher creates. How site IDs are made, sent and registered is described in [Site IDs](site-ids.md).

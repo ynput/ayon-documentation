@@ -23,6 +23,7 @@ WEBSITE = Path(__file__).resolve().parent.parent
 ADDONS = WEBSITE / "docs" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
 DEV_INDEX = WEBSITE / "docs" / "developer" / "index.md"
+LIBRARY_DOCS = WEBSITE / "src" / "data" / "library-api-docs.json"
 ADDON_DOC = re.compile(r"^addons/([^/]+)/([^/]+)/index$")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
@@ -166,6 +167,20 @@ def main() -> None:
         "checked for. How addons are installed, activated and configured is described in "
         "[how AYON works](../ayon/how-ayon-works/index.md).",
         "",
+        "## Community addons",
+        "",
+        "The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not "
+        "described here. They are downloaded from their repositories, packaged as described in their README, and "
+        "installed with **Upload Addons** on the [Bundles](../ayon/web-ui/studio/bundles.md#toolbar) page. Their "
+        "authors support them.",
+        "",
+        "For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its "
+        "[default applications](essentials/applications/settings.md#default-applications). The integration most in "
+        "use is [RVXStudio/ayon-gaffer](https://github.com/RVXStudio/ayon-gaffer), which RVX uses in production. It "
+        "follows the way of working of that studio, with its own render layer nodes, and needs Deadline to render. "
+        "Questions and experience with it are shared in the "
+        "[gaffer](https://community.ynput.io/tag/gaffer/54) tag of the community forum.",
+        "",
     ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"{total} addons -> docs/addons/index.md")
@@ -208,6 +223,25 @@ def build_dev_api_table(addon_labels: dict) -> None:
     ]
     DEV_INDEX.write_text(text[:start] + "\n".join(table) + "\n" + text[end:], encoding="utf-8", newline="\n")
     print(f"{len(rows)} addons, {sum(1 for _k, r in rows if not r.endswith('| — |'))} with API docs -> docs/developer/index.md")
+    build_dev_libraries()
+
+
+def build_dev_libraries() -> None:
+    """Fill the library cards of docs/developer/index.md between their markers, from src/data/library-api-docs.json."""
+    libs = json.loads(LIBRARY_DOCS.read_text(encoding="utf-8"))["libraries"]
+    text = DEV_INDEX.read_text(encoding="utf-8")
+    start = text.index("<!-- library-api-docs:start")
+    start = text.index("\n", start) + 1
+    end = text.index("<!-- library-api-docs:end -->")
+    cards = ["", '<Cards variant="compact">']
+    for lib in sorted(libs, key=lambda x: x["name"].lower()):
+        # the whole card is a link, so the addons are plain text (no nested links)
+        used = ", ".join(u["label"] for u in lib.get("used_by", []))
+        body = lib["description"] + (f" Used by {used}." if used else "")
+        cards += [f'<Card icon="{lib["icon"]}" title="{lib["name"]}" href="{lib["url"]}">', body, "</Card>"]
+    cards += ["</Cards>", ""]
+    DEV_INDEX.write_text(text[:start] + "\n".join(cards) + "\n" + text[end:], encoding="utf-8", newline="\n")
+    print(f"{len(libs)} libraries -> docs/developer/index.md")
 
 
 if __name__ == "__main__":

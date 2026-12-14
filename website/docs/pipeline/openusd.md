@@ -434,5 +434,6 @@ None of these take part in the contribution workflow, because they do not publis
 - [Loader](loader.md)
 - [Scene Inventory](scene-inventory.md)
 - [Houdini addon](../addons/3d-applications/houdini/index.md), [Maya addon](../addons/3d-applications/maya/index.md), [Blender addon](../addons/3d-applications/blender/index.md)
+- [OpenAssetIO](openassetio.md): AYON URIs in the file fields of applications that support OpenAssetIO
 - [AYON USD resolver on GitHub](https://github.com/ynput/ayon-usd-resolver)
 - [USD discussions on the community forum](https://community.ynput.io/tag/usd)

@@ -39,6 +39,7 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Guest** | An account that only sees what is shared with it, for example in a review. See [Permissions](../how-ayon-works/permissions.md#layer-1-access-level). |
 | **Hero version** | A version of a product that has the negative of its source version number and is shown as HERO. It is an unversioned copy of the latest publish, so references to it stay valid when a new version is published. See [Publishing](../../pipeline/publishing.md). |
 | **Host** | An addon that integrates a third-party application, usually a DCC such as Maya, Houdini or Nuke, into the pipeline. |
+| **Host name** | The name AYON identifies a host addon by, for example `max` for 3ds Max. Each application in the [Applications addon](../../addons/essentials/applications/settings.md#applications-definitions) settings has the host name of its host addon, and settings use it in [Context profile filters](../how-ayon-works/settings.md#context-profile-filters). |
 | **Inbox** | The page that collects the activity concerning the current user across projects. See [Inbox and notifications](../web-ui/inbox/index.md). |
 | **Installer** | A launcher build for one platform, stored on the AYON server so users can download it and bundles can reference it. |
 | **Instance** | See Publish instance. |
@@ -52,10 +53,12 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **List** | A collection of folders, tasks or versions from anywhere in a project, kept outside the hierarchy. Lists of the review session type belong to the Review addon. See [Lists](../web-ui/production-tracking/lists.md). |
 | **Load** | Bringing a published product version into the current scene with a loader, so that the scene stays version controlled and can be updated. See [Loader](../../pipeline/loader.md). |
 | **Market** | The page for installing addons, launchers and releases from Ynput. See [Market](../web-ui/market.md). |
+| **Multi-shot workflow** | Working on several shots from one shot, often a hero shot, in one timeline, with a publish instance for each shot. See [Multi-shot workflow](../../pipeline/multi-shot-workflow.md). |
 | **Pipeline addon** | An addon of type `pipeline`. Its client code is loaded by the launcher. A server addon runs only on the AYON server. |
 | **Pipeline release** | A tested set of addons, launchers and dependency packages published by Ynput, installed as a new bundle. See [Install pipeline release](../web-ui/dialogs/install-pipeline-release.md). |
 | **Power features** | Licensed features of the web app and server delivered by the Power Pack, marked with a lightning symbol. See [Power features](../../addons/production-tracking/power-pack/index.md). |
 | **Product** | A named, typed set of published versions that belongs to a folder, for example `modelMain`. Publishing creates products and their versions. See [Product types](../../pipeline/product-types.md). |
+| **Product alias** | A product type that a studio adds on top of a product base type, for example `modelProxy` on top of `model`, in a creator's **Product type items** setting. It has its own entry in the Publisher and is processed like its base type. See [Product types](../../pipeline/product-types.md). |
 | **Product base type** | The generic, technical type of a product, for example `model` or `render`. Creators, plugins and settings profiles work with it. |
 | **Product name** | The name of a product, built from a template, the product type, the variant and the context. See [Naming conventions](../../pipeline/naming-conventions.md). |
 | **Product type** | The type stored on a product. It equals the product base type unless a studio defines its own type for a base type. It does not decide the file format. See [Product types](../../pipeline/product-types.md). |
