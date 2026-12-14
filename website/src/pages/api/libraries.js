@@ -19,18 +19,20 @@ export default function Libraries() {
             <main className={styles.page}>
                 <h1>Libraries</h1>
                 <p className={styles.intro}>Libraries maintained by Ynput that addons use, each with its own API docs.</p>
-                <Cards variant="compact">
-                    {libraries.map((lib) => {
-                        // the card is a link itself, so the addons that use the library are plain text
-                        const usedBy = (lib.used_by || []).map((u) => u.label).join(", ");
-                        return (
-                            <Card key={lib.repo} icon={lib.icon || "library_books"} title={lib.name} href={lib.url}>
-                                {lib.description}
-                                {usedBy && ` Used by ${usedBy}.`}
-                            </Card>
-                        );
-                    })}
-                </Cards>
+                <div className={styles.libraries}>
+                    <Cards variant="compact">
+                        {libraries.map((lib) => {
+                            // the card is a link itself, so the addons that use the library are plain text
+                            const usedBy = (lib.used_by || []).map((u) => u.label).join(", ");
+                            return (
+                                <Card key={lib.repo} icon={lib.icon || "library_books"} title={lib.name} href={lib.url}>
+                                    {lib.description}
+                                    {usedBy && ` Used by ${usedBy}.`}
+                                </Card>
+                            );
+                        })}
+                    </Cards>
+                </div>
             </main>
         </Layout>
     );

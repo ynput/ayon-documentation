@@ -75,3 +75,9 @@
     color: var(--md-sys-color-on-surface-variant);
     font-family: var(--ifm-font-family-monospace);
 }
+
+/* the library cards (libraries.js): columns of a card's width, so one card does not stretch across
+   the page as in the auto-fit grid of the Cards component */
+.libraries > div {
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 24rem));
+}
