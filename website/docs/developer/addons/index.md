@@ -1,7 +1,7 @@
 ---
 title: Addons
 sidebar_label: Overview
-description: "Developer guides for specific AYON addons: how to work with them in code and extend them, such as the Qt widget library of the core addon and its visual tests, and scripting workflows, writing custom nodes and event-triggered workflows for the Workflow addon."
+description: "Developer guides for specific AYON addons: how to work with them in code and extend them, such as the Qt widget library of the core addon and its visual tests, custom ftrack actions, and scripting workflows, writing custom nodes and event-triggered workflows for the Workflow addon."
 ---
 
 # Addons
@@ -18,6 +18,12 @@ The [core addon](../../addons/essentials/core/index.md) is the base of the pipel
 
 - [UI library](core-ui.md): the AYON style, variants, the paginated table model and the components of `ayon_core.ui`.
 - [UI tests](core-ui-testing.md): the visual regression tests of the components, and writing one for a new component.
+
+## ftrack
+
+The [ftrack addon](../../addons/third-party-trackers/ftrack/index.md) runs ftrack actions in the AYON tray and in its `processor` service.
+
+- [Custom ftrack actions](ftrack-event-handlers.md): adding user and server actions from another addon.
 
 ## Workflow
 

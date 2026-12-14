@@ -85,6 +85,15 @@ The official AYON launcher releases are made for:
 
 :::
 
+:::caution Linux: the xcb cursor library
+
+The launcher's Qt needs the xcb cursor library, which the launcher does not include. Without it the launcher cannot open its windows. Install it on each Linux workstation:
+
+- **Rocky Linux and other RHEL-based distributions:** `sudo dnf install xcb-util-cursor`
+- **Ubuntu and Debian:** `sudo apt install libxcb-cursor0`
+
+:::
+
 The launcher keeps its files in two folders, the **launcher storage** and the **launcher local folder**, set with `AYON_LAUNCHER_STORAGE_DIR` and `AYON_LAUNCHER_LOCAL_DIR`. By default both are the same folder: `%LOCALAPPDATA%\Ynput\AYON` on Windows, `~/.local/share/AYON` on Linux and `~/Library/Application Support/AYON` on macOS.
 
 A simplified layout:
