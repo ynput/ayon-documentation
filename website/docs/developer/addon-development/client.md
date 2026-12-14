@@ -162,6 +162,10 @@ ayon_console.exe addon my_addon hello --project demo
 
 The group name is the first word after `addon`. By convention it is the addon's name.
 
+:::note Underscores become dashes
+A command or group without an explicit `name` is named after its function, and `click` replaces the underscores of that name with dashes: a function `show_selected_path` is the command `show-selected-path`. Pass `name` to keep underscores, as in the example.
+:::
+
 ## Tray
 
 The tray creates its addons in this order, and calls the `ITrayAddon` methods between the general ones:

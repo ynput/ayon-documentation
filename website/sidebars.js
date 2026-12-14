@@ -1240,6 +1240,7 @@ const sidebars = {
                         "developer/addons/core-ui-testing",
                     ],
                 },
+                "developer/addons/ftrack-event-handlers",
                 {
                     type: "category",
                     label: "Workflow",

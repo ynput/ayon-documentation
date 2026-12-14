@@ -1,10 +1,15 @@
 ---
 title: How AYON works
 sidebar_label: Overview
-description: "How AYON works in daily use: what happens when a project is created, how permissions are decided, where pipeline files are stored, how bundles change the server and the pipeline, and the typical work of artists and producers."
+description: "How AYON works in daily use: what happens when a project is created, how permissions are decided, where pipeline files are stored, how bundles change the server and the pipeline, when changes on the server take effect and which need a server restart, and the typical work of artists and producers."
 verified: 2026-10-19
 sources:
   - https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
+  - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/installer/__init__.py
+  - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/api/lifespan.py
+  - https://github.com/ynput/ayon-backend/blob/develop/api/attributes/attributes.py
+  - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/config/serverconfig.py
+  - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/settings/lib.py
 ---
 
 # How AYON works
@@ -30,6 +35,21 @@ This section explains what happens inside AYON when people use it: which parts t
 |---|---|
 | [Artist workflow](artist-workflow.md) | From opening the AYON launcher to publishing a new version and receiving feedback. |
 | [Production workflow](production-workflow.md) | Setting up a project, planning and assigning work, tracking progress, reviewing and delivering. |
+
+## When changes take effect
+
+Most changes on the server apply at once, without a server restart. When one needs a restart, the **Restart Server** entry of the [App menu](../web-ui/app-header.md) reads **Restart Required**.
+
+| Change | Takes effect |
+|---|---|
+| Installing an addon version, from the [Market](../web-ui/market.md) or by upload | After a server restart. From server 1.17.9, a new version loads at once on every server instance; a restart is still needed when a version is uploaded again, or when the addon cannot load without one. |
+| Deleting addon versions on the [Addons](../web-ui/studio/addons.md) page | After a server restart. |
+| Changes an addon reads when the server starts, such as the providers of [SSO](../../addons/server-features/sso/index.md) or the connection of [Keycloak](../../addons/server-features/keycloak/index.md) | After a server restart. The addon pages say which settings these are. |
+| [Attributes](../web-ui/studio/attributes.md) | At once, from server 1.17.0. How entities get their values is in [Attributes and inheritance](entities.md#attributes-and-inheritance). |
+| [Server configuration](../web-ui/studio/global.md) | At once. |
+| Setting a bundle to Production | At once on the server, without a restart. Web app pages of addons follow the bundle of the user's mode after a page refresh, and running workstations are offered a restart. See [What changes when a bundle becomes Production](bundles.md#what-changes-when-a-bundle-becomes-production). |
+| Addon settings | At once on the server. On workstations, a running tool reads the new values the next time it asks for its settings (they are cached for 10 seconds), for example when the Publisher is refreshed. What is set up when a process starts, such as the tray or the environment of an application, changes at its next start. |
+| Project anatomy | At once, for new work files and publishes. Existing files keep their paths, see [Creating a project](creating-a-project.md). |
 
 ## Related
 

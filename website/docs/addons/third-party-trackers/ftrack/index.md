@@ -53,7 +53,7 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
 
 The addon adds actions to the **Actions** menu of ftrack, on the selected entities in the ftrack web app. They are separate from the actions in AYON itself, such as **Show in ftrack** in the launcher, see [Tray and launcher](#tray-and-launcher).
 
-The actions come in two kinds, which differ in what runs them:
+The actions come in two kinds, which differ in what runs them. Other addons can add actions of both kinds, see [Custom ftrack actions](../../../developer/addons/ftrack-event-handlers.md):
 
 | | User actions | Server actions |
 |---|---|---|
@@ -225,3 +225,4 @@ The server, the service credentials and the custom attributes are studio setting
 - [Addon services](../../../ayon/how-ayon-works/services.md)
 - [Creating a project](../../../ayon/how-ayon-works/creating-a-project.md)
 - [Timers Manager addon](../../integrations/timers-manager/index.md)
+- [Custom ftrack actions](../../../developer/addons/ftrack-event-handlers.md)

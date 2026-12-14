@@ -1,13 +1,14 @@
 ---
 title: Addon server side
 sidebar_label: Server side
-description: "The server code of an AYON addon: the BaseServerAddon class and its hooks (initialize, pre_setup, setup), settings models with SettingsField, scopes and enums, default settings and conversion between versions, reading settings in server code, REST endpoints, web actions and their response types, and events."
+description: "The server code of an AYON addon: the BaseServerAddon class and its hooks (initialize, pre_setup, setup), loading a new version without a server restart, settings models with SettingsField, scopes and enums, default settings and conversion between versions, reading settings in server code, REST endpoints, web actions and their response types, and events."
 verified: 2026-11-13
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/addon.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/definition.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/models.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/api/lifespan.py
+  - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/installer/__init__.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/api/dependencies.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/settings/settings_field.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/settings/overrides.py
@@ -65,6 +66,16 @@ The server loads every installed version of every addon, not only the versions i
 | `setup()` | After `pre_setup` ran for all addons. May be async. | Setup that needs other addons or the database. |
 
 A version whose `pre_setup` or `setup` raises an error is unloaded. Calling `self.request_server_restart()` from any of these hooks restarts the server once all addons are set up, for example after the addon changed the server configuration.
+
+### Loading a new version without a restart
+
+From server 1.17.9, a new addon version installed from the Market or by upload is loaded while the server runs, on every server instance, through an `addon.hot_load` event. The version goes through the same steps as at startup: `initialize`, `pre_setup`, `setup`, then its endpoints are registered.
+
+The server falls back to asking for a restart (**Restart Required** in the web app) when:
+
+- the version calls `request_server_restart()` in one of its hooks;
+- a hook raises an error; the version is then unloaded and shows as broken;
+- the same version is uploaded again: loaded Python modules cannot be replaced, so a changed package under an existing version number needs a restart. Raise the version number while developing to avoid it.
 
 ## Settings
 
