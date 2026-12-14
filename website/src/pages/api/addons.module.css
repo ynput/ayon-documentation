@@ -76,8 +76,30 @@
     font-family: var(--ifm-font-family-monospace);
 }
 
-/* the library cards (libraries.js): columns of a card's width, so one card does not stretch across
-   the page as in the auto-fit grid of the Cards component */
-.libraries > div {
+/* the library cards (libraries.js): the addon card, with the description below the icon, name and
+   repo, and a Material Symbol on a blue circle as on the doc page cards (src/components/Cards) */
+.libraryGrid {
     grid-template-columns: repeat(auto-fill, minmax(18rem, 24rem));
+}
+
+.libraryIcon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--ayon-brand-blue);
+    color: #fff;
+}
+
+.libraryIcon :global(.material-symbols-outlined) {
+    font-size: 1.25rem;
+}
+
+.desc {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--md-sys-color-on-surface-variant);
 }
