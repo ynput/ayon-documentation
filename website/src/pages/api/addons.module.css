@@ -75,12 +75,3 @@
     color: var(--md-sys-color-on-surface-variant);
     font-family: var(--ifm-font-family-monospace);
 }
-
-/* the description of a library card (libraries.js), under the name and the repo */
-.desc {
-    grid-column: 1 / -1;
-    margin-top: 0.4rem;
-    font-size: 0.8rem;
-    line-height: 1.4;
-    color: var(--md-sys-color-on-surface-variant);
-}
