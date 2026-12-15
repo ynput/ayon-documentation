@@ -73,6 +73,7 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 <AddonCard to="/docs/addons/3d-applications/substance-designer" icon="substance-designer" name="Substance Designer" category="3D applications" adds="pipeline" flags="" />
 <AddonCard to="/docs/addons/3d-applications/substance-painter" icon="substance-painter" name="Substance Painter" category="3D applications" adds="pipeline" flags="" />
 <AddonCard to="/docs/addons/review-and-media-players/syncsketch" icon="syncsketch" name="SyncSketch" category="Review and media players" adds="frontend services server" flags="" />
+<AddonCard to="/docs/addons/production-tracking/time-tracker" name="Time Tracker" category="Production tracking" adds="frontend server" flags="unreleased" />
 <AddonCard to="/docs/addons/integrations/timers-manager" icon="ayon" name="TimersManager" category="Other integrations" adds="pipeline" flags="" />
 <AddonCard to="/docs/addons/essentials/traypublisher" icon="ayon" name="TrayPublisher" category="Essentials" adds="frontend pipeline" flags="" />
 <AddonCard to="/docs/addons/2d-drawing-applications/tvpaint" icon="tvpaint" name="TVPaint" category="2D drawing applications" adds="pipeline" flags="" />

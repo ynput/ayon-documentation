@@ -243,6 +243,7 @@ const sidebars = {
             collapsed: false,
             items: [
                 "production-tracking/reporting",
+                "production-tracking/time-tracking",
             ],
         },
         "production-tracking/pipeline",
@@ -379,6 +380,15 @@ const sidebars = {
                     link: { type: "doc", id: "addons/production-tracking/review-desktop/index" },
                     items: [
                         "addons/production-tracking/review-desktop/settings",
+                    ],
+                },
+                {
+                    type: "category",
+                    label: "Time Tracker",
+                    collapsed: true,
+                    link: { type: "doc", id: "addons/production-tracking/time-tracker/index" },
+                    items: [
+                        "addons/production-tracking/time-tracker/settings",
                     ],
                 },
                 {
