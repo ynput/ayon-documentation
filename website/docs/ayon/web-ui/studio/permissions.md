@@ -60,7 +60,7 @@ Each has three levels: **No access**, **Read only** and **Read & Write**.
 
 ### Restrictions
 
-A restriction works as an allow list. It does nothing until its switch is on; then only the listed items are allowed. When a user has several groups in a project, a restriction applies only if it is on in every one of them, and the allowed items of the groups are added together.
+A restriction works as an allow list. It does nothing until its switch is on; then only the listed items are allowed. When a user has several groups in a project, a restriction applies only if it is on in every one of them. The allowed items of the groups are then added together for the folder creation, read, update and delete lists, the attributes and the REST endpoints; for publishing, activities, actions and entity links, only the list of the first group is used.
 
 | Setting | Allows, when on |
 |---|---|
@@ -74,7 +74,7 @@ A restriction works as an allow list. It does nothing until its switch is on; th
 | **Restrict activities** | Only the listed activities: **Comment**, **Upload reviewables**. |
 | **Restrict actions** | Running only the listed actions. |
 | **Restrict entity links creation** | Creating links of only the listed link types. |
-| **Restrict REST endpoints** | Calling only the listed REST endpoints. |
+| **Restrict REST endpoints** | Calling only the listed REST endpoints. Not enforced yet: the list is stored, but requests are not checked against it. |
 
 ### Folder access lists
 

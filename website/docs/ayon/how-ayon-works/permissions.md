@@ -91,7 +91,7 @@ A user can hold several groups in one project. The server merges them into one s
 
 | Kind of permission | How groups combine |
 |---|---|
-| Restrictions (folder, attribute, activity, action and link restrictions) | A restriction applies only if it is enabled in every group. If any group leaves it disabled, the user is unrestricted for it. When it is enabled everywhere, the allowed items of all groups are added together. |
+| Restrictions (folder, attribute, activity, action and link restrictions) | A restriction applies only if it is enabled in every group. If any group leaves it disabled, the user is unrestricted for it. When it is enabled everywhere, the allowed items of all groups are added together for the folder creation, read, update and delete lists, the attributes and the REST endpoints; for publishing, activities, actions and links, only the list of the first group is used. |
 | Studio permissions (**Create projects**, **List all users**) | On if any group has it on. |
 | Project permissions (**Project anatomy**, **Project access**, **Project addon settings**) | The highest level of any group: **Read & Write** over **Read only** over **No access**. |
 | **Show sibling tasks** | On if any group has it on. |

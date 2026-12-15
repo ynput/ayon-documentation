@@ -59,7 +59,7 @@ The write tools use the AYON operations endpoint, so server-side validation, per
 |---|---|---|
 | `create_entity` | Write | Creates a folder, task, product or version from a data dictionary. |
 | `update_entity` | Write | Updates fields of an entity. Attribute updates are merged, other fields are replaced. `{"active": false}` archives the entity. |
-| `delete_entity` | Destructive | Permanently deletes an entity. The server refuses entities that still have children. |
+| `delete_entity` | Destructive | Permanently deletes an entity. Deleting a folder also deletes its child folders and tasks; the server refuses a folder that has products. |
 | `add_comment` | Write | Posts a Markdown comment on the activity feed of an entity. |
 
 ### Attributes

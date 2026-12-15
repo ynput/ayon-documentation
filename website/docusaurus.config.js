@@ -461,6 +461,8 @@ const config = {
                         { from: "/docs/addon_usd_artist_usd_intro", to: "/docs/pipeline/openusd" },
                         { from: "/docs/addon_substancedesigner_admin", to: "/docs/addons/3d-applications/substance-designer" },
                         { from: "/docs/admin_webserver_for_webpublisher", to: "/docs/addons/pipeline-features/web-publisher" },
+                        // No Aquarium addon page; /features goes to ayon.app/integrations (src/pages/features.js)
+                        { from: "/docs/addon_aquarium_developer", to: "/docs/addons" },
                 ],
             },
         ],

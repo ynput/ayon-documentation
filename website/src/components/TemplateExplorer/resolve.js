@@ -207,7 +207,12 @@ function buildContext(data, values) {
             value = input.default;
         }
         if (input.kind === "number") {
-            value = value === "" || Number.isNaN(Number(value)) ? "" : Number(value);
+            // An empty or invalid number falls back to the default (a cleared padding
+            // would break the format spec it is linked into); an empty default stays empty.
+            if (value === "" || Number.isNaN(Number(value))) {
+                value = input.default;
+            }
+            value = value === "" ? "" : Number(value);
         } else {
             value = String(value);
         }
