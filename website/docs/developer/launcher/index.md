@@ -145,19 +145,28 @@ After the environment is set up as in [Run from sources](#run-from-sources), two
 
 ### Build steps per platform
 
-Each platform needs a few tools besides the common ones in [Requirements](../requirements.md):
+Each platform needs a few tools besides the common ones in [Requirements](../requirements.md). The build guides are kept in the launcher repository, next to the code they describe:
 
 <Cards variant="compact">
-<Card icon="desktop_windows" title="Windows" href="/docs/developer/launcher/build-windows">
+<Card icon="desktop_windows" title="Windows" href="https://docs.ayon.dev/ayon-launcher/latest/build_guides/windows.html">
 PowerShell 7, the Visual Studio C++ build tools and Inno Setup 6.
 </Card>
-<Card icon="laptop_mac" title="macOS" href="/docs/developer/launcher/build-macos">
+<Card icon="laptop_mac" title="macOS" href="https://docs.ayon.dev/ayon-launcher/latest/build_guides/macos.html">
 Xcode tools and create-dmg, then signing and notarization.
 </Card>
-<Card icon="terminal" title="Linux" href="/docs/developer/launcher/build-linux">
+<Card icon="terminal" title="Linux" href="https://docs.ayon.dev/ayon-launcher/latest/build_guides/linux.html">
 Docker builds for Ubuntu, Debian and Rocky Linux.
 </Card>
 </Cards>
+
+### Intel and Apple silicon Macs
+
+Since [launcher 1.5.0](https://github.com/ynput/ayon-launcher/releases/tag/1.5.0), the macOS builds in the releases are for Apple silicon (`arm64`, M1 or newer). The launcher and the dependency package for macOS have to be built for the same architecture: `arm64` for Apple silicon or `x86_64` for Intel. A mismatch fails with an `incompatible architecture` error.
+
+A bundle has one launcher version and one dependency package for macOS, so all the Macs that use a bundle run the same architecture:
+
+- **Apple silicon only:** the official releases and an `arm64` dependency package, built on an Apple silicon Mac.
+- **Intel, or a mix of Intel and Apple silicon:** a launcher and a dependency package built for Intel. Apple silicon Macs run them through Rosetta, while Intel Macs cannot run `arm64` builds. Both are built on an Intel Mac, or on an Apple silicon Mac in a terminal that runs under Rosetta, keeping the Intel and `arm64` environments apart so their libraries don't mix.
 
 ### Output and options
 

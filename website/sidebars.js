@@ -1164,17 +1164,7 @@ const sidebars = {
     Developer: [
         "developer/index",
         "developer/requirements",
-        {
-            type: "category",
-            collapsed: true,
-            label: "AYON launcher",
-            link: { type: "doc", id: "developer/launcher/index" },
-            items: [
-                "developer/launcher/build-windows",
-                "developer/launcher/build-macos",
-                "developer/launcher/build-linux",
-            ],
-        },
+        "developer/launcher/index",
         {
             type: "category",
             label: "APIs & Resources",
