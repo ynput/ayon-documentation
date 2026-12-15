@@ -20,10 +20,6 @@ sources:
 
 The Timers Manager addon does nothing on its own: it is the shared timer service in the AYON tray for the addons that track time, the [ftrack addon](../../third-party-trackers/ftrack/index.md) and the [Clockify addon](../clockify/index.md). Add it to the bundle when one of them should start and stop its timers with the artist's work. It starts a timer when an artist launches an application or changes task, relays timers started or stopped in one connected addon to the others, and can stop timers after a period of user inactivity.
 
-:::tip Not the Time Tracker addon
-The [Time Tracker addon](../../production-tracking/time-tracker/index.md) is separate: artists track time in the AYON web app, and the time is logged in AYON on tasks, folders and other entities. With the Timers Manager, the timers of ftrack or Clockify start and stop with the artist's work, when an application is launched from a task or the task changes, and the time is logged there.
-:::
-
 ## Requirements
 
 - The [Applications addon](../../essentials/applications/index.md), for timers that start on application launch: the launch hook imports it.
