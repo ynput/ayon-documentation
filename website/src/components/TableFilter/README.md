@@ -23,6 +23,7 @@ Keep a blank line after the opening tag and before the closing tag, so MDX reads
 | `columns` | Header names that get a filter (a select of the distinct cell values). Without it, every column with 2 to 12 short distinct values gets one. |
 | `placeholder` | Text of the search box. |
 | `noun` | What the count and the summary call the rows, `rows` by default (`addons` on the addon catalogue). |
+| `combine` | Label of one dropdown that holds all the filters, one row of values per column (`Filter` on the addon catalogue). A row matches when it has any chosen value of a column, and it has to match every column with a chosen value. Without it, each column gets its own dropdown. |
 
 Tables without a visible row are hidden together with the headings and paragraphs that only introduce them.
 

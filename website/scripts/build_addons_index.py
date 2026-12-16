@@ -2,9 +2,9 @@
 
     python scripts/build_addons_index.py
 
-Reads the front matter of every docs/addons/<category>/<addon>/index.md, and the
-labels and descriptions of the addon categories and addons from the Addons sidebar
-in sidebars.js (the single place where they are written), so the catalogue follows
+Reads the front matter of every docs/addons/<folder>/<addon>/index.md, and the
+labels of the addons from the Addons sidebar in sidebars.js (the single place
+where they are written), so the catalogue follows
 the sidebar: a new addon shows up after it is added to sidebars.js and this script
 runs. Needs Node.js to read sidebars.js. The page is written completely; do not
 edit docs/addons/index.md by hand.
@@ -48,76 +48,52 @@ def license_text(flags: str) -> str:
     return "Free"
 
 
-def sidebar_labels() -> tuple[dict, dict]:
-    """Labels of the addons and of the addon categories, from the Addons sidebar.
-
-    Returns ({(category folder, addon folder): label}, {category folder: {"label", "description"}}).
-    """
+def sidebar_labels() -> dict:
+    """Labels of the addons, from the Addons sidebar: {(folder, addon folder): label}."""
     script = "process.stdout.write(JSON.stringify(require('./sidebars.js').Addons))"
     sidebar = json.loads(subprocess.run(["node", "-e", script], cwd=WEBSITE, check=True,
                                         capture_output=True, text=True, encoding="utf-8").stdout)
     addons: dict = {}
-    categories: dict = {}
 
     def doc_label(doc_id: str) -> str:
         fm = front_matter(WEBSITE / "docs" / f"{doc_id}.md")
         return fm.get("sidebar_label") or fm.get("title", "")
 
-    def walk(items: list) -> list:
-        """Collect labels; return the category folders found below these items."""
-        folders = []
+    def walk(items: list) -> None:
         for item in items:
             if isinstance(item, str) or item.get("type") == "doc":
                 doc_id = item if isinstance(item, str) else item["id"]
                 m = ADDON_DOC.match(doc_id)
                 if m:
                     addons[(m.group(1), m.group(2))] = doc_label(doc_id)
-                    folders.append(m.group(1))
                 continue
             link = item.get("link") or {}
             m = ADDON_DOC.match(link.get("id", "")) if link.get("type") == "doc" else None
             if m:
                 addons[(m.group(1), m.group(2))] = item["label"]
-                folders.append(m.group(1))
-            below = walk(item.get("items", []))
-            folders += below
-            if link.get("type") == "generated-index" and below:
-                categories[below[0]] = {"label": item["label"], "description": link.get("description", "")}
-        return folders
+            walk(item.get("items", []))
 
     walk(sidebar)
-    return addons, categories
+    return addons
 
 
 def main() -> None:
-    addon_labels, category_info = sidebar_labels()
-    cats = []
-    for cat in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
-        # a category that is not a generated list in the sidebar (production-tracking)
-        # takes its label from the group that holds its addons
-        cj = category_info.get(cat.name, {"label": "Production tracking" if cat.name == "production-tracking" else cat.name,
-                                          "description": ""})
-        cj = {"label": cj["label"], "link": {"description": cj["description"]}}
-        rows = []
-        for addon in sorted(p for p in cat.iterdir() if p.is_dir()):
+    addon_labels = sidebar_labels()
+    rows = []
+    for folder in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
+        for addon in sorted(p for p in folder.iterdir() if p.is_dir()):
             idx = addon / "index.md"
             if not idx.exists():
                 continue
             fm = front_matter(idx)
-            label = addon_labels.get((cat.name, addon.name), fm.get("title", addon.name))
-            rows.append((label.replace(" (archived)", ""), addon.name, fm))
-        cats.append((0, cat.name, cj, rows))
-    cats.sort()
-    cat_labels = {name: cj["label"] for _p, name, cj, _rows in cats}
-
-    total = sum(len(c[3]) for c in cats)
-    rows = sorted(((label, cat_folder, slug, fm) for _p, cat_folder, _cj, crows in cats
-                   for label, slug, fm in crows), key=lambda r: r[0].lower())
+            label = addon_labels.get((folder.name, addon.name), fm.get("title", addon.name))
+            rows.append((label.replace(" (archived)", ""), folder.name, addon.name, fm))
+    rows.sort(key=lambda r: r[0].lower())
     out = [
         "---",
         "title: Addons",
         "sidebar_position: 0",
-        'description: "A catalogue of all AYON addons as cards: for each addon what it adds to AYON (frontend, pipeline, services, server), its license and its status, with a search and filters by category, what it adds and license."',
+        'description: "A catalogue of all AYON addons as cards: for each addon what it adds to AYON (frontend, pipeline, services, server), its license and its status, with a search and a filter by what it adds, license and status."',
         "---",
         "",
         "# Addons",
@@ -137,7 +113,7 @@ def main() -> None:
         '<AddonChips flags="unreleased" license={false} /> not in the AYON Market yet, '
         '<AddonChips archived license={false} /> no longer developed.',
         "",
-        '<TableFilter columns={["Category", "Adds", "License"]} noun="addons" placeholder="Search the addons">',
+        '<TableFilter columns={["Adds", "License", "Status"]} combine="Filter" noun="addons" placeholder="Search the addons">',
         "<AddonCards>",
     ]
     for addon_label, folder, slug, fm in rows:
@@ -151,7 +127,7 @@ def main() -> None:
         flags = " ".join(v.strip() for v in fm.get("addon_flags", "").strip("[]").split(",") if v.strip())
         archived = " archived" if fm.get("addon_archived", "").lower() == "true" else ""
         out.append(f'<AddonCard to="/docs/addons/{folder}/{slug}" {icon}name="{addon_label}" '
-                   f'category="{cat_labels[folder]}" {adds} flags="{flags}"{archived} />')
+                   f'{adds} flags="{flags}"{archived} />')
     out += [
         "</AddonCards>",
         "</TableFilter>",
@@ -179,7 +155,7 @@ def main() -> None:
         "",
     ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
-    print(f"{total} addons -> docs/addons/index.md")
+    print(f"{len(rows)} addons -> docs/addons/index.md")
     build_dev_api_table(addon_labels)
 
 

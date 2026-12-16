@@ -315,848 +315,668 @@ const sidebars = {
         "addons/index",
         {
             type: "category",
-            label: "Production tracking",
-            className: "addons-server",
-            collapsed: false,
+            label: "3DEqualizer",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/3dequalizer/index" },
             items: [
-                {
-                    type: "category",
-                    label: "Node Graph",
-                    collapsed: true,
-                    link: { type: "doc", id: "addons/production-tracking/node-graph/index" },
-                    items: [
-                        "addons/production-tracking/node-graph/node-graph-tab",
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Planner",
-                    collapsed: true,
-                    link: { type: "doc", id: "addons/production-tracking/planner/index" },
-                    items: [
-                        "addons/production-tracking/planner/plan-tab",
-                        "addons/production-tracking/planner/resources-tab",
-                        "addons/production-tracking/planner/schedule-tab",
-                        "addons/production-tracking/planner/subtasks",
-                        "addons/production-tracking/planner/settings",
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Power Pack",
-                    collapsed: true,
-                    link: { type: "doc", id: "addons/production-tracking/power-pack/index" },
-                    items: [
-                        "addons/production-tracking/power-pack/calculated-attributes",
-                        "addons/production-tracking/power-pack/settings",
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Reports",
-                    collapsed: true,
-                    link: { type: "doc", id: "addons/production-tracking/reports/index" },
-                    items: [
-                        "addons/production-tracking/reports/reports-tab",
-                        "addons/production-tracking/reports/settings",
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Review",
-                    collapsed: true,
-                    link: { type: "doc", id: "addons/production-tracking/review/index" },
-                    items: [
-                        "addons/production-tracking/review/review-tab",
-                        "addons/production-tracking/review/settings",
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Review Desktop",
-                    collapsed: true,
-                    link: { type: "doc", id: "addons/production-tracking/review-desktop/index" },
-                    items: [
-                        "addons/production-tracking/review-desktop/settings",
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "AYON MCP server",
-                    collapsed: true,
-                    link: { type: "doc", id: "addons/production-tracking/mcp/index" },
-                    items: [
-                        "addons/production-tracking/mcp/tools",
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Access and support",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/access-and-support",
-                        title: "Access and support",
-                        description: "Server addons for signing in and getting help: single sign-on with an identity provider, Keycloak, and the Ynput Cloud login and remote support. They run on the AYON server only.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "Keycloak",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/server-features/keycloak/index" },
-                            items: [
-                                "addons/server-features/keycloak/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "SSO",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/server-features/sso/index" },
-                            items: [
-                                "addons/server-features/sso/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Ynput Cloud",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/server-features/ynput-cloud/index" },
-                            items: [
-                                "addons/server-features/ynput-cloud/settings",
-                            ],
-                        },
-                    ],
-                },
+                "addons/3d-applications/3dequalizer/pipeline",
+                "addons/3d-applications/3dequalizer/settings",
             ],
         },
         {
             type: "category",
-            label: "Pipeline addons",
-            className: "addons-pipeline",
-            collapsed: false,
+            label: "3ds Max",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/3dsmax/index" },
             items: [
-                {
-                    type: "category",
-                    label: "Essentials",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/essentials",
-                        title: "Essentials",
-                        description: "The addons every pipeline bundle starts from. Core is the base of the pipeline, and the application integrations and most other pipeline addons build on it. Applications defines the applications and tools the launcher starts. 3rd party binaries provides FFmpeg and OpenImageIO, and OCIO configs the built-in color configs, which publishing and color management use. TrayPublisher publishes files from outside an application.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "3rd party binaries",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/essentials/3rd-party-binaries/index" },
-                            items: [
-                                "addons/essentials/3rd-party-binaries/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Applications",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/essentials/applications/index" },
-                            items: [
-                                "addons/essentials/applications/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Core",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/essentials/core/index" },
-                            items: [
-                                "addons/essentials/core/pipeline",
-                                "addons/essentials/core/settings",
-                            ],
-                        },
-                        "addons/essentials/ocio/index",
-                        {
-                            type: "category",
-                            label: "TrayPublisher",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/essentials/traypublisher/index" },
-                            items: [
-                                "addons/essentials/traypublisher/pipeline",
-                                "addons/essentials/traypublisher/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Pipeline features",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/pipeline-features",
-                        title: "Pipeline features",
-                        description: "Pipeline addons that add publishing, delivery, storage and format features: site sync, USD, burn-ins, slates, batch ingest and delivery, archival and version control.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "ArchivalTool",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/archival-tool/index" },
-                            items: [
-                                "addons/pipeline-features/archival-tool/archival-tool-tab",
-                                "addons/pipeline-features/archival-tool/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Batch delivery",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/batch-delivery/index" },
-                            items: [
-                                "addons/pipeline-features/batch-delivery/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "BatchIngest",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/batch-ingest/index" },
-                            items: [
-                                "addons/pipeline-features/batch-ingest/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Perforce",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/perforce/index" },
-                            items: [
-                                "addons/pipeline-features/perforce/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Premium burnins",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/premium-burnins/index" },
-                            items: [
-                                "addons/pipeline-features/premium-burnins/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "SiteSync",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/sitesync/index" },
-                            items: [
-                                "addons/pipeline-features/sitesync/sitesync-tab",
-                                "addons/pipeline-features/sitesync/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Slater",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/slater/index" },
-                            items: [
-                                "addons/pipeline-features/slater/slate-editor",
-                                "addons/pipeline-features/slater/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "USD",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/usd/index" },
-                            items: [
-                                "addons/pipeline-features/usd/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Web Publisher",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/pipeline-features/web-publisher/index" },
-                            items: [
-                                "addons/pipeline-features/web-publisher/web-publisher-tab",
-                                "addons/pipeline-features/web-publisher/settings",
-                            ],
-                        },
-                        { type: "doc", id: "addons/pipeline-features/version-control/index", className: "addon-archived" },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "3D applications",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/3d-applications",
-                        title: "3D applications",
-                        description: "AYON addons that integrate 3D applications such as Blender, Houdini and Maya: modeling, animation, rigging, lookdev, FX and game engines.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "3DEqualizer",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/3dequalizer/index" },
-                            items: [
-                                "addons/3d-applications/3dequalizer/pipeline",
-                                "addons/3d-applications/3dequalizer/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "3ds Max",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/3dsmax/index" },
-                            items: [
-                                "addons/3d-applications/3dsmax/pipeline",
-                                "addons/3d-applications/3dsmax/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Blender",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/blender/index" },
-                            items: [
-                                "addons/3d-applications/blender/pipeline",
-                                "addons/3d-applications/blender/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Cinema4D",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/cinema4d/index" },
-                            items: [
-                                "addons/3d-applications/cinema4d/pipeline",
-                                "addons/3d-applications/cinema4d/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Houdini",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/houdini/index" },
-                            items: [
-                                "addons/3d-applications/houdini/pipeline",
-                                "addons/3d-applications/houdini/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Marvelous Designer",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/marvelous-designer/index" },
-                            items: [
-                                "addons/3d-applications/marvelous-designer/pipeline",
-                                "addons/3d-applications/marvelous-designer/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Maya",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/maya/index" },
-                            items: [
-                                "addons/3d-applications/maya/pipeline",
-                                "addons/3d-applications/maya/third-party-plugins",
-                                "addons/3d-applications/maya/rendering",
-                                "addons/3d-applications/maya/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Motionbuilder",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/motionbuilder/index" },
-                            items: [
-                                "addons/3d-applications/motionbuilder/pipeline",
-                                "addons/3d-applications/motionbuilder/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "PureRef",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/pureref/index" },
-                            items: [
-                                "addons/3d-applications/pureref/pipeline",
-                                "addons/3d-applications/pureref/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "SpeedTree",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/speedtree/index" },
-                            items: [
-                                "addons/3d-applications/speedtree/pipeline",
-                                "addons/3d-applications/speedtree/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Substance Designer",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/substance-designer/index" },
-                            items: [
-                                "addons/3d-applications/substance-designer/pipeline",
-                                "addons/3d-applications/substance-designer/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Substance Painter",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/substance-painter/index" },
-                            items: [
-                                "addons/3d-applications/substance-painter/pipeline",
-                                "addons/3d-applications/substance-painter/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Unreal",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/unreal/index" },
-                            items: [
-                                "addons/3d-applications/unreal/pipeline",
-                                "addons/3d-applications/unreal/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Wrap",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/wrap/index" },
-                            items: [
-                                "addons/3d-applications/wrap/pipeline",
-                                "addons/3d-applications/wrap/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Zbrush",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/3d-applications/zbrush/index" },
-                            items: [
-                                "addons/3d-applications/zbrush/pipeline",
-                                "addons/3d-applications/zbrush/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "2D drawing applications",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/2d-drawing-applications",
-                        title: "2D drawing applications",
-                        description: "AYON addons that integrate 2D drawing and painting applications such as Photoshop, Harmony and TVPaint.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "CelAction",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/2d-drawing-applications/celaction/index" },
-                            items: [
-                                "addons/2d-drawing-applications/celaction/pipeline",
-                                "addons/2d-drawing-applications/celaction/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Harmony",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/2d-drawing-applications/harmony/index" },
-                            items: [
-                                "addons/2d-drawing-applications/harmony/pipeline",
-                                "addons/2d-drawing-applications/harmony/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Photoshop",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/2d-drawing-applications/photoshop/index" },
-                            items: [
-                                "addons/2d-drawing-applications/photoshop/pipeline",
-                                "addons/2d-drawing-applications/photoshop/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "TVPaint",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/2d-drawing-applications/tvpaint/index" },
-                            items: [
-                                "addons/2d-drawing-applications/tvpaint/pipeline",
-                                "addons/2d-drawing-applications/tvpaint/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Compositing and editorial applications",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/compositing-and-editorial-applications",
-                        title: "Compositing and editorial applications",
-                        description: "AYON addons that integrate compositing, editorial and finishing applications such as Nuke, After Effects, Premiere and DaVinci Resolve.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "After Effects",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/after-effects/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/after-effects/pipeline",
-                                "addons/compositing-editorial-applications/after-effects/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Flame",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/flame/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/flame/pipeline",
-                                "addons/compositing-editorial-applications/flame/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Fusion",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/fusion/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/fusion/pipeline",
-                                "addons/compositing-editorial-applications/fusion/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Hiero",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/hiero/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/hiero/pipeline",
-                                "addons/compositing-editorial-applications/hiero/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Mocha Pro",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/mocha-pro/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/mocha-pro/pipeline",
-                                "addons/compositing-editorial-applications/mocha-pro/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Nuke",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/nuke/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/nuke/pipeline",
-                                "addons/compositing-editorial-applications/nuke/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Premiere Pro",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/premiere-pro/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/premiere-pro/pipeline",
-                                "addons/compositing-editorial-applications/premiere-pro/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "DaVinci Resolve",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/resolve/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/resolve/pipeline",
-                                "addons/compositing-editorial-applications/resolve/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Silhouette",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/compositing-editorial-applications/silhouette/index" },
-                            items: [
-                                "addons/compositing-editorial-applications/silhouette/pipeline",
-                                "addons/compositing-editorial-applications/silhouette/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Review and media players",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/review-and-media-players",
-                        title: "Review and media players",
-                        description: "AYON addons for reviewing media: media players and review tools.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "DJV player",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/review-and-media-players/djv/index" },
-                            items: [
-                                "addons/review-and-media-players/djv/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Open RV",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/review-and-media-players/open-rv/index" },
-                            items: [
-                                "addons/review-and-media-players/open-rv/pipeline",
-                                "addons/review-and-media-players/open-rv/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "SyncSketch",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/review-and-media-players/syncsketch/index" },
-                            items: [
-                                "addons/review-and-media-players/syncsketch/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "xStudio",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/review-and-media-players/xstudio/index" },
-                            items: [
-                                "addons/review-and-media-players/xstudio/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Farm managers",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/farm-managers",
-                        title: "Farm managers",
-                        description: "AYON addons that submit publish and render jobs to render farm managers.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "Deadline",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/farm-managers/deadline/index" },
-                            items: [
-                                "addons/farm-managers/deadline/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Deadline Cloud",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/farm-managers/deadline-cloud/index" },
-                            items: [
-                                "addons/farm-managers/deadline-cloud/pipeline",
-                                "addons/farm-managers/deadline-cloud/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Royal Render",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/farm-managers/royal-render/index" },
-                            items: [
-                                "addons/farm-managers/royal-render/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Automation",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/automation",
-                        title: "Automation",
-                        description: "Addons for automating AYON with node-based workflows.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "Workflow",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/automation/workflow/index" },
-                            items: [
-                                "addons/automation/workflow/workflow-editor",
-                                "addons/automation/workflow/nodes",
-                                "addons/automation/workflow/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "AI",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/ai",
-                        title: "AI",
-                        description: "Addons that connect AYON to AI tooling.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "ComfyUI",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/ai/comfyui/index" },
-                            items: [
-                                "addons/ai/comfyui/pipeline",
-                                "addons/ai/comfyui/settings",
-                            ],
-                        },
-                    ],
-                },
+                "addons/3d-applications/3dsmax/pipeline",
+                "addons/3d-applications/3dsmax/settings",
             ],
         },
         {
             type: "category",
-            label: "Third-party project management",
-            className: "addons-thirdparty",
-            collapsed: false,
+            label: "3rd party binaries",
+            collapsed: true,
+            link: { type: "doc", id: "addons/essentials/3rd-party-binaries/index" },
             items: [
-                {
-                    type: "category",
-                    label: "Production trackers",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/production-trackers",
-                        title: "Production trackers",
-                        description: "AYON addons that connect AYON to third-party production trackers.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "Airtable",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/third-party-trackers/airtable/index" },
-                            items: [
-                                "addons/third-party-trackers/airtable/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Flow (ShotGrid)",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/third-party-trackers/flow-shotgrid/index" },
-                            items: [
-                                "addons/third-party-trackers/flow-shotgrid/shotgrid-tab",
-                                "addons/third-party-trackers/flow-shotgrid/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "ftrack",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/third-party-trackers/ftrack/index" },
-                            items: [
-                                "addons/third-party-trackers/ftrack/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Kitsu",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/third-party-trackers/kitsu/index" },
-                            items: [
-                                "addons/third-party-trackers/kitsu/kitsu-tab",
-                                "addons/third-party-trackers/kitsu/settings",
-                            ],
-                        },
-                    ],
-                },
-                {
-                    type: "category",
-                    label: "Other integrations",
-                    collapsed: true,
-                    link: {
-                        type: "generated-index",
-                        slug: "/category/other-integrations",
-                        title: "Other integrations",
-                        description: "Addons that connect AYON to other third-party tools (time tracking, chat, issue tracking, HR) and the timers manager.",
-                    },
-                    items: [
-                        {
-                            type: "category",
-                            label: "Clockify",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/integrations/clockify/index" },
-                            items: [
-                                "addons/integrations/clockify/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "HiBob",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/integrations/hibob/index" },
-                            items: [
-                                "addons/integrations/hibob/settings",
-                            ],
-                        },
-                        {
-                            type: "category",
-                            label: "Slack",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/integrations/slack/index" },
-                            items: [
-                                "addons/integrations/slack/settings",
-                            ],
-                        },
-                        "addons/integrations/soko/index",
-                        {
-                            type: "category",
-                            label: "TimersManager",
-                            collapsed: true,
-                            link: { type: "doc", id: "addons/integrations/timers-manager/index" },
-                            items: [
-                                "addons/integrations/timers-manager/settings",
-                            ],
-                        },
-                        { type: "doc", id: "addons/integrations/jira/index", className: "addon-archived" },
-                    ],
-                },
+                "addons/essentials/3rd-party-binaries/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "After Effects",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/after-effects/index" },
+            items: [
+                "addons/compositing-editorial-applications/after-effects/pipeline",
+                "addons/compositing-editorial-applications/after-effects/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Airtable",
+            collapsed: true,
+            link: { type: "doc", id: "addons/third-party-trackers/airtable/index" },
+            items: [
+                "addons/third-party-trackers/airtable/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Applications",
+            collapsed: true,
+            link: { type: "doc", id: "addons/essentials/applications/index" },
+            items: [
+                "addons/essentials/applications/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "ArchivalTool",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/archival-tool/index" },
+            items: [
+                "addons/pipeline-features/archival-tool/archival-tool-tab",
+                "addons/pipeline-features/archival-tool/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "AYON MCP server",
+            collapsed: true,
+            link: { type: "doc", id: "addons/production-tracking/mcp/index" },
+            items: [
+                "addons/production-tracking/mcp/tools",
+            ],
+        },
+        {
+            type: "category",
+            label: "Batch delivery",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/batch-delivery/index" },
+            items: [
+                "addons/pipeline-features/batch-delivery/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "BatchIngest",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/batch-ingest/index" },
+            items: [
+                "addons/pipeline-features/batch-ingest/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Blender",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/blender/index" },
+            items: [
+                "addons/3d-applications/blender/pipeline",
+                "addons/3d-applications/blender/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "CelAction",
+            collapsed: true,
+            link: { type: "doc", id: "addons/2d-drawing-applications/celaction/index" },
+            items: [
+                "addons/2d-drawing-applications/celaction/pipeline",
+                "addons/2d-drawing-applications/celaction/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Cinema4D",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/cinema4d/index" },
+            items: [
+                "addons/3d-applications/cinema4d/pipeline",
+                "addons/3d-applications/cinema4d/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Clockify",
+            collapsed: true,
+            link: { type: "doc", id: "addons/integrations/clockify/index" },
+            items: [
+                "addons/integrations/clockify/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "ComfyUI",
+            collapsed: true,
+            link: { type: "doc", id: "addons/ai/comfyui/index" },
+            items: [
+                "addons/ai/comfyui/pipeline",
+                "addons/ai/comfyui/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Core",
+            collapsed: true,
+            link: { type: "doc", id: "addons/essentials/core/index" },
+            items: [
+                "addons/essentials/core/pipeline",
+                "addons/essentials/core/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "DaVinci Resolve",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/resolve/index" },
+            items: [
+                "addons/compositing-editorial-applications/resolve/pipeline",
+                "addons/compositing-editorial-applications/resolve/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Deadline",
+            collapsed: true,
+            link: { type: "doc", id: "addons/farm-managers/deadline/index" },
+            items: [
+                "addons/farm-managers/deadline/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Deadline Cloud",
+            collapsed: true,
+            link: { type: "doc", id: "addons/farm-managers/deadline-cloud/index" },
+            items: [
+                "addons/farm-managers/deadline-cloud/pipeline",
+                "addons/farm-managers/deadline-cloud/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "DJV player",
+            collapsed: true,
+            link: { type: "doc", id: "addons/review-and-media-players/djv/index" },
+            items: [
+                "addons/review-and-media-players/djv/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Flame",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/flame/index" },
+            items: [
+                "addons/compositing-editorial-applications/flame/pipeline",
+                "addons/compositing-editorial-applications/flame/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Flow (ShotGrid)",
+            collapsed: true,
+            link: { type: "doc", id: "addons/third-party-trackers/flow-shotgrid/index" },
+            items: [
+                "addons/third-party-trackers/flow-shotgrid/shotgrid-tab",
+                "addons/third-party-trackers/flow-shotgrid/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "ftrack",
+            collapsed: true,
+            link: { type: "doc", id: "addons/third-party-trackers/ftrack/index" },
+            items: [
+                "addons/third-party-trackers/ftrack/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Fusion",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/fusion/index" },
+            items: [
+                "addons/compositing-editorial-applications/fusion/pipeline",
+                "addons/compositing-editorial-applications/fusion/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Harmony",
+            collapsed: true,
+            link: { type: "doc", id: "addons/2d-drawing-applications/harmony/index" },
+            items: [
+                "addons/2d-drawing-applications/harmony/pipeline",
+                "addons/2d-drawing-applications/harmony/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "HiBob",
+            collapsed: true,
+            link: { type: "doc", id: "addons/integrations/hibob/index" },
+            items: [
+                "addons/integrations/hibob/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Hiero",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/hiero/index" },
+            items: [
+                "addons/compositing-editorial-applications/hiero/pipeline",
+                "addons/compositing-editorial-applications/hiero/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Houdini",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/houdini/index" },
+            items: [
+                "addons/3d-applications/houdini/pipeline",
+                "addons/3d-applications/houdini/settings",
+            ],
+        },
+        { type: "doc", id: "addons/integrations/jira/index", className: "addon-archived" },
+        {
+            type: "category",
+            label: "Keycloak",
+            collapsed: true,
+            link: { type: "doc", id: "addons/server-features/keycloak/index" },
+            items: [
+                "addons/server-features/keycloak/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Kitsu",
+            collapsed: true,
+            link: { type: "doc", id: "addons/third-party-trackers/kitsu/index" },
+            items: [
+                "addons/third-party-trackers/kitsu/kitsu-tab",
+                "addons/third-party-trackers/kitsu/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Marvelous Designer",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/marvelous-designer/index" },
+            items: [
+                "addons/3d-applications/marvelous-designer/pipeline",
+                "addons/3d-applications/marvelous-designer/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Maya",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/maya/index" },
+            items: [
+                "addons/3d-applications/maya/pipeline",
+                "addons/3d-applications/maya/third-party-plugins",
+                "addons/3d-applications/maya/rendering",
+                "addons/3d-applications/maya/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Mocha Pro",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/mocha-pro/index" },
+            items: [
+                "addons/compositing-editorial-applications/mocha-pro/pipeline",
+                "addons/compositing-editorial-applications/mocha-pro/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Motionbuilder",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/motionbuilder/index" },
+            items: [
+                "addons/3d-applications/motionbuilder/pipeline",
+                "addons/3d-applications/motionbuilder/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Node Graph",
+            collapsed: true,
+            link: { type: "doc", id: "addons/production-tracking/node-graph/index" },
+            items: [
+                "addons/production-tracking/node-graph/node-graph-tab",
+            ],
+        },
+        {
+            type: "category",
+            label: "Nuke",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/nuke/index" },
+            items: [
+                "addons/compositing-editorial-applications/nuke/pipeline",
+                "addons/compositing-editorial-applications/nuke/settings",
+            ],
+        },
+        "addons/essentials/ocio/index",
+        {
+            type: "category",
+            label: "Open RV",
+            collapsed: true,
+            link: { type: "doc", id: "addons/review-and-media-players/open-rv/index" },
+            items: [
+                "addons/review-and-media-players/open-rv/pipeline",
+                "addons/review-and-media-players/open-rv/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Perforce",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/perforce/index" },
+            items: [
+                "addons/pipeline-features/perforce/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Photoshop",
+            collapsed: true,
+            link: { type: "doc", id: "addons/2d-drawing-applications/photoshop/index" },
+            items: [
+                "addons/2d-drawing-applications/photoshop/pipeline",
+                "addons/2d-drawing-applications/photoshop/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Planner",
+            collapsed: true,
+            link: { type: "doc", id: "addons/production-tracking/planner/index" },
+            items: [
+                "addons/production-tracking/planner/plan-tab",
+                "addons/production-tracking/planner/resources-tab",
+                "addons/production-tracking/planner/schedule-tab",
+                "addons/production-tracking/planner/subtasks",
+                "addons/production-tracking/planner/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Power Pack",
+            collapsed: true,
+            link: { type: "doc", id: "addons/production-tracking/power-pack/index" },
+            items: [
+                "addons/production-tracking/power-pack/calculated-attributes",
+                "addons/production-tracking/power-pack/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Premiere Pro",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/premiere-pro/index" },
+            items: [
+                "addons/compositing-editorial-applications/premiere-pro/pipeline",
+                "addons/compositing-editorial-applications/premiere-pro/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Premium burnins",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/premium-burnins/index" },
+            items: [
+                "addons/pipeline-features/premium-burnins/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "PureRef",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/pureref/index" },
+            items: [
+                "addons/3d-applications/pureref/pipeline",
+                "addons/3d-applications/pureref/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Reports",
+            collapsed: true,
+            link: { type: "doc", id: "addons/production-tracking/reports/index" },
+            items: [
+                "addons/production-tracking/reports/reports-tab",
+                "addons/production-tracking/reports/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Review",
+            collapsed: true,
+            link: { type: "doc", id: "addons/production-tracking/review/index" },
+            items: [
+                "addons/production-tracking/review/review-tab",
+                "addons/production-tracking/review/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Review Desktop",
+            collapsed: true,
+            link: { type: "doc", id: "addons/production-tracking/review-desktop/index" },
+            items: [
+                "addons/production-tracking/review-desktop/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Royal Render",
+            collapsed: true,
+            link: { type: "doc", id: "addons/farm-managers/royal-render/index" },
+            items: [
+                "addons/farm-managers/royal-render/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Silhouette",
+            collapsed: true,
+            link: { type: "doc", id: "addons/compositing-editorial-applications/silhouette/index" },
+            items: [
+                "addons/compositing-editorial-applications/silhouette/pipeline",
+                "addons/compositing-editorial-applications/silhouette/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "SiteSync",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/sitesync/index" },
+            items: [
+                "addons/pipeline-features/sitesync/sitesync-tab",
+                "addons/pipeline-features/sitesync/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Slack",
+            collapsed: true,
+            link: { type: "doc", id: "addons/integrations/slack/index" },
+            items: [
+                "addons/integrations/slack/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Slater",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/slater/index" },
+            items: [
+                "addons/pipeline-features/slater/slate-editor",
+                "addons/pipeline-features/slater/settings",
+            ],
+        },
+        "addons/integrations/soko/index",
+        {
+            type: "category",
+            label: "SpeedTree",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/speedtree/index" },
+            items: [
+                "addons/3d-applications/speedtree/pipeline",
+                "addons/3d-applications/speedtree/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "SSO",
+            collapsed: true,
+            link: { type: "doc", id: "addons/server-features/sso/index" },
+            items: [
+                "addons/server-features/sso/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Substance Designer",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/substance-designer/index" },
+            items: [
+                "addons/3d-applications/substance-designer/pipeline",
+                "addons/3d-applications/substance-designer/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Substance Painter",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/substance-painter/index" },
+            items: [
+                "addons/3d-applications/substance-painter/pipeline",
+                "addons/3d-applications/substance-painter/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "SyncSketch",
+            collapsed: true,
+            link: { type: "doc", id: "addons/review-and-media-players/syncsketch/index" },
+            items: [
+                "addons/review-and-media-players/syncsketch/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "TimersManager",
+            collapsed: true,
+            link: { type: "doc", id: "addons/integrations/timers-manager/index" },
+            items: [
+                "addons/integrations/timers-manager/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "TrayPublisher",
+            collapsed: true,
+            link: { type: "doc", id: "addons/essentials/traypublisher/index" },
+            items: [
+                "addons/essentials/traypublisher/pipeline",
+                "addons/essentials/traypublisher/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "TVPaint",
+            collapsed: true,
+            link: { type: "doc", id: "addons/2d-drawing-applications/tvpaint/index" },
+            items: [
+                "addons/2d-drawing-applications/tvpaint/pipeline",
+                "addons/2d-drawing-applications/tvpaint/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Unreal",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/unreal/index" },
+            items: [
+                "addons/3d-applications/unreal/pipeline",
+                "addons/3d-applications/unreal/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "USD",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/usd/index" },
+            items: [
+                "addons/pipeline-features/usd/settings",
+            ],
+        },
+        { type: "doc", id: "addons/pipeline-features/version-control/index", className: "addon-archived" },
+        {
+            type: "category",
+            label: "Web Publisher",
+            collapsed: true,
+            link: { type: "doc", id: "addons/pipeline-features/web-publisher/index" },
+            items: [
+                "addons/pipeline-features/web-publisher/web-publisher-tab",
+                "addons/pipeline-features/web-publisher/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Workflow",
+            collapsed: true,
+            link: { type: "doc", id: "addons/automation/workflow/index" },
+            items: [
+                "addons/automation/workflow/workflow-editor",
+                "addons/automation/workflow/nodes",
+                "addons/automation/workflow/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Wrap",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/wrap/index" },
+            items: [
+                "addons/3d-applications/wrap/pipeline",
+                "addons/3d-applications/wrap/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "xStudio",
+            collapsed: true,
+            link: { type: "doc", id: "addons/review-and-media-players/xstudio/index" },
+            items: [
+                "addons/review-and-media-players/xstudio/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Ynput Cloud",
+            collapsed: true,
+            link: { type: "doc", id: "addons/server-features/ynput-cloud/index" },
+            items: [
+                "addons/server-features/ynput-cloud/settings",
+            ],
+        },
+        {
+            type: "category",
+            label: "Zbrush",
+            collapsed: true,
+            link: { type: "doc", id: "addons/3d-applications/zbrush/index" },
+            items: [
+                "addons/3d-applications/zbrush/pipeline",
+                "addons/3d-applications/zbrush/settings",
             ],
         },
     ],

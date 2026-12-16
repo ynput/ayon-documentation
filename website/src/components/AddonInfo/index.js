@@ -158,7 +158,7 @@ function surfaceChips(surfaces, scope, linked) {
 }
 
 /** License chip (Free or Subscription), then the status chips: archived and the extra flags. */
-function statusChips(flags, archived, license = true) {
+function statusChips(flags, archived, license = true, status = true) {
     const chip = (key, text, cls) => (
         <span key={key} data-chip={text} className={`${styles.chip} ${cls}`}>
             {text}
@@ -166,8 +166,8 @@ function statusChips(flags, archived, license = true) {
     );
     return [
         ...(license ? licenseChips(flags) : []).map((c) => chip(c, c, styles[c.toLowerCase().replace(/\s+/g, "-")])),
-        ...(archived ? [chip("archived", "Archived", styles.archived)] : []),
-        ...flags.filter((f) => EXTRA[f]).map((f) => chip(f, EXTRA[f], styles.flag)),
+        ...(status && archived ? [chip("archived", "Archived", styles.archived)] : []),
+        ...(status ? flags.filter((f) => EXTRA[f]) : []).map((f) => chip(f, EXTRA[f], styles.flag)),
     ];
 }
 
@@ -180,10 +180,14 @@ const words = (value) => (Array.isArray(value) ? value : String(value || "").spl
  *   <AddonChips scope="pipeline" />                  older pages without addon_surfaces
  *   <AddonChips flags="licensed alpha" archived />   license and status
  *   <AddonChips flags="alpha" license={false} />     a status chip alone, as in a legend
+ *   <AddonChips flags="licensed alpha" status={false} />  the license chip alone
  *   <AddonChips flags="licensed" only="Subscription" />  one chip of the set, by its text
  */
-export function AddonChips({ adds, scope, flags, archived, license = true, only }) {
-    let chips = adds !== undefined || scope ? surfaceChips(words(adds), scope, false) : statusChips(words(flags), !!archived, license);
+export function AddonChips({ adds, scope, flags, archived, license = true, status = true, only }) {
+    let chips =
+        adds !== undefined || scope
+            ? surfaceChips(words(adds), scope, false)
+            : statusChips(words(flags), !!archived, license, status);
     if (only) {
         chips = chips.filter((c) => c.props["data-chip"] === only);
     }

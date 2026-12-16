@@ -43,7 +43,7 @@ The addon pages describe one released version, `addon_version` in the front matt
 1. **Find what changed** between the documented version and the new tag of `github.com/ynput/<addon_repo>`: the release notes, `git diff <old>..<new>`, and in it `package.py` (requirements), `server/settings/` (settings and their `scope`), the client plugins and the frontend. Only released tags count: not `develop`, not open PRs.
 2. **Update the front matter of every page in the folder**: `addon_version`, `verified` (today), the tag in each `sources:` URL, and `addon_requires` / `addon_compatible` copied as is from `package.py`. Drop `unreleased` from `addon_flags` when the addon is first available in the AYON Market; a GitHub release alone keeps it `unreleased`.
 3. **Update the text** that the changes touch: settings in `settings.md` (README > Addon pages > Scope for the chips), behavior in `index.md`, `pipeline.md` and the tab pages. Follow README > Addon pages > Writing.
-4. **New pages** (a new web app tab, a new tool) go in `website/sidebars.js`, in the addon's category.
+4. **New pages** (a new web app tab, a new tool) go in `website/sidebars.js`, in the addon's category. The Addons sidebar is one list of addons in alphabetical order, with no groups.
 5. **Regenerate the catalogue** with `python scripts/build_addons_index.py` from `website/` (it rewrites `docs/addons/index.md`; don't edit that file by hand), then run the checks below.
 
 A release with no change to the documented behavior still gets steps 1, 2 and 5, so the page shows the current version.

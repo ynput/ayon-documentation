@@ -23,6 +23,10 @@ import styles from "./styles.module.css";
  *
  * Cards work the same way instead of tables: an element with data-filter-row is a row,
  * and its descendants with data-filter-col="<name>" are its cells (see <AddonCard />).
+ *
+ * With `combine="<label>"` the filters share one dropdown: its menu has one row of values
+ * per column, a row matches when it has any chosen value of a column, and it has to
+ * match every column with a chosen value.
  */
 
 const ROWS = "table tbody tr, [data-filter-row]";
@@ -44,9 +48,8 @@ function Value({ filter, value, label }) {
     return html ? <span className={styles.chipValue} dangerouslySetInnerHTML={{ __html: html }} /> : <span>{label}</span>;
 }
 
-/** A dropdown with several values, like the multi-select of the AYON settings: the chosen
- *  values show in the button, and in the list with a cross that removes them again. */
-function MultiSelect({ filter, label, selected, onChange, optionLabels }) {
+/** Open state of a dropdown that closes on a click outside it or on Escape. */
+function useDropdown() {
     const [open, setOpen] = useState(false);
     const box = useRef(null);
     useEffect(() => {
@@ -66,6 +69,13 @@ function MultiSelect({ filter, label, selected, onChange, optionLabels }) {
             document.removeEventListener("keydown", escape);
         };
     }, [open]);
+    return [open, setOpen, box];
+}
+
+/** A dropdown with several values, like the multi-select of the AYON settings: the chosen
+ *  values show in the button, and in the list with a cross that removes them again. */
+function MultiSelect({ filter, label, selected, onChange, optionLabels }) {
+    const [open, setOpen, box] = useDropdown();
     const toggle = (o) => onChange(selected.includes(o) ? selected.filter((v) => v !== o) : [...selected, o]);
     const all = selected.length === filter.options.length;
     return (
@@ -118,6 +128,67 @@ function MultiSelect({ filter, label, selected, onChange, optionLabels }) {
     );
 }
 
+/** One dropdown for all filters: the menu has a row of values per filter, and the button
+ *  shows the chosen values of every filter. */
+function CombinedSelect({ filters, label, labels, values, onChange, optionLabels }) {
+    const [open, setOpen, box] = useDropdown();
+    const chosen = filters.flatMap((f) => (values[f.name] || []).map((o) => [f, o]));
+    const toggle = (f, o) => {
+        const selected = values[f.name] || [];
+        onChange(f.name, selected.includes(o) ? selected.filter((v) => v !== o) : [...selected, o]);
+    };
+    return (
+        <div className={styles.field} ref={box}>
+            <span>{label}</span>
+            <button
+                type="button"
+                className={styles.select}
+                aria-haspopup="true"
+                aria-expanded={open}
+                onClick={() => setOpen(!open)}
+            >
+                <span className={styles.selected}>
+                    {chosen.length
+                        ? chosen.map(([f, o]) => (
+                              <Value key={`${f.name}:${o}`} filter={f} value={o} label={optionLabels[o] || o} />
+                          ))
+                        : "All"}
+                </span>
+                <span className={`${styles.caret} ${open ? styles.caretOpen : ""}`} aria-hidden="true" />
+            </button>
+            {open && (
+                <div className={`${styles.menu} ${styles.groups}`}>
+                    {filters.map((f) => {
+                        const selected = values[f.name] || [];
+                        const name = labels[f.name] || f.name;
+                        return (
+                            <div key={f.name} className={styles.group}>
+                                <span className={styles.groupName}>{name}</span>
+                                <ul role="listbox" aria-multiselectable="true" aria-label={name} className={styles.groupValues}>
+                                    {f.options.map((o) => {
+                                        const on = selected.includes(o);
+                                        return (
+                                            <li
+                                                key={o}
+                                                role="option"
+                                                aria-selected={on}
+                                                className={`${styles.pill} ${on ? styles.on : ""}`}
+                                                onClick={() => toggle(f, o)}
+                                            >
+                                                <Value filter={f} value={o} label={optionLabels[o] || o} />
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
+        </div>
+    );
+}
+
 export default function TableFilter({
     children,
     columns,
@@ -125,6 +196,7 @@ export default function TableFilter({
     labels = {},
     optionLabels = {},
     noun = "rows",
+    combine,
 }) {
     const root = useRef(null);
     const [filters, setFilters] = useState([]);
@@ -264,7 +336,17 @@ export default function TableFilter({
                         onChange={(e) => setQuery(e.target.value)}
                         aria-label={placeholder}
                     />
-                    {filters.map((f) => (
+                    {combine && filters.length > 0 && (
+                        <CombinedSelect
+                            filters={filters}
+                            label={combine}
+                            labels={labels}
+                            values={values}
+                            onChange={(name, list) => setValues({ ...values, [name]: list })}
+                            optionLabels={optionLabels}
+                        />
+                    )}
+                    {!combine && filters.map((f) => (
                         <MultiSelect
                             key={f.name}
                             filter={f}

@@ -178,7 +178,7 @@ Next to `index.md`, only these:
   - No launch hook section and no plugin tables; what a launch hook does is told where it matters (Setting up, Workfiles). Lookup tables (files, command options, a mapping per application) are fine.
 - A page for a feature too large for the index, such as `power-pack/calculated-attributes.md`.
 
-The addon gets a sidebar category with the index as its link, then the tab pages, `pipeline.md`, feature pages and `settings.md`.
+The addon gets a sidebar category with the index as its link, in alphabetical order in the Addons sidebar (one flat list, no groups), then the tab pages, `pipeline.md`, feature pages and `settings.md`.
 
 ### Scope
 

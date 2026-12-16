@@ -122,6 +122,58 @@
     color: var(--md-sys-color-on-surface);
 }
 
+/* The combined dropdown: one row of values per filter. */
+.groups {
+    width: max-content;
+    max-width: min(36rem, 90vw);
+    max-height: none;
+    padding: 0.5rem 0.75rem;
+}
+
+.group {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    align-items: start;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+}
+
+.group + .group {
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.groupName {
+    padding-top: 0.2rem;
+    font-size: 0.8rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.groupValues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pill {
+    display: inline-flex;
+    margin: 0;
+    padding: 0.15rem;
+    border-radius: var(--ayon-radius);
+    outline: 1px solid transparent;
+    cursor: pointer;
+}
+
+.pill:hover {
+    background: var(--md-sys-color-surface-container-highest);
+}
+
+.pill.on {
+    outline-color: var(--md-sys-color-primary);
+}
+
 /* A chip copied from the table keeps its own look. */
 .chipValue {
     display: inline-flex;

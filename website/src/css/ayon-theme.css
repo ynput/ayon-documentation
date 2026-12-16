@@ -427,25 +427,6 @@ article:has(dl[data-archived="true"]) h1 {
     font-weight: 400;
 }
 
-/* The addon groups: server addons blue, pipeline addons mint, third-party grey. */
-.menu__list-item.addons-server > .menu__list-item-collapsible > .menu__link,
-.menu__list-item.addons-pipeline > .menu__list-item-collapsible > .menu__link,
-.menu__list-item.addons-thirdparty > .menu__list-item-collapsible > .menu__link {
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: 0.8em;
-}
-.menu__list-item.addons-server,
-.menu__list-item.addons-pipeline,
-.menu__list-item.addons-thirdparty {
-    padding-left: 0.25rem;
-    margin-bottom: 0.75rem;
-}
-/* One shorthand per group: a longhand color rule can be merged away by the CSS minifier. */
-.menu__list-item.addons-server { border-left: 3px solid var(--ayon-brand-blue); }
-.menu__list-item.addons-pipeline { border-left: 3px solid var(--ayon-brand-mint); }
-.menu__list-item.addons-thirdparty { border-left: 3px solid var(--md-sys-color-outline); }
-
 /* Archived and legacy entries stay grey at every level (beats the nested-level color above). */
 .theme-doc-sidebar-menu .menu__list .menu__list .menu__list-item.addon-archived > .menu__link,
 .theme-doc-sidebar-menu .menu__list .menu__list .menu__list-item.addon-archived > .menu__list-item-collapsible > .menu__link {
