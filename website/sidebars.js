@@ -265,6 +265,7 @@ const sidebars = {
                 "pipeline/workfiles",
                 "pipeline/loader",
                 "pipeline/publisher",
+                "pipeline/batch-ingest",
                 "pipeline/scene-inventory",
                 "pipeline/look-assigner",
                 "pipeline/process-monitor",
