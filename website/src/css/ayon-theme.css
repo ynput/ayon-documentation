@@ -454,11 +454,6 @@ foreignObject .material-symbols-outlined {
     box-shadow: none;
 }
 
-/* Ynput bar above the navbar: the logo with dark letters on the light theme. */
-[data-theme="light"] #brand-logo {
-    content: url("/img/ynput_logo_small_BG.svg");
-}
-
 /* Badges (the GraphQL reference marks fields as scalar, list, non-null...): the chip
    colors of the app. Infima's secondary badge puts dark text on the secondary color. */
 .badge--secondary {

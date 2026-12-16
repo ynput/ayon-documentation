@@ -1,0 +1,81 @@
+/* After the search box and the theme picker: the last item of the navbar. */
+.root {
+    position: relative;
+    display: flex;
+    align-items: center;
+    order: 10;
+    margin-left: 4px;
+}
+
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--ayon-radius);
+    color: var(--md-sys-color-on-surface);
+}
+
+.toggle:hover,
+.toggle[aria-expanded="true"] {
+    background-color: var(--md-sys-color-surface-container-high);
+}
+
+.toggle :global(.material-symbols-outlined) {
+    font-size: 24px;
+}
+
+/* the app menu of the web app: a raised panel with rows of icon and label, groups split by a line */
+.menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: calc(var(--ifm-z-index-dropdown) + 1);
+    display: none;
+    flex-direction: column;
+    min-width: 15rem;
+    padding: 6px;
+    border-radius: var(--ayon-radius-large);
+    background-color: var(--ayon-overlay);
+    box-shadow: var(--ayon-overlay-shadow);
+}
+
+.open {
+    display: flex;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: var(--ayon-radius);
+    color: var(--md-sys-color-on-surface);
+    font-size: 1rem;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.item:hover {
+    background-color: var(--ayon-overlay-hover);
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+}
+
+.item :global(.material-symbols-outlined) {
+    font-size: 22px;
+}
+
+.svg {
+    width: 20px;
+    height: 20px;
+    margin: 0 1px;
+    fill: currentColor;
+}
+
+.divider {
+    margin: 6px 4px;
+    border: 0;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}

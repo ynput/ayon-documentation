@@ -79,14 +79,6 @@ const config = {
         ({
             navbar: {
                 items: [
-                    // {
-                    //     type: "custom-logo",
-                    //     position: "left",
-                    //     logo: "/img/yn_symbol_BG_sa.svg",
-                    //     logoInverted: "/img/yn_symbol_W_sa.svg",
-                    //     to: "https://ayon.app/",
-                    //     title: "Ynput",
-                    // },
                     {
                         type: "custom-logo",
                         position: "left",
@@ -149,6 +141,12 @@ const config = {
                     },
                     {
                         type: "search",
+                        position: "right",
+                    },
+                    {
+                        // 9-dot grid of links to the website, cloud, help center, community...
+                        // (src/components/AppMenu); shown last, after the theme picker
+                        type: "custom-app-menu",
                         position: "right",
                     },
                 ],
