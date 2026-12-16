@@ -104,4 +104,3 @@ The terms below are written as the AYON web app and the AYON server use them. En
 - [AYON entities](../how-ayon-works/entities.md)
 - [Product types](../../pipeline/product-types.md)
 - [Naming conventions](../../pipeline/naming-conventions.md)
-- [AYON plans](../plans.md)

@@ -26,7 +26,7 @@ The Planner addon adds resource planning and task scheduling to the AYON web app
 ## Requirements
 
 - The [Power Pack](../power-pack/index.md) in the production bundle.
-- On AYON Pro, the Planner is bought as a paid addon, see [Plans](../../../ayon/plans.md). Without it, the Planner pages show a license screen.
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md). Without it, the Planner pages show a license screen.
 
 ## Features
 

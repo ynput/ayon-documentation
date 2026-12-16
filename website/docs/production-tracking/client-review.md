@@ -9,7 +9,7 @@ verified: 2026-11-20
 
 ![The wing_it review session Client review - 020_tryout lighting as the guest Nora Vance sees it: the six shots in the playlist, 020_0030 open in the viewer, her comment in the Feedback panel, and the Approve and Request changes buttons below it](assets/client-review/guest-session.webp)
 
-Clients, directors and vendors need to see the work and give notes, but should not see the rest of the project, the internal statuses or the team's own discussion. AYON lets them join a review session as **guests**. A guest sees one session and nothing else, and the guest's notes and decisions arrive in the same activity feed as the team's, so nobody copies client feedback from emails into the tracker. Guest access is part of the [Review addon](../addons/production-tracking/review/index.md), a paid addon on AYON Pro and included in AYON Studio (see [AYON plans](../ayon/plans.md)).
+Clients, directors and vendors need to see the work and give notes, but should not see the rest of the project, the internal statuses or the team's own discussion. AYON lets them join a review session as **guests**. A guest sees one session and nothing else, and the guest's notes and decisions arrive in the same activity feed as the team's, so nobody copies client feedback from emails into the tracker. Guest access is part of the [Review addon](../addons/production-tracking/review/index.md), which needs a subscription.
 
 ## Share a session, not the project
 

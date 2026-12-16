@@ -43,7 +43,7 @@ Switching to another version of the product keeps the current frame, so the new 
 
 ![The wing_it review session 020_tryout - ANIM: the playlist of 19 animation versions of 020_tryout shots, the player on 020_0050 v004, the clips on the timeline below and the Feedback tab with the activity of the version](assets/review-and-approve/review-session.webp)
 
-Dailies, team reviews and client reviews need a playlist that several people watch together. Review sessions provide it. They come from the [Review addon](../addons/production-tracking/review/index.md), a paid addon on AYON Pro and included in AYON Studio (see [AYON plans](../ayon/plans.md)).
+Dailies, team reviews and client reviews need a playlist that several people watch together. Review sessions provide it. They come from the [Review addon](../addons/production-tracking/review/index.md), which needs a subscription.
 
 A session is a playlist of versions, created from a selection of folders, tasks or versions, or from a [list](../ayon/web-ui/production-tracking/lists.md) such as the shots for tomorrow's dailies. Typical uses:
 

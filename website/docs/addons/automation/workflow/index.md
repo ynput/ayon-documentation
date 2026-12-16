@@ -32,7 +32,7 @@ The Workflow addon is in initial development: backwards incompatible changes are
 
 ## Requirements
 
-- An AYON Studio subscription, see [Plans](../../../ayon/plans.md).
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md).
 - The [Applications addon](../../essentials/applications/index.md), for the nodes that start Blender and Nuke.
 - A farm manager addon, [Deadline](../../farm-managers/deadline/index.md) or RoyalRender, for farm submission.
 

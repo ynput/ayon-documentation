@@ -24,7 +24,7 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 ## Requirements
 
 - The [Power Pack](../power-pack/index.md) in the production bundle.
-- On AYON Pro, Reports is bought as a paid addon, see [Plans](../../../ayon/plans.md). Without it, the Reports tab shows a license screen.
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md). Without it, the Reports tab shows a license screen.
 
 ## Features
 

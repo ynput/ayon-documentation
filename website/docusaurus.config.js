@@ -399,7 +399,7 @@ const config = {
                         { from: "/docs/admin_server_updating_pipeline", to: "/docs/ayon/web-ui/dialogs/install-pipeline-release" },
                         { from: "/docs/admin_server_permissions", to: "/docs/ayon/how-ayon-works/permissions" },
                         { from: "/docs/admin_server_power_features", to: "/docs/addons/production-tracking/power-pack" },
-                        { from: "/docs/admin_server_licenses", to: "/docs/ayon/plans" },
+                        { from: "/docs/admin_server_licenses", to: "/docs/ynput-cloud" },
                         { from: "/docs/admin_environment", to: "/docs/addons/essentials/applications" },
                         { from: "/docs/admin_settings", to: "/docs/ayon/how-ayon-works/settings" },
                         { from: "/docs/admin_colorspace", to: "/docs/pipeline/color-management-on-launch" },

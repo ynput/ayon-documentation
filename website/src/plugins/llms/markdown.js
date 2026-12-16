@@ -33,9 +33,7 @@ const words = (v) => (Array.isArray(v) ? v : String(v || "").split(/[\s,]+/).fil
 
 function licenseChips(flags) {
     if (flags.includes("unreleased") && !flags.includes("licensed") && !flags.includes("studio-only")) return [];
-    if (flags.includes("studio-only")) return ["Studio"];
-    if (flags.includes("licensed")) return flags.includes("power-feature") ? ["Pro", "Studio"] : ["Pro", "Studio", "Paid on Pro"];
-    return ["Free"];
+    return flags.includes("studio-only") || flags.includes("licensed") ? ["Subscription"] : ["Free"];
 }
 
 function surfaceText(surfaces, scope) {

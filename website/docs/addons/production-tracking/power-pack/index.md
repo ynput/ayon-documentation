@@ -19,11 +19,11 @@ sources:
 
 <AddonInfo />
 
-The Power Pack is the addon that makes an AYON server AYON Pro: with a Pro or Studio [plan](../../../ayon/plans.md), it unlocks the Power features of the web app and adds server automation of its own. The paid Pro addons, such as [Planner](../planner/index.md), [Reports](../reports/index.md) and [Review](../review/index.md), need it.
+The Power Pack is the addon that unlocks the Power features of the web app on a server with a subscription, and adds server automation of its own. The other addons that need a subscription, such as [Planner](../planner/index.md), [Reports](../reports/index.md) and [Review](../review/index.md), need it.
 
 ## Requirements
 
-- An AYON Pro or AYON Studio subscription linked to the server, see [Plans](../../../ayon/plans.md).
+- A subscription linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md).
 
 ## Features
 
@@ -119,5 +119,4 @@ Most settings are studio settings with project overrides. **Pin project settings
 
 - [Power Pack settings](settings.md)
 - [Calculated attributes](calculated-attributes.md)
-- [Plans](../../../ayon/plans.md)
 - [Settings and scopes](../../../ayon/how-ayon-works/settings.md)

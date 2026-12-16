@@ -10,7 +10,6 @@ sources:
   - https://ayon.app/
   - https://ayon.app/product/pipeline
   - https://ayon.app/product/production-tracking
-  - https://ayon.app/pricing-eur
   - https://ayon.app/blog/why-production-tracking-without-a-pipeline-is-just-a-glorified-spreadsheet
 ---
 
@@ -59,17 +58,15 @@ AYON was built to solve problems that many VFX and animation studios face with t
 
 ## Who it is for
 
-AYON suits studios of any size, from the free Community edition to the Pro and Studio plans. The difference is felt most in studios that have outgrown manual organisation or that work remotely:
+AYON suits studios of any size. The difference is felt most in studios that have outgrown manual organisation or that work remotely:
 
 | Studio | How they benefit |
 |---|---|
 | **Small teams, freelancers** | **A pipeline without a pipeline team:** AYON is configured in settings instead of code, and its application integrations cover a wide variety of DCCs. The integrations keep up with new application versions and bugs are fixed regularly, so a small team is not left on its own, and it joins a large community of studios that work with the same tools. The server can be started on Ynput Cloud in a few minutes, fully managed by Ynput, or self-hosted. |
 | **Mid-sized studios** | **Where AYON changes the most:** With many artists and many handoffs between departments, publishing, review, tracking and automation keep every department working the same way, instead of manual naming, folder browsing and status updates. Production management grows with it: planning, review sessions and reports. The setup stays expandable, so artists and freelancers who join for a crunch get the same tools and work the same way from their first day. |
 | **Remote and distributed studios** | **Equally large difference:** Artists in different places, or on different storage, work from the same project context with the same tools, and their files are synced with the studio storage. |
-| **Large studios** | **Designed to scale:** AYON is built to handle large productions, with many projects, assets, shots and publishes. The Studio plan has no user limit and unlocks every feature, and Enterprise offers role-based licensing, with full access for developers, managers and producers and lower-cost artist-only access for the wider team. |
-| **Schools** | **Learning on studio tools:** Students work with the same pipeline and production tracking that studios use. Educational institutions can get the Studio plan for free with an on-premise installation. |
-
-The paid plans, Pro and Studio, start at 5 users. Pro supports up to 200 users. See the [plans](plans.md) and the [pricing page](https://ayon.app/pricing-eur) for what each includes.
+| **Large studios** | **Designed to scale:** AYON is built to handle large productions, with many projects, assets, shots and publishes. |
+| **Schools** | **Learning on studio tools:** Students work with the same pipeline and production tracking that studios use. |
 
 ## What it is used for
 
@@ -81,7 +78,7 @@ The paid plans, Pro and Studio, start at 5 users. Pro supports up to 200 users. 
 | **Deliver** | Hand off versions to clients and vendors. |
 | **Report** | Progress across departments, and a Reports dashboard with key metrics. |
 
-Some features are part of certain [plans](plans.md).
+Some features come with addons that need a subscription, marked in the [addons catalogue](../addons/index.md).
 
 ## Use it your way
 

@@ -149,7 +149,7 @@ The first publish creates `v001` of `modelMain`, stored for example at `.../chai
 | Activity | A published version entry in the activity feed of the version and of the task. See [Activity feed](../web-ui/details-panel.md#activity-feed). |
 | Watchers | The artist becomes a watcher of the new version; watchers of the task also follow it. |
 | Version status | Set at publish only when the studio enables a version status option in the Publisher; otherwise the version gets the project's default version status. |
-| Task status | Unchanged by the publish. The artist moves the task to **Pending review** on Tasks home or in the details panel, unless the studio uses status automation (see [AYON plans](../plans.md)). |
+| Task status | Unchanged by the publish. The artist moves the task to **Pending review** on Tasks home or in the details panel,, unless the studio uses status automation (see the [Power Pack](../../addons/production-tracking/power-pack/index.md)). |
 
 ## 8. Feedback and iteration
 

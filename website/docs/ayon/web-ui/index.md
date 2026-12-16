@@ -1,7 +1,7 @@
 ---
 title: Web UI
 sidebar_label: Web UI
-description: "The Web UI section of AYONpedia: a reference of the AYON server web app that mirrors it one page per tab, covering the native features available in every edition without a subscription, and where the explanations and the features of plans and addons are described."
+description: "The Web UI section of AYONpedia: a reference of the AYON server web app that mirrors it one page per tab, covering the native features available without a subscription, and where the explanations and the features of addons are described."
 verified: 2026-11-15
 ui_purpose: "A reference of the AYON web app, one page per tab, grouped the way the app groups them."
 sources:
@@ -17,15 +17,14 @@ The AYON server comes with a web app, opened in a browser at the address of the 
 
 ## Scope
 
-The section covers the native features of the AYON server, the ones every edition has, including the free Community edition without a subscription.
+The section covers the native features of the AYON server, the ones every server has, also without a subscription.
 
 | Topic | Where it is described |
 |---|---|
 | Screens, tabs, buttons and controls of the native web app | This section |
 | How things work: bundles, projects, permissions, storage, daily work | [How AYON works](../how-ayon-works/index.md) |
 | Entities, attributes and settings scopes | [Backend](../how-ayon-works/entities.md) |
-| Production tracking features explained, and the features added by plans and addons, such as review sessions, the Planner and its **Schedule** tab, **Reports** and the Power features | [Production tracking](../../production-tracking/index.md) and [Addons](../../addons/index.md) |
-| What each plan includes | [Plans](../plans.md) |
+| Production tracking features explained, and the features added by addons, such as review sessions, the Planner and its **Schedule** tab, **Reports** and the Power features | [Production tracking](../../production-tracking/index.md) and [Addons](../../addons/index.md) |
 
 Some screens show a control only when an addon is installed or the server has a plan that includes it. Those controls are named where they appear, and the feature itself is described with its addon or in the Production tracking section.
 

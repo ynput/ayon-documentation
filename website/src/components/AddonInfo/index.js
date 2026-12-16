@@ -14,8 +14,8 @@ import apiDocs from "@site/src/data/addon-api-docs.json";
  *   addon_flags: []             flags the Market shows: licensed, studio-only,
  *                               power-feature, beta, cloud-only; unreleased
  *                               shows no license unless licensed or studio-only is set;
- *                               power-feature gets no chip of its own: the Pro chip already says it;
- *                               licensed without power-feature adds "Paid on Pro"
+ *                               licensed and studio-only show "Subscription", anything else "Free":
+ *                               the docs name no plan (plans and prices live on ayon.app)
  *   verified: 2026-10-15        date the page was last checked against the code
  *   addon_surfaces: [frontend, pipeline, services, server, settings]
  *                               what the addon adds, one chip per part; each chip
@@ -36,17 +36,8 @@ export function licenseChips(flags = []) {
     if (flags.includes("unreleased") && !flags.includes("licensed") && !flags.includes("studio-only")) {
         return chips;
     }
-    if (flags.includes("studio-only")) {
-        chips.push("Studio");
-    } else if (flags.includes("licensed")) {
-        // Without power-feature a licensed addon is a paid add-on on Pro, included in Studio.
-        chips.push("Pro", "Studio");
-        if (!flags.includes("power-feature")) {
-            chips.push("Paid on Pro");
-        }
-    } else {
-        chips.push("Free");
-    }
+    // The docs name no plan: an addon is either free or needs a subscription.
+    chips.push(flags.includes("studio-only") || flags.includes("licensed") ? "Subscription" : "Free");
     return chips;
 }
 
@@ -166,7 +157,7 @@ function surfaceChips(surfaces, scope, linked) {
         : [];
 }
 
-/** License chips (Free, Pro, Studio), then the status chips: archived and the extra flags. */
+/** License chip (Free or Subscription), then the status chips: archived and the extra flags. */
 function statusChips(flags, archived, license = true) {
     const chip = (key, text, cls) => (
         <span key={key} data-chip={text} className={`${styles.chip} ${cls}`}>
@@ -189,7 +180,7 @@ const words = (value) => (Array.isArray(value) ? value : String(value || "").spl
  *   <AddonChips scope="pipeline" />                  older pages without addon_surfaces
  *   <AddonChips flags="licensed alpha" archived />   license and status
  *   <AddonChips flags="alpha" license={false} />     a status chip alone, as in a legend
- *   <AddonChips flags="licensed" only="Paid on Pro" />   one chip of the set, by its text
+ *   <AddonChips flags="licensed" only="Subscription" />  one chip of the set, by its text
  */
 export function AddonChips({ adds, scope, flags, archived, license = true, only }) {
     let chips = adds !== undefined || scope ? surfaceChips(words(adds), scope, false) : statusChips(words(flags), !!archived, license);

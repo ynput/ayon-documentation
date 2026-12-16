@@ -22,7 +22,7 @@ The Keycloak addon lets users sign in to AYON with their account in a [Keycloak]
 
 ## Requirements
 
-- An AYON Pro or AYON Studio plan: the sign-in button needs the single sign-on license of the server, see [Plans](../../../ayon/plans.md). Without it, the addon logs a warning and offers no button.
+- A subscription that includes single sign-on, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md): the sign-in button needs the single sign-on license of the server. Without it, the addon logs a warning and offers no button.
 - A Keycloak realm with an OpenID Connect client that has client authentication on, and the redirect URI `<AYON server URL>/login/keycloak`.
 - The client ID and client secret of that client, stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
 
@@ -84,4 +84,3 @@ The settings cover the Keycloak connection and secrets, the look of the sign-in 
 - [SSO addon](../sso/index.md)
 - [Global settings: Authentication](../../../ayon/web-ui/studio/global.md#authentication)
 - [Users](../../../ayon/web-ui/studio/users.md)
-- [Plans](../../../ayon/plans.md)

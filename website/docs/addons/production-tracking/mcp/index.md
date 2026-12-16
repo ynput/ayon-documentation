@@ -53,18 +53,17 @@ The AYON MCP server addon (addon name `mcp`) exposes an AYON server to AI assist
 
 ### API keys
 
-Each person connects with their own AYON credentials, so the assistant acts with that person's permissions. How a person gets them depends on the [plan](../../../ayon/plans.md):
+Each person connects with their own AYON credentials, so the assistant acts with that person's permissions:
 
-| Plan | How a person connects |
+| | How a person connects |
 |---|---|
-| Community | With an API key created through the REST API (`POST /api/users/<user>/apikeys`, AYON server 1.17.3 or newer). Each person manages their own key by hand, see [Creating a key through the REST API](#creating-a-key-through-the-rest-api). |
-| AYON Pro | With an API key created on the Profile page, in [Personal API keys](../../../ayon/web-ui/account/profile.md#personal-api-keys), part of the [Power Pack](../power-pack/index.md). A new key comes with ready-made configurations for Claude Code, VS Code and Claude Desktop, filled in with the key and this server's address. |
-| AYON Studio | With a personal API key, as in AYON Pro, which Studio includes. Later also by approving the assistant in AYON through OAuth, without creating a key, which suits larger studios. OAuth is not released yet, see below. |
+| Free | With an API key created through the REST API (`POST /api/users/<user>/apikeys`, AYON server 1.17.3 or newer). Each person manages their own key by hand, see [Creating a key through the REST API](#creating-a-key-through-the-rest-api). |
+| With a subscription | With an API key created on the Profile page, in [Personal API keys](../../../ayon/web-ui/account/profile.md#personal-api-keys), part of the [Power Pack](../power-pack/index.md). A new key comes with ready-made configurations for Claude Code, VS Code and Claude Desktop, filled in with the key and this server's address. Later also by approving the assistant in AYON through OAuth, without creating a key, which suits larger studios. OAuth is not released yet, see below. |
 
 A restricted key, such as one of a user with a read-only access group, limits what the assistant can change; see the caution at the top of this page.
 
 :::note In development
-Signing in through OAuth comes with a separate AYON OAuth addon, an authorization server for applications that connect to AYON, which is being developed for AYON Studio. It is not released yet. Until then, assistants that can only sign in with OAuth and cannot send an API key cannot connect.
+Signing in through OAuth comes with a separate AYON OAuth addon, an authorization server for applications that connect to AYON, which is being developed. It is not released yet. Until then, assistants that can only sign in with OAuth and cannot send an API key cannot connect.
 :::
 
 #### Creating a key through the REST API

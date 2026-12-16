@@ -26,7 +26,7 @@ sources:
 
 What a development environment needs depends on the part of AYON being worked on.
 
-- **An AYON server** to develop against: a local one, with the prerequisites in [On-premise deployment](../ayon/deployment/on-premise.md#host-machine-specs-and-prerequisites), or the dev server of a cloud subscription, included with Studio and optional with Pro, see [Cloud deployment](../ayon/deployment/cloud.md#what-it-includes).
+- **An AYON server** to develop against: a local one, with the prerequisites in [On-premise deployment](../ayon/deployment/on-premise.md#host-machine-specs-and-prerequisites), or a dev server next to a [cloud](../ayon/deployment/cloud.md) production server.
 - **The frontend running live (`yarn dev`):** [Node.js](https://nodejs.org/en/download) 20.19 or newer, [Yarn](https://classic.yarnpkg.com/en/docs/install) 1, and a running AYON server.
 - **Pipeline (the AYON launcher and addons):** git, [Python](https://www.python.org/downloads/) `3.11.9` and [uv](https://docs.astral.sh/uv/getting-started/installation/), plus Bash on Linux and macOS or [PowerShell](https://learn.microsoft.com/powershell/scripting/overview) 7 or newer on Windows to run the scripts of the repositories.
 - **Building the AYON launcher:** the pipeline tools, plus [Rust](https://rust-lang.org/tools/install/). The build guide of each platform lists the rest: [Windows](https://docs.ayon.dev/ayon-launcher/latest/build_guides/windows.html), [macOS](https://docs.ayon.dev/ayon-launcher/latest/build_guides/macos.html), [Linux](https://docs.ayon.dev/ayon-launcher/latest/build_guides/linux.html).

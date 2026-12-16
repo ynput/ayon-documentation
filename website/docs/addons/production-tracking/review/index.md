@@ -24,7 +24,7 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 ## Requirements
 
 - The [Power Pack](../power-pack/index.md) in the production bundle.
-- On AYON Pro, Review is bought as a paid addon, see [Plans](../../../ayon/plans.md). Without it, a screen with the text "Your license to the Review addon has expired." replaces the session.
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md). Without it, a screen with the text "Your license to the Review addon has expired." replaces the session.
 - A secure connection: the browser only allows video decoding (WebCodecs) over HTTPS or on localhost. Over plain HTTP the session shows "Review needs a secure connection".
 - Versions with a reviewable file: only those can be added. Media the GPU cannot decode is decoded in software.
 - Mailing enabled on the AYON server, for guest invitations by email.

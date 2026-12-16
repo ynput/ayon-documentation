@@ -25,7 +25,7 @@ The Web Publisher addon lets users publish files from the AYON web app, without 
 ## Requirements
 
 - AYON server 1.8.4 or newer.
-- On AYON Pro, Web Publisher is bought as a paid addon, see [Plans](../../../ayon/plans.md). Without it, the Web Publisher tab can't list or create batches, and the server answers with "Webpublisher is unlicensed."
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md). Without it, the Web Publisher tab can't list or create batches, and the server answers with "Webpublisher is unlicensed."
 - An [ASH worker hosted in the studio network](../../../ayon/deployment/ash.md#in-a-separate-stack), with the studio storage mounted, to run the `Webpublisher` service, also when the AYON server is on Ynput Cloud. See [Services](#services).
 - The TVPaint [publish plugins](#publish-plugins) require the [TVPaint addon](../../2d-drawing-applications/tvpaint/index.md).
 

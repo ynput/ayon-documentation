@@ -17,7 +17,7 @@ import styles from "./styles.module.css";
  * the browser. `columns` limits the filters to columns with those header names;
  * without it every column with a few distinct values gets a filter. A cell with chips
  * (elements with a data-chip attribute, such as <AddonChips />) has one value per chip,
- * so the filter "Pro" matches a cell with the chips Pro and Studio, and the filter menu
+ * so the filter "pipeline" matches a cell with the chips pipeline and server, and the filter menu
  * shows the chips themselves. Each filter takes several values: a row matches when its
  * cell has any of them, and it has to match every filter.
  *

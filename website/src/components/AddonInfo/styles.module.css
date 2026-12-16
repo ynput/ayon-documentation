@@ -39,26 +39,9 @@
     color: #16191d;
 }
 
-/* The AYON Market colors: Pro mint, Studio yellow. */
-.pro {
+/* An addon that needs a subscription, in the AYON Market mint. */
+.subscription {
     background: var(--ayon-brand-mint);
-}
-
-.studio {
-    background: var(--ayon-brand-yellow);
-}
-
-/* A paid add-on on Pro: bought separately there, included in Studio. Magenta, apart
-   from the mint and yellow plan chips and the violet site-settings scope chip. */
-.paid-on-pro {
-    --paid-color: #ff4df7;
-    background: transparent;
-    color: var(--md-sys-color-on-surface);
-    border: 1px solid var(--paid-color);
-}
-
-:global([data-theme="light"]) .paid-on-pro {
-    --paid-color: #c21cbc;
 }
 
 .free {

@@ -62,7 +62,7 @@ The assistant can only do what its user can do, and changes need a confirmation:
 Because an assistant can misread a request, the addon page recommends a restricted key or a read-only user, and a non-production server, until the behavior is validated for the studio's work.
 
 :::note In development
-Connecting by approving the assistant in AYON through OAuth instead of creating an API key (planned for AYON Studio, with a separate AYON OAuth addon), access policies per user and per tool set in the addon settings, and interactive cards that show project insights or propose a status change for a person to approve are being developed. They are not released yet.
+Connecting by approving the assistant in AYON through OAuth instead of creating an API key (with a separate AYON OAuth addon), access policies per user and per tool set in the addon settings, and interactive cards that show project insights or propose a status change for a person to approve are being developed. They are not released yet.
 :::
 
 ## Related

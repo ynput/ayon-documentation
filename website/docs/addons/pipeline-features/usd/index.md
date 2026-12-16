@@ -28,7 +28,7 @@ The [USD contribution workflow](../../../pipeline/openusd.md#the-contribution-wo
 
 ## Requirements
 
-- lakeFS access keys from Ynput support, so the addon can download the resolver binaries from `https://lake.ayon.cloud`. The support channels of each edition are listed in [Plans](../../../ayon/plans.md). Resolver binaries already installed in a local folder work too, see [Resolver distribution](#resolver-distribution).
+- lakeFS access keys from Ynput support, so the addon can download the resolver binaries from `https://lake.ayon.cloud`. Resolver binaries already installed in a local folder work too, see [Resolver distribution](#resolver-distribution).
 
 ## Features
 

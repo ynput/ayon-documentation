@@ -43,10 +43,8 @@ def front_matter(path: Path) -> dict:
 def license_text(flags: str) -> str:
     if "unreleased" in flags and "licensed" not in flags and "studio-only" not in flags:
         return "-"
-    if "studio-only" in flags:
-        return "Studio"
-    if "licensed" in flags:
-        return "Pro, Studio"
+    if "studio-only" in flags or "licensed" in flags:
+        return "Subscription"
     return "Free"
 
 
@@ -132,10 +130,8 @@ def main() -> None:
         '<AddonChips adds="pipeline" /> client code on workstations, '
         '<AddonChips adds="services" /> services next to the AYON server, '
         '<AddonChips adds="server" /> endpoints, events and stored data.',
-        '- **License and status:** <AddonChips flags="" /> every edition, '
-        '<AddonChips flags="licensed power-feature" /> the Pro or Studio plan, '
-        '<AddonChips flags="studio-only" /> the Studio plan, '
-        '<AddonChips flags="licensed" only="Paid on Pro" /> bought separately on Pro, '
+        '- **License and status:** <AddonChips flags="" /> free, '
+        '<AddonChips flags="licensed" /> needs a subscription, '
         '<AddonChips flags="cloud-only" license={false} /> Ynput Cloud only, '
         '<AddonChips flags="alpha" license={false} /> experimental, '
         '<AddonChips flags="unreleased" license={false} /> not in the AYON Market yet, '
@@ -163,7 +159,7 @@ def main() -> None:
         "Almost every addon also has settings, so the cards leave the Settings chip out. An addon with a pipeline part "
         "adds its Python dependencies to the bundle's dependency package, so it needs more care when a bundle is put "
         "together. The licenses follow the "
-        "AYON Market, see the [plans](../ayon/plans.md). Every addon page states the addon version it was written and "
+        "AYON Market. Every addon page states the addon version it was written and "
         "checked for. How addons are installed, activated and configured is described in "
         "[how AYON works](../ayon/how-ayon-works/index.md).",
         "",

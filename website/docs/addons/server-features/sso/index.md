@@ -23,7 +23,7 @@ The SSO addon lets users sign in to AYON with an account of an external identity
 
 ## Requirements
 
-- An AYON Pro or AYON Studio plan: the providers need the single sign-on license of the server, see [Plans](../../../ayon/plans.md). Without it, no provider is loaded.
+- A subscription that includes single sign-on, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md): the providers need the single sign-on license of the server. Without it, no provider is loaded.
 - The addon in the production bundle: the providers are only set up then.
 - For each provider, an application or client on the provider side with the redirect URI `<AYON server URL>/login/<provider>`, where `<provider>` is `authentik`, `discord`, `entra`, `google` or `okta`. Its client ID and client secret (and for Entra the directory ID) are stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
 
@@ -94,4 +94,3 @@ The settings have one group per provider: its switch, secrets, button, permissio
 - [Keycloak addon](../keycloak/index.md)
 - [Global settings: Authentication](../../../ayon/web-ui/studio/global.md#authentication)
 - [Users](../../../ayon/web-ui/studio/users.md)
-- [Plans](../../../ayon/plans.md)

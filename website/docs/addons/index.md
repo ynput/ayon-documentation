@@ -9,7 +9,7 @@ description: "A catalogue of all AYON addons as cards: for each addon what it ad
 AYON is modular: integrations with applications, trackers, render farms and review tools, production management features and many pipeline features are addons. Each card shows the chips of the addon page:
 
 - **What it adds:** <AddonChips adds="frontend" /> pages, tabs or web actions in the AYON web app, <AddonChips adds="pipeline" /> client code on workstations, <AddonChips adds="services" /> services next to the AYON server, <AddonChips adds="server" /> endpoints, events and stored data.
-- **License and status:** <AddonChips flags="" /> every edition, <AddonChips flags="licensed power-feature" /> the Pro or Studio plan, <AddonChips flags="studio-only" /> the Studio plan, <AddonChips flags="licensed" only="Paid on Pro" /> bought separately on Pro, <AddonChips flags="cloud-only" license={false} /> Ynput Cloud only, <AddonChips flags="alpha" license={false} /> experimental, <AddonChips flags="unreleased" license={false} /> not in the AYON Market yet, <AddonChips archived license={false} /> no longer developed.
+- **License and status:** <AddonChips flags="" /> free, <AddonChips flags="licensed" /> needs a subscription, <AddonChips flags="cloud-only" license={false} /> Ynput Cloud only, <AddonChips flags="alpha" license={false} /> experimental, <AddonChips flags="unreleased" license={false} /> not in the AYON Market yet, <AddonChips archived license={false} /> no longer developed.
 
 <TableFilter columns={["Category", "Adds", "License"]} noun="addons" placeholder="Search the addons">
 <AddonCards>
@@ -88,7 +88,7 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 </AddonCards>
 </TableFilter>
 
-Almost every addon also has settings, so the cards leave the Settings chip out. An addon with a pipeline part adds its Python dependencies to the bundle's dependency package, so it needs more care when a bundle is put together. The licenses follow the AYON Market, see the [plans](../ayon/plans.md). Every addon page states the addon version it was written and checked for. How addons are installed, activated and configured is described in [how AYON works](../ayon/how-ayon-works/index.md).
+Almost every addon also has settings, so the cards leave the Settings chip out. An addon with a pipeline part adds its Python dependencies to the bundle's dependency package, so it needs more care when a bundle is put together. The licenses follow the AYON Market. Every addon page states the addon version it was written and checked for. How addons are installed, activated and configured is described in [how AYON works](../ayon/how-ayon-works/index.md).
 
 ## Community addons
 

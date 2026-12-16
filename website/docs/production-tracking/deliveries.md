@@ -49,7 +49,7 @@ The action copies files that were published through the pipeline. Versions uploa
 
 ## Re-process for the client's specification
 
-When the client needs another format, resolution or color space than the published files, the [Batch delivery addon](../addons/pipeline-features/batch-delivery/index.md) sends the selected versions to a Deadline render farm, where Nuke re-processes them by a delivery preset and publishes the result back to the project. It needs a Deadline farm and Nuke; see [AYON plans](../ayon/plans.md) for the plans that include it.
+When the client needs another format, resolution or color space than the published files, the [Batch delivery addon](../addons/pipeline-features/batch-delivery/index.md) sends the selected versions to a Deadline render farm, where Nuke re-processes them by a delivery preset and publishes the result back to the project. It needs a Deadline farm and Nuke, and a subscription that includes the addon.
 
 ## Send a delivery sheet
 

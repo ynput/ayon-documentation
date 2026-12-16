@@ -5,7 +5,6 @@ verified: 2026-11-12
 sources:
   - https://help.ayon.app/en/help/articles/6619325-getting-started-with-ayon-cloud-hosted
   - https://ynput.cloud/
-  - https://ayon.app/pricing-eur
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/metrics/__init__.py
   - https://trust.ynput.io/
 ---
@@ -17,9 +16,7 @@ sources:
 A subscription can be used in two ways:
 
 - **With a server hosted by Ynput:** Ynput Cloud creates the server and Ynput runs it. What this includes is on the [cloud deployment](../ayon/deployment/cloud.md) page.
-- **With a self-hosted server:** the studio runs the server on its own machines and connects it to the subscription to unlock the plan's features. See [on-premise deployment](../ayon/deployment/on-premise.md).
-
-The plans and what they include are on the [plans](../ayon/plans.md) page.
+- **With a self-hosted server:** the studio runs the server on its own machines and connects it to the subscription to unlock its features. See [on-premise deployment](../ayon/deployment/on-premise.md).
 
 ## Accounts, organizations and instances
 
@@ -91,12 +88,12 @@ The **Org Dashboard** shows the number of members, instances and subscriptions, 
 
 | Field | What it is |
 |---|---|
-| **Region** | The cloud region the server runs in. See data residency on the [cloud deployment](../ayon/deployment/cloud.md) page |
+| **Region** | The cloud region the server runs in |
 | **Domain** | The server's name and address, `<name>.ayon.app` |
-| **Subscription period** | **Yearly**, the cheapest per month, or **Monthly** |
-| **Plan** | **AYON Pro** or **AYON Studio** |
+| **Subscription period** | **Yearly** or **Monthly** |
+| **Plan** | The plan of the subscription |
 | **Users** | The number of seats |
-| **Addons** | The premium addons. With AYON Pro, the addons with a price are added per user; AYON Studio includes all addons |
+| **Addons** | The premium addons to add |
 | **Billing type** | **Stored payment method**, or **Invoice** for invoices that are paid manually |
 
 After a domain is entered, the dialog shows a quote preview. **Create subscription** creates the server. When it is ready, its link on the Org Dashboard opens the AYON web app.
@@ -114,8 +111,8 @@ After a domain is entered, the dialog shows a quote preview. **Create subscripti
 A change shows the amount due before it is confirmed.
 
 - **Seats:** **Manage Seats** (also called **Update License Pool**) on the instance's subscription. Seats limit how many people can log in to the server, and can be reassigned between people. New seats are available right away on the server's [Users](../ayon/web-ui/studio/users.md) page.
-- **Premium addons:** on an AYON Pro subscription, **Add** next to a premium addon activates its license for the server.
-- **Media storage:** extra media storage is bought in blocks of 500 GB.
+- **Premium addons:** **Add** next to a premium addon activates its license for the server.
+- **Media storage:** extra media storage can be added.
 
 ## Billing
 
@@ -139,5 +136,4 @@ Ynput's security, compliance and data processing policies are on the [Trust Cent
 
 - [Cloud deployment](../ayon/deployment/cloud.md)
 - [On-premise deployment](../ayon/deployment/on-premise.md)
-- [AYON plans](../ayon/plans.md)
 - [Ynput Cloud addon](../addons/server-features/ynput-cloud/index.md)

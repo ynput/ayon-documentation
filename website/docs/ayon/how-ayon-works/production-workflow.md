@@ -1,6 +1,6 @@
 ---
 title: Production workflow
-description: "A typical production in AYON from the producer's side: setting up the project and its hierarchy, assigning people and statuses, planning, tracking progress, receiving versions with or without the pipeline, running reviews, giving feedback, and delivering, with the plan or addon each part needs."
+description: "A typical production in AYON from the producer's side: setting up the project and its hierarchy, assigning people and statuses, planning, tracking progress, receiving versions with or without the pipeline, running reviews, giving feedback, and delivering, with the page or addon each part needs."
 verified: 2026-11-15
 sources:
   - https://help.ayon.app/en/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
@@ -38,20 +38,18 @@ The same flow as a list:
 
 ## What each step needs
 
-| Step | Where | Community | AYON Pro | AYON Studio |
-|---|---|---|---|---|
-| Projects, hierarchy, tasks, statuses, assignees | **Projects**, **Overview** | Included | Included | Included |
-| Entity templates of folders and tasks | **Overview** | No | Included | Included |
-| Group settings, advanced filters and slice types other than the hierarchy | **Overview**, **Products** | No | Included | Included |
-| Task progress, Tasks home, lists, inbox | Web app | Included | Included | Included |
-| Planning and scheduling | **Plan**, **Schedule** ([Planner](../../addons/production-tracking/planner/index.md)) | No | Paid addon | Included |
-| Reporting dashboards | **Reports** ([Reports](../../addons/production-tracking/reports/index.md)) | No | Paid addon | Included |
-| Uploading versions and reviewables in the web app | Details panel, **Overview**, **Products** | Included | Included | Included |
-| Annotations | Viewer, review sessions | No | Included | Included |
-| Review sessions, internal and with guests | **Review** ([Review](../../addons/production-tracking/review/index.md)) | No | Paid addon | Included |
-| Batch delivery | Version actions ([Batch delivery](../../addons/pipeline-features/batch-delivery/index.md)) | No | Included | Included |
-
-The full comparison is on [AYON plans](../plans.md).
+| Step | Where |
+|---|---|
+| Projects, hierarchy, tasks, statuses, assignees | **Projects**, **Overview** |
+| Entity templates of folders and tasks | **Overview** |
+| Group settings, advanced filters and slice types other than the hierarchy | **Overview**, **Products** |
+| Task progress, Tasks home, lists, inbox | Web app |
+| Planning and scheduling | **Plan**, **Schedule** ([Planner](../../addons/production-tracking/planner/index.md)) |
+| Reporting dashboards | **Reports** ([Reports](../../addons/production-tracking/reports/index.md)) |
+| Uploading versions and reviewables in the web app | Details panel, **Overview**, **Products** |
+| Annotations | Viewer, review sessions |
+| Review sessions, internal and with guests | **Review** ([Review](../../addons/production-tracking/review/index.md)) |
+| Batch delivery | Version actions ([Batch delivery](../../addons/pipeline-features/batch-delivery/index.md)) |
 
 ## Who does what
 
@@ -195,6 +193,5 @@ Delivery packages approved work for a client or a vendor. It works on versions p
 - [Reports addon](../../addons/production-tracking/reports/index.md)
 - [Review addon](../../addons/production-tracking/review/index.md)
 - [Batch delivery addon](../../addons/pipeline-features/batch-delivery/index.md)
-- [AYON plans](../plans.md)
 - [Quick navigation and server layout](../web-ui/quick-navigation.md)
 - [Artist workflow](artist-workflow.md)

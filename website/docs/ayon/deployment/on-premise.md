@@ -17,7 +17,7 @@ import TabItem from '@theme/TabItem';
 
 An on-premise deployment, also called self hosting, runs the AYON server on infrastructure the studio manages: its own hardware or a virtual machine, in the studio or at a cloud provider. The official [ayon-docker](https://github.com/ynput/ayon-docker) repository provides a simple and direct way to deploy AYON. This setup can be run as it is or used as a reference for a customised setup. The studio updates, backs up and monitors the server.
 
-A self-hosted server can be connected to an AYON subscription, see [plans](../plans.md).
+A self-hosted server can be connected to an AYON subscription on [Ynput Cloud](../../ynput-cloud/index.md).
 
 :::tip AYON Service Host Deployment
 

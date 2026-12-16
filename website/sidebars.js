@@ -43,7 +43,6 @@ function sorted(a, b) {
 const sidebars = {
     Ayon: [
         "ayon/introduction",
-        "ayon/plans",
         {
             type: "category",
             label: "Server deployment",
