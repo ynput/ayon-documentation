@@ -42,7 +42,7 @@ The helper in brackets is the manifest function for the slot.
 |---|---|---|---|
 | `project.page` (`projectPage`) | A tab on the project page, at `/projects/<project>/<id>` | `project`, `projectName`, `slicer`, `projectFolders`, `views` | component |
 | `studio.page` (`studioPage`) | A tab on Home, at `/dashboard/<id>` | `selectedProjects`, `views` | component |
-| `header.item` (`headerItem`) | A button in the [App header](../../ayon/web-ui/app-header.md), left (with its label) or right (an icon) | `projectName`, `navigate` | one of a link (`to`), run, dialog, menu, popover or component |
+| `header.item` (`headerItem`) | A button in the App header, left (with its label) or right (an icon) | `projectName`, `navigate` | one of a link (`to`), run, dialog, menu, popover or component |
 | `detailsPanel.tab` (`detailsPanelTab`) | A tab in the details panel, for chosen entity types | `scope` (overview, dashboard, inbox, …), `projectName`, `entityType`, `entities` | component |
 | `detailsPanel.menuItem` (`detailsPanelMenuItem`) | An item in the details panel's more menu | `projectName`, `entityType`, `entities` | run |
 | `listDetails.tab` (`listDetailsTab`) | A tab in the details panel of a list, in Lists, Reviews and the review session | `list`, `scope`, `projectName` | component |
@@ -54,9 +54,9 @@ The helper in brackets is the manifest function for the slot.
 | `projectTable.customizeSection` (`projectTableCustomizeSection`) | A section in the **Customize** panel | `page`, `projectName` | component |
 | `tableColumn` (`tableColumn`) | A read-only column, hidden until the user shows it | `page`, `entity`, `value`, `projectName` | cell, and fetchValues to load the values |
 | `table.shortcut` (`tableShortcut`) | A keyboard shortcut on table cells, such as `shift+mod+c` | `table`, `projectName`, `rows`, `entities`, `focused`, `cells`, `tableState` | run or dialog |
-| `userDetails.section` (`userDetailsSection`) | A section in the details of the [Users](../../ayon/web-ui/studio/users.md) page | `readOnly`, `users` | component |
+| `userDetails.section` (`userDetailsSection`) | A section in the details of the Users page | `readOnly`, `users` | component |
 | `userDetails.menuItem` (`userDetailsMenuItem`) | An item in the user details' more menu | `readOnly`, `users` | run |
-| `profile.section` (`profileSection`) | A section on the [Profile](../../ayon/web-ui/account/profile.md) page | none | component |
+| `profile.section` (`profileSection`) | A section on the Profile page | none | component |
 | `app.service` (`appService`) | A component mounted once for the whole web app, drawing nothing, for background work | `projectName` | component |
 
 The full reference of every slot, with its fields and an example, is the `AGENTS.md` shipped in the `@ynput/ayon-addon` package, also listed by `ayon-addon slots`.
@@ -187,4 +187,3 @@ Both use the Functional Source License (FSL-1.1-ALv2). An addon that uses newer 
 - [Addon frontend](frontend.md): iframe pages with `frontend_scopes`
 - [Server addon](server.md)
 - [Developer mode](../developer-mode.md)
-- [App header](../../ayon/web-ui/app-header.md)

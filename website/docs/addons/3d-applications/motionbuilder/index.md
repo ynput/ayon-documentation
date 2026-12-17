@@ -30,7 +30,7 @@ The Motionbuilder addon connects [Autodesk MotionBuilder](https://www.autodesk.c
 - **AYON menu**: the AYON tools in MotionBuilder's menu bar, see [AYON menu](pipeline.md#ayon-menu).
 - **FBX workfiles**: scenes opened and saved as `.fbx` in their task context, see [Workfiles](pipeline.md#workfiles).
 - **Animation publishing**: animation published as FBX, optionally only the selected models, see [Products](pipeline.md#products) and [Publishing](pipeline.md#publishing).
-- **Load and update**: FBX products appended under their own namespace and updated in the [Scene Inventory](../../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
+- **Load and update**: FBX products appended under their own namespace and updated in the Scene Inventory, see [Loading](pipeline.md#loading).
 
 ## Setting up
 
@@ -50,6 +50,5 @@ The settings are studio settings with project overrides, and only hold the produ
 ## Related
 
 - [Motionbuilder pipeline](pipeline.md)
-- [AYON menu](../../../pipeline/ayon-menu.md)
 - [Product types](../../../pipeline/product-types.md)
 - [Publishing](../../../pipeline/publishing.md)

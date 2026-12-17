@@ -20,9 +20,9 @@ sources:
 
 <PageInfo />
 
-![The Plan of the Planner addon: four artists over one week, with their capacity, their bookings on wing_it shots, a workload line per person and time off](../../../production-tracking/assets/planning/plan.webp)
+![The Plan of the Planner addon: four artists over one week, with their capacity, their bookings on wing_it shots, a workload line per person and time off](assets/plan.webp)
 
-The **Plan** page of the [Planner addon](index.md) is a studio-level timeline of booking events, grouped by resource by default. How planning is used in a production is described in [Planning](../../../production-tracking/planning.md). What each user sees and edits of an event is described in [Access and permissions](index.md#access-and-permissions).
+The **Plan** page of the [Planner addon](index.md) is a studio-level timeline of booking events, grouped by resource by default. How planning is used in a production is described in Planning. What each user sees and edits of an event is described in [Access and permissions](index.md#access-and-permissions).
 
 ## Timeline
 
@@ -87,7 +87,7 @@ A time off event (`absence`) removes capacity: an all-day time off sets the day'
 </Column>
 <Column>
 
-![An artist booked for the whole week with time off on Thursday and Friday, and the workload over capacity on those days](../../../production-tracking/assets/planning/time-off.png "Time off")
+![An artist booked for the whole week with time off on Thursday and Friday, and the workload over capacity on those days](assets/time-off.png "Time off")
 
 </Column>
 </Columns>
@@ -109,7 +109,7 @@ Edits and deletions apply to this event only, this and following events, or the 
 </Column>
 <Column>
 
-![The repeat options of an event: Does not repeat, Daily, Weekly, Monthly on the nth weekday, Annually, Every weekday and Custom](../../../production-tracking/assets/planning/repeat.png "Repeat options")
+![The repeat options of an event: Does not repeat, Daily, Weekly, Monthly on the nth weekday, Annually, Every weekday and Custom](assets/repeat.png "Repeat options")
 
 </Column>
 </Columns>
@@ -187,7 +187,7 @@ The display settings of the Plan and [Schedule](schedule-tab.md) timelines; they
 | Event sorting (Plan) | **Auto** stacks events compactly; otherwise one row per event, sorted by **Start Date**, **Duration**, **Name**, **Task Type** or **Resource Count**. |
 | **Snap to events** | On by default: a dragged event snaps to the edges of nearby events. Times snap to the grid of the zoom level: hours in day view, days in week view. |
 | Event preview | Hover preview, on by default. |
-| [Views](../../../ayon/web-ui/views.md) | Filters, grouping, sorting, zoom and the settings above are saved in views. |
+| Views | Filters, grouping, sorting, zoom and the settings above are saved in views. |
 | **Export** (Plan only) | **Export** in the menu of the sidebar header (all groups) or of a group row. Exports the bookings of a date range and selected groups as CSV (spreadsheet) or ICS (calendar), or copies them to the clipboard. On the Schedule, tasks can only be copied as tab-separated rows. |
 
 ## Related
@@ -195,5 +195,3 @@ The display settings of the Plan and [Schedule](schedule-tab.md) timelines; they
 - [Planner addon](index.md)
 - [Resources tab](resources-tab.md)
 - [Schedule tab](schedule-tab.md)
-- [Planning](../../../production-tracking/planning.md)
-- [Views](../../../ayon/web-ui/views.md)

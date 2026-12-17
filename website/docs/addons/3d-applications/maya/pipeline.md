@@ -24,9 +24,9 @@ How AYON works in Maya: the menus the [Maya addon](index.md) adds, the products 
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in the Maya main window has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), **Build Workfile (Legacy)**, see [Workfile build](#workfile-build), the **Build Workfile (Templates)** submenu, **Experimental tools...**, and the **Set workfile attributes** submenu with the workfile actions **Colorspace**, **Frame Range**, **Render Settings** and **Resolution**, which apply the values of the task or of the project settings to the scene. Maya adds:
+The AYON menu in the Maya main window has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), **Build Workfile (Legacy)**, see [Workfile build](#workfile-build), the **Build Workfile (Templates)** submenu, **Experimental tools...**, and the **Set workfile attributes** submenu with the workfile actions **Colorspace**, **Frame Range**, **Render Settings** and **Resolution**, which apply the values of the task or of the project settings to the scene. Maya adds:
 
-- **Look assigner...**: opens the [Look Assigner](../../../pipeline/look-assigner.md), which assigns published looks to loaded geometry.
+- **Look assigner...**: opens the Look Assigner, which assigns published looks to loaded geometry.
 
 No menu is created in batch mode. The menu label can be changed with the `AYON_MENU_LABEL` environment variable.
 
@@ -44,7 +44,7 @@ A second menu, built from the [Scripts menu](settings.md#scripts-menu) settings,
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products. Each instance is an object set in the scene. The creators marked off by default are the ones for the Multiverse and Ornatrix plugins, which a studio switches on in the [Creators](settings.md#creators) settings when it uses them.
+The creators of the Publisher make these products. Each instance is an object set in the scene. The creators marked off by default are the ones for the Multiverse and Ornatrix plugins, which a studio switches on in the [Creators](settings.md#creators) settings when it uses them.
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -90,7 +90,7 @@ A legacy convertor finds products created by earlier versions of the addon and c
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). With **Use selection**, the instance's object set holds the selected nodes. The instance attributes are shown in the Publisher.
+Products are created on the create tab of the Publisher (**Create...** in the AYON menu). With **Use selection**, the instance's object set holds the selected nodes. The instance attributes are shown in the Publisher.
 
 ### Models
 
@@ -238,7 +238,7 @@ The node identifier validators, and the other validators that check `cbId` value
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu). The loaders create containers that the Scene Inventory tracks, unless noted. The [Loader plugins](settings.md#loader-plugins) settings turn single loaders on or off.
+Products are loaded with the Loader (**Load...** in the AYON menu). The loaders create containers that the Scene Inventory tracks, unless noted. The [Loader plugins](settings.md#loader-plugins) settings turn single loaders on or off.
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -264,7 +264,7 @@ Loaded content is colored in the Outliner by product base type. The colors, the 
 
 ### Scene Inventory actions
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers. Maya adds:
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded containers. Maya adds:
 
 - **Connect Geometry**: with one `animation` or `pointcache` container and one or more other containers selected, connects the matching geometry, found by `cbId`, with a live blend shape.
 - **Connect Ornatrix Rig**, **Connect Xgen**, **Connect Yeti Rig**: connect the hair or fur rig with an animation or point cache.
@@ -278,7 +278,7 @@ The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in th
 
 ## Workfiles
 
-Scenes (`.ma`, `.mb`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). With **Open Workfile Post Initialization** in the [General](settings.md#general) settings, or with explicit plugin loading on, a launch hook delays the opening until Maya has initialized.
+Scenes (`.ma`, `.mb`) are opened and saved with the Workfiles tool (**Work Files...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). With **Open Workfile Post Initialization** in the [General](settings.md#general) settings, or with explicit plugin loading on, a launch hook delays the opening until Maya has initialized.
 
 ### Workspace and node identifiers
 
@@ -287,7 +287,7 @@ Scenes (`.ma`, `.mb`) are opened and saved with the [Workfiles tool](../../../pi
 
 ### Open without references
 
-A [workfile action](../../../pipeline/workfiles.md#workfile-actions) in the context menu and the quick actions of the Workfiles tool opens the selected `.ma` or `.mb` workfile of the work area with all references unloaded, for heavy scenes or scenes that fail to open because of a broken reference. The references can be loaded afterwards with **Load Reference** in the Scene Inventory or in the Reference Editor. It needs Core 1.10.7 or newer, and is switched in the [Workfile actions](settings.md#workfile-actions) settings.
+A workfile action in the context menu and the quick actions of the Workfiles tool opens the selected `.ma` or `.mb` workfile of the work area with all references unloaded, for heavy scenes or scenes that fail to open because of a broken reference. The references can be loaded afterwards with **Load Reference** in the Scene Inventory or in the Reference Editor. It needs Core 1.10.7 or newer, and is switched in the [Workfile actions](settings.md#workfile-actions) settings.
 
 ### Workfile build
 

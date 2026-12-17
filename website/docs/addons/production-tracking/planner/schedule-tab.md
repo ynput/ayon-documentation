@@ -20,7 +20,7 @@ sources:
 
 <PageInfo />
 
-![The Schedule of a project with Show Plan on: the bookings of the studio plan at the top and the tasks of the folder hierarchy below, each with its dates and assignee](../../../production-tracking/assets/planning/schedule.png "Schedule with the plan shown")
+![The Schedule of a project with Show Plan on: the bookings of the studio plan at the top and the tasks of the folder hierarchy below, each with its dates and assignee](assets/schedule.png "Schedule with the plan shown")
 
 The **Schedule** tab of the [Planner addon](index.md) in a project shows one bar per task (and per subtask) as task events of the current scenario. The first time the Schedule opens for a project, the web app initializes the project tables and creates the first live scenario, **Scenario 1**; the scenarios work as on the Plan, see [Scenarios](plan-tab.md#scenarios). **Show Plan** shows the studio plan above the tasks, see [Plan overlay](#plan-overlay).
 
@@ -96,4 +96,3 @@ The Schedule groups tasks by **None**, **Folder** or an attribute, and has a fil
 - [Planner addon](index.md)
 - [Plan tab](plan-tab.md)
 - [Subtasks](subtasks.md)
-- [Planning](../../../production-tracking/planning.md)

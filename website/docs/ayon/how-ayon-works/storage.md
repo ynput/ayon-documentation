@@ -46,7 +46,7 @@ In detail:
 
 ### Roots
 
-A root is a named base path with one value per platform (Windows, Linux, macOS). Templates start with `{root[name]}`, so the same template works on every platform. The values live in the project anatomy; a new project takes them from its anatomy preset (see [Creating a project](creating-a-project.md)).
+A root is a named base path with one value per platform (Windows, Linux, macOS). Templates start with `{root[name]}`, so the same template works on every platform. The values live in the project anatomy; a new project takes them from its anatomy preset.
 
 The path used for a root on a workstation is decided in this order:
 
@@ -124,8 +124,6 @@ The Site Sync root overrides come first when a workstation resolves its roots, s
 - [Core addon settings](../../addons/essentials/core/settings.md)
 - [SiteSync addon](../../addons/pipeline-features/sitesync/index.md)
 - [On-premise deployment](../deployment/on-premise.md)
-- [Creating a project](creating-a-project.md)
 - [Settings](settings.md)
 - [AYON entities](entities.md)
 - [Publishing](../../pipeline/publishing.md)
-- [Workfiles](../../pipeline/workfiles.md)

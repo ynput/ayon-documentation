@@ -54,5 +54,3 @@ The settings cover color management, shelves, the Workfile and Textures creators
 ## Related
 
 - [Substance Designer addon](../substance-designer/index.md)
-- [Publisher](../../../pipeline/publisher.md)
-- [Loader](../../../pipeline/loader.md)

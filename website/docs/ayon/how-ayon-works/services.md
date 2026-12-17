@@ -22,7 +22,7 @@ Each service is a Docker image that the addon names in the `services` key of its
 
 To see which services an installed addon has without opening its package:
 
-- On the [Services](../web-ui/services.md) page, **New service** lists only the addon versions that have services, and then the services of the chosen version.
+- On the Services page, **New service** lists only the addon versions that have services, and then the services of the chosen version.
 - Through the REST API, `GET /api/addons?details=true` returns each addon version with its `services`: the name of each service and its image.
 
 How an addon defines its services and ships its images is described for developers in [Addon services](../../developer/addon-development/services.md).
@@ -38,7 +38,7 @@ A service is a container like any other, so it can run wherever Docker runs. The
 
 ### With ASH
 
-The [AYON Service Host (ASH)](../deployment/ash.md) is a small worker, itself a container, that runs services on the machine it runs on. Services are then created and controlled on the [Services](../web-ui/services.md) page:
+The [AYON Service Host (ASH)](../deployment/ash.md) is a small worker, itself a container, that runs services on the machine it runs on. Services are then created and controlled on the Services page:
 
 1. A service is created on the Services page, with the ASH worker (host), the addon, its version, the service and a name. The server stores it.
 2. Each ASH worker regularly tells the server which services run on it, and receives the list of services that should run there.
@@ -57,7 +57,7 @@ A studio that already manages its containers, for example with Docker Compose, P
 | Variable | Value |
 |---|---|
 | `AYON_SERVER_URL` | The URL of the AYON server, reachable from the container |
-| `AYON_API_KEY` | The API key of a [service user](../web-ui/studio/users.md) |
+| `AYON_API_KEY` | The API key of a service user |
 | `AYON_ADDON_NAME`, `AYON_ADDON_VERSION` | The addon and the addon version the service belongs to |
 | `AYON_SERVICE_NAME` | A name for this service instance |
 | `AYON_DEFAULT_SETTINGS_VARIANT` | Optional: `staging` or a Dev bundle name, to read those settings instead of `production` |
@@ -84,6 +84,5 @@ A service reads the settings of its addon from the server, in the `production` v
 ## Related
 
 - [AYON Service Host](../deployment/ash.md): running and configuring ASH workers
-- [Services](../web-ui/services.md): the page of the web app that creates and controls services
 - [Addon services for developers](../../developer/addon-development/services.md)
 - [Bundles](bundles.md)

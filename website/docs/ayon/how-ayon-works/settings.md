@@ -63,7 +63,7 @@ Every field and group in the editor carries a marker: a colored left edge on gro
 
 The header of each addon panel shows badges for the project name, the site ID and the variant that the panel is editing.
 
-The right-click menu of a field pins or removes an override at the level of the open page, and copies or pastes its value; the editor and its menus are described in [Studio settings](../web-ui/studio/studio-settings.md#field-right-click-menu). Admins also have a **Low-level editor**, which edits the stored overrides of one addon directly, without validation.
+The right-click menu of a field pins or removes an override at the level of the open page, and copies or pastes its value; the editor and its menus are described in Studio settings. Admins also have a **Low-level editor**, which edits the stored overrides of one addon directly, without validation.
 
 ## Context profile filters
 
@@ -75,7 +75,7 @@ Many settings are lists of profiles that select their values by context, for exa
 
 The common filters are:
 
-- **Host names**: the [host names](../glossary/index.md) the profile applies to. A host name is not always the application's name: 3ds Max is `max`, Substance 3D Painter is `substancepainter`, and Flame, Flame Assist and Flare share `flame`.
+- **Host names**: the host names the profile applies to. A host name is not always the application's name: 3ds Max is `max`, Substance 3D Painter is `substancepainter`, and Flame, Flame Assist and Flare share `flame`.
 - **Task types** and **Task names**.
 
 A setting adds other filters when it needs them, such as folder types, folder paths, product types, product names or representation names. An empty filter matches everything.
@@ -172,24 +172,24 @@ A new addon version starts with no values of its own and uses its built-in defau
 | A project bundle is frozen or unfrozen | See [Project bundles](#project-bundles-and-settings) |
 | An addon version is removed from the server | Its stored values remain in the database but are not read |
 
-Only some bundle edits are possible after a bundle is created (see [Bundles](../web-ui/studio/bundles.md)). On a bundle without the Dev state only the versions of server addons can still be changed, so most version changes happen by creating a new bundle and copying settings.
+Only some bundle edits are possible after a bundle is created. On a bundle without the Dev state only the versions of server addons can still be changed, so most version changes happen by creating a new bundle and copying settings.
 
 ### Copying settings
 
 | Operation | Where | What it copies |
 |---|---|---|
-| Copy settings between bundles | **Bundles** page: the [bundle state dialog](../web-ui/dialogs/copy-settings.md#bundle-state-dialog), shown when a state is set, or **Copy settings from...** in the bundle context menu | Studio, project and project site settings of every addon that exists in both bundles, from the source bundle and variant to the target bundle and variant. Studio site settings are not copied. Admin only |
-| Copy settings from another bundle | **Studio settings** and **Project settings** pages: toolbar button (tooltip **Copy settings from another bundle**), which opens the [settings copy dialog](../web-ui/dialogs/copy-settings.md#settings-copy-dialog) | Per addon, with a comparison of old and new values. The values are loaded into the editor as unsaved edits |
-| Copy settings from another addon | Addon list context menu **Copy settings from...**, which opens the same [settings copy dialog](../web-ui/dialogs/copy-settings.md#settings-copy-dialog) | Per addon, from any installed addon version, variant and (on the project page) project, regardless of bundles. Loaded as unsaved edits |
+| Copy settings between bundles | **Bundles** page: the bundle state dialog, shown when a state is set, or **Copy settings from...** in the bundle context menu | Studio, project and project site settings of every addon that exists in both bundles, from the source bundle and variant to the target bundle and variant. Studio site settings are not copied. Admin only |
+| Copy settings from another bundle | **Studio settings** and **Project settings** pages: toolbar button (tooltip **Copy settings from another bundle**), which opens the settings copy dialog | Per addon, with a comparison of old and new values. The values are loaded into the editor as unsaved edits |
+| Copy settings from another addon | Addon list context menu **Copy settings from...**, which opens the same settings copy dialog | Per addon, from any installed addon version, variant and (on the project page) project, regardless of bundles. Loaded as unsaved edits |
 | Copy a single value | Right-click menu **Copy** and **Paste** on a field | One value, as JSON |
 
 Copies made in the editor change nothing until **Save Changes** is used. **Clear Changes** discards them.
 
-Each save of studio or project settings creates a `settings.changed` event in the [Event Viewer](../web-ui/event-viewer.md).
+Each save of studio or project settings creates a `settings.changed` event in the Event Viewer.
 
 ## Project bundles and settings
 
-A project bundle locks the launcher version, the dependency packages and the addon versions of one project (see [Project bundle](../web-ui/project/project-bundle.md)). It does not hold settings. The same storage model applies, with these effects:
+A project bundle locks the launcher version, the dependency packages and the addon versions of one project. It does not hold settings. The same storage model applies, with these effects:
 
 | Action | Effect on settings |
 |---|---|
@@ -204,9 +204,6 @@ Project bundles exist for the Production and Staging variants only, one per vari
 ## Related
 
 - [Bundles](bundles.md)
-- [Project bundle](../web-ui/project/project-bundle.md)
-- [Studio settings](../web-ui/studio/studio-settings.md)
-- [App header](../web-ui/app-header.md)
 - [Permissions](permissions.md)
 - [Core addon settings](../../addons/essentials/core/settings.md)
 - [Addons](../../addons/index.md)

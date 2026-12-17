@@ -43,7 +43,7 @@ The xStudio addon has no AYON menu, creators, publish plugins or loaders that lo
 
 ### Open in xStudio
 
-**Open in xStudio** is a loader action, offered in the [Loader](../../../pipeline/loader.md#actions) on a selected version or on selected representations. It is listed under the group **Open in xStudio**, with one entry per representation name.
+**Open in xStudio** is a loader action, offered in the Loader on a selected version or on selected representations. It is listed under the group **Open in xStudio**, with one entry per representation name.
 
 - The action is offered only when an xStudio executable from the settings exists on the machine.
 - Only representations with an image or video extension known to the core addon are listed. A name is left out when more than one selected representation has it.
@@ -63,6 +63,5 @@ The xStudio settings hold the enable switch and the xStudio executable paths for
 
 ## Related
 
-- [Loader](../../../pipeline/loader.md)
 - [DJV player addon](../djv/index.md)
 - [Open RV addon](../open-rv/index.md)

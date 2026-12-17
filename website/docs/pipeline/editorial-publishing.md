@@ -23,7 +23,7 @@ sources:
 
 Editorial publishing turns an edit into a project. From a timeline in an editing application, or from an edit file, AYON creates a shot folder for each clip, under a parent hierarchy such as an episode and a sequence, and sets the shot's frame range, handles, frame rate and resolution from the cut. In the same publish it publishes the plates, audio and review media of each clip into its new shot. Compositors, matchmove artists and animators then start from shots whose numbers come from the edit and whose source material is already published and loadable, instead of from a shot list typed by hand.
 
-When the edit changes, publishing the updated cut updates the existing shots and adds new versions of their plates. The producer's view of this workflow is in [Build the project from the edit](../production-tracking/pipeline.md#build-the-project-from-the-edit).
+When the edit changes, publishing the updated cut updates the existing shots and adds new versions of their plates. The producer's view of this workflow is in Build the project from the edit.
 
 ## Where it is supported
 
@@ -158,7 +158,6 @@ An **Editorial Package** (`editorial_pkg`) publishes a whole timeline as one pro
 
 ## Related
 
-- [Build the project from the edit](../production-tracking/pipeline.md#build-the-project-from-the-edit)
 - [Publishing](publishing.md)
 - [Product types](product-types.md)
 - [Naming conventions](naming-conventions.md)

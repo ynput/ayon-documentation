@@ -17,7 +17,7 @@ import TabItem from '@theme/TabItem';
 
 An on-premise deployment, also called self hosting, runs the AYON server on infrastructure the studio manages: its own hardware or a virtual machine, in the studio or at a cloud provider. The official [ayon-docker](https://github.com/ynput/ayon-docker) repository provides a simple and direct way to deploy AYON. This setup can be run as it is or used as a reference for a customised setup. The studio updates, backs up and monitors the server.
 
-A self-hosted server can be connected to an AYON subscription on [Ynput Cloud](../../ynput-cloud/index.md).
+A self-hosted server can be connected to an AYON subscription on [Ynput Cloud](https://ynput.cloud/).
 
 :::tip AYON Service Host Deployment
 
@@ -74,7 +74,7 @@ make setup
 </TabItem>
 </Tabs>
 
-The server answers on `http://localhost:5000/`. Without the `setup` command, the first visit asks to create an admin user. After the first sign-in, the [first-run setup](../web-ui/dialogs/first-run-setup.md) offers to install the latest pipeline release.
+The server answers on `http://localhost:5000/`. Without the `setup` command, the first visit asks to create an admin user. After the first sign-in, the first-run setup offers to install the latest pipeline release.
 
 :::tip Skipping AYON server first run setup
 
@@ -138,7 +138,7 @@ The server itself reads variables with the `AYON_` prefix. The name of each is t
 | `AYON_MAX_FAILED_LOGIN_ATTEMPTS`, `AYON_FAILED_LOGIN_BAN_TIME` | `10`, `600` | Failed logins allowed before an IP address is banned, and the ban in seconds. |
 | `AYON_MOTD`, `AYON_MOTD_PATH` | none, `/storage/motd.md` | Message shown on the login page, as text or as a file. |
 | `AYON_LOG_LEVEL` | `DEBUG` | Console log level: `TRACE`, `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`. |
-| `AYON_LOG_LEVEL_DB` | `INFO` | Lowest level of the log messages stored as events and shown in the [Event Viewer](../web-ui/event-viewer.md). |
+| `AYON_LOG_LEVEL_DB` | `INFO` | Lowest level of the log messages stored as events and shown in the Event Viewer. |
 | `AYON_LOG_RETENTION_DAYS` | `7` | Days the log messages are kept in the Event Viewer. |
 | `AYON_EVENT_RETENTION_DAYS` | none | Days events are kept. Empty keeps them. |
 | `AYON_USE_GIT_SUFFIX_FOR_ADDONS` | `True` | Adds `+git` to the version of an addon directory that contains a `.git` folder. |
@@ -205,7 +205,7 @@ The `./storage` folder is not the studio storage. The published products and wor
 
 This is where the server keeps the installed addons, as `addons/<addon name>/<addon version>/`.
 
-- Removing an addon version from this directory removes it from the server. Removing it on the [Addons](../web-ui/studio/addons.md) page of the web UI is safer, because the web UI does not remove a version that a bundle uses.
+- Removing an addon version from this directory removes it from the server. Removing it on the Addons page of the web UI is safer, because the web UI does not remove a version that a bundle uses.
 - Adding an addon version requires the contents of the **addon's release `.zip` package, not the repository,** in a folder named after the version.
 - A clone of an addon repository in this directory is used for development, see [Developer mode](../../developer/developer-mode.md#addon-code-inside-the-server).
 ### Storage directory
@@ -258,7 +258,7 @@ A project moves to another AYON server by restoring a project backup or a full s
 
 ### How to view the server logs?
 
-In the web app, on the [Event Viewer](../web-ui/event-viewer.md) page.
+In the web app, on the Event Viewer page.
 
 For troubleshooting, the Docker log of the `server` container has more detail, such as debug messages and API requests:
 
@@ -294,4 +294,3 @@ The `dbshell` target opens a Postgres shell. A graphical client such as pgAdmin 
 - [AYON Service Host](ash.md)
 - [Artist workstation setup](../workstation-setup.md)
 - [Ynput Cloud hosting](cloud.md)
-- [Bundles](../web-ui/studio/bundles.md), for installing addons and dependency packages in the web app

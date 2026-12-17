@@ -1,6 +1,6 @@
 # AGENTS.md — ayon-documentation
 
-AYONpedia, the AYON documentation site: Docusaurus 2.4 in `website/`, pages in `website/docs/`, published to https://docs.ayon.dev.
+AYON Docs, the AYON documentation site: Docusaurus 2.4 in `website/`, pages in `website/docs/`, published to https://docs.ayon.dev.
 
 ## Rules
 

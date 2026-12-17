@@ -50,7 +50,7 @@ The pipeline repositories, the AYON launcher and the addons, come with their cod
 - [**ruff**](https://docs.astral.sh/ruff/) is a Python linter: it finds errors, unused code and style issues. Its rules are in the `ruff.toml` at the root of each repository, and it runs in the checks of their pull requests. Some repositories, such as ayon-core, also set the ruff version for the checks in their `pyproject.toml`; running that version locally gives the same results.
 - [**codespell**](https://github.com/codespell-project/codespell) finds common spelling mistakes in code and comments. Repositories that run it in their pre-commit hooks, such as ayon-core, configure it in the `[tool.codespell]` section of their `pyproject.toml`, and a commit only goes through when it passes.
 
-Following this style matters beyond pull requests: an addon shared with the community, or proposed for the [Market](../ayon/web-ui/market.md), is easier to read and review when it uses the same style as the official addons. Both tools can run in the code editor, which shows the issues while typing.
+Following this style matters beyond pull requests: an addon shared with the community, or proposed for the Market, is easier to read and review when it uses the same style as the official addons. Both tools can run in the code editor, which shows the issues while typing.
 
 ## Dependencies
 
@@ -92,7 +92,7 @@ An addon's `package.py` also sets the versions it works with: `ayon_server_versi
 
 :::tip Shipping AYON Addons Python Dependencies
 
-The client dependencies of a bundle's addons are resolved into one dependency package per platform, which the [bundle](../ayon/how-ayon-works/bundles.md) uses. A custom package is built with the [AYON dependencies tool](https://github.com/ynput/ayon-dependencies-tool), see [Bundles](../ayon/web-ui/studio/bundles.md).
+The client dependencies of a bundle's addons are resolved into one dependency package per platform, which the [bundle](../ayon/how-ayon-works/bundles.md) uses. A custom package is built with the [AYON dependencies tool](https://github.com/ynput/ayon-dependencies-tool).
 
 For more info and step by step guide see [What are dependency package and how to update them?](https://community.ynput.io/t/what-are-dependency-package-and-how-to-update-them/1991)  
 :::

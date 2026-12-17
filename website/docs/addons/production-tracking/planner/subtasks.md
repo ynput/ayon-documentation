@@ -16,14 +16,14 @@ sources:
 
 <AddonInfo />
 
-A subtask is a small work item inside a task, such as "Roto" or "Cleanup" within a compositing task, with a done state, assignees and dates. Subtasks are stored in the task data (`subtasks`) and are not entities of their own: they have no status, versions or work files. The Planner addon provides the Subtasks manager to the AYON web app; without the addon, the subtasks views show a notice about the Planner addon. What subtasks are useful for in a production is shown in [Split work into small steps](../../../production-tracking/split-work-into-small-steps.md).
+A subtask is a small work item inside a task, such as "Roto" or "Cleanup" within a compositing task, with a done state, assignees and dates. Subtasks are stored in the task data (`subtasks`) and are not entities of their own: they have no status, versions or work files. The Planner addon provides the Subtasks manager to the AYON web app; without the addon, the subtasks views show a notice about the Planner addon. What subtasks are useful for in a production is shown in Split work into small steps.
 
 ## Where it appears
 
 | Location | Description |
 |---|---|
-| Details panel | A **Subtasks** tab (checklist icon) for tasks, next to the activity feed and **Details**. See [Details panel](../../../ayon/web-ui/details-panel.md). |
-| Subtasks column | A **Subtasks** column in task tables of the [project overview](../../../ayon/web-ui/production-tracking/overview.md) and [lists](../../../ayon/web-ui/production-tracking/lists.md). Cells show a chip per subtask with a done checkbox. Opening a cell opens the same manager as the tab. Cells of tasks that have subtasks disabled show the notice **Subtasks are disabled for this task**. |
+| Details panel | A **Subtasks** tab (checklist icon) for tasks, next to the activity feed and **Details**. |
+| Subtasks column | A **Subtasks** column in task tables of the project overview and lists. Cells show a chip per subtask with a done checkbox. Opening a cell opens the same manager as the tab. Cells of tasks that have subtasks disabled show the notice **Subtasks are disabled for this task**. |
 | Schedule | Subtasks with a start and an end date are shown as bars in the project [Schedule](schedule-tab.md), where a task can also be split into subtasks. |
 
 ## Fields
@@ -72,6 +72,3 @@ Subtasks are copied as tab-separated text, one subtask per line, so they can be 
 ## Related
 
 - [Planner addon](index.md)
-- [Details panel](../../../ayon/web-ui/details-panel.md)
-- [Project overview](../../../ayon/web-ui/production-tracking/overview.md)
-- [Lists](../../../ayon/web-ui/production-tracking/lists.md)

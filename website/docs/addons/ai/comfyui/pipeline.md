@@ -64,7 +64,7 @@ The `ayon_menu` plugin adds an **AYON** node category:
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -100,7 +100,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Loader** in the AYON sidebar). Each loader adds a load node to the graph:
+Products are loaded with the Loader (**Loader** in the AYON sidebar). Each loader adds a load node to the graph:
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -110,11 +110,11 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Loader** i
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Scene Inventory** in the AYON sidebar) lists the load nodes, to update, switch or remove them.
+The Scene Inventory (**Scene Inventory** in the AYON sidebar) lists the load nodes, to update, switch or remove them.
 
 ## Workfiles
 
-Workfiles are ComfyUI graphs saved as `.json`, opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles** in the AYON sidebar) or with the **Ayon Save Workfile** command. ComfyUI's own save writes inside ComfyUI, not to the AYON workfile path.
+Workfiles are ComfyUI graphs saved as `.json`, opened and saved with the Workfiles tool (**Workfiles** in the AYON sidebar) or with the **Ayon Save Workfile** command. ComfyUI's own save writes inside ComfyUI, not to the AYON workfile path.
 
 ## Troubleshooting
 

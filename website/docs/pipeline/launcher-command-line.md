@@ -109,8 +109,8 @@ These commands come from the [Core addon](../addons/essentials/core/index.md), n
 |---|---|---|
 | `tray` | `--force` closes a running tray first | Starts the tray. This is also what happens without a command. |
 | `publish <JSON_PATH>` | `-t`, `--targets` | Publishes from a JSON file, as publish jobs on a render farm do. |
-| `publish-report-viewer` | None | Opens the [Publish report viewer](tray-and-launcher-window.md#publish-report-viewer). |
-| `browser` | None | Opens the [Loader](loader.md) without an application, as the Browser. |
+| `publish-report-viewer` | None | Opens the [Publish report viewer](pipeline-tools.md#tray-and-launcher-window). |
+| `browser` | None | Opens the Loader without an application, as the Browser. |
 | `contextselection <OUTPUT_PATH>` | `--project`, `--folder` (needs `--project`), `--strict` (the dialog can only be closed with a full context) | Opens the **Select Context** dialog and writes the chosen context to a JSON file. |
 | `run <SCRIPT_PATH>` | Arguments for the script | Runs a Python script in the AYON context, like passing the script path directly. |
 | `interactive` | None | Opens an interactive Python console in the AYON context. Does not work with `ayon.exe` on Windows. |
@@ -178,7 +178,7 @@ ayon addon applications launch --project <project> --folder <folder path> --task
 ## Related
 
 - [AYON launcher](launcher.md)
-- [Tray and Launcher window](tray-and-launcher-window.md)
+- [Pipeline tools](pipeline-tools.md): the tray menu and the Launcher window
 - [AYON launcher development](../developer/launcher/index.md)
 - [Artist workstation setup](../ayon/workstation-setup.md)
 - [Bundles](../ayon/how-ayon-works/bundles.md)

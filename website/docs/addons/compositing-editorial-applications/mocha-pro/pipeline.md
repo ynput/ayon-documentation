@@ -21,13 +21,13 @@ How AYON works in the standalone Mocha Pro application: the menu the [Mocha Pro 
 
 ### AYON menu
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in the Mocha Pro main window has the context line, the AYON tools, the workfile action **Reset Frame Range and FPS**, which sets the project length, first frame offset and frame rate from the `frameStart`, `frameEnd` and `fps` of the current task, and **Experimental Tools...**. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
+The AYON menu in the Mocha Pro main window has the context line, the AYON tools, the workfile action **Reset Frame Range and FPS**, which sets the project length, first frame offset and frame rate from the `frameStart`, `frameEnd` and `fps` of the current task, and **Experimental Tools...**. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
 
 The integration starts through the `MOCHA_INIT_SCRIPT` environment variable, which the launch sets to the AYON startup folder, replacing a value set by the studio. Only the standalone application is supported, not the Mocha Pro plugins for other applications.
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -37,7 +37,7 @@ The creators of the [Publisher](../../../pipeline/publisher.md) make these produ
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). **Track Points** and **Shape Data** have these attributes:
+Products are created on the create tab of the Publisher (**Create...** in the AYON menu). **Track Points** and **Shape Data** have these attributes:
 
 - **Layers**: the project layers to export.
 - **Exporter format**: one or more exporters; their outputs are published in the same version. The preselected exporters come from the [settings](settings.md), per Mocha version.
@@ -61,7 +61,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
+Products are loaded with the Loader (**Load...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -70,11 +70,11 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded clips, to update, switch or remove them.
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded clips, to update, switch or remove them.
 
 ## Workfiles
 
-Mocha projects (`.mocha`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu).
+Mocha projects (`.mocha`) are opened and saved with the Workfiles tool (**Work Files...** in the AYON menu).
 
 ### Where AYON stores its data
 

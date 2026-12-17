@@ -23,7 +23,7 @@ The Airtable addon provides a two-way sync of version statuses between one table
 
 ## Requirements
 
-- An Airtable personal access token, stored as an AYON [secret](../../../ayon/web-ui/studio/secrets.md).
+- An Airtable personal access token, stored as an AYON secret.
 - An Airtable base with a table that has the fields named in the [attribute mapping](settings.md#airtable--ayon-attributes-mapping). The options of its status field must match the statuses of the AYON projects, and those of its tags field the task types.
 
 ## Features
@@ -36,7 +36,7 @@ The Airtable addon provides a two-way sync of version statuses between one table
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the Airtable personal access token as a [secret](../../../ayon/web-ui/studio/secrets.md).
+2. Store the Airtable personal access token as a secret.
 3. In the studio settings, set the base name, the table name and the secret in [Service settings](settings.md#service-settings), and the field names in the [attribute mapping](settings.md#airtable--ayon-attributes-mapping).
 4. Start the `leecher`, `processor` and `transmitter` services, see [Services](#services).
 5. Turn off the `airtablePush` attribute on the projects that should not be sent to Airtable, see [Attributes](#attributes).
@@ -45,7 +45,7 @@ The Airtable addon provides a two-way sync of version statuses between one table
 
 ### Tray menu
 
-The addon adds an **Airtable** menu to the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu) with one disabled entry, **Airtable API Key: Valid** or **Airtable API Key: Invalid**, from a request to the Airtable API with the token of the settings. The tray also runs a local web server through which the publish plugins read the Airtable table.
+The addon adds an **Airtable** menu to the [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) with one disabled entry, **Airtable API Key: Valid** or **Airtable API Key: Invalid**, from a request to the Airtable API with the token of the settings. The tray also runs a local web server through which the publish plugins read the Airtable table.
 
 Applications launched from AYON get the token, the base and table names and the mapped project, product name and version fields in their environment, for the publish plugins.
 
@@ -55,12 +55,12 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 - **Collect**:
   - **Collect Airtable API** collects the token, base and table names and the mapped fields from the environment set by the addon.
-  - **Collect Product Name For Editorial Return (Airtable)** reads the product names of the current project from the Airtable table and offers them in the [Publisher](../../../pipeline/publisher.md) as the multi-selection **Product Name for Editorial Return**. The publish fails when the table can't be reached.
+  - **Collect Product Name For Editorial Return (Airtable)** reads the product names of the current project from the Airtable table and offers them in the Publisher as the multi-selection **Product Name for Editorial Return**. The publish fails when the table can't be reached.
 - **Integrate**: after core's integration, **Collect Editorial Return** writes the name of the instance into the field `Editorial_Return` of the Airtable record of each selected product name. The field name is fixed: the table must have a field with this name.
 
 ## Services
 
-The services are started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Airtable**, the addon version of the production bundle, and the service. All three must use the same addon version and settings variant. They read the studio settings, and don't start until the base name and the token secret are set.
+The services are started on the Services page with **Spawn a new service**: addon **Airtable**, the addon version of the production bundle, and the service. All three must use the same addon version and settings variant. They read the studio settings, and don't start until the base name and the token secret are set.
 
 ### `leecher`
 
@@ -125,5 +125,3 @@ The attribute mapping can be overridden per project, and the project values are 
 ## Related
 
 - [Addon services](../../../ayon/how-ayon-works/services.md)
-- [Secrets](../../../ayon/web-ui/studio/secrets.md)
-- [Creating a project](../../../ayon/how-ayon-works/creating-a-project.md)

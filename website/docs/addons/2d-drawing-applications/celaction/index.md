@@ -53,5 +53,4 @@ The CelAction settings cover color management, the values passed from the submit
 ## Related
 
 - [Deadline addon](../../farm-managers/deadline/index.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Color management on launch](../../../pipeline/color-management-on-launch.md)

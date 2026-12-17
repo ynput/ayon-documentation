@@ -45,7 +45,7 @@ Each rule gives **Everyone**, a user or an access group one of three levels:
 - **Viewer:** all details, but the event cannot be created, edited, moved or deleted.
 - **Editor:** the event can be created, edited, moved and deleted.
 
-For example, to let users edit the events of some projects and only view others: create two [access groups](../../../ayon/web-ui/studio/permissions.md), such as *Planner edit* and *Planner view*, assign them to users per project in the [project access](../../../ayon/web-ui/project/project-access.md), and in **Project event access** give *Planner edit* the **Editor** level and *Planner view* the **Viewer** level. A user with *Planner edit* on one project and *Planner view* on another can edit the events of the first, only view those of the second, and sees the events of other projects redacted, unless another rule (such as one for **Everyone**) gives a level.
+For example, to let users edit the events of some projects and only view others: create two access groups, such as *Planner edit* and *Planner view*, assign them to users per project in the project access, and in **Project event access** give *Planner edit* the **Editor** level and *Planner view* the **Viewer** level. A user with *Planner edit* on one project and *Planner view* on another can edit the events of the first, only view those of the second, and sees the events of other projects redacted, unless another rule (such as one for **Everyone**) gives a level.
 
 Access to single attributes, such as a day rate, is set on each attribute on the Resources page, with the same three levels; see [Attributes, resource types and statuses](resources-tab.md#attributes-resource-types-and-statuses).
 

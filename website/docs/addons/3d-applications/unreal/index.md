@@ -39,7 +39,7 @@ The editor side of the integration is the AYON Unreal plugin, which the addon bu
 - **Project preparation**: an Unreal project per task, created, copied from a studio project or required to exist, with the AYON plugin built or installed, see [Launch and project preparation](pipeline.md#launch-and-project-preparation).
 - **AYON tools window**: the pipeline tools, context switching, rendering and sequence building from the editor, see [AYON tools](pipeline.md#ayon-tools).
 - **Supported products**: cameras, layouts, renders, static meshes, `.uasset` and `.umap` files, see [Products](pipeline.md#products).
-- **Load and update assets**: meshes, animation, cameras, layouts, textures, Yeti caches and Unreal assets, updated in the [Scene Inventory](../../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
+- **Load and update assets**: meshes, animation, cameras, layouts, textures, Yeti caches and Unreal assets, updated in the Scene Inventory, see [Loading](pipeline.md#loading).
 - **Rendering**: level sequences rendered locally or on the farm with Movie Render Queue or Movie Render Graph presets, see [Rendering](pipeline.md#rendering).
 - **Sequence hierarchy**: maps and level sequences built from the folder hierarchy of the project, see [AYON tools](pipeline.md#ayon-tools).
 

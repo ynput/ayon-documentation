@@ -10,7 +10,7 @@ sources:
 
 # Cloud deployment
 
-Cloud hosting means the studio's AYON server runs on [Ynput Cloud](../../ynput-cloud/index.md) and is managed by the Ynput team. The studio gets its own isolated server on a dedicated domain, connected to the subscription the studio chooses, with updates, maintenance and backups handled by Ynput. The alternative is [on-premise deployment](on-premise.md): the studio runs the server on its own machines and connects it to a subscription. Both run the same AYON.
+Cloud hosting means the studio's AYON server runs on [Ynput Cloud](https://ynput.cloud/) and is managed by the Ynput team. The studio gets its own isolated server on a dedicated domain, connected to the subscription the studio chooses, with updates, maintenance and backups handled by Ynput. The alternative is [on-premise deployment](on-premise.md): the studio runs the server on its own machines and connects it to a subscription. Both run the same AYON.
 
 :::tip Step-by-step guide
 
@@ -32,15 +32,15 @@ Cloud hosting means the studio's AYON server runs on [Ynput Cloud](../../ynput-c
 
 ## Addons and logs on a cloud server
 
-- **Addons:** the official addons are installed from the [Market](../web-ui/market.md). Uploading custom addons is turned off by default and can be turned on by contacting Ynput support.
-- **Logs:** the server's events and log messages are in the [Event Viewer](../web-ui/event-viewer.md). Ynput support can help with anything deeper.
+- **Addons:** the official addons are installed from the Market. Uploading custom addons is turned off by default and can be turned on by contacting Ynput support.
+- **Logs:** the server's events and log messages are in the Event Viewer. Ynput support can help with anything deeper.
 
 ## Create a cloud server
 
-A cloud server is created from an organization on [Ynput Cloud](../../ynput-cloud/index.md), which also manages its subscription, seats and billing.
+A cloud server is created from an organization on [Ynput Cloud](https://ynput.cloud/), which also manages its subscription, seats and billing.
 
 ## Related
 
 - [On-premise deployment](on-premise.md)
 - [AYON Service Host](ash.md)
-- [Ynput Cloud](../../ynput-cloud/index.md)
+- [Ynput Cloud](https://ynput.cloud/)

@@ -14,7 +14,7 @@ sources:
 
 A product type classifies a published product by its purpose in the production. The type tells a reader what to expect from a publish: a `model` has passed the studio's model validations and meets the studio standard, while a `mayaScene` is a less strict container that may hold the same geometry without the same guarantees. Product types are the vocabulary of [publishing](publishing.md): they decide which creators are offered, which validators and extractors run, which publish template is used and which products a loader offers.
 
-The types listed here are those the AYON integrations create at their latest releases. The requirements behind each type (validators, extractors, naming) can be adjusted per studio and project in the addon settings. The color and icon of each type in the web app and the tools are set in the project anatomy, see [Product Types in the anatomy](../ayon/web-ui/project/anatomy.md#product-types).
+The types listed here are those the AYON integrations create at their latest releases. The requirements behind each type (validators, extractors, naming) can be adjusted per studio and project in the addon settings. The color and icon of each type in the web app and the tools are set in the project anatomy.
 
 ## Product type, variant and product name
 
@@ -96,6 +96,4 @@ Two levels of customization exist:
 - [Publishing](publishing.md)
 - [Naming conventions](naming-conventions.md)
 - [Editorial publishing](editorial-publishing.md)
-- [Publisher](publisher.md)
-- [Product Types in the anatomy](../ayon/web-ui/project/anatomy.md#product-types)
 - [Core addon settings](../addons/essentials/core/settings.md)

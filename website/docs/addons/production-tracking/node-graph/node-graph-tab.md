@@ -22,7 +22,7 @@ sources:
 
 <!-- screenshot: the Node Graph tab in Links mode, with the hierarchy sidebar, the side panel and a few linked nodes -->
 
-The Node Graph tab draws the entities of a project as nodes, connected either by the hierarchy or by the entity links of the project, and creates and deletes links by connecting nodes. The folder hierarchy of the project is on the left, and the folders selected there become the focus of the graph; the graph is rebuilt whenever that selection changes. The tab has no entry points in other pages of the web app. The same links can also be edited in the link columns of the Overview and Lists tables, see [Links manager](../../../ayon/web-ui/links-manager.md).
+The Node Graph tab draws the entities of a project as nodes, connected either by the hierarchy or by the entity links of the project, and creates and deletes links by connecting nodes. The folder hierarchy of the project is on the left, and the folders selected there become the focus of the graph; the graph is rebuilt whenever that selection changes. The tab has no entry points in other pages of the web app. The same links can also be edited in the link columns of the Overview and Lists tables.
 
 ## Graph
 
@@ -53,7 +53,7 @@ The panel can be collapsed.
 
 ## Managing links
 
-Links are stored in the AYON server, so they are the same links that the [links manager](../../../ayon/web-ui/links-manager.md) shows. Only link types defined in the [project anatomy](../../../ayon/web-ui/project/anatomy.md#link-types) can be used: task-to-task links, for example task dependencies, need a link type between tasks there.
+Links are stored in the AYON server, so they are the same links that the links manager shows. Only link types defined in the project anatomy can be used: task-to-task links, for example task dependencies, need a link type between tasks there.
 
 | Action | Behavior |
 |---|---|
@@ -66,7 +66,7 @@ Links are stored in the AYON server, so they are the same links that the [links 
 :::note Who can create and delete links
 The AYON server decides this, not the addon:
 
-- **Creating a link**: any link type, unless an access group of the user limits the link types with the **Restrict entity links creation** permission, see [Permissions](../../../ayon/web-ui/studio/permissions.md).
+- **Creating a link**: any link type, unless an access group of the user limits the link types with the **Restrict entity links creation** permission.
 - **Deleting a link**: update access to at least one of the two linked entities.
 
 Managers and admins can create and delete any link.
@@ -115,4 +115,3 @@ The canvas pans with the scroll wheel or with the middle and right mouse buttons
 ## Related
 
 - [Node Graph addon](index.md)
-- [Links manager](../../../ayon/web-ui/links-manager.md)

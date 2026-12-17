@@ -80,7 +80,7 @@ Each job gets an ID and waits for the previous one.
 
 ### Job attributes in the Publisher
 
-The render job plugins add these options to the instances in the [Publisher](../../../pipeline/publisher.md):
+The render job plugins add these options to the instances in the Publisher:
 
 - **Priority** (50): the job priority.
 - **Frames Per Task** (1): the chunk size, 1 to 1000.

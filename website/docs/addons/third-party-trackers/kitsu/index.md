@@ -37,7 +37,7 @@ The Kitsu addon provides a one-way sync from a [Kitsu](https://www.cg-wire.com/k
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the email and password of the Kitsu account as [secrets](../../../ayon/web-ui/studio/secrets.md).
+2. Store the email and password of the Kitsu account as secrets.
 3. In the studio settings, set the Kitsu server URL and select the two secrets (see [General](settings.md#general)).
 4. Start the `processor` service, see [`processor`](#processor).
 5. Pair the Kitsu projects on the [Kitsu tab](kitsu-tab.md) of the Studio Settings.
@@ -51,7 +51,7 @@ The Kitsu addon provides a one-way sync from a [Kitsu](https://www.cg-wire.com/k
 
 ### Kitsu login
 
-Each artist signs in to Kitsu with **Kitsu Connect** in the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu), which opens the **Kitsu Credentials** dialog for their Kitsu login and password. The tray checks the stored login when it starts and opens the dialog when it is missing or invalid. Applications launched from AYON and the [farm jobs](../../../pipeline/farm.md) they submit get this login, and notes and previews published to Kitsu are made as this user.
+Each artist signs in to Kitsu with **Kitsu Connect** in the [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window), which opens the **Kitsu Credentials** dialog for their Kitsu login and password. The tray checks the stored login when it starts and opens the dialog when it is missing or invalid. Applications launched from AYON and the [farm jobs](../../../pipeline/farm.md) they submit get this login, and notes and previews published to Kitsu are made as this user.
 
 :::caution Applications need the Kitsu login
 When Kitsu is enabled for the project, launching an application from AYON (or from the command line) stops with an error when the artist's Kitsu login is missing or invalid, or when the Kitsu server is not set or can't be reached.
@@ -59,7 +59,7 @@ When Kitsu is enabled for the project, launching an application from AYON (or fr
 
 ### Show in Kitsu
 
-A **Show in Kitsu** action in the [launcher](../../../pipeline/tray-and-launcher-window.md#actions-pane) opens the selected project, folder or task in Kitsu in the web browser. Folders and tasks must have been synchronized from Kitsu.
+A **Show in Kitsu** action in the [launcher](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) opens the selected project, folder or task in Kitsu in the web browser. Folders and tasks must have been synchronized from Kitsu.
 
 ### What a publish does
 
@@ -99,7 +99,7 @@ AYON versions belong to a product; Kitsu revisions belong to a task. With [Match
 <Columns widths="55 45">
 <Column>
 
-Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Kitsu**, the addon version of the production bundle, and service **processor**. It signs in to Kitsu with the secrets from the settings and:
+Started on the Services page with **Spawn a new service**: addon **Kitsu**, the addon version of the production bundle, and service **processor**. It signs in to Kitsu with the secrets from the settings and:
 
 - runs a full synchronization of every paired project when it starts, and of one project when it is paired or **Sync now** is used;
 - listens to the Kitsu event stream and sends each change of a paired project to the server;
@@ -119,7 +119,7 @@ What is synchronized is described under [Server](#server).
 
 ### Pairing and project creation
 
-Pairing creates the AYON project from the primary [anatomy preset](../../../ayon/web-ui/studio/anatomy-presets.md) and then takes from the Kitsu project:
+Pairing creates the AYON project from the primary anatomy preset and then takes from the Kitsu project:
 
 - its task types and statuses, which replace those of the preset;
 - the values of the project attributes **FPS**, **Frame start**, **Frame end**, **Resolution width**, **Resolution height**, **Description**, **Start date** and **End date**.
@@ -179,4 +179,3 @@ The server URL and login secrets are studio settings; the publish and sync setti
 ## Related
 
 - [Addon services](../../../ayon/how-ayon-works/services.md)
-- [Creating a project](../../../ayon/how-ayon-works/creating-a-project.md)

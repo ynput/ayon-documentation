@@ -24,7 +24,7 @@ How AYON works in Adobe After Effects: the panel the [After Effects addon](index
 <Columns widths="60 40">
 <Column>
 
-The After Effects integration shows the [AYON menu](../../../pipeline/ayon-menu.md) as a CEP extension panel, **AYON** (**Window > Extensions > AYON**). Its buttons are in four groups that can be collapsed, and the panel remembers which groups are closed: **Pipeline**, with the AYON tools (with **Version Up Workfile** when its core setting is on); **Scene Settings**, with the workfile actions **Set Resolution**, **Set Frame Range** and **Apply All Settings**, which apply to the selected compositions; **Templates**, with the template builder entries, see [Workfile templates](#workfile-templates); and **Scripts**, with **Experimental Tools...**. There is no **Create...** button: products are created on the create tab of the [Publisher](../../../pipeline/publisher.md). After Effects adds:
+The After Effects integration shows the AYON menu as a CEP extension panel, **AYON** (**Window > Extensions > AYON**). Its buttons are in four groups that can be collapsed, and the panel remembers which groups are closed: **Pipeline**, with the AYON tools (with **Version Up Workfile** when its core setting is on); **Scene Settings**, with the workfile actions **Set Resolution**, **Set Frame Range** and **Apply All Settings**, which apply to the selected compositions; **Templates**, with the template builder entries, see [Workfile templates](#workfile-templates); and **Scripts**, with **Experimental Tools...**. There is no **Create...** button: products are created on the create tab of the Publisher. After Effects adds:
 
 - **Script Editor**: opens AYON's Python console (**Python Script Editor - AFX**) in the AYON process that drives After Effects.
 - **Run Scripts...**: runs the manual scripts of the project, see [Scripts](#scripts).
@@ -59,7 +59,7 @@ Scripts (`.js` or `.jsx`) are listed per project in the [Scripts](settings.md#sc
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -70,7 +70,7 @@ The **Render** creator can make other product types on the base type `render`, l
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON panel). A render instance is tied to one composition. The creator uses the selected compositions, or every composition when **Use selection** is off, and makes one instance per composition. The composition name goes into the product name through the `{composition}` key of the product name template; when several compositions are created at once, the composition name is always added.
+Products are created on the create tab of the Publisher (**Publish...** in the AYON panel). A render instance is tied to one composition. The creator uses the selected compositions, or every composition when **Use selection** is off, and makes one instance per composition. The composition name goes into the product name through the `{composition}` key of the product name template; when several compositions are created at once, the composition name is always added.
 
 When an instance is created, with the defaults of the [Creator plugins](settings.md#creator-plugins) settings:
 
@@ -124,7 +124,7 @@ The farm path is described in [Farm](../../../pipeline/farm.md). After Effects r
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON panel):
+Products are loaded with the Loader (**Load...** in the AYON panel):
 
 | Loader | Products | What it creates |
 |---|---|---|
@@ -133,13 +133,13 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON panel) lists the loaded items, which can be updated, switched or removed there. After Effects adds:
+The Scene Inventory (**Manage...** in the AYON panel) lists the loaded items, which can be updated, switched or removed there. After Effects adds:
 
 - **Lock versions** and **Unlock versions**: a locked item keeps its version.
 
 ## Workfiles
 
-Projects are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel), which opens when After Effects starts, unless `AYON_AFTEREFFECTS_WORKFILES_ON_LAUNCH` turns it off. The launch starts After Effects through the AYON launch script, with the last workfile of the task or a given workfile when one exists; whether the last workfile opens is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). On Windows, the After Effects console window is shown only when the launcher runs as `ayon_console`.
+Projects are opened and saved with the Workfiles tool (**Workfiles...** in the AYON panel), which opens when After Effects starts, unless `AYON_AFTEREFFECTS_WORKFILES_ON_LAUNCH` turns it off. The launch starts After Effects through the AYON launch script, with the last workfile of the task or a given workfile when one exists; whether the last workfile opens is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). On Windows, the After Effects console window is shown only when the launcher runs as `ayon_console`.
 
 ### Workfile templates
 
@@ -167,6 +167,5 @@ When enabled in the [OCIO config](settings.md#ocio-config) settings, After Effec
 
 - [After Effects addon](index.md)
 - [After Effects addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Templated workfile builder](../../../pipeline/template-builder.md)
 - [Premiere Pro addon](../premiere-pro/index.md)

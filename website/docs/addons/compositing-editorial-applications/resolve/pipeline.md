@@ -49,7 +49,7 @@ During creation, clip colors are used as state: timeline clips colored `Chocolat
 <Columns widths="60 40">
 <Column>
 
-The Resolve integration shows the [AYON menu](../../../pipeline/ayon-menu.md) as a small always-on-top window. It opens on start with **Launch AYON menu on start of Resolve** in the [General](settings.md#general) settings, and from the `AYON__Menu` utility script in **Workspace > Scripts**. It has the AYON tools, without workfile actions. Resolve adds:
+The Resolve integration shows the AYON menu as a small always-on-top window. It opens on start with **Launch AYON menu on start of Resolve** in the [General](settings.md#general) settings, and from the `AYON__Menu` utility script in **Workspace > Scripts**. It has the AYON tools, without workfile actions. Resolve adds:
 
 - **Save current file**: saves the current project to its workfile path; when the project has no workfile yet, it opens the Workfiles tool instead.
 - **Console...**: AYON's Python console, to run Python with Resolve's API.
@@ -64,7 +64,7 @@ The Resolve integration shows the [AYON menu](../../../pipeline/ayon-menu.md) as
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -79,7 +79,7 @@ How editorial publishing makes folders and shots from a timeline is described in
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create ...** in the AYON menu).
+Products are created on the create tab of the Publisher (**Create ...** in the AYON menu).
 
 ### Create Publishable Clip
 
@@ -123,7 +123,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load ...** in the AYON menu):
+Products are loaded with the Loader (**Load ...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -135,7 +135,7 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load ...**
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded items, to update or switch them. Resolve adds:
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded items, to update or switch them. Resolve adds:
 
 - **Remove Unused Selected Media**: removes the selected items loaded with **Load media** that no timeline uses.
 

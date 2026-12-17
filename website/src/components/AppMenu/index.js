@@ -14,7 +14,7 @@ import styles from "./styles.module.css";
 // groups, with a line between them, like the app menu of the web app
 const GROUPS = [
     [
-        { label: "Website", href: "https://ayon.app/", icon: "language" },
+        { label: "AYON Home", href: "https://ayon.app/", icon: "language" },
         { label: "Ynput Cloud", href: "https://ynput.cloud/", icon: "cloud" },
         { label: "Try AYON", href: "https://playground.ayon.app/", icon: "play_circle" },
     ],

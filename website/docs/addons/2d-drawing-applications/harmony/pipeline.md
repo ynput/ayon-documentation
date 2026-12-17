@@ -24,7 +24,7 @@ How AYON works in Toon Boom Harmony: the menu the [Harmony addon](index.md) adds
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in Harmony's menu bar has the AYON tools (with **Version Up Workfile** when its core setting is on) and **Experimental Tools...**. It has no context line. Harmony adds:
+The AYON menu in Harmony's menu bar has the AYON tools (with **Version Up Workfile** when its core setting is on) and **Experimental Tools...**. It has no context line. Harmony adds:
 
 - **Set Scene Settings...**: sets the frame rate, frame range, handles and resolution of the scene from the current folder and task.
 
@@ -46,7 +46,7 @@ When a studio sets `TOONBOOM_GLOBAL_SCRIPT_LOCATION`, the launch copies AYON's `
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -63,7 +63,7 @@ A legacy convertor finds products created by earlier versions of the addon and c
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). With **Use selection**, the selected nodes are connected to the created node. Two instances can't have the same name.
+Products are created on the create tab of the Publisher (**Create...** in the AYON menu). With **Use selection**, the selected nodes are connected to the created node. Two instances can't have the same name.
 
 - **Render**: each render has a **Render target** (local machine or farm) and a **Review** switch. With **Auto connect to Composite node** in the [Render and Render on Farm](settings.md#render-and-render-on-farm) settings, a new `Write` node is connected to the composite node that matches the configured name pattern.
 - **Render Pass**: needs a render layer.
@@ -102,7 +102,7 @@ The farm path is described in [Farm](../../../pipeline/farm.md). Render instance
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
+Products are loaded with the Loader (**Load...** in the AYON menu):
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -120,11 +120,11 @@ Templates and workfiles are imported into the scene, not referenced, so a newer 
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded `Read` nodes, to update, switch or remove them. When a scene is opened, the `Read` nodes of outdated containers are colored and a dialog offers to open the Scene Inventory.
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded `Read` nodes, to update, switch or remove them. When a scene is opened, the `Read` nodes of outdated containers are colored and a dialog offers to open the Scene Inventory.
 
 ## Workfiles
 
-Workfiles are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON menu). The launch opens the given workfile, or the last workfile when that is requested and it exists, and can show the Workfiles tool at launch. The Workfiles tool can also copy and open a published workfile.
+Workfiles are opened and saved with the Workfiles tool (**Workfiles...** in the AYON menu). The launch opens the given workfile, or the last workfile when that is requested and it exists, and can show the Workfiles tool at launch. The Workfiles tool can also copy and open a published workfile.
 
 ### Zipped workfiles and local copies
 
@@ -147,4 +147,3 @@ The zip is written to the work folder after Harmony saves the local copy. Closin
 - [Harmony addon](index.md)
 - [Harmony addon settings](settings.md)
 - [Photoshop addon](../photoshop/index.md)
-- [Publisher](../../../pipeline/publisher.md)

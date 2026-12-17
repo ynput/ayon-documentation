@@ -10,27 +10,15 @@ import SearchBar from "@theme/SearchBar";
 const links = [
     {
         title: "AYON",
-        bio: "What AYON is, how it works, how to set it up, and the web app",
+        bio: "What AYON is, how it works, and how to set it up and run it",
         to: "docs/ayon/introduction",
         button: "Introduction",
     },
     {
-        title: "Production tracking",
-        bio: "How AYON helps plan, create, review, deliver and report on a production",
-        to: "docs/production-tracking",
-        button: "Introduction",
-    },
-    {
         title: "Pipeline",
-        bio: "How the pipeline works from launch to publish, and the tools artists use",
+        bio: "How the pipeline works from launch to publish, and how to configure it",
         to: "docs/pipeline",
         button: "Introduction",
-    },
-    {
-        title: "Ynput Cloud",
-        bio: "AYON subscriptions and servers hosted by Ynput",
-        to: "docs/ynput-cloud",
-        button: "Ynput Cloud",
     },
     {
         title: "Addons",
@@ -43,6 +31,12 @@ const links = [
         bio: "API references and guides for building and extending AYON",
         to: "docs/developer",
         button: "Introduction",
+    },
+    {
+        title: "Help center",
+        bio: "Using AYON day to day: guides for artists, producers and supervisors",
+        to: "https://help.ayon.app/",
+        button: "Help center",
     },
 ];
 

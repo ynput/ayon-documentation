@@ -103,7 +103,7 @@ The farm machines read and write the dispatch data in the backend directory. It 
 
 ### Opening the Workflow editor
 
-- **Tray**: **Workflow editor** in the AYON [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu). The first start installs the editor's Python packages, with a progress dialog. Choosing the entry again while the editor runs only opens the browser again, and quitting the tray stops the editor.
+- **Tray**: **Workflow editor** in the AYON [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window). The first start installs the editor's Python packages, with a progress dialog. Choosing the entry again while the editor runs only opens the browser again, and quitting the tray stops the editor.
 - **Command line**: `ayon addon workflow editor`, with `--host` and `--port`, see [Command line](index.md#command-line). It opens the browser after a moment. The default address is `http://127.0.0.1:8079`; when that port is busy and no port is given, a free port is used.
 
 The editor is a local backend on the machine of the user, with the page in the browser. File dialogs open on that machine.

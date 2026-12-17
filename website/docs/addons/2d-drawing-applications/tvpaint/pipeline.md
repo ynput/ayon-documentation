@@ -45,13 +45,13 @@ TVPaint is a single-instance application. When TVPaint is launched from AYON whi
 
 ### AYON Tools panel
 
-The AYON plugin adds a panel named **AYON Tools** to TVPaint, with the AYON tools and **Experimental tools**. Publish instances are created in the [Publisher](../../../pipeline/publisher.md) (**Publish**), which has no separate create entry. When the panel is hidden, **Windows > Plugins > AYON** shows it. With the environment variable `AYON_MENU_LABEL` set, the panel is named `<label> Tools`.
+The AYON plugin adds a panel named **AYON Tools** to TVPaint, with the AYON tools and **Experimental tools**. Publish instances are created in the Publisher (**Publish**), which has no separate create entry. When the panel is hidden, **Windows > Plugins > AYON** shows it. With the environment variable `AYON_MENU_LABEL` set, the panel is named `<label> Tools`.
 
 <!-- screenshot: the AYON Tools panel in TVPaint -->
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -66,7 +66,7 @@ A legacy convertor finds products created by earlier versions of the addon and c
 
 ## Creating products
 
-The integration doesn't guess what to publish from the scene: render layers and passes are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher. The automatic instances (review, workfile, scene render) can be switched off in the Publisher to skip them.
+The integration doesn't guess what to publish from the scene: render layers and passes are created on the create tab of the Publisher. The automatic instances (review, workfile, scene render) can be switched off in the Publisher to skip them.
 
 - **Render Layer**: the variant is the name of the render layer, and the color group is renamed to it. **Group** picks the color group, or **&lt;Use selection&gt;** takes the color group of the selected layer. Then the animation layers that render together are assigned that color group, with the **Color group** button at the bottom left of the timeline. Layers with the same color form one render layer.
 - **Render Pass**: the selected TVPaint layers, as a pass of the render layer chosen in **Render Layer** (refresh the Publisher when a new render layer is missing). The variant is the pass name, such as `Line`, `Color` or `Shadow`. The selected layers are then marked with the color group of that render layer.
@@ -114,7 +114,7 @@ Validate Scene Settings, Validate Mark In/Out, Validate Start Frame and Validate
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load** in the AYON Tools panel):
+Products are loaded with the Loader (**Load** in the AYON Tools panel):
 
 | Loader | Products | Behavior |
 |---|---|---|
@@ -125,11 +125,11 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load** in 
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Scene inventory** in the AYON Tools panel) lists what **Load Image** loaded, to update, switch or remove it.
+The Scene Inventory (**Scene inventory** in the AYON Tools panel) lists what **Load Image** loaded, to update, switch or remove it.
 
 ## Workfiles
 
-TVPaint projects (`.tvpp`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles** in the AYON Tools panel).
+TVPaint projects (`.tvpp`) are opened and saved with the Workfiles tool (**Workfiles** in the AYON Tools panel).
 
 ### Metadata
 
@@ -153,5 +153,4 @@ With the Job Queue addon (`jobqueue`) in the bundle, the TVPaint addon has a wor
 
 - [TVPaint addon](index.md)
 - [TVPaint addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Harmony addon](../harmony/index.md)

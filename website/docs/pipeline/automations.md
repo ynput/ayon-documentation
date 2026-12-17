@@ -24,7 +24,7 @@ Much of the work around a production is routine: reacting when a version is publ
 - **Custom automations** written against the AYON APIs, as standalone scripts or as an addon.
 - **An [AI assistant](ai-assistants.md)** connected to AYON through MCP, for work done once or on request.
 
-The first two react to the same events, with topics such as `entity.version.created` or `entity.task.status_changed`. Events are browsed in the [Event Viewer](../ayon/web-ui/event-viewer.md), and the topics are listed in [Well known event topics](../developer/server/event-system.md#well-known-event-topics). Both can also put the same kind of buttons in front of users.
+The first two react to the same events, with topics such as `entity.version.created` or `entity.task.status_changed`. Events are browsed in the Event Viewer, and the topics are listed in [Well known event topics](../developer/server/event-system.md#well-known-event-topics). Both can also put the same kind of buttons in front of users.
 
 ## Workflows with the Workflow addon
 
@@ -50,7 +50,7 @@ flowchart TB
 Workflows suit work that repeats in the same steps, for example:
 
 - **When a version is published:** move its task to a review status, with the built-in nodes `OnVersionCreated`, `GetVersionTask` and `SetStatus`.
-- **When task assignees change:** add the artists as watchers of the parent folder, so its activity reaches their [Inbox](../ayon/web-ui/inbox/index.md). The addon ships this one as a demo.
+- **When task assignees change:** add the artists as watchers of the parent folder, so its activity reaches their Inbox. The addon ships this one as a demo.
 - **On a schedule:** nightly renders, conversions or reports.
 - **From an action:** let a user start a farm render and publish for the selected folders or versions.
 
@@ -64,8 +64,8 @@ Everything the web app and the pipeline tools do goes through the public APIs of
 
 ### REST, GraphQL and the Python API
 
-- The **REST API** reads and changes everything on the server: entities, settings, users, events. Its reference is generated from the running server on the [REST API](../ayon/web-ui/rest-api.md) page; authentication and first calls are in the developer guide [REST API](../developer/api/rest.md).
-- The **GraphQL API** reads entities and their relations in one query, for example all shots of a sequence with their tasks and latest versions. Queries are tried out in the [GraphQL Explorer](../ayon/web-ui/graphql-explorer.md); the developer guide is [GraphQL API](../developer/api/graphql.md).
+- The **REST API** reads and changes everything on the server: entities, settings, users, events. Its reference is generated from the running server on the REST API page; authentication and first calls are in the developer guide [REST API](../developer/api/rest.md).
+- The **GraphQL API** reads entities and their relations in one query, for example all shots of a sequence with their tasks and latest versions. Queries are tried out in the [GraphQL Explorer](../developer/api/graphql.md#graphql-explorer) of the web app.
 - **ayon-python-api** (`ayon_api`) wraps both for Python, including events and actions. It is the base of most scripts, services and addons. See [Python API](../developer/api/python.md).
 
 ### Standalone scripts vs addon
@@ -75,7 +75,7 @@ A **standalone script** on these APIs fits one-off or on-demand jobs, such as a 
 An automation the whole studio relies on is better packaged as an **addon**. The addon is installed and versioned with the bundles like any other, brings its own settings per studio and project, and can easily add:
 
 - **Commands** under `ayon addon <addon name>`, for TDs and farm jobs. See [Command line](../developer/addon-development/client.md#command-line).
-- **Actions:** web actions for the selected entities in the web app and the [launcher window](tray-and-launcher-window.md#actions-pane), which can answer with a message, a form, a page to open or work for the launcher on the workstation, and launcher actions that run on the workstation. See [Web actions](../developer/addon-development/server.md#web-actions) and [Plugin paths](../developer/addon-development/client.md#plugin-paths).
+- **Actions:** web actions for the selected entities in the web app and the [launcher window](pipeline-tools.md#tray-and-launcher-window), which can answer with a message, a form, a page to open or work for the launcher on the workstation, and launcher actions that run on the workstation. See [Web actions](../developer/addon-development/server.md#web-actions) and [Plugin paths](../developer/addon-development/client.md#plugin-paths).
 - **Event handlers** in its server code, which run inside the AYON server when an event of a subscribed topic is dispatched. They suit quick reactions that only touch AYON data. See [Events](../developer/addon-development/server.md#events).
 - **Services**, long-running processes started from a Docker image on the Services page, which take events as jobs, like the tracker integrations and the Workflow event processor. See [Addon services](../ayon/how-ayon-works/services.md) and [Enroll: taking jobs](../developer/server/event-system.md#enroll-taking-jobs).
 

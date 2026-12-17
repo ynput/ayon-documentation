@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-How the Tray Publisher of the [TrayPublisher addon](index.md) publishes files that already exist on disk: where it opens, the products it creates, how they are created and published, and its commands. The [Publisher](../../../pipeline/publisher.md) itself is described on its own page; only the Tray Publisher behavior is here.
+How the Tray Publisher of the [TrayPublisher addon](index.md) publishes files that already exist on disk: where it opens, the products it creates, how they are created and published, and its commands. The Publisher itself is described on its own page; only the Tray Publisher behavior is here.
 
 ## Opening the Tray Publisher
 
@@ -43,7 +43,7 @@ The creators of the Tray Publisher make these products. Which creators appear de
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher, by choosing a creator and dropping files into its file field.
+Products are created on the create tab of the Publisher, by choosing a creator and dropping files into its file field.
 
 - **Online** accepts `.mov`, `.mp4`, `.mxf`, `.m4v`, `.mpg`, `.exr`, `.dpx`, `.tif`, `.png` and `.jpg` by default.
 - **Texture** accepts the extensions listed in its settings, handles UDIMs, and takes the variant name from the file name or from the part after its last underscore.
@@ -113,6 +113,5 @@ When `AYON_USERNAME` is set and the connection uses a service user, `ingestcsv` 
 
 ## Related
 
-- [Publisher](../../../pipeline/publisher.md)
 - [Editorial publishing](../../../pipeline/editorial-publishing.md)
 - [TrayPublisher addon settings](settings.md)

@@ -93,7 +93,7 @@ def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
 
 
 INSTALL_STEP = ("Install the addon and add it to the production bundle",
-                "Install the addon from the [Market]")  # the second for addons without a client part
+                "Install the addon from the **Market**")  # the second for addons without a client part
 INSTALL_LINK = "bundles.md#adding-an-addon-to-production"
 ENDPOINTS_HEAD = "| Endpoint | What it does |"
 EVENTS_HEAD = "| Event | When | Used by |"

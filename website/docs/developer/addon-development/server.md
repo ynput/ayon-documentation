@@ -251,7 +251,7 @@ Clients call these endpoints with the [Python API](../api/python.md), for exampl
 
 ## Web actions
 
-Web actions are the actions shown for selected entities in the web app, for example in the [details panel](../../ayon/web-ui/details-panel.md). The server collects them from the addons of the user's bundle: the production bundle, or the user's dev bundle in [developer mode](../developer-mode.md) (the web actions icon turns purple there).
+Web actions are the actions shown for selected entities in the web app, for example in the details panel. The server collects them from the addons of the user's bundle: the production bundle, or the user's dev bundle in [developer mode](../developer-mode.md) (the web actions icon turns purple there).
 
 An addon lists **simple actions** in `get_simple_actions(project_name, variant)` and runs them in `execute_action(executor)`:
 

@@ -1,19 +1,17 @@
 ---
-title: Introduction to AYON
+title: AYON for admins and pipeline TDs
 sidebar_label: Introduction
-description: "What AYON is, what studios use it for, how it can be used partly or fully, its main components, the studio sizes it suits, the ways it can be set up and hosted, and the projects it grew from: Pyblish, Avalon and OpenPype."
-verified: 2026-11-13
+description: "What AYON is, how it can be used partly or fully, its main components, the ways it can be set up and hosted, and the projects it grew from: Pyblish, Avalon and OpenPype."
+verified: 2026-12-17
 sources:
   - https://github.com/pyblish/pyblish
   - https://getavalon.github.io/2.0/overview/
   - https://github.com/ynput/OpenPype
   - https://ayon.app/
   - https://ayon.app/product/pipeline
-  - https://ayon.app/product/production-tracking
-  - https://ayon.app/blog/why-production-tracking-without-a-pipeline-is-just-a-glorified-spreadsheet
 ---
 
-# Introduction to AYON
+# AYON for admins and pipeline TDs
 
 AYON is a production platform for creative studios that make VFX, animation, games and other media. It joins two things that studios usually run as separate systems:
 
@@ -30,55 +28,7 @@ Both work on the same data, in one place, which connects the creative work to th
 
 :::
 
-## Try it
-
-Quick ways to start getting around AYON:
-
-<Cards>
-<Card icon="ayon" title="Explore AYON Playground" href="https://help.ayon.app/en/help/articles/3452772-explore-ayon-playground">
-A ready-made sandbox project to look around without setting anything up.
-</Card>
-<Card icon="ynput" title="AYON on Cloud: a complete studio walkthrough" href="https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough">
-Start your own workspace on Ynput Cloud, from the server to the first publish.
-</Card>
-</Cards>
-
-## Why AYON
-
-AYON was built to solve problems that many VFX and animation studios face with their pipeline and production tools:
-
-| Studio problem | How AYON addresses it |
-|---|---|
-| **Rigid, over-engineered tools** that are hard to change mid-production | **A modular system:** studios add only the addons they need and grow at their own pace. |
-| **Endless maintenance**, and falling behind as new application versions keep coming | **Maintained integrations:** the application integrations are kept up to date, so recent versions keep working. |
-| **Per-project solutions** that don't carry over to the next project or team, and **pipelines that don't scale** as projects and teams grow | **One system for the whole studio:** every project and team works with the same pipeline, so setups, tools and data carry over instead of being rebuilt. |
-| **Starting from scratch** when a pipeline breaks down, and **no engineering team**, or a pipeline left behind when its developer leaves | **Published code and a community:** the code stays available under fair-source and open-source licences, and a large community keeps it going, so the pipeline does not depend on one person. |
-| **Separate systems and complex APIs** that keep production data apart | **Production tracking and pipeline in one platform:** all production data lives in one place. |
-| **Pipelines that are hard for artists to manage** without writing code | **Built with artists in mind:** configurable settings replace writing scripts. |
-
-## Who it is for
-
-AYON suits studios of any size. The difference is felt most in studios that have outgrown manual organisation or that work remotely:
-
-| Studio | How they benefit |
-|---|---|
-| **Small teams, freelancers** | **A pipeline without a pipeline team:** AYON is configured in settings instead of code, and its application integrations cover a wide variety of DCCs. The integrations keep up with new application versions and bugs are fixed regularly, so a small team is not left on its own, and it joins a large community of studios that work with the same tools. The server can be started on Ynput Cloud in a few minutes, fully managed by Ynput, or self-hosted. |
-| **Mid-sized studios** | **Where AYON changes the most:** With many artists and many handoffs between departments, publishing, review, tracking and automation keep every department working the same way, instead of manual naming, folder browsing and status updates. Production management grows with it: planning, review sessions and reports. The setup stays expandable, so artists and freelancers who join for a crunch get the same tools and work the same way from their first day. |
-| **Remote and distributed studios** | **Equally large difference:** Artists in different places, or on different storage, work from the same project context with the same tools, and their files are synced with the studio storage. |
-| **Large studios** | **Designed to scale:** AYON is built to handle large productions, with many projects, assets, shots and publishes. |
-| **Schools** | **Learning on studio tools:** Students work with the same pipeline and production tracking that studios use. |
-
-## What it is used for
-
-| Need | What AYON provides |
-|---|---|
-| **Plan** | Projects built from folders (episodes, sequences, shots, assets) and tasks, with assignments. Scheduling and capacity planning come with the Planner addon. |
-| **Create** | Artists launch their application from a task, save versioned work files, publish results as versioned and validated products, and load work published by others. Includes hero versions, OpenUSD workflows, and syncing files between storage locations, such as a cloud drive and the studio storage. |
-| **Review** | Review sessions in the web app with annotations and version comparison. Guests can review without an account. |
-| **Deliver** | Hand off versions to clients and vendors. |
-| **Report** | Progress across departments, and a Reports dashboard with key metrics. |
-
-Some features come with addons that need a subscription, marked in the [addons catalogue](../addons/index.md).
+This site is for the people who set AYON up and run it: administrators, pipeline TDs and developers. Guides for using AYON day to day, for artists, producers and supervisors, are in the [help center](https://help.ayon.app/), which also has the AYON Playground to look around without setting anything up. What AYON offers studios is on [ayon.app](https://ayon.app/).
 
 ## Use it your way
 
@@ -126,7 +76,7 @@ flowchart LR
 
 The table above is the text version of this diagram.
 
-Where to read more: [how AYON works](how-ayon-works/index.md) (bundles, addons, project anatomy), [pipeline](../pipeline/index.md), the [web UI](web-ui/app-header.md), [ASH](deployment/ash.md) and the [addons](../addons/index.md).
+Where to read more: [how AYON works](how-ayon-works/index.md) (bundles, addons, project anatomy), [pipeline](../pipeline/index.md), [ASH](deployment/ash.md) and the [addons](../addons/index.md).
 
 ## Studio setups
 

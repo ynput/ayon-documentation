@@ -19,14 +19,14 @@ sources:
 
 <AddonInfo />
 
-![The Plan of the Planner addon: four artists over one week, with their capacity, their bookings on wing_it shots, a workload line per person and time off](../../../production-tracking/assets/planning/plan.webp)
+![The Plan of the Planner addon: four artists over one week, with their capacity, their bookings on wing_it shots, a workload line per person and time off](assets/plan.webp)
 
-The Planner addon adds resource planning and task scheduling to the AYON web app: a studio **Plan** of bookings, a **Resources** page, and a **Schedule** tab in each project. Producers and coordinators use it to book people and other resources on work and to schedule the tasks of a project. How planning is used in a production is described in [Planning](../../../production-tracking/planning.md).
+The Planner addon adds resource planning and task scheduling to the AYON web app: a studio **Plan** of bookings, a **Resources** page, and a **Schedule** tab in each project. Producers and coordinators use it to book people and other resources on work and to schedule the tasks of a project. How planning is used in a production is described in Planning.
 
 ## Requirements
 
 - The [Power Pack](../power-pack/index.md) in the production bundle.
-- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md). Without it, the Planner pages show a license screen.
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](https://ynput.cloud/). Without it, the Planner pages show a license screen.
 
 ## Features
 
@@ -43,11 +43,11 @@ The Planner addon adds resource planning and task scheduling to the AYON web app
 
 ## Setting up
 
-1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Optionally, set the [Event access](settings.md#event-access) and the [Default durations](settings.md#default-durations) in the addon settings.
 3. On the [Resources tab](resources-tab.md), add the resources other than people, and the attributes, resource types and booking statuses the studio needs. Every AYON user already has a person resource.
 
-The addon can also be added to a staging or developer bundle, which is then selected in the **Bundle mode** of the [App header](../../../ayon/web-ui/app-header.md).
+The addon can also be added to a staging or developer bundle, which is then selected in the **Bundle mode** of the App header.
 
 :::caution
 All bundles share the same Planner data, so changes made while testing in a staging or developer bundle are real. To try changes safely, use a scenario that is not live.
@@ -86,7 +86,7 @@ With the addon in a staging or developer bundle, the Planner tabs show a dot; it
 
 - **Opening the Planner and reading events:** the **Plan**, **Resources** and **Schedule** tabs are open to every user. The [Event access](settings.md#event-access) addon settings decide how much of an event each user sees: without access, the event shows with its details redacted. Attribute values follow the access of each [attribute](resources-tab.md#attributes-resource-types-and-statuses).
 - **Editing bookings on the Plan:** needs the **Editor** level in [Event access](settings.md#event-access), for the event's project or, for an event without a project, at studio level; setting an attribute also needs **Editor** access to that attribute. This level comes from the Event access rules only, not from the task permissions of the user's access groups.
-- **Editing the Schedule:** follows the project permissions of AYON, not Event access. A user who is not an admin or manager needs an [access group](../../../ayon/web-ui/studio/permissions.md) on the project that allows updating the task's folder (reading it is enough to see the task events) and, when the access group limits attribute writes, write access to `startDate`, `endDate` and `assignees`.
+- **Editing the Schedule:** follows the project permissions of AYON, not Event access. A user who is not an admin or manager needs an access group on the project that allows updating the task's folder (reading it is enough to see the task events) and, when the access group limits attribute writes, write access to `startDate`, `endDate` and `assignees`.
 - **Managing resources:** only admins and managers create, edit and delete resources, resource types, booking statuses, attributes and scenarios.
 
 Event access rules are evaluated by the AYON server's entity access helper. In the open-source server that helper is a placeholder that allows everything, so rules take effect only on a server that implements it.
@@ -150,10 +150,3 @@ The endpoints need a signed-in user. Changes to resources, resource types, booki
 
 The settings cover event access, the default durations of new events, color presets and the tags of Schedule events. Event access is a studio setting; the others can be overridden per project. Resources, resource types, booking statuses and attributes are not addon settings: they are managed on the [Resources tab](resources-tab.md). See the [settings page](settings.md).
 
-## Related
-
-- [Planning](../../../production-tracking/planning.md)
-- [Split work into small steps](../../../production-tracking/split-work-into-small-steps.md)
-- [Views](../../../ayon/web-ui/views.md)
-- [Teams](../../../ayon/web-ui/project/teams.md)
-- [Users](../../../ayon/web-ui/studio/users.md)

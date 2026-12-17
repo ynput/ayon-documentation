@@ -42,7 +42,7 @@ The DJV player addon has no AYON menu, creators, publish plugins or loaders that
 
 ### Open in DJV
 
-**Open in DJV** is a loader action, offered in the [Loader](../../../pipeline/loader.md#actions) on a selected version or on selected representations. It is listed under the group **Open in DJV**, with one entry per representation name.
+**Open in DJV** is a loader action, offered in the Loader on a selected version or on selected representations. It is listed under the group **Open in DJV**, with one entry per representation name.
 
 - The action is offered only when a DJV executable from the settings exists on the machine.
 - Only representations with an image or video extension known to the core addon are listed. A name is left out when more than one selected representation has it.
@@ -71,6 +71,5 @@ The DJV player settings hold the enable switch and the DJV executable paths for 
 
 ## Related
 
-- [Loader](../../../pipeline/loader.md)
 - [ftrack addon](../../third-party-trackers/ftrack/index.md)
 - [Open RV addon](../open-rv/index.md)

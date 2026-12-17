@@ -12,7 +12,7 @@ sources:
 
 # AI assistants
 
-An AI assistant such as Claude can work with AYON data when it is connected through the [AYON MCP server addon](../addons/production-tracking/mcp/index.md), which exposes the AYON server through the Model Context Protocol (MCP). Artists and TDs then ask in plain language instead of clicking through pages or writing a query: what is assigned to them, which version of a shot is approved, how a project's data is set up, or which shots are missing a frame range. The assistant finds the right AYON operations, reads the data with the permissions of the person asking, and changes data only when that person asks for it and confirms. Producers use the same connection for reports, see [Ask an AI assistant connected to AYON](../production-tracking/reporting.md#ask-an-ai-assistant-connected-to-ayon).
+An AI assistant such as Claude can work with AYON data when it is connected through the [AYON MCP server addon](../addons/production-tracking/mcp/index.md), which exposes the AYON server through the Model Context Protocol (MCP). Artists and TDs then ask in plain language instead of clicking through pages or writing a query: what is assigned to them, which version of a shot is approved, how a project's data is set up, or which shots are missing a frame range. The assistant finds the right AYON operations, reads the data with the permissions of the person asking, and changes data only when that person asks for it and confirms. Producers use the same connection for reports.
 
 The addon is experimental (alpha). Installing it, creating keys and configuring each assistant are described on the [addon page](../addons/production-tracking/mcp/index.md), which also lists its cautions.
 
@@ -34,7 +34,7 @@ The assistant does not see the AYON database. It sees a catalog of tools, each o
 Artists use the assistant to find their way in the project without leaving the chat or the editor they work in:
 
 - **"What is assigned to me?"** The assistant lists the user's tasks in a project, filtered by status, with their folders and due dates.
-- **"Find the latest approved version of sh010 compositing."** The assistant resolves the shot, lists the versions of the product by status, and returns the version with its author, date and files, ready to load with the [Loader](loader.md).
+- **"Find the latest approved version of sh010 compositing."** The assistant resolves the shot, lists the versions of the product by status, and returns the version with its author, date and files, ready to load with the Loader.
 - **"Explain the notes on my task."** The assistant reads the comments of the task's activity feed and summarizes what the supervisor asked for, with the versions the comments refer to.
 - **"What changed on my shot since yesterday?"** The assistant reads the events of the project and lists new versions, status changes and comments.
 
@@ -68,9 +68,7 @@ Connecting by approving the assistant in AYON through OAuth instead of creating 
 ## Related
 
 - [AYON MCP server addon](../addons/production-tracking/mcp/index.md)
-- [Report on the production](../production-tracking/reporting.md#ask-an-ai-assistant-connected-to-ayon)
 - [Automations](automations.md)
 - [Permissions](../ayon/how-ayon-works/permissions.md)
-- [GraphQL Explorer](../ayon/web-ui/graphql-explorer.md)
-- [REST API](../ayon/web-ui/rest-api.md)
+- [GraphQL Explorer](../developer/api/graphql.md#graphql-explorer)
 - [Python API](../developer/api/python.md)

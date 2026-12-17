@@ -183,8 +183,8 @@ subclassing one of these:
 - `OnSchedule`: For nodes that run on a cron schedule.
 - `EventTrigger`: For nodes that react to an AYON event. Each node handles its
   own event topic, so create one node per topic. For well-known event topics,
-  see the
-  [Event Viewer](../../ayon/web-ui/event-viewer.md).
+  see
+  [Well known event topics](../server/event-system.md#well-known-event-topics).
 
 Trigger nodes are custom nodes like any other, so make them available to the
 Workflow addon the same way. See

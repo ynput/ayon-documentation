@@ -44,7 +44,7 @@ function Face({ icon, tone }) {
 
 export default function PageRating() {
     const { pathname } = useLocation();
-    const key = `ayonpedia-rating:${pathname}`;
+    const key = `docs-rating:${pathname}`;
     const [answer, setAnswer] = useState(null);
 
     useEffect(() => {

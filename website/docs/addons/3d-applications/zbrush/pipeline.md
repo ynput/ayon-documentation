@@ -26,7 +26,7 @@ Zbrush is controlled through ZScript. At launch the addon starts Zbrush with a s
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md) of Zbrush is an **AYON** palette in the Zbrush interface, which can be moved like other palettes. The AYON tools are in its **Tools** sub-palette, and the Workfiles tool in its **Project** sub-palette.
+The AYON menu of Zbrush is an **AYON** palette in the Zbrush interface, which can be moved like other palettes. The AYON tools are in its **Tools** sub-palette, and the Workfiles tool in its **Project** sub-palette.
 
 </Column>
 <Column>
@@ -47,7 +47,7 @@ The **Product type items** of the Model creator in the [Create plugins](settings
 
 ## Creating products
 
-Products are created in the **Create** tab of the [Publisher](../../../pipeline/publisher.md). The **Model** creator has these attributes:
+Products are created in the **Create** tab of the Publisher. The **Model** creator has these attributes:
 
 - **Subdivision Level** (0): a value of 1 or more exports at that level. 0 uses the current subdivision level of the tool. A negative value counts down from the highest level, so -1 is the highest.
 - **Export Format Options** (`obj`): one of `abc`, `fbx` and `obj`.
@@ -69,7 +69,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON palette):
+Products are loaded with the Loader (**Load...** in the AYON palette):
 
 | Loader | Loads | What it does |
 |---|---|---|
@@ -77,11 +77,11 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 
 ### Scene Inventory
 
-Loaded meshes are listed in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON palette). Updating or switching a version imports the new file and updates the container data. Removing a loaded item removes its container data and tries to remove the subtool.
+Loaded meshes are listed in the Scene Inventory (**Manage...** in the AYON palette). Updating or switching a version imports the new file and updates the container data. Removing a loaded item removes its container data and tries to remove the subtool.
 
 ## Workfiles
 
-Workfiles are opened and saved as `.zpr` with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON palette). With [Stop timer on application exit](settings.md#general) on, the running timer of the [Timers Manager](../../integrations/timers-manager/index.md) stops when Zbrush closes.
+Workfiles are opened and saved as `.zpr` with the Workfiles tool (**Work Files...** in the AYON palette). With [Stop timer on application exit](settings.md#general) on, the running timer of the [Timers Manager](../../integrations/timers-manager/index.md) stops when Zbrush closes.
 
 ### Workfile metadata
 
@@ -110,5 +110,4 @@ The addon adds the command group `addon zbrush` to the [launcher command line](.
 
 - [Zbrush addon](index.md)
 - [Zbrush addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Product types](../../../pipeline/product-types.md)

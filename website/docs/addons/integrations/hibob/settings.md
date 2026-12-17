@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [HiBob addon](index.md) are in **Studio settings > HiBob**, and some can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The HiBob credentials themselves are not stored in the settings: they are AYON [secrets](../../../ayon/web-ui/studio/secrets.md) that the settings point to.
+The settings of the [HiBob addon](index.md) are in **Studio settings > HiBob**, and some can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The HiBob credentials themselves are not stored in the settings: they are AYON secrets that the settings point to.
 
 The sync service reads the studio settings. The ftrack action reads the settings of the project it is run on.
 
@@ -86,6 +86,5 @@ ftrack roles of the users who can see and run the action.
 ## Related
 
 - [HiBob addon](index.md)
-- [Secrets](../../../ayon/web-ui/studio/secrets.md)
 - [ftrack addon settings](../../third-party-trackers/ftrack/settings.md)
 - [Settings and scopes](../../../ayon/how-ayon-works/settings.md)

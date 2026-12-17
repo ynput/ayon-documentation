@@ -21,7 +21,7 @@ How AYON works in Adobe Premiere Pro: the panel the [Premiere Pro addon](index.m
 
 ### AYON panel
 
-The Premiere Pro integration shows the [AYON menu](../../../pipeline/ayon-menu.md) as a CEP extension panel, **AYON** (**Window > Extensions > AYON**), with the AYON tools and **Experimental Tools...**. It has no workfile actions and no template builder entries.
+The Premiere Pro integration shows the AYON menu as a CEP extension panel, **AYON** (**Window > Extensions > AYON**), with the AYON tools and **Experimental Tools...**. It has no workfile actions and no template builder entries.
 
 <!-- screenshot: the AYON panel in Premiere Pro -->
 
@@ -33,7 +33,7 @@ When Premiere Pro is started from the [Launcher](../../../pipeline/launcher.md),
 
 ## Products
 
-The [Publisher](../../../pipeline/publisher.md) (**Publish...** in the AYON panel) publishes one product:
+The Publisher (**Publish...** in the AYON panel) publishes one product:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -53,7 +53,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON panel):
+Products are loaded with the Loader (**Load...** in the AYON panel):
 
 | Loader | Products | What it creates |
 |---|---|---|
@@ -62,7 +62,7 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON panel) lists the loaded items, to update them to another version, switch them to another folder or product, or remove them. When an image sequence is updated, the existing item is pointed to the new files, so the trims of its clips in the sequences are kept; when that is not possible, the new files are imported and the clips repointed, which can lose trims.
+The Scene Inventory (**Manage...** in the AYON panel) lists the loaded items, to update them to another version, switch them to another folder or product, or remove them. When an image sequence is updated, the existing item is pointed to the new files, so the trims of its clips in the sequences are kept; when that is not possible, the new files are imported and the clips repointed, which can lose trims.
 
 ### Where AYON stores its data
 
@@ -74,7 +74,7 @@ Deleting the `AYON Metadata - DO NOT DELETE` sequence loses the information abou
 
 ## Workfiles
 
-Premiere Pro projects (`.prproj`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel). The launch opens the given workfile, or the last workfile when it exists and opening it is requested, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch), and shows the Workfiles tool when the launch asks for it. On Windows, the console window is shown only when the launcher runs as `ayon_console`.
+Premiere Pro projects (`.prproj`) are opened and saved with the Workfiles tool (**Workfiles...** in the AYON panel). The launch opens the given workfile, or the last workfile when it exists and opening it is requested, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch), and shows the Workfiles tool when the launch asks for it. On Windows, the console window is shown only when the launcher runs as `ayon_console`.
 
 ## Troubleshooting
 

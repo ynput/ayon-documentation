@@ -24,7 +24,7 @@ How AYON works in Substance Designer: the menu the [Substance Designer addon](in
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in Substance Designer's menu bar has only the AYON tools (with **Version Up Workfile** when its [core setting](../../essentials/core/settings.md#tools-version-up-workfile) is on): no context line, workfile actions or workfile builder. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
+The AYON menu in Substance Designer's menu bar has only the AYON tools (with **Version Up Workfile** when its [core setting](../../essentials/core/settings.md#tools-version-up-workfile) is on): no context line, workfile actions or workfile builder. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
 
 The integration runs as a Substance Designer Python plugin, `ayon_plugin`, which the launch adds to the `SBS_DESIGNER_PYTHON_PATH` environment variable, before the folders already set there.
 
@@ -42,7 +42,7 @@ A studio setup that replaces `SBS_DESIGNER_PYTHON_PATH` in the environment of th
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -54,7 +54,7 @@ The **Product type items** of each creator in the [Creator plugins](settings.md#
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). Both creators need a current graph, a graph open from the package to publish, and stop with an error without one.
+Products are created on the create tab of the Publisher (**Create...** in the AYON menu). Both creators need a current graph, a graph open from the package to publish, and stop with an error without one.
 
 The **Textures** creator has these options:
 
@@ -87,7 +87,7 @@ Publishing fails when a selected output map does not exist in one of the exporte
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
+Products are loaded with the Loader (**Load...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -97,11 +97,11 @@ The **Resource Loading Options** choose how the file is stored in the package: *
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded textures. Updating a texture creates a new bitmap resource, because the path of an existing resource can't be changed. Removing it deletes the bitmap resource and its container metadata.
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded textures. Updating a texture creates a new bitmap resource, because the path of an existing resource can't be changed. Removing it deletes the bitmap resource and its container metadata.
 
 ## Workfiles
 
-Packages are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). The workfile extensions are `.sbs`, `.sbsar` and `.sbsasm`; `.sbsar` and `.sbsasm` files are read-only. Opening a workfile through the tool unloads the packages that are open.
+Packages are opened and saved with the Workfiles tool (**Work Files...** in the AYON menu). The workfile extensions are `.sbs`, `.sbsar` and `.sbsasm`; `.sbsar` and `.sbsasm` files are read-only. Opening a workfile through the tool unloads the packages that are open.
 
 ### AYON metadata
 
@@ -139,5 +139,4 @@ When [color management](settings.md#color-management-imageio) is enabled, Substa
 
 - [Substance Designer addon](index.md)
 - [Substance Designer addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Substance Painter pipeline](../substance-painter/pipeline.md)

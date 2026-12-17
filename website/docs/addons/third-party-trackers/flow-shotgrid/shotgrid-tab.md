@@ -21,7 +21,7 @@ sources:
 
 <!-- screenshot: the Shotgrid tab with the project table, Fetch Projects and Sync Active Users -->
 
-The Flow (ShotGrid) addon adds this [addon tab](../../../ayon/web-ui/studio/index.md#addon-tabs), titled **Flow Sync**, to the Studio Settings. The tab only creates events: the synchronization itself is done by the `ShotgridProcessor` service, which must be running, see [Services](index.md#services).
+The Flow (ShotGrid) addon adds this addon tab, titled **Flow Sync**, to the Studio Settings. The tab only creates events: the synchronization itself is done by the `ShotgridProcessor` service, which must be running, see [Services](index.md#services).
 
 The tab reads the Flow script key from the AYON secrets, which only administrators can read, and talks to the Flow site directly with it.
 
@@ -55,4 +55,3 @@ Each synchronization button emits a `shotgrid.event.project.sync` event and show
 
 - [Flow (ShotGrid) addon](index.md)
 - [Flow (ShotGrid) settings](settings.md)
-- [Creating a project](../../../ayon/how-ayon-works/creating-a-project.md)

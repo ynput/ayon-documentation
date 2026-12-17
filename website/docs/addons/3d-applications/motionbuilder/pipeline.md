@@ -22,7 +22,7 @@ sources:
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in the MotionBuilder menu bar, before **Help**, has the AYON tools, without the context line and the workfile actions. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
+The AYON menu in the MotionBuilder menu bar, before **Help**, has the AYON tools, without the context line and the workfile actions. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
 
 </Column>
 <Column>
@@ -43,7 +43,7 @@ More product types for the Animation creator are set in the [Create plugins](set
 
 ## Creating products
 
-Products are created in the **Create** tab of the [Publisher](../../../pipeline/publisher.md). The **Animation** creator has three FBX options, off by default, that can be changed when creating and later on the instance:
+Products are created in the **Create** tab of the Publisher. The **Animation** creator has three FBX options, off by default, that can be changed when creating and later on the instance:
 
 - **Embed Media**: embeds the media in the exported FBX. An ASCII FBX can't hold embedded media.
 - **Save Selected Models Only**: exports only the models selected when the instance is created. Their names are stored on the instance and they are connected to the instance node.
@@ -68,7 +68,7 @@ Core plugins with host filters include MotionBuilder when `motionbuilder` is in 
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
+Products are loaded with the Loader (**Load...** in the AYON menu):
 
 | Loader | Loads | What it does |
 |---|---|---|
@@ -76,11 +76,11 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 
 ### Scene Inventory
 
-Loaded products are listed in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu). Updating a product to another version merges the new file into the same namespace. Removing it deletes the container, the objects in its namespace and the namespace itself.
+Loaded products are listed in the Scene Inventory (**Manage...** in the AYON menu). Updating a product to another version merges the new file into the same namespace. Removing it deletes the container, the objects in its namespace and the namespace itself.
 
 ## Workfiles
 
-Scenes are opened and saved as `.fbx` with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu), through MotionBuilder's own file functions. The scene stores the AYON context in a scene property named `AyonContext`. The **File** menu still works for quick saves, but new workfile versions are saved with the Workfiles tool.
+Scenes are opened and saved as `.fbx` with the Workfiles tool (**Work Files...** in the AYON menu), through MotionBuilder's own file functions. The scene stores the AYON context in a scene property named `AyonContext`. The **File** menu still works for quick saves, but new workfile versions are saved with the Workfiles tool.
 
 ## Troubleshooting
 
@@ -90,5 +90,4 @@ Scenes are opened and saved as `.fbx` with the [Workfiles tool](../../../pipelin
 
 - [Motionbuilder addon](index.md)
 - [Motionbuilder addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Product types](../../../pipeline/product-types.md)

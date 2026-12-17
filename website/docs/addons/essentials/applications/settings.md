@@ -162,7 +162,7 @@ Environment variables of this variant, usually the version variable such as `MAY
 </Setting>
 <Setting name="Redirect output to Process Monitor" default="Enabled">
 
-Sends the standard output and error of the application to the [Process Monitor](../../../pipeline/process-monitor.md). When disabled, the output is lost unless the application logs it itself.
+Sends the standard output and error of the application to the [Process Monitor](../../../pipeline/pipeline-tools.md#process-monitor). When disabled, the output is lost unless the application logs it itself.
 
 </Setting>
 </Settings>
@@ -581,5 +581,5 @@ The `applications` attribute of projects and the `tools` attribute of projects, 
 - [Applications addon](index.md)
 - [Core addon settings](../core/settings.md): project environments and the farm environment filter
 - [Farm rendering](../../../pipeline/farm.md): how render and publish jobs get their environment
-- [Process Monitor](../../../pipeline/process-monitor.md): output redirection of application variants
+- [Process Monitor](../../../pipeline/pipeline-tools.md#process-monitor): output redirection of application variants
 - [Host integration](../../../developer/addon-development/host-integration.md): the host name of an integration

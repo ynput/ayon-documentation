@@ -21,12 +21,13 @@ Every endpoint of the AYON server, also under REST API in the top bar.
 <Columns widths="65 35">
 <Column>
 
-Every AYON server also has its own reference, which includes the endpoints that its addons add (see [Endpoints](../addon-development/server.md#endpoints)):
+Every AYON server also generates its own reference from the OpenAPI specification of the running server, so it always matches that server's version.
 
-- **Where:** `<your-ayon-server-url>/docs`, or **REST API** in the Help menu of the web app, which shows it at `/doc/api`.
-- **Who:** see [Environment variables](../../ayon/web-ui/rest-api.md#environment-variables).
+- **Where:** `<your-ayon-server-url>/docs`, or **REST API** in the Help menu of the web app, which shows it at `/doc/api`. The specification itself is at `/openapi.json`, to import into API tools or to generate a client.
+- **Addon endpoints:** each addon version with endpoints (see [Endpoints](../addon-development/server.md#endpoints)) has its own reference at `/api/addons/<addon name>/<version>/api-docs`, also opened with **API Docs** in the right-click menu of the version on the Addons page. With the server setting `AYON_OPENAPI_INCLUDE_ADDON_ENDPOINTS` set to `true`, the main reference includes them too, so installing an addon extends it.
+- **Who:** by default only signed-in managers and admins can load the reference and the specification (`AYON_OPENAPI_REQUIRE_AUTHENTICATION`, default `true`; with `false` anyone who can reach the server can). `AYON_DISABLE_REST_DOCS=true` hides them from everyone. These variables only hide the documentation: access to the endpoints always follows the user's permissions. How to set them is in [On-premise deployment](../../ayon/deployment/on-premise.md#configuration).
 
-See [REST API](../../ayon/web-ui/rest-api.md) in the Web UI section.
+The reference on this site is built from Ynput's public playground server, so its version and addon endpoints can differ from those of a studio's server.
 
 </Column>
 <Column>
@@ -49,7 +50,7 @@ This method expects a **Bearer token**, which you typically get by logging in wi
 ```
 
 ### Access as a Service User
-This method expects an [AYON API key](../../ayon/web-ui/studio/users.md#service-users-and-api-keys). You set the `X-Api-Key` header to your **AYON API Key**.
+This method expects an AYON API key. You set the `X-Api-Key` header to your **AYON API Key**.
 ```json
 {
   "X-Api-Key": "veryinsecureapikey"

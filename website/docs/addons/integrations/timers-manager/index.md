@@ -96,4 +96,4 @@ The Timers Manager settings turn idle detection on and set its timing, and decid
 
 - [ftrack addon](../../third-party-trackers/ftrack/index.md)
 - [Clockify addon](../clockify/index.md)
-- [Tray and Launcher window](../../../pipeline/tray-and-launcher-window.md)
+- [Pipeline tools](../../../pipeline/pipeline-tools.md): the tray menu and the Launcher window

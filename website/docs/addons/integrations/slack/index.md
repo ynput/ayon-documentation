@@ -63,7 +63,7 @@ The Slack addon runs inside the publishing process of any host and has no servic
 
 How a publish runs is described in [Publishing](../../../pipeline/publishing.md). The Slack addon adds:
 
-- **Collect**: **Collect Slack family** finds the first profile that matches the instance, see [Profile matching](#profile-matching). On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. It also adds the instance attribute **Additional Slack message** to the [Publisher](../../../pipeline/publisher.md).
+- **Collect**: **Collect Slack family** finds the first profile that matches the instance, see [Profile matching](#profile-matching). On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. It also adds the instance attribute **Additional Slack message** to the Publisher.
 - **Integrate**: **Integrate Slack Api**, optional, sends one message per channel of the profile for instances with the `slack` family, see [Message content](#message-content). It is skipped for instances marked to run on the farm.
 
 <!-- screenshot: a Slack notification posted by AyonNotifier, with thumbnail -->
@@ -91,6 +91,3 @@ The Slack addon does not remove messages. Retention of messages and files is man
 
 The Slack settings hold the bot token and the notification profiles with their filters, channels, message templates and upload options. Both are read from the project settings during publishing, so they can differ per project. See the [settings page](settings.md).
 
-## Related
-
-- [Publisher](../../../pipeline/publisher.md)

@@ -68,3 +68,32 @@
     line-height: 1.15rem;
 }
 
+/* the addon API cards (<AddonApiCard />): the repository under the name, an arrow in the corner */
+.apiCard {
+    position: relative;
+    grid-template-areas:
+        "icon name"
+        "icon repo";
+    padding-right: 1.9rem;
+}
+
+.repo {
+    grid-area: repo;
+    align-self: start;
+    justify-self: start;
+    padding: 0 0.3rem;
+    font-size: 0.72rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.external {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    font-size: 1rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+.apiCard:hover .external {
+    color: var(--md-sys-color-primary);
+}

@@ -90,7 +90,7 @@ Download the addon package from the [releases of ayon-openpype-import](https://g
 <Columns widths="55 45">
 <Column>
 
-Upload the package with **Upload Addons** on the [Bundles](web-ui/studio/bundles.md) or [Addons](web-ui/studio/addons.md) tab of Studio settings, and restart the server. Then add the addon version to a bundle, and use that bundle as the Production bundle. How a new addon version is put into use is described in [Adding an addon to production](how-ayon-works/bundles.md#adding-an-addon-to-production).
+Upload the package with **Upload Addons** on the Bundles or Addons tab of Studio settings, and restart the server. Then add the addon version to a bundle, and use that bundle as the Production bundle. How a new addon version is put into use is described in [Adding an addon to production](how-ayon-works/bundles.md#adding-an-addon-to-production).
 
 </Column>
 <Column>
@@ -106,7 +106,7 @@ Once the bundle is in use, Studio settings has an **OpenPype Import** tab.
 
 ### 3. Run the import service
 
-The import runs in a service of the addon, `OpenpypeImport`, which an [AYON Service Host](deployment/ash.md) (ASH) runs. Create it on the [Services](web-ui/services.md) page with **New service**: choose the host, the OpenPype Import addon and version, and the service, then **Spawn**. The tab can be opened without the service, but imports are only processed while it runs. How services work is described in [Addon services](how-ayon-works/services.md).
+The import runs in a service of the addon, `OpenpypeImport`, which an [AYON Service Host](deployment/ash.md) (ASH) runs. Create it on the Services page with **New service**: choose the host, the OpenPype Import addon and version, and the service, then **Spawn**. The tab can be opened without the service, but imports are only processed while it runs. How services work is described in [Addon services](how-ayon-works/services.md).
 
 <Gallery columns={2} rows={1}>
 
@@ -151,7 +151,5 @@ This makes it possible to write a tool that updates the IDs in workfiles, but no
 ## Related
 
 - [History](introduction.md#history)
-- [Bundles](web-ui/studio/bundles.md)
-- [Services](web-ui/services.md)
 - [AYON Service Host](deployment/ash.md)
 - [Addon services](how-ayon-works/services.md)

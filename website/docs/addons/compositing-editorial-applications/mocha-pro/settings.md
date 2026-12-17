@@ -119,4 +119,3 @@ Optional product types the creator can create, each with a **Product Type** and 
 ## Related
 
 - [Mocha Pro addon](index.md)
-- [Publisher](../../../pipeline/publisher.md)

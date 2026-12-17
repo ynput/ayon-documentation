@@ -19,7 +19,7 @@ import naming from "@site/src/data/templates/naming.json";
 
 In an AYON pipeline nobody types a file name or a path. Names are calculated from settings and from the context of the work, so every tool can find a file again from its context alone. Two groups of settings decide them, and both can differ per project:
 
-- **The [project anatomy](../ayon/web-ui/project/anatomy.md)** names things and holds the templates: how folders and tasks are named, the roots, and named path templates for workfiles, publishes, hero versions, deliveries and staging directories.
+- **The project anatomy** names things and holds the templates: how folders and tasks are named, the roots, and named path templates for workfiles, publishes, hero versions, deliveries and staging directories.
 - **The [Core addon settings](../addons/essentials/core/settings.md)** decide how products are named, and which anatomy template is used where.
 
 The graph shows how they connect. Solid arrows show where a name or a value goes; dashed arrows show which template a setting picks.
@@ -78,7 +78,7 @@ The same links, part by part:
 
 | Project anatomy | Core addon tool settings | How they connect |
 |---|---|---|
-| [Entity naming](../ayon/web-ui/project/anatomy.md#entity-naming) | None | Shapes the names of folders and tasks from the labels typed in the web app. |
+| Entity naming | None | Shapes the names of folders and tasks from the labels typed in the web app. |
 | None | [**Tools > Creator**: product name profiles](#product-naming) | Builds the product name from tokens such as the folder and task names. |
 | [Publish templates](#publish) | **Tools > Publish**: template name profiles | The profiles pick the template. The product name, the version, the folder path and the other tokens fill it. |
 | [Work templates](#workfiles) | **Tools > Workfiles**: workfile template profiles | The profiles pick the template. |
@@ -86,12 +86,12 @@ The same links, part by part:
 | [Delivery templates](#delivery) | The Delivery tool, or **Tools > Delivery** recipes | The artist or the recipe picks the template. |
 | [Staging directory templates](#staging-directories) | **Tools > Publish**: custom staging dir profiles | The profiles pick the template. |
 | [Others](#others) | None | Addons and studio tools read these templates by name. |
-| [Roots](../ayon/web-ui/project/anatomy.md#roots) | None | The base path at the start of every template. |
+| Roots | None | The base path at the start of every template. |
 
 ## Folder and task names
 
 :::tip Entity naming
-The web app suggests each name from the label typed when a folder or task is created, following **Entity Naming** in the project anatomy: the capitalization and the separator between words. See [Entity Naming](../ayon/web-ui/project/anatomy.md#entity-naming) and the [rules every name follows](../ayon/how-ayon-works/entities.md#names-labels-and-paths).
+The web app suggests each name from the label typed when a folder or task is created, following **Entity Naming** in the project anatomy: the capitalization and the separator between words. See the [rules every name follows](../ayon/how-ayon-works/entities.md#names-labels-and-paths).
 :::
 
 The pipeline uses the names of folders and tasks, never their labels. Together with the folder path, they are tokens of product names and file paths:
@@ -103,7 +103,7 @@ The pipeline uses the names of folders and tasks, never their labels. Together w
 | `{folder[type]}` | Folder type | `Shot` |
 | `{hierarchy}` | Folder path without the folder name | `shots/sq01` |
 | `{task[name]}` | Task name | `lighting` |
-| `{task[type]}`, `{task[short]}` | Task type and its [short name](../ayon/web-ui/project/anatomy.md#task-types) | `Lighting`, `lgt` |
+| `{task[type]}`, `{task[short]}` | Task type and its short name | `Lighting`, `lgt` |
 
 A folder or task renamed during production gets the new name in new files. Files saved or published before keep the old one, and the Workfiles tool looks for workfiles in the directory of the new name.
 
@@ -111,7 +111,7 @@ A folder or task renamed during production gets the new name in new files. Files
 
 <SettingLocation uri="ayon+settings://core/tools/creator/product_name_profiles" scope="studio project" />
 
-A product is named when an artist creates it in the [Publisher](publisher.md): the creator fills a template with the variant the artist typed (`Main` by default) and the context. The template comes from **Product name profiles** in the Core addon settings, under [Tools > Creator](../addons/essentials/core/settings.md#creator). Each profile has filters (**Product base types**, **Product types**, **Host names**, **Task types**, **Task names**) and a **Template**; the profile that matches the most filters wins, and an empty filter matches anything. Without a matching profile the name is `{family}{Variant}`. The **product base type** is the generic kind a creator defines, such as `model` or `render`; the **product type** equals it unless the creator sets another, and profiles can filter on either.
+A product is named when an artist creates it in the Publisher: the creator fills a template with the variant the artist typed (`Main` by default) and the context. The template comes from **Product name profiles** in the Core addon settings, under [Tools > Creator](../addons/essentials/core/settings.md#creator). Each profile has filters (**Product base types**, **Product types**, **Host names**, **Task types**, **Task names**) and a **Template**; the profile that matches the most filters wins, and an empty filter matches anything. Without a matching profile the name is `{family}{Variant}`. The **product base type** is the generic kind a creator defines, such as `model` or `render`; the **product type** equals it unless the creator sets another, and profiles can filter on either.
 
 | Token | Value | Example |
 |---|---|---|
@@ -136,13 +136,13 @@ A render is published as one product per AOV, all in one product group named wit
 
 The project anatomy holds the path templates, grouped by what they are for, each with a **name**, a directory template and a file name template. The anatomy only defines them: a profile in the Core addon settings matches the context (host, task, product) and names the template to use. A template added to the anatomy is used only once a profile names it, and a profile that names a template the project's anatomy lacks makes saving or publishing fail.
 
-Each section below pairs an anatomy group with the setting that picks from it. Every template starts with a [root](../ayon/web-ui/project/anatomy.md#roots), such as `{root[work]}`, so the same template resolves on every platform.
+Each section below pairs an anatomy group with the setting that picks from it. Every template starts with a root, such as `{root[work]}`, so the same template resolves on every platform.
 
 ### Workfiles
 
 | | |
 |---|---|
-| Template | [Work](../ayon/web-ui/project/anatomy.md#work) templates of the anatomy |
+| Template | Work templates of the anatomy |
 | Setting | **Workfile template profiles** in [Tools > Workfiles](../addons/essentials/core/settings.md#workfiles), by task type and host<br/>`ayon+settings://core/tools/Workfiles/workfile_template_profiles` |
 | Default | `default` for every host, `unreal` for Unreal |
 
@@ -150,7 +150,7 @@ Each section below pairs an anatomy group with the setting that picks from it. E
 
 <!-- screenshot: Anatomy tab, Templates > Work expanded with the default entry -->
 
-The directory template gives the work directory of a task, the file name template the name of each workfile. The [Workfiles](workfiles.md) tool fills them when an artist saves:
+The directory template gives the work directory of a task, the file name template the name of each workfile. The Workfiles tool fills them when an artist saves:
 
 | Token | Value |
 |---|---|
@@ -166,7 +166,7 @@ The default template gives `C:/projects/my_project/shots/sq01/sh010/work/lightin
 
 | | |
 |---|---|
-| Template | [Publish](../ayon/web-ui/project/anatomy.md#publish) templates of the anatomy |
+| Template | Publish templates of the anatomy |
 | Setting | **Template name profiles** in [Tools > Publish](../addons/essentials/core/settings.md#publish-tool), by product base type, host, task type and task<br/>`ayon+settings://core/tools/publish/template_name_profiles` |
 | Default | `default`; `render` for renders and reviews; `online` for the Tray Publisher's online files; a few application-specific ones, such as `maya2unreal` |
 
@@ -190,7 +190,7 @@ The default template gives `C:/projects/my_project/shots/sq01/sh010/publish/mode
 
 | | |
 |---|---|
-| Template | [Hero](../ayon/web-ui/project/anatomy.md#hero) templates of the anatomy |
+| Template | Hero templates of the anatomy |
 | Setting | **Hero template name profiles** in [Tools > Publish](../addons/essentials/core/settings.md#publish-tool)<br/>`ayon+settings://core/tools/publish/hero_template_name_profiles` |
 | Default | `default` |
 
@@ -204,8 +204,8 @@ A hero version is a copy of the latest version in a folder without a version num
 
 | | |
 |---|---|
-| Template | [Delivery](../ayon/web-ui/project/anatomy.md#delivery) templates of the anatomy |
-| Setting | None by default: the person delivering picks the template in the delivery dialog of the [Loader](loader.md#delivery). From Core 1.10.9, **Delivery recipes** in Tools > Delivery give some representations their own template, for example EXRs and CCCs in a folder of their own, and can hide templates from the dialog.<br/>`ayon+settings://core/tools/delivery` |
+| Template | Delivery templates of the anatomy |
+| Setting | None by default: the person delivering picks the template in the delivery dialog of the Loader. From Core 1.10.9, **Delivery recipes** in Tools > Delivery give some representations their own template, for example EXRs and CCCs in a folder of their own, and can hide templates from the dialog.<br/>`ayon+settings://core/tools/delivery` |
 | Default | No delivery templates |
 
 <!-- screenshot: Delivery dialog of the Browser with the template list, or Core addon settings, Tools > Delivery recipes -->
@@ -222,7 +222,7 @@ Custom staging directories are not yet supported by every host integration addon
 
 | | |
 |---|---|
-| Template | [Staging directories](../ayon/web-ui/project/anatomy.md#staging-directories) templates of the anatomy |
+| Template | Staging directories templates of the anatomy |
 | Setting | **Custom Staging Dir Profiles** in [Tools > Publish](../addons/essentials/core/settings.md#publish-tool), by host, task and product, each optionally persistent<br/>`ayon+settings://core/tools/publish/custom_staging_dir_profiles` |
 | Default | No profile: a temporary folder that is removed after the publish |
 
@@ -237,7 +237,7 @@ The staging directory is where a publish writes its files before they are copied
 
 | | |
 |---|---|
-| Template | [Others](../ayon/web-ui/project/anatomy.md#others) templates of the anatomy |
+| Template | Others templates of the anatomy |
 | Setting | None in the Core addon: an addon or a custom tool reads the template by its name |
 | Default | No other templates |
 
@@ -307,9 +307,7 @@ The date and time tokens are filled at publish and delivery time and are case-se
 
 ## Related
 
-- [Anatomy](../ayon/web-ui/project/anatomy.md): entity naming, roots and the default templates of each group
 - [Core addon settings](../addons/essentials/core/settings.md): the Creator, Workfiles, Publish and Delivery tools
-- [Workfiles](workfiles.md)
 - [Publishing](publishing.md)
 - [Product types](product-types.md)
 - [Storage](../ayon/how-ayon-works/storage.md)

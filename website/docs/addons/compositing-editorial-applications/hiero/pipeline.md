@@ -24,7 +24,7 @@ How AYON works in Hiero and Nuke Studio: the menus the [Hiero addon](index.md) a
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in Hiero's menu bar has the context line, the AYON tools, the workfile actions **Apply Colorspace Project** and **Apply Colorspace Clips**, see [Color management](#color-management), and **Experimental tools...**. Hiero adds:
+The AYON menu in Hiero's menu bar has the context line, the AYON tools, the workfile actions **Apply Colorspace Project** and **Apply Colorspace Clips**, see [Color management](#color-management), and **Experimental tools...**. Hiero adds:
 
 - **Create Default Tags**: recreates the AYON tags in the project's tags bin and resets them to their default values. The tags are also added each time a project is created or opened; the entry restores them after they were deleted or changed.
 - **Reload pipeline**: shown only in dev mode.
@@ -43,7 +43,7 @@ A second menu in the menu bar, named by the [Scripts menu definition](settings.m
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -59,7 +59,7 @@ How editorial publishing makes folders and shots from a timeline is described in
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). Instances are stored as AYON tags on the timeline clips, or on the project for the workfile.
+Products are created on the create tab of the Publisher (**Create...** in the AYON menu). Instances are stored as AYON tags on the timeline clips, or on the project for the workfile.
 
 ### Preparing the timeline
 
@@ -110,7 +110,7 @@ The data of the Publisher context is stored in the Hiero project and restored wh
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
+Products are loaded with the Loader (**Load...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -120,11 +120,11 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 
 ### Scene Inventory
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded clips, to update or switch them.
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded clips, to update or switch them.
 
 ## Workfiles
 
-Hiero projects (`.hrox`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). At launch, core's [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch) opens the last workfile of the task, on by default. Hiero doesn't follow core's [Open workfile tool on launch](../../essentials/core/settings.md#workfiles-open-workfile-tool-on-launch); `WORKFILES_STARTUP` in the environment of the application does that job instead, see [Setting up](index.md#setting-up). With it set to `1`, the Workfiles tool opens once per session, when Hiero starts with a new project: when no workfile is opened at launch, because the task has none yet or the last workfile setting is off. It doesn't override the last workfile setting.
+Hiero projects (`.hrox`) are opened and saved with the Workfiles tool (**Work Files...** in the AYON menu). At launch, core's [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch) opens the last workfile of the task, on by default. Hiero doesn't follow core's [Open workfile tool on launch](../../essentials/core/settings.md#workfiles-open-workfile-tool-on-launch); `WORKFILES_STARTUP` in the environment of the application does that job instead, see [Setting up](index.md#setting-up). With it set to `1`, the Workfiles tool opens once per session, when Hiero starts with a new project: when no workfile is opened at launch, because the task has none yet or the last workfile setting is off. It doesn't override the last workfile setting.
 
 ### New and opened projects
 

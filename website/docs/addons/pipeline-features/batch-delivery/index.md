@@ -27,7 +27,7 @@ The Batch delivery addon prepares published versions for hand-off to clients and
 - AYON server 1.8.0 or newer and AYON launcher 1.3.0 or newer.
 - A Deadline farm, set up in the [Deadline addon](../../farm-managers/deadline/index.md). The farm processing is Deadline only; the Deadline addon gives the connection to the Deadline web service, and the Nuke and Applications addons give the Nuke executable the farm job starts.
 - The `DeadlineSubmitter` service running, see [Services](#services).
-- A delivery template in the [project anatomy](../../../ayon/web-ui/project/anatomy.md) for the delivery presets.
+- A delivery template in the project anatomy for the delivery presets.
 
 ## Features
 
@@ -42,7 +42,7 @@ The Batch delivery addon prepares published versions for hand-off to clients and
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Add a delivery template to the [project anatomy](../../../ayon/web-ui/project/anatomy.md) and set its name in the [delivery presets](settings.md#delivery-presets).
+2. Add a delivery template to the project anatomy and set its name in the [delivery presets](settings.md#delivery-presets).
 3. Set the Nuke the farm uses in [Extract Offloaded Transcoding](settings.md#publish-plugins), and the Deadline job parameters in [Deadline submitter](settings.md#deadline-submitter).
 4. Start the `DeadlineSubmitter` service, see [Services](#services).
 
@@ -110,7 +110,7 @@ The addon adds the command group `addon batchdelivery` to the [launcher command 
 
 ### `DeadlineSubmitter`
 
-Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Batch delivery**, the addon version of the production bundle, and service **DeadlineSubmitter** (image `ynput/ayon-batchdelivery-deadline-submitter:<addon version>`). It:
+Started on the Services page with **Spawn a new service**: addon **Batch delivery**, the addon version of the production bundle, and service **DeadlineSubmitter** (image `ynput/ayon-batchdelivery-deadline-submitter:<addon version>`). It:
 
 - takes each request, reads the Deadline connection of the project from the Deadline addon settings, and submits a job of the Deadline plugin `Ayon` with the parameters of the [Deadline submitter](settings.md#deadline-submitter) settings;
 - dispatches a job event that tracks the Deadline job.
@@ -134,7 +134,7 @@ The endpoint needs a signed-in user.
 | Event | When | Used by |
 |---|---|---|
 | `ayon.batchdelivery.offload_process.request` | A web action, the ftrack action or a local publish requests a delivery or a transcoding. | The `DeadlineSubmitter` service, which enrolls it as `ayon.batchdelivery.offload_process.enroll`. |
-| `ayon.batchdelivery.offload_process.job` | The service submitted the Deadline job. | Tracking the state of the farm job, in the [Event viewer](../../../ayon/web-ui/event-viewer.md). |
+| `ayon.batchdelivery.offload_process.job` | The service submitted the Deadline job. | Tracking the state of the farm job, in the Event viewer. |
 
 ## Settings
 
@@ -144,7 +144,5 @@ The settings cover the transcoding and delivery presets, the publish plugins, th
 
 ## Related
 
-- [Prepare deliveries](../../../production-tracking/deliveries.md)
 - [Deadline addon](../../farm-managers/deadline/index.md)
-- [Project anatomy](../../../ayon/web-ui/project/anatomy.md)
 - [Farm](../../../pipeline/farm.md)

@@ -18,7 +18,7 @@ sources:
 
 The settings of the [Batch delivery addon](index.md) are in **Studio settings > Batch delivery**, and every group can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. Two things the addon needs are not addon settings:
 
-- the delivery anatomy template that **Anatomy template name** points to, with its root, is defined in the [project anatomy](../../../ayon/web-ui/project/anatomy.md); the keys the addon adds to it are listed in [Template keys](index.md#template-keys);
+- the delivery anatomy template that **Anatomy template name** points to, with its root, is defined in the project anatomy; the keys the addon adds to it are listed in [Template keys](index.md#template-keys);
 - the connection to the Deadline web service comes from the Deadline addon settings.
 
 ## Transcoding presets
@@ -642,4 +642,3 @@ Parameters of the Deadline jobs that the `DeadlineSubmitter` service submits, fo
 
 - [Batch delivery addon](index.md)
 - [Template keys](index.md#template-keys)
-- [Project anatomy](../../../ayon/web-ui/project/anatomy.md)

@@ -37,14 +37,14 @@ The Applications addon defines the software AYON can launch and the tools added 
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A [pipeline release](../../../ayon/web-ui/studio/bundles.md#pipeline-releases) already includes it.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A pipeline release already includes it.
 2. Check the executables of the application variants against the installations of the studio, and turn off the groups the studio doesn't use, in the [Applications Definitions](settings.md#applications-definitions).
 3. Add the studio's tools, such as renderers and plugins, in the [Tools Definitions](settings.md#tools-definitions).
 4. Set which applications each task type gets in the [Applications Filters](settings.md#applications-filters), and which tools each context gets in the [Tool Filters](settings.md#tool-filters).
 
 ## Frontend
 
-The Applications addon adds an **Applications** category of actions to the web app, for example in the [details panel](../../../ayon/web-ui/details-panel.md#header). The actions run on the workstation of the user through the AYON launcher, see [Web app actions run on the workstation](../../../pipeline/launcher.md#web-app-actions-run-on-the-workstation).
+The Applications addon adds an **Applications** category of actions to the web app, for example in the details panel. The actions run on the workstation of the user through the AYON launcher, see [Web app actions run on the workstation](../../../pipeline/launcher.md#web-app-actions-run-on-the-workstation).
 
 - **Application actions** (on a task): one per application variant that the [Applications Filters](settings.md#applications-filters) allow for the task type. Variants are grouped under their group label unless **Group in UI** is off for the variant. Each action has a **Skip last workfile** option that starts the application without opening the last workfile.
 - **Terminal** (on a task): opens a terminal with the environment of the task.
@@ -68,11 +68,11 @@ Environments are JSON objects. Values can be lists, can be split per platform (`
 
 The addon starts an application for a task, or for an existing workfile, with the environment of the core addon, the application group, the variant and the selected tools. The launch hooks of Core, of the addon and of the host integration prepare the work directory and the scene to open, see [Launching in context](../../../pipeline/launcher.md#launching-in-context). On Windows, a pre-launch hook opens the **Terminal** application in a new console window.
 
-The [Launcher window](../../../pipeline/tray-and-launcher-window.md#launcher-window) and the web app offer the same applications for a task. The **Open Source Workfile** action of the [Loader](../../../pipeline/loader.md) opens the workfile a published version came from in its application.
+The [Launcher window](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) and the web app offer the same applications for a task. The **Open Source Workfile** action of the Loader opens the workfile a published version came from in its application.
 
 ### Process Monitor
 
-The **Process Monitor** in the tray shows the applications launched from AYON, with the output of the variants that have **Redirect output to Process Monitor** on (the default). See [Process Monitor](../../../pipeline/process-monitor.md).
+The **Process Monitor** in the tray shows the applications launched from AYON, with the output of the variants that have **Redirect output to Process Monitor** on (the default). See [Process Monitor](../../../pipeline/pipeline-tools.md#process-monitor).
 
 ### Publish plugins
 

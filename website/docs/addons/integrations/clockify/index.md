@@ -60,7 +60,7 @@ A Clockify project must already exist for a time entry to start. When the projec
 
 ### Tray menu
 
-The Clockify addon adds a **Clockify** submenu to the AYON [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu). When no API key is stored, the tray opens the settings window when it starts.
+The Clockify addon adds a **Clockify** submenu to the AYON [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window). When no API key is stored, the tray opens the settings window when it starts.
 
 
 - **Settings**: opens the **Clockify settings** window, where the user enters their Clockify API key. The key is validated against Clockify before it is accepted.
@@ -72,7 +72,7 @@ While the tray runs, the addon checks Clockify every 5 seconds for a running tim
 
 ### Launcher actions
 
-The Clockify addon adds two actions to the [launcher](../../../pipeline/tray-and-launcher-window.md#actions-pane):
+The Clockify addon adds two actions to the [launcher](../../../pipeline/pipeline-tools.md#tray-and-launcher-window):
 
 | Action | Shown when | What it does |
 |---|---|---|
@@ -107,4 +107,4 @@ The Clockify settings hold the name of the Clockify workspace. The API key of ea
 ## Related
 
 - [Timers Manager addon](../timers-manager/index.md)
-- [Tray and Launcher window](../../../pipeline/tray-and-launcher-window.md)
+- [Pipeline tools](../../../pipeline/pipeline-tools.md): the tray menu and the Launcher window

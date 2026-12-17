@@ -39,7 +39,7 @@ This gives three ways to ship a service image:
 | Way | Image name in `package.py` | How ASH gets it | Suits |
 |---|---|---|---|
 | Public registry | For example `my-studio/my-addon-processor:1.0.0` on Docker Hub, or `ghcr.io/my-studio/my-addon-processor:1.0.0` on GitHub | Pulls it | Public addons. Studio's images on a public registry, e.g. Docker Hub or GitHub. |
-| Private registry | For example `registry.example.com/my-studio/my-addon-processor:1.0.0` | Pulls it with the credentials set in **Registry login** when the service is created on the [Services](../../ayon/web-ui/services.md#registry-settings) page | Testing from a personal account, private production images |
+| Private registry | For example `registry.example.com/my-studio/my-addon-processor:1.0.0` | Pulls it with the credentials set in **Registry login** when the service is created on the Services page | Testing from a personal account, private production images |
 | Local image | Any name, matched exactly with its tag | The pull fails and ASH uses the local image | Development, and studios without internet access (air-gapped) |
 
 A local image has to exist on the machine that runs ASH, with the exact name and tag from `package.py`. It is either built there with `docker build -t <name:tag> .`, or moved from another machine with `docker save` and `docker load`.

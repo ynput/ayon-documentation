@@ -14,13 +14,13 @@ verified: 2026-11-24
 
 <AddonInfo />
 
-The settings of the [Power Pack addon](index.md) are in **Studio settings > Power Pack**, and most of them can be overridden in **Project settings > Power Pack**. The **Scope** of each group shows where its settings are set: **Studio** in the studio settings, **Project** with overrides per project; a setting whose scope differs shows it next to its name. Pasting a location below into the URI bar of the web app opens that setting. The statuses, folder types and product types offered in the status sync settings are not addon settings: they come from the [anatomy](../../../ayon/web-ui/studio/anatomy-presets.md) of the project. Views, list attributes and list access are set in the web app where they are used, not here.
+The settings of the [Power Pack addon](index.md) are in **Studio settings > Power Pack**, and most of them can be overridden in **Project settings > Power Pack**. The **Scope** of each group shows where its settings are set: **Studio** in the studio settings, **Project** with overrides per project; a setting whose scope differs shows it next to its name. Pasting a location below into the URI bar of the web app opens that setting. The statuses, folder types and product types offered in the status sync settings are not addon settings: they come from the anatomy of the project. Views, list attributes and list access are set in the web app where they are used, not here.
 
 ## Comment categories
 
 <SettingLocation uri="ayon+settings://powerpack/activity_categories" scope="studio project" />
 
-Categories for comments in the activity feed, each with a highlight color and an access rule; see [Comment categories](../../../ayon/web-ui/details-panel.md#comment-categories). Guests can comment only in a category given to them, so the categories also decide what clients see in a review; see [Client review](../../../production-tracking/client-review.md).
+Categories for comments in the activity feed, each with a highlight color and an access rule. Guests can comment only in a category given to them, so the categories also decide what clients see in a review.
 
 <!-- screenshot: settings editor, Activity Categories -->
 
@@ -99,7 +99,7 @@ Jinja2 template, validated when the settings are saved. The variables are listed
 
 <SettingLocation uri="ayon+settings://powerpack/hierarchy_templates" scope="studio project" />
 
-Folder and task structures that can be created in a project in one step. The templates are not written here by hand: the **Create template** web action saves them, see [Hierarchy templates](../../../ayon/web-ui/production-tracking/overview.md#hierarchy-templates).
+Folder and task structures that can be created in a project in one step. The templates are not written here by hand: the **Create template** web action saves them.
 
 <!-- screenshot: settings editor, Hierarchy Templates -->
 
@@ -299,7 +299,7 @@ One settings path per line, such as `ayon+settings://core/imageio`. Each listed 
 
 <SettingLocation uri="ayon+settings://powerpack/personal_api_keys" scope="studio" />
 
-Whether users can create API keys for themselves on their [Profile page](../../../ayon/web-ui/account/profile.md#personal-api-keys), and how long such a key can live.
+Whether users can create API keys for themselves on their Profile page, and how long such a key can live.
 
 <Settings>
 <Setting name="Enabled" default="Enabled">
@@ -318,5 +318,4 @@ Every personal API key expires within this many days, from 1 to 3650. The **Expi
 
 - [Power Pack addon](index.md)
 - [Calculated attributes](calculated-attributes.md)
-- [Client review](../../../production-tracking/client-review.md)
 - [Settings and scopes](../../../ayon/how-ayon-works/settings.md)

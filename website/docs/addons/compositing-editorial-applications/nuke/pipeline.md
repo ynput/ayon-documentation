@@ -24,7 +24,7 @@ How AYON works in Nuke: the menus the [Nuke addon](index.md) adds, how products 
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in Nuke's menu bar has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Set Resolution**, **Set Frame Range**, **Set Colorspace** and **Apply All Settings**, which applies the three, **Build Workfile** with the **Template Builder** submenu, and **Experimental tools...**. Nuke adds:
+The AYON menu in Nuke's menu bar has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Set Resolution**, **Set Frame Range**, **Set Colorspace** and **Apply All Settings**, which applies the three, **Build Workfile** with the **Template Builder** submenu, and **Experimental tools...**. Nuke adds:
 
 - **Push to Project**: copies the script and its linked resources into another project, folder and task.
 - **Reload Pipeline**: shown only when `NUKE_DEBUG` is set.
@@ -74,7 +74,7 @@ Two more menus come from the project settings.
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -112,7 +112,7 @@ The list replaces the default product type: to keep `render` next to the new typ
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). The **Use selection** option is on by default, and decides which nodes a creator works on:
+Products are created on the create tab of the Publisher (**Create...** in the AYON menu). The **Use selection** option is on by default, and decides which nodes a creator works on:
 
 - **Write creators** (render, prerender, image): one selected node of any kind. A render group is connected below it; prerender and image groups are inserted between it and the nodes that followed it. More than one selected node, or none, stops the creator with an error. With **Use selection** off, the group is created on its own.
 - **Source (read)**: the selected Read nodes, each becoming its own `source` product, with the node's name appended to the product name. With **Use selection** off, every Read node in the script does.
@@ -170,7 +170,7 @@ The farm path is described in [Farm](../../../pipeline/farm.md). With the [Deadl
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
+Products are loaded with the Loader (**Load...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -194,7 +194,7 @@ A loaded Read node gets its colorspace from the file rules of the color settings
 
 ### Scene Inventory and version check
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers. Nuke adds these actions:
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded containers. Nuke adds these actions:
 
 - **Lock versions** and **Unlock versions**: a locked container is left out of the outdated-content check.
 - **Repair Old Loaders**: converts Read nodes of the old `LoadSequence` and `LoadMov` loaders to **Load Clip** containers.
@@ -204,7 +204,7 @@ When a script is opened, and again when it is saved, the containers are colored 
 
 ## Workfiles
 
-Scripts are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...**). Whether the last workfile or the tool opens at launch, and how workfiles are named, are core settings, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
+Scripts are opened and saved with the Workfiles tool (**Work Files...**). Whether the last workfile or the tool opens at launch, and how workfiles are named, are core settings, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
 
 ### New and opened scripts
 
@@ -269,6 +269,5 @@ Review intermediates are baked to the [baking target colorspace](settings.md#bak
 
 - [Nuke addon](index.md)
 - [Nuke addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Templated workfile builder](../../../pipeline/template-builder.md)
 - [Hiero addon](../hiero/index.md)

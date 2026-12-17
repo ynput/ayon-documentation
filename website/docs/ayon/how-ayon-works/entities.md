@@ -85,14 +85,14 @@ The entities sit among the other parts of AYON that describe, organize and prote
 
 | Concept | What it does for the entities | Described on |
 |---|---|---|
-| Attributes | Typed values such as `fps` or frame ranges, set on the entities and inherited down the hierarchy. Studios can add custom attributes. | [Attributes and inheritance](#attributes-and-inheritance), [Attributes](../web-ui/studio/attributes.md) |
+| Attributes | Typed values such as `fps` or frame ranges, set on the entities and inherited down the hierarchy. Studios can add custom attributes. | [Attributes and inheritance](#attributes-and-inheritance), Attributes |
 | Statuses and tags | The progress state of an entity and free labels, defined per project. | [Statuses, types and tags](#statuses-types-and-tags) |
 | Links | Stored relationships between two entities, such as an asset used in a shot. | [Links](#links) |
-| Activities | The feed of folders, tasks and versions: comments, status changes and publishes. | [Activities](#activities), [Activity feed](../web-ui/details-panel.md#activity-feed) |
-| Users and teams | Who works on the tasks. Teams group the users of a project. | [User](#user), [Users](../web-ui/studio/users.md), [Teams](../web-ui/project/teams.md) |
+| Activities | The feed of folders, tasks and versions: comments, status changes and publishes. | [Activities](#activities), Activity feed |
+| Users and teams | Who works on the tasks. Teams group the users of a project. | [User](#user), Users, Teams |
 | Access groups | What a user may read and change in each project. | [Permissions](permissions.md) |
-| Addons and bundles | The code that defines attributes and settings and runs the pipeline, and the set of addon versions in use. | [Bundles](bundles.md), [Addons](../web-ui/studio/addons.md) |
-| Events | The record of every change to an entity, which services and addons react to. | [Event Viewer](../web-ui/event-viewer.md), [Event system](../../developer/server/event-system.md) |
+| Addons and bundles | The code that defines attributes and settings and runs the pipeline, and the set of addon versions in use. | [Bundles](bundles.md), Addons |
+| Events | The record of every change to an entity, which services and addons react to. | Event Viewer, [Event system](../../developer/server/event-system.md) |
 | Services | Programs next to the server that act on events, such as the sync with a tracker. | [Addon services](services.md) |
 
 ## What entities hold
@@ -148,13 +148,13 @@ A user has a name, an active flag and attributes such as `fullName` and `email`.
 
 ### Activities
 
-An activity is an entry of the feed of an entity: a comment, a reviewable, a status change, an assignee change, an attribute change, a tag change, a published version or a review. An activity references the entity it belongs to, and can reference users and other entities through mentions. Activities are stored per project. They belong to folders, tasks and versions in the web app. See [Activity feed](../web-ui/details-panel.md#activity-feed).
+An activity is an entry of the feed of an entity: a comment, a reviewable, a status change, an assignee change, an attribute change, a tag change, a published version or a review. An activity references the entity it belongs to, and can reference users and other entities through mentions. Activities are stored per project. They belong to folders, tasks and versions in the web app.
 
 ## Attributes and inheritance
 
 ### Where attributes live
 
-An attribute is defined once for the AYON server. The definition has a name, a type and the entity types it exists on (its scope), and an **Inherit** switch. The value belongs to the entity: each entity stores the values it owns. An entity owns a value when it was set on that entity, and has no value of its own otherwise. See [Attributes](../web-ui/studio/attributes.md) for the definitions.
+An attribute is defined once for the AYON server. The definition has a name, a type and the entity types it exists on (its scope), and an **Inherit** switch. The value belongs to the entity: each entity stores the values it owns. An entity owns a value when it was set on that entity, and has no value of its own otherwise.
 
 Only attributes whose scope contains the entity type exist on that entity. For example `frameStart` exists on projects, folders, tasks, versions and representations, and `productGroup` only on products.
 
@@ -259,8 +259,6 @@ A link type is defined in the project anatomy by its name and the entity types o
 | Deleting a link type | Removes all links of that type. |
 | Display | The links manager lists the links of an entity in each direction. |
 
-See [Links manager](../web-ui/links-manager.md).
-
 ### Links created by publishing
 
 When a publish includes the workfile itself, as a product of type `workfile`, the publish links the versions of that session to each other. The links follow what happened in the scene: which published versions were loaded into it, and what it produced.
@@ -297,7 +295,7 @@ A list collects entities of one type from anywhere in a project, without changin
 | Folder | An optional list folder that groups lists. |
 | Owner, active, tags | The user who owns the list, whether it is active, and its tags. |
 
-An item refers to an entity and does not copy it. Deleting a list removes only the list. In the web app, list folders, per-user access and the values of items are [Power features](../../addons/production-tracking/power-pack/index.md). See [Lists](../web-ui/production-tracking/lists.md).
+An item refers to an entity and does not copy it. Deleting a list removes only the list. In the web app, list folders, per-user access and the values of items are [Power features](../../addons/production-tracking/power-pack/index.md).
 
 ## Identifiers
 
@@ -320,9 +318,5 @@ Deleting an entity removes everything below it: a task takes its workfiles, a pr
 
 ## Related
 
-- [Attributes](../web-ui/studio/attributes.md)
-- [Glossary](../glossary/index.md)
 - [Product types](../../pipeline/product-types.md)
 - [Naming conventions](../../pipeline/naming-conventions.md)
-- [Links manager](../web-ui/links-manager.md)
-- [Lists](../web-ui/production-tracking/lists.md)

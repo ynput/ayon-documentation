@@ -24,7 +24,7 @@ How AYON works in 3ds Max: the menu the [3ds Max addon](index.md) adds, how prod
 <Columns widths="60 40">
 <Column>
 
-The [AYON menu](../../../pipeline/ayon-menu.md), in the 3ds Max menu bar before the Help menu, has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Set Resolution**, **Set Frame Range** and **Set Colorspace**, and the **Template Builder** submenu, see [Templated workfile build](#templated-workfile-build). It has no **Create...** entry: instances are created on the create tab of the Publisher. 3ds Max adds:
+The AYON menu, in the 3ds Max menu bar before the Help menu, has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Set Resolution**, **Set Frame Range** and **Set Colorspace**, and the **Template Builder** submenu, see [Templated workfile build](#templated-workfile-build). It has no **Create...** entry: instances are created on the create tab of the Publisher. 3ds Max adds:
 
 - **Set Unit Scale**: applies the unit scale of the [Set Unit Scale](settings.md#set-unit-scale) setting.
 
@@ -40,7 +40,7 @@ The menu label can be changed with the `AYON_MENU_LABEL` environment variable.
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -61,7 +61,7 @@ A legacy convertor finds products created by earlier versions of the addon and c
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON menu). The creators publish the nodes selected when the instance is created:
+Products are created on the create tab of the Publisher (**Publish...** in the AYON menu). The creators publish the nodes selected when the instance is created:
 
 - **Camera**, **Review**: the selected camera. The **Review** creator shows the width, height, percent of output, image format, visual style, viewport preset, anti-aliasing and texture options as instance attributes, with defaults from the [Create Review](settings.md#create-review) settings.
 - **Render**: the selected camera, with the render settings of the scene. The **Render target** attribute is **Local machine rendering**, **Use existing frames (local)** or **Farm Rendering**, and **Multiple Cameras Submission** renders several cameras. Render instances publish the passes of V-Ray, Redshift and the 3ds Max standard renderers; with Arnold only the beauty pass is published, because of limits of the `pymxs` API.
@@ -122,7 +122,7 @@ The farm path is described in [Farm](../../../pipeline/farm.md). Render instance
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu). Each loader creates a container that holds the loaded objects:
+Products are loaded with the Loader (**Load...** in the AYON menu). Each loader creates a container that holds the loaded objects:
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -140,13 +140,13 @@ Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** 
 
 ### Scene Inventory and version locks
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them. 3ds Max adds:
+The Scene Inventory (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them. 3ds Max adds:
 
 - **Lock versions** and **Unlock versions**: the lock is stored as a user property of the container node, and a locked container is skipped when versions are updated and by the outdated-content check.
 
 ## Workfiles
 
-Scenes are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...**). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). 3ds Max starts with the work directory as its current directory.
+Scenes are opened and saved with the Workfiles tool (**Work Files...**). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). 3ds Max starts with the work directory as its current directory.
 
 ### New and opened scenes
 
@@ -183,5 +183,4 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 - [3ds Max addon](index.md)
 - [3ds Max addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Templated workfile builder](../../../pipeline/template-builder.md)

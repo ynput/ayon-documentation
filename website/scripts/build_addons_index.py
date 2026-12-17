@@ -143,7 +143,7 @@ def main() -> None:
         "",
         "The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not "
         "described here. They are downloaded from their repositories, packaged as described in their README, and "
-        "installed with **Upload Addons** on the [Bundles](../ayon/web-ui/studio/bundles.md#toolbar) page. Their "
+        "installed with **Upload Addons** on the **Bundles** page. Their "
         "authors support them.",
         "",
         "For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its "
@@ -160,7 +160,7 @@ def main() -> None:
 
 
 def build_dev_api_table(addon_labels: dict) -> None:
-    """Fill the addon table of docs/developer/index.md between its markers: every addon, with its API docs when it has them."""
+    """Fill the addon API cards of docs/developer/index.md between its markers: the addons with API docs."""
     api = json.loads(API_DOCS.read_text(encoding="utf-8"))
     urls = {repo: f"https://docs.ayon.dev/{repo}/latest/" for repo in api["repos"]}
     urls.update(api.get("other", {}))
@@ -168,33 +168,31 @@ def build_dev_api_table(addon_labels: dict) -> None:
     start = text.index("<!-- addon-api-docs:start")
     start = text.index("\n", start) + 1
     end = text.index("<!-- addon-api-docs:end -->")
-    rows = []
+    cards = []
     for idx in ADDONS.glob("*/*/index.md"):
-        repo = front_matter(idx).get("addon_repo", "")
+        fm = front_matter(idx)
+        repo = fm.get("addon_repo", "")
+        if repo not in urls:
+            continue
         cat, slug = idx.parent.parent.name, idx.parent.name
         label = addon_labels.get((cat, slug), slug).replace(" (archived)", "")
-        docs = "—"
-        if repo in urls:
-            site = urls[repo].split("://", 1)[1].rstrip("/").removesuffix("/latest")
-            docs = f"[{site}]({urls[repo]})"
-        rows.append((label.lower(), f"| {label} | [{label} addon](../addons/{cat}/{slug}/index.md) | {docs} |"))
+        icon = f'icon="{fm["icon"]}" ' if fm.get("icon") else ""
+        cards.append((label.lower(), f'<AddonApiCard href="{urls[repo]}" {icon}name="{label}" repo="{repo}" />'))
     missing = set(urls) - {r for r in (front_matter(i).get("addon_repo", "") for i in ADDONS.glob("*/*/index.md"))}
     if missing:
         raise SystemExit(f"no addon page for {sorted(missing)} in {API_DOCS.name}")
     # HTML comments as markers: MDX v1 drops them, while it prints a {/* */} comment as text
     table = [
         "",
-        '<TableFilter columns={[]} placeholder="Search the addons">',
-        "",
-        "| Addon | Page here | API docs |",
-        "|---|---|---|",
-        *(row for _key, row in sorted(rows)),
-        "",
+        '<TableFilter columns={[]} noun="addons" placeholder="Search the addons">',
+        "<AddonCards>",
+        *(card for _key, card in sorted(cards)),
+        "</AddonCards>",
         "</TableFilter>",
         "",
     ]
     DEV_INDEX.write_text(text[:start] + "\n".join(table) + "\n" + text[end:], encoding="utf-8", newline="\n")
-    print(f"{len(rows)} addons, {sum(1 for _k, r in rows if not r.endswith('| — |'))} with API docs -> docs/developer/index.md")
+    print(f"{len(cards)} addons with API docs -> docs/developer/index.md")
     build_dev_libraries()
 
 

@@ -36,7 +36,7 @@ These options are in the [Project setup](settings.md#project-setup) settings. Th
 <Columns widths="60 40">
 <Column>
 
-The AYON Unreal plugin opens an AYON tools window in the editor, listed as a tools window in the [AYON menu](../../../pipeline/ayon-menu.md) matrix. It has a context button with the current folder and task, which opens the context dialog to change them, the AYON tools (the creators are in the Publisher, and there is no Workfiles entry) and **Experimental tools...**. Unreal adds:
+The AYON Unreal plugin opens an AYON tools window in the editor, listed as a tools window in the AYON menu matrix. It has a context button with the current folder and task, which opens the context dialog to change them, the AYON tools (the creators are in the Publisher, and there is no Workfiles entry) and **Experimental tools...**. Unreal adds:
 
 - **Render...**: renders the selected render instances locally, see [Local rendering](#local-rendering).
 - **Build sequence hierarchy...**: asks for folders of the AYON project and builds a map and a level sequence for each, plus level sequences in their parent folders that hold the level visibility of the maps and the subsequences.
@@ -61,7 +61,7 @@ The publish context of the project is stored in `Ayon/context.json` in the proje
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -76,7 +76,7 @@ The variants and **Product Type Items** of each creator are in the [Creators](se
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON tools window). With **Use selection**, the instance holds the assets selected in the Content Browser. Each instance is an `AyonPublishInstance` asset named after the folder and the product, for example `sh010_renderMain`.
+Products are created on the create tab of the Publisher (**Publish...** in the AYON tools window). With **Use selection**, the instance holds the assets selected in the Content Browser. Each instance is an `AyonPublishInstance` asset named after the folder and the product, for example `sh010_renderMain`.
 
 - **Layout**: the pre-create option **Export to Blender** makes the layout reference the `.blend` representation of its assets.
 - **Render**: renders a selected level sequence, with **Use Hierarchy** for its subsequences, or creates a new level sequence from a start and end frame with **Create a new Level Sequence**, which saves the current level and creates a new master level. Its instance attributes are **Render target** (**Local machine rendering** or **Farm rendering**), **Render Preset** and **Generate review**. The creator stops with an error when the project has no render preset.
@@ -117,7 +117,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON tools window):
+Products are loaded with the Loader (**Load...** in the AYON tools window):
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -148,7 +148,7 @@ The JSON layout is also how scenes move from Maya to Unreal. A [Maya layout](../
 
 ### Scene Inventory actions
 
-The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON tools window) lists the loaded containers, to update, switch or remove them. An update to a version that wasn't loaded before gets its own version folder, with its level sequence and map. Unreal adds, in the **Actions** submenu:
+The Scene Inventory (**Manage...** in the AYON tools window) lists the loaded containers, to update, switch or remove them. An update to a version that wasn't loaded before gets its own version folder, with its level sequence and map. Unreal adds, in the **Actions** submenu:
 
 - **Connect Fbx Animation to Level Sequence** and **Connect Alembic Animation to Level Sequence**: add a loaded animation, and a loaded camera, to the level sequence of a layout. It doesn't work on a level sequence that already has a camera cut track; remove the track first.
 - **Replace all Actors in level to this version** and **Replace selected Actors in level to this version**: update all actors, or only the selected ones, in the current level to the selected version.
@@ -205,4 +205,3 @@ When [color management](settings.md#color-management-imageio) is on, Unreal foll
 - [Unreal addon](index.md)
 - [Unreal addon settings](settings.md)
 - [Farm](../../../pipeline/farm.md)
-- [Publisher](../../../pipeline/publisher.md)

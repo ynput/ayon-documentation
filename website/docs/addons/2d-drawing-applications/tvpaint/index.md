@@ -56,4 +56,3 @@ The TVPaint settings cover color management, stopping the timer on exit, the cre
 
 - [Harmony addon](../harmony/index.md)
 - [Timers Manager addon](../../integrations/timers-manager/index.md)
-- [Publisher](../../../pipeline/publisher.md)

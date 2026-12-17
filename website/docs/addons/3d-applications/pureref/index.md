@@ -49,6 +49,5 @@ The settings are studio settings with project overrides, and hold the defaults o
 ## Related
 
 - [PureRef pipeline](pipeline.md)
-- [AYON menu](../../../pipeline/ayon-menu.md)
 - [Product types](../../../pipeline/product-types.md)
 - [Publishing](../../../pipeline/publishing.md)

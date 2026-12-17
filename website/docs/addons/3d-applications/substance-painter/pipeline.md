@@ -21,7 +21,7 @@ How AYON works in Substance Painter: the menu the [Substance Painter addon](inde
 
 ### AYON menu
 
-The [AYON menu](../../../pipeline/ayon-menu.md) in Substance Painter's menu bar has only the AYON tools: no context line, workfile actions or workfile builder. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
+The AYON menu in Substance Painter's menu bar has only the AYON tools: no context line, workfile actions or workfile builder. Its label can be changed with the `AYON_MENU_LABEL` environment variable.
 
 The integration runs as a Substance Painter Python plugin, `ayon_plugin`, which the launch adds to the `SUBSTANCE_PAINTER_PLUGINS_PATH` environment variable, before the folders already set there. A startup script turns the plugin on the first time Substance Painter runs with AYON, so artists don't have to enable it in the **Python** menu.
 
@@ -37,7 +37,7 @@ The [Shelves](settings.md#shelves) settings list folders that are added to Subst
 
 ## Products
 
-The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
+The creators of the Publisher make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -46,7 +46,7 @@ The creators of the [Publisher](../../../pipeline/publisher.md) make these produ
 
 ## Creating products
 
-Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). The **Textures** creator needs an open project. The instance is saved with the project, so it is set up once per workfile and can be published again from **Publish...**. In Substance Painter 10 and newer the creator has a **Use selection** option, which keeps the layer stack nodes selected when the instance is created. Its options:
+Products are created on the create tab of the Publisher (**Create...** in the AYON menu). The **Textures** creator needs an open project. The instance is saved with the project, so it is set up once per workfile and can be published again from **Publish...**. In Substance Painter 10 and newer the creator has a **Use selection** option, which keeps the layer stack nodes selected when the instance is created. Its options:
 
 - **Review**: marks the published images as reviewable. On by default.
 - **Flatten Texture Sets As One Texture Output**: exports several texture sets as one output, without the texture set name in the product names. Off by default.
@@ -85,7 +85,7 @@ A texture set is published as separate `image` products: one per output map, per
 
 ## Loading
 
-Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
+Products are loaded with the Loader (**Load...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -95,11 +95,11 @@ A Substance Painter project needs a mesh, so a new project starts from a publish
 
 ### Scene Inventory
 
-The mesh is tracked as a loaded product, so it can be updated or switched in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu). Updates always preserve strokes and keep the camera choice made at load time. When a project is opened and it holds outdated loaded content, a pop-up offers to open the Scene Inventory.
+The mesh is tracked as a loaded product, so it can be updated or switched in the Scene Inventory (**Manage...** in the AYON menu). Updates always preserve strokes and keep the camera choice made at load time. When a project is opened and it holds outdated loaded content, a pop-up offers to open the Scene Inventory.
 
 ## Workfiles
 
-Projects are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). The workfile extensions are `.spp` and `.toc`. AYON keeps the context, the loaded containers and the publish instances as metadata of the Substance Painter project.
+Projects are opened and saved with the Workfiles tool (**Work Files...** in the AYON menu). The workfile extensions are `.spp` and `.toc`. AYON keeps the context, the loaded containers and the publish instances as metadata of the Substance Painter project.
 
 ## Color management
 
@@ -115,5 +115,4 @@ When [color management](settings.md#color-management-imageio) is enabled, Substa
 
 - [Substance Painter addon](index.md)
 - [Substance Painter addon settings](settings.md)
-- [Publisher](../../../pipeline/publisher.md)
 - [Substance Designer pipeline](../substance-designer/pipeline.md)

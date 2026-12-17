@@ -208,7 +208,6 @@ flowchart TB
 ## Related
 
 - [Publishing](publishing.md): the publish stages, also run by the publish job
-- [Publisher](publisher.md): where artists set the render target and job options
 - [Launcher command line](launcher-command-line.md): the `publish` command and headless use of the launcher
 - [Artist workstation setup: render nodes](../ayon/workstation-setup.md#render-nodes)
 - [Deadline addon](../addons/farm-managers/deadline/index.md), [AWS Deadline Cloud addon](../addons/farm-managers/deadline-cloud/index.md), [Royal Render addon](../addons/farm-managers/royal-render/index.md)

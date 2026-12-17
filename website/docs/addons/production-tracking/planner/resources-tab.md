@@ -66,4 +66,3 @@ Admins and managers get an **Attributes** mode on the page with lists for attrib
 
 - [Planner addon](index.md)
 - [Plan tab](plan-tab.md)
-- [Users](../../../ayon/web-ui/studio/users.md)

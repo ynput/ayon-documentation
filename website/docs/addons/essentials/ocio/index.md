@@ -28,7 +28,7 @@ The OCIO configs addon (`ayon_ocio`, shown as **OCIO Distribution**) ships a set
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A [pipeline release](../../../ayon/web-ui/studio/bundles.md#pipeline-releases) already includes it.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A pipeline release already includes it.
 2. Choose the config of the studio or of a project in the [color management settings](../core/settings.md#color-management-imageio) of the core addon.
 
 ## Pipeline

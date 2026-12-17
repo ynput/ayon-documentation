@@ -260,8 +260,6 @@ An image encoded without one of these routes shows the scene-referred values as 
 
 - [Color management on launch](color-management-on-launch.md)
 - [Publishing](publishing.md)
-- [Publisher](publisher.md)
-- [Loader](loader.md)
 - [Core addon settings](../addons/essentials/core/settings.md): groups **Color management (ImageIO)**, **Extract Thumbnail and Thumbnail from source**, **OIIO and OTIO**, **Extract Review** and **Extract Burnin**
 - [OCIO configs addon](../addons/essentials/ocio/index.md)
 - [TrayPublisher addon](../addons/essentials/traypublisher/index.md)

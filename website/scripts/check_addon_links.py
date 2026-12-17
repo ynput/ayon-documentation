@@ -61,7 +61,7 @@ def repo_info(repo: str) -> dict:
 
 
 def check_url(url: str) -> tuple[str, int | str]:
-    req = urllib.request.Request(url, headers={"User-Agent": "ayonpedia-link-check"})
+    req = urllib.request.Request(url, headers={"User-Agent": "ayon-docs-link-check"})
     for method in ("HEAD", "GET"):
         req.method = method
         try:

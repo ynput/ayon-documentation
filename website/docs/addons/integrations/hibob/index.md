@@ -24,7 +24,7 @@ The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON, 
 ## Requirements
 
 - The [Planner addon](../../production-tracking/planner/index.md) in the bundle of the service's settings variant, as the target of the synchronization.
-- A HiBob service user and its API token, stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
+- A HiBob service user and its API token, stored as AYON secrets.
 - The [ftrack addon](../../third-party-trackers/ftrack/index.md), optional: needed only for the [ftrack action](#ftrack-action).
 
 ## Features
@@ -35,8 +35,8 @@ The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON, 
 
 ## Setting up
 
-1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the HiBob service user id and API token as [secrets](../../../ayon/web-ui/studio/secrets.md), and select them in the [Service Credentials](settings.md#service-credentials) settings.
+1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Store the HiBob service user id and API token as secrets, and select them in the [Service Credentials](settings.md#service-credentials) settings.
 3. Make sure the AYON users have the same email address as their HiBob employee, and that their Planner resources are linked to them.
 4. Start the `ayon_sync` service, see [Services](#services).
 5. For ftrack, enable the [Sync HiBob Holidays](settings.md#sync-hibob-holidays) action and set its roles.
@@ -45,7 +45,7 @@ The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON, 
 
 ### `ayon_sync`
 
-Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **HiBob** and service **ayon_sync** (image `ynput/ayon-hibob-sync`). The service reads the Planner addon version from the bundle of its settings variant (the production or staging bundle, otherwise the bundle named like the variant) and the studio settings of the HiBob addon. A sync fails with a logged error when that bundle has no `planner` addon or when the credentials are not set.
+Started on the Services page with **Spawn a new service**: addon **HiBob** and service **ayon_sync** (image `ynput/ayon-hibob-sync`). The service reads the Planner addon version from the bundle of its settings variant (the production or staging bundle, otherwise the bundle named like the variant) and the studio settings of the HiBob addon. A sync fails with a logged error when that bundle has no `planner` addon or when the credentials are not set.
 
 The `ayon_sync` service starts a sync every 10 minutes. Each run covers the period from 7 days in the past to 365 days in the future, and:
 
@@ -78,4 +78,3 @@ The HiBob settings name the secrets of the HiBob service user, list the policy t
 
 - [Planner addon](../../production-tracking/planner/index.md)
 - [Addon services](../../../ayon/how-ayon-works/services.md)
-- [Secrets](../../../ayon/web-ui/studio/secrets.md)
