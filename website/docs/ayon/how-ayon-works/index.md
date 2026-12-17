@@ -45,6 +45,6 @@ Most changes on the server apply at once, without a server restart. When one nee
 
 ## Related
 
-- [Introduction to AYON](../introduction.md)
+- [Introduction](../introduction.md)
 - [Artist workstation setup](../workstation-setup.md)
 - [Quick navigation and server layout](../web-ui/quick-navigation.md)
