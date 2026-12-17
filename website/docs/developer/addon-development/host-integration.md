@@ -126,9 +126,9 @@ The host class represents the integration inside the running application. It inh
 | Class | Required methods | Optional methods | Enables |
 |---|---|---|---|
 | `HostBase` | `name` (class attribute, for example `"maya"`) | `install()`, `get_app_information()`, `get_context_title()`, `maintained_selection()`, `get_current_context()` and `set_current_context()` (the defaults use the `AYON_*` environment variables) | Registration of the host. |
-| `IWorkfileHost` | `open_workfile(filepath)`, `save_workfile(dst_path=None)`, `get_current_workfile()` | `workfile_has_unsaved_changes()`, `get_workfile_extensions()` | The Workfiles tool. |
-| `ILoadHost` | `get_containers()` | | The Scene Inventory, and update, switch and remove of loaded content. |
-| `IPublishHost` | `get_context_data()`, `update_context_data(data, changes)` | | The Publisher. Context data holds values that belong to no instance, such as the toggles of optional context plugins. |
+| `IWorkfileHost` | `open_workfile(filepath)`, `save_workfile(dst_path=None)`, `get_current_workfile()` | `workfile_has_unsaved_changes()`, `get_workfile_extensions()` | The [Workfiles](../../pipeline/workfiles.md) tool. |
+| `ILoadHost` | `get_containers()` | | The [Scene Inventory](../../pipeline/scene-inventory.md), and update, switch and remove of loaded content. |
+| `IPublishHost` | `get_context_data()`, `update_context_data(data, changes)` | | The [Publisher](../../pipeline/publisher.md). Context data holds values that belong to no instance, such as the toggles of optional context plugins. |
 
 The older method names (`open_file`, `save_file`, `current_file`, `has_unsaved_changes`, `file_extensions`, `ls`) still work but are deprecated.
 
@@ -482,7 +482,7 @@ A loader brings a published representation into the scene. It subclasses `Loader
 
 ### Containers
 
-A loader marks what it loaded as a container: an object in the scene with metadata. `host.get_containers()` returns one dictionary per container, and the Scene Inventory builds its list from them.
+A loader marks what it loaded as a container: an object in the scene with metadata. `host.get_containers()` returns one dictionary per container, and the [Scene Inventory](../../pipeline/scene-inventory.md) builds its list from them.
 
 | Key | Meaning |
 |---|---|
@@ -497,7 +497,7 @@ Writing the container is host-specific. Maya's `containerise()` in [api/pipeline
 
 ### Load workflow
 
-1. The Loader discovers the loader plugins and offers those compatible with the selected representation: matching product type, representation name and extension.
+1. The [Loader](../../pipeline/loader.md) discovers the loader plugins and offers those compatible with the selected representation: matching product type, representation name and extension.
 2. The chosen loader's `load()` receives the representation context. The product name is used as `name` when none is given.
 3. The loader adds the content to the scene and writes the container metadata.
 4. The Scene Inventory lists `host.get_containers()` and compares each container's representation with the latest version.
@@ -556,6 +556,7 @@ class AlembicLoader(LoaderPlugin):
 - [Client side](client.md)
 - [Server side](server.md)
 - [Publishing](../../pipeline/publishing.md)
+- [Publisher](../../pipeline/publisher.md)
 - [Product types](../../pipeline/product-types.md)
 - [Applications addon](../../addons/essentials/applications/index.md)
 - [Maya addon](../../addons/3d-applications/maya/index.md)

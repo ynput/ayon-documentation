@@ -127,3 +127,4 @@ The Site Sync root overrides come first when a workstation resolves its roots, s
 - [Settings](settings.md)
 - [AYON entities](entities.md)
 - [Publishing](../../pipeline/publishing.md)
+- [Workfiles](../../pipeline/workfiles.md)

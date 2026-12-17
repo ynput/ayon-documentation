@@ -44,7 +44,7 @@ The SiteSync addon (Site Sync) keeps published files in step between storage loc
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Define the sites and their providers in the studio settings, and enable SiteSync for the projects that use them, see [Sites](settings.md#sites).
-3. Each user sets the active and remote site, and the root of the `local` site, in the site settings of the project, see [Local setting](settings.md#local-setting).
+3. Each user sets the active and remote site, and the root of the `local` site, in the [site settings](../../../ayon/web-ui/project/site-settings.md) of the project, see [Local setting](settings.md#local-setting).
 4. To sync the studio storage with a remote storage, set up a sync host, see [Run sync host service](#run-sync-host-service).
 
 ## Sync
@@ -122,7 +122,7 @@ The sync always copies files between two sites: the active site and the remote s
 The sync host is a dedicated machine with the AYON launcher installed that runs the sync for the whole studio, as in [How synchronization works](#how-synchronization-works). It needs access to the studio storage and to the remote storage. On it, the `syncservice` command of the AYON launcher acts as the `studio` site and copies files between the two storages. Like the sync in the launcher of an artist, it retries failed transfers up to the **Retry Count** setting and reports the state of each file to the AYON server. A provider is loaded only when a site needs it.
 
 :::info Runs on the sync host, not on ASH
-The `syncservice` command runs on the sync host through the AYON launcher. It isn't one of the addon services that the AYON Service Host (ASH) runs from the Services page.
+The `syncservice` command runs on the sync host through the AYON launcher. It isn't one of the addon services that the AYON Service Host (ASH) runs from the [Services](../../../ayon/web-ui/services.md) page.
 :::
 
 The launcher never starts it by itself: start it by hand, or set it up as a system service of the machine, such as a Windows service or a systemd unit, so it starts with the machine and keeps running:
@@ -147,7 +147,7 @@ ayon addon sitesync syncservice --active_site <site name>
 Before the first run, set the machine up as that site:
 
 1. Start the AYON launcher on the machine with the `AYON_SITE_ID` environment variable set to the site's name, for example `studio`. The launcher registers the site on the server, see [Site IDs](../../../ayon/how-ayon-works/site-ids.md).
-2. In the project site settings of each project, select that site and set its active and remote site in [Local setting](settings.md#local-setting). Site settings belong to the signed-in user, so use the same user the command will run as.
+2. In the [project site settings](../../../ayon/web-ui/project/site-settings.md) of each project, select that site and set its active and remote site in [Local setting](settings.md#local-setting). Site settings belong to the signed-in user, so use the same user the command will run as.
 3. Quit the launcher, then run the command with `--active_site` set to the same name.
 
 The sites that must eventually receive every published file are listed in **Always accessible on sites** in the [settings](settings.md#config).
@@ -178,7 +178,7 @@ The addon stores the sync state per project in the table `sitesync_files_status`
 
 ### Loader actions
 
-On representations in the Loader, for projects with SiteSync enabled:
+On representations in the [Loader](../../../pipeline/loader.md#site-sync), for projects with SiteSync enabled:
 
 - **Download**: on representations that are on the remote site, marks them for download to the active site.
 - **Upload**: on representations that are on the active site, marks them for upload to the remote site.
@@ -231,4 +231,6 @@ The settings enable SiteSync per project and cover the sync configuration and th
 ## Related
 
 - [SiteSync tab](sitesync-tab.md)
+- [Loader](../../../pipeline/loader.md#site-sync)
+- [Site settings](../../../ayon/web-ui/project/site-settings.md)
 - [Storage](../../../ayon/how-ayon-works/storage.md)

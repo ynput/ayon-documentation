@@ -30,3 +30,6 @@ The Soko Sync addon keeps project details up to date between AYON and Soko, for 
 
 The Soko Sync addon synchronizes projects and their data, such as shots, assets and their attributes, between AYON and Soko. The details of the synchronization are not documented here: this page only reflects the AYON Market listing of the addon.
 
+## Related
+
+- [Market](../../../ayon/web-ui/market.md)

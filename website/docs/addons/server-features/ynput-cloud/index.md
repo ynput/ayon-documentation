@@ -22,7 +22,7 @@ The Ynput Cloud addon lets users sign in to an AYON server with their [Ynput Clo
 
 ## Requirements
 
-- The server connected to a Ynput Cloud account, with **Connect to Ynput Cloud**.
+- The server connected to a Ynput Cloud account, with **Connect to Ynput Cloud**, see [Connecting to Ynput Cloud](../../../ayon/web-ui/market.md#connecting-to-ynput-cloud).
 - The addon in the production bundle: it is only active then.
 
 ## Features
@@ -33,7 +33,7 @@ The Ynput Cloud addon lets users sign in to an AYON server with their [Ynput Clo
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Optionally, turn on [Allow remote support](settings.md#allow-remote-support), or turn off [Allow Ynput Cloud login](settings.md#allow-ynput-cloud-login).
 
 ## Server
@@ -45,7 +45,7 @@ When **Allow Ynput Cloud login** is on, the login page offers a **ynput.cloud** 
 - **New users**: when no AYON user has that email address, one is created from the Ynput Cloud account, with its name, full name and avatar.
 - **Access level**: the user's role in Ynput Cloud decides whether they are an administrator, a manager or a guest in AYON. It is applied at every sign-in, so changing a role in Ynput Cloud changes it in AYON too.
 
-Whether a user may also log in with a password is not decided by the addon.
+Whether a user may also log in with a password is not decided by the addon, see [Global settings: Authentication](../../../ayon/web-ui/studio/global.md#authentication).
 
 ### Remote support
 

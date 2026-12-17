@@ -94,7 +94,7 @@ The service publishes to the studio storage, so it needs an [ASH worker](../../.
 <Columns widths="55 45">
 <Column>
 
-Started on the Services page with **Spawn a new service**, on the studio's ASH worker: addon **Webpublisher**, the addon version of the production bundle, and service **Webpublisher** (image `ynput/ayon-webpublisher:1.1.0`). It runs the `listen` command: it takes each uploaded batch, publishes it and cleans up, see [Processing](#processing).
+Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**, on the studio's ASH worker: addon **Webpublisher**, the addon version of the production bundle, and service **Webpublisher** (image `ynput/ayon-webpublisher:1.1.0`). It runs the `listen` command: it takes each uploaded batch, publishes it and cleans up, see [Processing](#processing).
 
 :::info Mount the studio storage
 In the advanced settings, **Storages** mounts the studio storage into the container, as `<path on the worker>:<path in the container>`. The service runs on Linux, so the path in the container is the Linux path of the project roots, for example `/mnt/share/projects:/mnt/share/projects` on a Linux worker, or `//c/projects:/mnt/share/projects` on a Windows worker with WSL.
@@ -110,7 +110,7 @@ In the advanced settings, **Storages** mounts the studio storage into the contai
 
 When it starts, the service checks that at least one project directory can be found, and stops with an error otherwise. It downloads the Linux AYON launcher of the bundle of its settings variant into `/etc/ayon_launcher` in the container, so that launcher version needs a Linux installer on the server; without one, the service stops. The addons and the dependency package are downloaded to `/root/.local/share/AYON` in the container.
 
-The log of each publish is written in the container to `<Upload directory>/<batch id>.log`, where the batch id is the id of the `webpublisher.upload` event in the Event Viewer. To read it, open a shell in the container on the worker with `docker exec -it aysvc_webpublisher bash`, or copy the logs of failed publishes to a studio folder with **Copy failed logs to studio drive** in the [settings](settings.md#general).
+The log of each publish is written in the container to `<Upload directory>/<batch id>.log`, where the batch id is the id of the `webpublisher.upload` event in the [Event Viewer](../../../ayon/web-ui/event-viewer.md). To read it, open a shell in the container on the worker with `docker exec -it aysvc_webpublisher bash`, or copy the logs of failed publishes to a studio folder with **Copy failed logs to studio drive** in the [settings](settings.md#general).
 
 ## Server
 

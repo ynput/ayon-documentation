@@ -34,7 +34,7 @@ sources:
 
 <p align="center"><em>Left: Kitsu's My Productions page. Right: the same productions on the Kitsu tab in AYON.</em></p>
 
-The Kitsu addon adds this addon tab to the Studio Settings. It is where Kitsu projects are paired with AYON projects; what a pairing synchronizes is described on the [addon page](index.md#what-it-synchronizes).
+The Kitsu addon adds this [addon tab](../../../ayon/web-ui/studio/index.md#addon-tabs) to the Studio Settings. It is where Kitsu projects are paired with AYON projects; what a pairing synchronizes is described on the [addon page](index.md#what-it-synchronizes).
 
 ## Pairing list
 

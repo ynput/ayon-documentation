@@ -53,3 +53,5 @@ The settings cover color management, the graphs created from templates at startu
 ## Related
 
 - [Substance Painter addon](../substance-painter/index.md)
+- [Publisher](../../../pipeline/publisher.md)
+- [Loader](../../../pipeline/loader.md)

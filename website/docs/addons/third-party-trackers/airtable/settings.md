@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Airtable addon](index.md) are in **Studio settings > Airtable**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Airtable personal access token is not stored in the settings: it is an AYON secret that the settings point to.
+The settings of the [Airtable addon](index.md) are in **Studio settings > Airtable**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Airtable personal access token is not stored in the settings: it is an AYON [secret](../../../ayon/web-ui/studio/secrets.md) that the settings point to.
 
 The leecher, processor and transmitter services read the studio settings only; project overrides apply to the values the addon passes to applications on launch.
 
@@ -99,4 +99,5 @@ Seconds the services wait between checks for new events.
 ## Related
 
 - [Airtable addon](index.md)
+- [Secrets](../../../ayon/web-ui/studio/secrets.md)
 - [Settings and scopes](../../../ayon/how-ayon-works/settings.md)

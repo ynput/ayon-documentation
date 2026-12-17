@@ -25,7 +25,7 @@ sources:
 
 ![A review session window: the 020_tryout - ANIM session with Start sync in the header, the Playlist of 19 animation clips on the left, the player showing 020_0090 / reviewAnim / v003 with the annotation toolbar on its right and the control row with Timeline and Clips below it, the session timeline of clip cards at the bottom, and the Feedback tab with the approved version on the right](assets/review-tab/session-window.webp)
 
-The **Review** tab of the [Review addon](index.md) lists the review sessions of a project: the list page, restricted to review session lists, uses the same list table, folders and details panels as the Lists page. Other ways to create sessions, from folders, tasks, versions and lists, are listed under [Frontend](index.md#frontend).
+The **Review** tab of the [Review addon](index.md) lists the review sessions of a project: the list page, restricted to review session lists, uses the same list table, folders and details panels as the [Lists](../../../ayon/web-ui/production-tracking/lists.md) page. Other ways to create sessions, from folders, tasks, versions and lists, are listed under [Frontend](index.md#frontend).
 
 ## Session list
 
@@ -41,7 +41,7 @@ A session's items show as cards or as a playlist table with the columns Folder, 
 |---|---|
 | Player | The current clip with its tools, the control row and the session timeline, see [Player](#player). |
 | Playlist | The clips of the session. **Add clips** inserts versions, **Add section** adds a named section. Clips can be sorted and grouped, dragged to reorder, replaced by another version, and removed (context menu **Remove**). **Version data** shows the data of a version. `,` shows or hides the panel. |
-| **Feedback** tab | The details panel of the current version with its comments (the version's activity feed). With several clips selected in the playlist, it shows all of them. Unsaved annotations are attached to the comment being written. |
+| **Feedback** tab | The details panel of the current version with its comments (the version's [activity feed](../../../ayon/web-ui/details-panel.md)). With several clips selected in the playlist, it shows all of them. Unsaved annotations are attached to the comment being written. |
 | **Share** tab | Access for internal users and the guest sections. Not shown to guests. |
 | **People** tab | Who is in the session, see below. |
 
@@ -221,3 +221,6 @@ The player shortcuts do not work while typing in a text field. While someone els
 
 - [Review addon](index.md)
 - [Review Desktop addon](../review-desktop/index.md)
+- [Lists](../../../ayon/web-ui/production-tracking/lists.md)
+- [Activity feed](../../../ayon/web-ui/details-panel.md#activity-feed)
+- [Keyboard shortcuts](../../../ayon/web-ui/quick-navigation.md#keyboard-shortcuts)

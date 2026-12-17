@@ -34,7 +34,7 @@ The Marvelous Designer addon (addon name `marvelous_designer`) connects [Marvelo
 - **AYON menu**: the AYON tools in a dialog opened from the **ayon_plugins** plugin of Marvelous Designer, see [AYON menu](pipeline.md#ayon-menu).
 - **Supported products**: garments as static or animated geometry, fabric presets and the workfile, see [Products](pipeline.md#products).
 - **Publishing**: garments as Alembic, OBJ and FBX, fabrics as `.zfab`, see [Publishing](pipeline.md#publishing).
-- **Loading**: avatars, animated caches and fabrics, tracked in the Scene Inventory, see [Loading](pipeline.md#loading).
+- **Loading**: avatars, animated caches and fabrics, tracked in the [Scene Inventory](../../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
 - **Prepared launch**: the launch installs PySide6, registers the **ayon_plugins** plugin and opens a workfile, see [Workfiles](pipeline.md#workfiles).
 
 ## Setting up
@@ -85,5 +85,6 @@ The settings are studio settings with project overrides. They cover the folders 
 ## Related
 
 - [Marvelous Designer pipeline](pipeline.md)
+- [AYON menu](../../../pipeline/ayon-menu.md)
 - [Product types](../../../pipeline/product-types.md)
 - [Publishing](../../../pipeline/publishing.md)

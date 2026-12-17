@@ -32,8 +32,8 @@ Cloud hosting means the studio's AYON server runs on [Ynput Cloud](https://ynput
 
 ## Addons and logs on a cloud server
 
-- **Addons:** the official addons are installed from the Market. Uploading custom addons is turned off by default and can be turned on by contacting Ynput support.
-- **Logs:** the server's events and log messages are in the Event Viewer. Ynput support can help with anything deeper.
+- **Addons:** the official addons are installed from the [Market](../web-ui/market.md). Uploading custom addons is turned off by default and can be turned on by contacting Ynput support.
+- **Logs:** the server's events and log messages are in the [Event Viewer](../web-ui/event-viewer.md). Ynput support can help with anything deeper.
 
 ## Create a cloud server
 

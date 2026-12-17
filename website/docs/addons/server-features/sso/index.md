@@ -25,7 +25,7 @@ The SSO addon lets users sign in to AYON with an account of an external identity
 
 - A subscription that includes single sign-on, linked to the server on [Ynput Cloud](https://ynput.cloud/): the providers need the single sign-on license of the server. Without it, no provider is loaded.
 - The addon in the production bundle: the providers are only set up then.
-- For each provider, an application or client on the provider side with the redirect URI `<AYON server URL>/login/<provider>`, where `<provider>` is `authentik`, `discord`, `entra`, `google` or `okta`. Its client ID and client secret (and for Entra the directory ID) are stored as AYON secrets.
+- For each provider, an application or client on the provider side with the redirect URI `<AYON server URL>/login/<provider>`, where `<provider>` is `authentik`, `discord`, `entra`, `google` or `okta`. Its client ID and client secret (and for Entra the directory ID) are stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
 
 ## Features
 
@@ -35,12 +35,12 @@ The SSO addon lets users sign in to AYON with an account of an external identity
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. On the provider side, create the application or client with the redirect URI `<AYON server URL>/login/<provider>`.
-3. Store its client ID and client secret (and for Entra the directory ID) as secrets.
+3. Store its client ID and client secret (and for Entra the directory ID) as [secrets](../../../ayon/web-ui/studio/secrets.md).
 4. In the studio settings, enable the provider, select the secrets, and set its [role mappings](settings.md) and new user options.
 5. Restart the server.
-6. Optionally, hide the password form of the login page with **Hide Password Authentication**.
+6. Optionally, hide the password form of the login page with **Hide Password Authentication**, see [Global settings: Authentication](../../../ayon/web-ui/studio/global.md#authentication).
 
 ## Server
 
@@ -70,7 +70,7 @@ The providers and their buttons are loaded when the server starts, so enabling o
 | Discord | Only users that already exist in AYON can sign in, and their data is not changed. |
 
 :::caution The provider overrides the user's access in AYON
-With **Sync permissions** on, changes made to a user's access level, guest flag or default access groups in Users are replaced the next time the user signs in through the provider.
+With **Sync permissions** on, changes made to a user's access level, guest flag or default access groups in [Users](../../../ayon/web-ui/studio/users.md) are replaced the next time the user signs in through the provider.
 :::
 
 ### Endpoints
@@ -92,3 +92,5 @@ The settings have one group per provider: its switch, secrets, button, permissio
 ## Related
 
 - [Keycloak addon](../keycloak/index.md)
+- [Global settings: Authentication](../../../ayon/web-ui/studio/global.md#authentication)
+- [Users](../../../ayon/web-ui/studio/users.md)

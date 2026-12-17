@@ -40,7 +40,7 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. For guest comments, set up the [comment categories](../power-pack/settings.md#comment-categories) of the Power Pack that guests may use.
 3. Optionally, turn guest links off for the studio or a project with [Allow guest links](settings.md#allow-guest-links).
 
@@ -96,7 +96,7 @@ In a synchronized session, everyone sees the same playback position and playing 
 - **Open links** create a new anonymous guest for each visit. Open links work only while [Allow guest links](settings.md#allow-guest-links) is on for the project.
 - **Approvals** of guests are posted to the version's activity feed as the activity type `version.review`.
 
-A saved review session is a list, so what a user can do with it follows their access to that list:
+A saved review session is a list, so what a user can do with it follows their access to that list, see [List access](../../../ayon/web-ui/production-tracking/lists.md#list-access):
 
 | Access | Needed for |
 |---|---|
@@ -131,3 +131,5 @@ The settings turn guest links on or off for the studio, with project overrides; 
 ## Related
 
 - [Review Desktop addon](../review-desktop/index.md)
+- [Lists](../../../ayon/web-ui/production-tracking/lists.md)
+- [Products and versions](../../../ayon/web-ui/production-tracking/products.md)

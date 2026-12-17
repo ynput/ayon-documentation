@@ -28,7 +28,7 @@ Until an administrator starts **Initialize history** for the project, see [Setti
 
 ## Dashboards
 
-Each dashboard covers one project and is saved as a view, so a project can keep several dashboards, for example one for task progress and one for version output, and share them with the team. A project without a saved dashboard starts with six example charts.
+Each dashboard covers one project and is saved as a [view](../../../ayon/web-ui/views.md), so a project can keep several dashboards, for example one for task progress and one for version output, and share them with the team. A project without a saved dashboard starts with six example charts.
 
 ### Cards
 
@@ -62,7 +62,7 @@ A dashboard holds two kinds of cards:
 
 Selecting a bar, slice or point, or **Show data** in the card menu, opens a window next to the chart with the tasks or folders that the chart counts.
 
-- **Table**: the project table of the Overview, with its columns, sorting, summary row and grouping, and the rows grouped like the chart.
+- **Table**: the project table of the [Overview](../../../ayon/web-ui/production-tracking/overview.md), with its columns, sorting, summary row and grouping, and the rows grouped like the chart.
 - **Conditions**: read-only filter chips at the top show what the rows are filtered by: the selected point, the chart filter and the dashboard filter.
 - **Window**: can be moved and enlarged, and closes with **Esc**.
 - **Limit**: the first 10,000 entities; the window says when the chart counts more.
@@ -76,7 +76,7 @@ Selecting a bar, slice or point, or **Show data** in the card menu, opens a wind
 
 | Item | What it does |
 |---|---|
-| Slicer | The slicer on the left filters every card by hierarchy (folder paths, which stay pinned while another slice type is active), assignees, status or task type. |
+| Slicer | The [slicer](../../../ayon/web-ui/slicer.md) on the left filters every card by hierarchy (folder paths, which stay pinned while another slice type is active), assignees, status or task type. |
 | Filter bar | The filter bar of the web app, on folder, task and version fields, with exclusion, operator change and relative dates. Filters every card. |
 | **Add chart** | Adds a chart from a template, an empty chart or a text card, see [Chart templates](#chart-templates). |
 | Refresh | Reloads the data of every chart. |
@@ -163,3 +163,4 @@ A single chart can be copied as a table or an image from its card menu.
 ## Related
 
 - [Reports addon](index.md)
+- [Views](../../../ayon/web-ui/views.md)

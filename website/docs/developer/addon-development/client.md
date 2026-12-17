@@ -202,7 +202,7 @@ async def _get_status(self, request):
 
 ## Python dependencies
 
-The client code runs on the Python modules of the launcher and of the bundle's dependency package. Modules the addon needs on top of these go into `client/pyproject.toml`, from which the AYON dependencies tool builds the dependency package. The sections of that file are described in [Addons and pipeline](../requirements.md#addons-and-pipeline).
+The client code runs on the Python modules of the launcher and of the bundle's dependency package. Modules the addon needs on top of these go into `client/pyproject.toml`, from which the AYON dependencies tool builds the [dependency package](../../ayon/web-ui/studio/bundles.md#dependency-packages). The sections of that file are described in [Addons and pipeline](../requirements.md#addons-and-pipeline).
 
 ## Talking to the server
 

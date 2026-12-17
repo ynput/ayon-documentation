@@ -14,7 +14,7 @@ verified: 2026-11-30
 
 <AddonInfo />
 
-A calculated attribute is an existing attribute whose value is computed by a formula instead of being typed in. The formula can use the other attributes of the entity and, for folders, the tasks and folders below it. A frame length attribute can, for example, be computed from the start frame, end frame and handles, and a folder attribute can show the progress of the tasks below the folder. Calculated values appear in tables, the details panel and filters like any other attribute value. What they are useful for in a production is shown in See where every task stands and Report on the production.
+A calculated attribute is an existing attribute whose value is computed by a formula instead of being typed in. The formula can use the other attributes of the entity and, for folders, the tasks and folders below it. A frame length attribute can, for example, be computed from the start frame, end frame and handles, and a folder attribute can show the progress of the tasks below the folder. Calculated values appear in tables, the [details panel](../../../ayon/web-ui/details-panel.md) and filters like any other attribute value. What they are useful for in a production is shown in See where every task stands and Report on the production.
 
 ## Formula settings
 
@@ -22,7 +22,7 @@ Each entry in the **Formulas** list of the [addon settings](settings.md#calculat
 
 | Field | Description |
 |---|---|
-| **Attribute** | The attribute to calculate. The attribute must already exist and be in scope for every chosen entity type. Turning off **Inherit** in the attribute definition is recommended. |
+| **Attribute** | The attribute to calculate. The attribute must already exist (see [Attributes](../../../ayon/web-ui/studio/attributes.md)) and be in scope for every chosen entity type. Turning off **Inherit** in the attribute definition is recommended. |
 | **Entity types** | Entity types the formula applies to: folders, products, versions, representations, tasks and workfiles. At least one is required. |
 | **Formula** | A Jinja2 template. |
 | **Calculation mode** | When the formula is evaluated. |

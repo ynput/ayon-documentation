@@ -29,43 +29,43 @@ The Power Pack is the addon that unlocks the Power features of the web app on a 
 
 - **Power features in the web app**: additions to existing pages, such as slicer types, shared views, column summaries, advanced filters, export, list tools, annotations and the links dialog, see [Frontend](#frontend).
 - **Server features**: comment categories, access to lists and shared entities, calculated attributes, hierarchy templates, status sync, pinned project settings and table export, see [Server](#server).
-- **Personal API keys**: keys users create on their profile, with ready-made MCP client configurations when the AYON MCP addon is in the bundle, see [API keys](../mcp/index.md#api-keys); admins see and revoke them in Users.
+- **Personal API keys**: keys users create on their profile, with ready-made MCP client configurations when the [AYON MCP addon](../mcp/index.md) is in the bundle; admins see and revoke them in Users, see [Personal API keys](../../../ayon/web-ui/account/profile.md#personal-api-keys).
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Turn on what the studio needs in the [settings](settings.md): the comment categories, formulas, hierarchy templates, status sync rules and pinned project settings.
 
 ## Frontend
 
 Most features are additions to existing pages of the AYON web app, not pages of their own. Each page describes its additions in a **Power features** section, marked with the Power Pack icon <Icon name="power-pack" />:
 
-- **Slicer:** slice types other than **Hierarchy**, and split panels.
-- **Saved and shared views:** views with access levels per user, access group or team.
-- **Column summaries:** a summary footer for tables.
-- **Group settings:** grouping fields, empty groups and group order.
-- **Advanced filters:** exclude, match all and preset date ranges.
-- **Export:** project tables, lists and users saved as Excel or CSV files.
-- **List attributes and list values:** per-list fields, and values stored on list items.
-- **Compare:** two lists side by side, with values pulled or pushed between them.
-- **List access:** users and access groups with an access level per list.
-- **List and project folders:** folders that group the lists of a project, and the projects in the project list.
-- **Annotations:** drawing on frames in the reviewable player.
-- **Related panel:** related tasks next to the selected task in My tasks.
-- **Comment categories:** the category selector of the comment editor.
-- **Links dialog:** a graph and columns of an entity's links.
-- **Import presets:** saved and shared column mappings.
-- **Release history:** installing earlier pipeline releases from the Market.
-- **Web actions:** **Recalculate attributes** for calculated attributes, see [Calculated attributes](calculated-attributes.md), and **Apply template** and **Create template** for hierarchy templates.
+- **Slicer:** slice types other than **Hierarchy**, and split panels, see [Slicer](../../../ayon/web-ui/slicer.md#power-features).
+- **Saved and shared views:** views with access levels per user, access group or team, see [Views](../../../ayon/web-ui/views.md#power-features).
+- **Column summaries:** a summary footer for tables, see [Column summaries](../../../ayon/web-ui/production-tracking/overview.md#column-summaries).
+- **Group settings:** grouping fields, empty groups and group order, see [Group settings](../../../ayon/web-ui/production-tracking/overview.md#group-settings).
+- **Advanced filters:** exclude, match all and preset date ranges, see [Advanced filters](../../../ayon/web-ui/production-tracking/overview.md#advanced-filters).
+- **Export:** project tables, lists and users saved as Excel or CSV files, see [Export](../../../ayon/web-ui/production-tracking/overview.md#export) and [Users](../../../ayon/web-ui/studio/users.md#export).
+- **List attributes and list values:** per-list fields, and values stored on list items, see [Lists](../../../ayon/web-ui/production-tracking/lists.md#list-attributes-and-list-values).
+- **Compare:** two lists side by side, with values pulled or pushed between them, see [Compare](../../../ayon/web-ui/production-tracking/lists.md#compare).
+- **List access:** users and access groups with an access level per list, see [List access](../../../ayon/web-ui/production-tracking/lists.md#list-access).
+- **List and project folders:** see [List folders](../../../ayon/web-ui/production-tracking/lists.md#list-folders) and [Project folders](../../../ayon/web-ui/project-list.md#project-folders).
+- **Annotations:** drawing on frames in the reviewable player, see [Annotations](../../../ayon/web-ui/web-viewer.md#annotations).
+- **Related panel:** related tasks next to the selected task in My tasks, see [Related panel](../../../ayon/web-ui/home/tasks.md#related-panel).
+- **Comment categories:** the category selector of the comment editor, see [Comment categories](../../../ayon/web-ui/details-panel.md#comment-categories).
+- **Links dialog:** a graph and columns of an entity's links, see [Links dialog](../../../ayon/web-ui/links-manager.md#links-dialog).
+- **Import presets:** saved and shared column mappings, see [Mapping presets](../../../ayon/web-ui/dialogs/import-csv.md#mapping-presets).
+- **Release history:** installing earlier pipeline releases from the Market, see [Release history](../../../ayon/web-ui/market.md#release-history).
+- **Web actions:** **Recalculate attributes** for calculated attributes, see [Calculated attributes](calculated-attributes.md), and **Apply template** and **Create template** for hierarchy templates, see [Hierarchy templates](../../../ayon/web-ui/production-tracking/overview.md#hierarchy-templates).
 
 ## Server
 
 The server features of the Power Pack, described in the sections below or on the pages where they are used:
 
-- **Comment categories:** comments that only the users given access to their category can read or write, see the [settings](settings.md#comment-categories).
+- **Comment categories:** comments that only the users given access to their category can read or write, see [Comment categories](../../../ayon/web-ui/details-panel.md#comment-categories) in the details panel and the [settings](settings.md#comment-categories).
 - **Access to lists and shared entities:** access lists for lists and shared views, see [Access to lists and shared entities](#access-to-lists-and-shared-entities).
 - **Calculated attributes:** attribute values computed by a formula, see [Calculated attributes](calculated-attributes.md).
-- **Hierarchy templates:** folders and tasks created from a stored template, and templates saved from existing folders.
+- **Hierarchy templates:** folders and tasks created from a stored template, and templates saved from existing folders, see [Hierarchy templates](../../../ayon/web-ui/production-tracking/overview.md#hierarchy-templates) in the project overview.
 - **Status sync:** statuses of folders, tasks and versions that follow each other, see [Status sync](#status-sync).
 - **Pinned project settings:** chosen settings saved as project overrides in every new project, see [Pinned project settings](#pinned-project-settings).
 - **Table export:** the Excel and CSV files of the Export dialog, see [Table export](#table-export).
@@ -95,7 +95,7 @@ Both keep a project apart from studio changes, at different depths. Pinned setti
 
 ### Table export
 
-The server builds the Excel and CSV files of the Export dialog for folders and tasks, products and versions, list items and users. Each user gets only the entities and attributes they can read.
+The server builds the Excel and CSV files of the [Export](../../../ayon/web-ui/production-tracking/overview.md#export) dialog for folders and tasks, products and versions, list items and users. Each user gets only the entities and attributes they can read.
 
 ### Endpoints
 

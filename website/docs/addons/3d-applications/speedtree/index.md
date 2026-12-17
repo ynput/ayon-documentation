@@ -56,5 +56,6 @@ The settings are studio settings with project overrides. They cover the Pipeline
 ## Related
 
 - [SpeedTree pipeline](pipeline.md)
+- [AYON menu](../../../pipeline/ayon-menu.md)
 - [Product types](../../../pipeline/product-types.md)
 - [Publishing](../../../pipeline/publishing.md)
