@@ -13,28 +13,10 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
-:root {
-    --ifm-color-primary: #00d6a1;
-    --ifm-color-primary-dark: #00c191;
-    --ifm-color-primary-darker: #00b689;
-    --ifm-color-primary-darkest: #009671;
-    --ifm-color-primary-light: #00ebb1;
-    --ifm-color-primary-lighter: #00f6b9;
-    --ifm-color-primary-lightest: #17ffc6;
-}
+/* Colors, fonts and Infima variables live in ayon-theme.css. */
 
 .material-symbols-outlined {
     font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 48;
-}
-
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme="dark"] {
-    --ifm-color-primary: #00d6a1;
-}
-/* Styling one class specially in dark mode */
-[data-theme="dark"] .white-text {
-    color: black;
 }
 
 body {
@@ -115,4 +97,35 @@ h6 {
     content: "|";
     display: inline-block;
     position: absolute;
+}
+
+/* Icons of <Icon /> in table of contents entries (src/components/Icon) */
+.toc-icon {
+    display: inline-block;
+    width: 0.9em;
+    height: 0.9em;
+    margin-right: 0.3em;
+    vertical-align: -0.1em;
+    object-fit: contain;
+}
+
+/* A black or white icon is inverted on the theme it would disappear on; the hue
+   rotation keeps the hue of its other colors (src/components/Icon/icons.js, invert). */
+[data-theme="dark"] .icon-invert-dark,
+[data-theme="light"] .icon-invert-light {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* An icon whose color matters gets a thin outline instead (icons.js, outline). */
+[data-theme="dark"] .icon-outline-dark {
+    filter: drop-shadow(0 0 1px rgb(255 255 255 / 70%));
+}
+[data-theme="light"] .icon-outline-light {
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 70%));
+}
+
+/* An icon with a file per theme shows only the one of the current theme (icons.js, dark). */
+[data-theme="dark"] .icon-only-light,
+[data-theme="light"] .icon-only-dark {
+    display: none;
 }

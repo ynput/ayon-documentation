@@ -1,0 +1,7 @@
+# Every page is open to crawlers, including AI crawlers.
+# For AI agents: an index of all pages is at /llms.txt, every page in one file at /llms-full.txt,
+# and each doc page has a Markdown copy at its URL plus ".md".
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.ayon.dev/sitemap.xml
