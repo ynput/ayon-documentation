@@ -28,7 +28,7 @@ AYON adds two things on top of it:
 
 The USD workflow replaces several workarounds of a traditional AYON pipeline with composition:
 
-- **Looks.** A look is a layer over the model that targets the same prim paths. It replaces publishing the look separately and reassigning it to the geometry by IDs stored on the shapes (`cbId` in Maya, matched by the Look Assigner).
+- **Looks.** A look is a layer over the model that targets the same prim paths. It replaces publishing the look separately and reassigning it to the geometry by IDs stored on the shapes (`cbId` in Maya, matched by the [Look Assigner](look-assigner.md)).
 - **Layout and set dressing.** A layout is a layer that references the assets where they belong, so every application that reads USD opens the same result. It replaces the layout product published as a JSON file of asset references and transforms, which each application rebuilds.
 - **Departments in parallel.** Each department adds its own layer instead of rebuilding what came before, and a new version of one layer reaches everyone downstream the next time the stack is opened.
 
@@ -63,7 +63,7 @@ The root prim of an asset takes the folder's **name**, not its label: the folder
 
 ## The contribution workflow
 
-The contribution workflow is a set of Core publish plugins that run for every instance of the `usd` family (`Collect USD Layer Contributions` and the two `Extract USD ... Contributions` plugins). When **USD Contribution** is enabled on an instance in the Publisher, one publish produces three levels of products:
+The contribution workflow is a set of Core publish plugins that run for every instance of the `usd` family (`Collect USD Layer Contributions` and the two `Extract USD ... Contributions` plugins). When **USD Contribution** is enabled on an instance in the [Publisher](publisher.md), one publish produces three levels of products:
 
 1. **The contribution**: the artist's own product, for example `modelMain` or `lookMain`, exported by the application.
 2. **The department layer**: a product named `<target product>_<department layer>`, for example `usdAsset_model`. It holds every contribution made to that department, either as variants or as sublayers.
@@ -282,7 +282,7 @@ The USD addon adds two optional publish plugins that change the written files: *
 
 ## The AYON USD resolver
 
-USD finds the files behind asset paths through an *asset resolver* plugin. The AYON USD resolver is such a plugin: it resolves AYON entity URIs to the file of a published representation while the stage opens, and hands plain absolute and relative paths to the default USD resolver. Entity URIs are offered by the AYON server, the same addresses the URI bar of the web app copies.
+USD finds the files behind asset paths through an *asset resolver* plugin. The AYON USD resolver is such a plugin: it resolves AYON entity URIs to the file of a published representation while the stage opens, and hands plain absolute and relative paths to the default USD resolver. Entity URIs are offered by the AYON server, the same addresses the [URI bar](../ayon/web-ui/app-header.md#uri-bar) of the web app copies.
 
 ![Structure of an AYON entity URI: scheme, project name, folder path, product name, version and representation name](assets/openusd/entity-uri-structure.png)
 
@@ -429,7 +429,10 @@ None of these take part in the contribution workflow, because they do not publis
 - [USD addon](../addons/pipeline-features/usd/index.md) and its [settings](../addons/pipeline-features/usd/settings.md)
 - [USD contributions in the Core addon settings](../addons/essentials/core/settings.md#usd-contributions)
 - [Publishing](publishing.md)
+- [Publisher](publisher.md)
 - [Product types](product-types.md)
+- [Loader](loader.md)
+- [Scene Inventory](scene-inventory.md)
 - [Houdini addon](../addons/3d-applications/houdini/index.md), [Maya addon](../addons/3d-applications/maya/index.md), [Blender addon](../addons/3d-applications/blender/index.md)
 - [OpenAssetIO](openassetio.md): AYON URIs in the file fields of applications that support OpenAssetIO
 - [AYON USD resolver on GitHub](https://github.com/ynput/ayon-usd-resolver)

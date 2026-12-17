@@ -20,7 +20,7 @@ This section shows what the pipeline features are useful for and how they work, 
 
 - **The launcher** is the desktop application that connects a machine to the server. Everything else, the launcher version included, comes from the server. See [AYON launcher](launcher.md).
 - **Addons** provide the pipeline, see [The addons of the pipeline](#the-addons-of-the-pipeline) below.
-- **Dependency packages** hold the Python libraries that the addons need on top of what the launcher ships, one package per platform.
+- **Dependency packages** hold the Python libraries that the addons need on top of what the launcher ships, one package per platform. See [Dependency packages](../ayon/web-ui/studio/bundles.md#dependency-packages).
 
 A **bundle** on the server pins the three together: one launcher version, one version of each addon and one dependency package per platform. See [Bundles](../ayon/how-ayon-works/bundles.md).
 
@@ -43,7 +43,7 @@ Core lists 3rd party binaries and OCIO configs only as compatible addons, so a b
 
 A host integration brings the pipeline into one application. Built on Core, it typically provides:
 
-- **The AYON menu** inside the application, which opens the tools in the task context: Workfiles, Loader, Publisher, Scene Inventory and application-specific entries.
+- **The [AYON menu](ayon-menu.md)** inside the application, which opens the tools in the task context: [Workfiles](workfiles.md), [Loader](loader.md), [Publisher](publisher.md), [Scene Inventory](scene-inventory.md) and application-specific entries.
 - **Creators**: the [product types](product-types.md) that can be published from the application, and how a publish instance is kept in the scene (a set, a node, a marker).
 - **Publish plugins**: the collectors, validators and extractors of the application, on top of the Core plugins that run everywhere, see [Publishing](publishing.md).
 - **Loaders**: how each representation comes into the scene (reference, import, read node) and is tracked for updates in the Scene Inventory.
@@ -67,10 +67,10 @@ flowchart LR
 | Step | Pages |
 |---|---|
 | **Start work** from the Launcher window or from the application actions of a task in the web app | [AYON launcher](launcher.md) · [Color management on launch](color-management-on-launch.md) |
-| **Open or create a work file** | Workfiles · [Naming conventions](naming-conventions.md) · [Templated workfile builder](template-builder.md) |
-| **Bring in published work** | Loader · Scene Inventory · Look Assigner |
+| **Open or create a work file** | [Workfiles](workfiles.md) · [Naming conventions](naming-conventions.md) · [Templated workfile builder](template-builder.md) |
+| **Bring in published work** | [Loader](loader.md) · [Scene Inventory](scene-inventory.md) · [Look Assigner](look-assigner.md) |
 | **Render** locally in the application, or on the farm: the render creators offer both targets | [Farm](farm.md#how-a-farm-publish-works) |
-| **Publish**, with review media and colorspace conversions | [Publishing](publishing.md) · Publisher · [Product types](product-types.md) · [Review generation](review-generation.md) · [Color management in publishing](color-management-in-publishing.md) |
+| **Publish**, with review media and colorspace conversions | [Publishing](publishing.md) · [Publisher](publisher.md) · [Product types](product-types.md) · [Review generation](review-generation.md) · [Color management in publishing](color-management-in-publishing.md) |
 
 ## Workflows
 

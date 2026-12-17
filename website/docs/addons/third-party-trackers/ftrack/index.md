@@ -24,7 +24,7 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
 
 ## Requirements
 
-- An ftrack user and its API key for the services, stored as AYON secrets. A dedicated user makes the changes of the services easy to tell apart.
+- An ftrack user and its API key for the services, stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md). A dedicated user makes the changes of the services easy to tell apart.
 - The [Applications addon](../../essentials/applications/index.md) in the bundle, for the application actions in ftrack.
 - The [Timers Manager addon](../../integrations/timers-manager/index.md), optional: needed for ftrack timers that start when an application is launched or the task changes.
 - ftrack entity names with letters, numbers and underscores only, unique names within a project, and no tasks directly on the project.
@@ -42,7 +42,7 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the ftrack user name and API key of the services as secrets.
+2. Store the ftrack user name and API key of the services as [secrets](../../../ayon/web-ui/studio/secrets.md).
 3. In the studio settings, set the ftrack server URL (see [General](settings.md#general)) and select the secrets in [Service settings](settings.md#service-settings).
 4. Start the `leecher`, `processor` and `transmitter` services, see [Services](#services).
 5. With AYON running and signed in to ftrack in the tray, run **AYON Admin > Create/Update Custom Attributes** in ftrack. It is a [user action](#user-actions), run by the tray of the administrator. See [Custom attributes](#custom-attributes).
@@ -108,9 +108,9 @@ The settings also list **Delete old versions** and **Fill workfile Custom attrib
 
 ### Tray and launcher
 
-The addon adds an **ftrack** menu to the [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) with **Credentials** (the artist's ftrack login), **Action server** (**Run action server**, **Reset action server**, **Stop action server**) and **Open ftrack...**.
+The addon adds an **ftrack** menu to the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu) with **Credentials** (the artist's ftrack login), **Action server** (**Run action server**, **Reset action server**, **Stop action server**) and **Open ftrack...**.
 
-A **Show in ftrack** action in the AYON [launcher](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) opens the selected project, folder or task in ftrack. The **Action server** runs the [user actions](#user-actions) shown in ftrack; it starts with the tray when the stored ftrack login is valid, or when the user signs in.
+A **Show in ftrack** action in the AYON [launcher](../../../pipeline/tray-and-launcher-window.md#actions-pane) opens the selected project, folder or task in ftrack. The **Action server** runs the [user actions](#user-actions) shown in ftrack; it starts with the tray when the stored ftrack login is valid, or when the user signs in.
 
 The addon connects to the [Timers Manager](../../integrations/timers-manager/index.md): it starts and stops ftrack timers and reads the time logged on a task.
 
@@ -143,7 +143,7 @@ The [shared validators](../../essentials/core/pipeline.md#shared-validators) of 
 
 ## Services
 
-The services are started on the Services page with **Spawn a new service**: addon **ftrack**, the addon version of the production bundle, and the service. Their version must match the addon version. They log in to ftrack with the user and API key of the [service settings](settings.md#service-settings).
+The services are started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **ftrack**, the addon version of the production bundle, and the service. Their version must match the addon version. They log in to ftrack with the user and API key of the [service settings](settings.md#service-settings).
 
 ### `leecher`
 

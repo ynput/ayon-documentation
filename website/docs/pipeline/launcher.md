@@ -14,7 +14,7 @@ sources:
 
 # AYON launcher
 
-The AYON launcher is the desktop application that connects a workstation, or a render node, to the AYON server. It is the only part of the pipeline that has to be put on a machine, whether by its installer, by the studio's software deployment or as a shared installation: the addons, their dependencies and even newer launcher versions come from the server, as defined by the active bundle. For artists, the launcher is where work starts: it opens an application in the context of a task, with the environment, the folder and the scene already prepared. The tray menu and the Launcher window are described in [Tray and Launcher window](pipeline-tools.md).
+The AYON launcher is the desktop application that connects a workstation, or a render node, to the AYON server. It is the only part of the pipeline that has to be put on a machine, whether by its installer, by the studio's software deployment or as a shared installation: the addons, their dependencies and even newer launcher versions come from the server, as defined by the active bundle. For artists, the launcher is where work starts: it opens an application in the context of a task, with the environment, the folder and the scene already prepared. The tray menu and the Launcher window are described in [Tray and Launcher window](tray-and-launcher-window.md).
 
 ## One install, everything else from the server
 
@@ -25,7 +25,7 @@ A workstation gets the launcher once, usually downloaded from the AYON server (s
 - the dependency package with the Python libraries the addons need;
 - third-party binaries such as FFmpeg and OpenImageIO, delivered by the [3rd party binaries addon](../addons/essentials/3rd-party-binaries/index.md).
 
-Changing a bundle on the server therefore changes every workstation that uses it, without anyone installing anything on the machines. Missing pieces are downloaded into the launcher storage when the launcher starts; versions already on the machine are reused. The details of how a bundle is picked and installed are in [How a workstation picks and installs its bundle](../ayon/how-ayon-works/bundles.md#how-a-workstation-picks-and-installs-its-bundle). Administrators upload the launcher installers to the server on the Bundles page; the official builds are published on the [ayon-launcher releases](https://github.com/ynput/ayon-launcher/releases) page on GitHub.
+Changing a bundle on the server therefore changes every workstation that uses it, without anyone installing anything on the machines. Missing pieces are downloaded into the launcher storage when the launcher starts; versions already on the machine are reused. The details of how a bundle is picked and installed are in [How a workstation picks and installs its bundle](../ayon/how-ayon-works/bundles.md#how-a-workstation-picks-and-installs-its-bundle). Administrators upload the launcher installers to the server on the [Bundles](../ayon/web-ui/studio/bundles.md#launchers-and-dependency-package-uploads) page; the official builds are published on the [ayon-launcher releases](https://github.com/ynput/ayon-launcher/releases) page on GitHub.
 
 ### Start-up
 
@@ -54,13 +54,13 @@ The launcher stops with a message when no bundle is set for its mode on the serv
 The launcher updates itself on every start: when the bundle names another launcher version, it starts that version, and downloads and installs it first if it is missing. A tray that keeps running for days still learns about a new bundle:
 
 - it checks the bundle of its mode on start, on the interval set by **Update check interval (minutes)** in the [Core addon settings](../addons/essentials/core/settings.md#general) (default 5; `0` switches the periodic check off), and right away when the server reports that a bundle was created, changed or got another status;
-- when the bundle assigned to the mode is no longer the one running, the tray shows the **AYON update** dialog and the **Restart & Update** menu entry, which restart the launcher with the new bundle (see [Tray menu](pipeline-tools.md#tray-and-launcher-window)).
+- when the bundle assigned to the mode is no longer the one running, the tray shows the **AYON update** dialog and the **Restart & Update** menu entry, which restart the launcher with the new bundle (see [Tray menu](tray-and-launcher-window.md#tray-menu)).
 
 Launcher in development mode is not checked, since developers change their bundle on purpose.
 
 ## Launching in context
 
-The main job of the launcher for an artist is to start an application for a project, folder and task. Artists pick the task in the [Launcher window](pipeline-tools.md#tray-and-launcher-window), or in the web app, and click the application. Before the application starts, AYON prepares:
+The main job of the launcher for an artist is to start an application for a project, folder and task. Artists pick the task in the [Launcher window](tray-and-launcher-window.md#launcher-window), or in the web app, and click the application. Before the application starts, AYON prepares:
 
 - **The environment**, from the [Applications addon](../addons/essentials/applications/index.md): the global and project environment of the Core addon, the application group and variant, and the tools selected for the folder, task type or task. Which application variants are offered at all depends on the task type, so an animator and a compositor see different applications. The color management environment is set here too, see [Color management on launch](color-management-on-launch.md).
 - **The work directory** of the task, resolved from the work template of the [project anatomy](naming-conventions.md) and created if needed.
@@ -84,7 +84,7 @@ Staging is never derived from a bundle name; it must be requested on each machin
 
 ## Web app actions run on the workstation
 
-The web app shows actions for a selected entity, for example the application actions of a task in the details panel. Starting an application needs the workstation, so the web app hands such actions to the launcher through the `ayon-launcher://` protocol, which the launcher registers on the machine when it is installed (see [The shim](../developer/launcher/index.md#the-shim)).
+The web app shows actions for a selected entity, for example the application actions of a task in the [details panel](../ayon/web-ui/details-panel.md). Starting an application needs the workstation, so the web app hands such actions to the launcher through the `ayon-launcher://` protocol, which the launcher registers on the machine when it is installed (see [The shim](../developer/launcher/index.md#the-shim)).
 
 The launcher then:
 
@@ -93,7 +93,7 @@ The launcher then:
 3. starts a new launcher process with the action's arguments, in the mode that matches the web app's bundle mode (production, staging, or the user's dev bundle);
 4. reports back to the server whether the action finished or failed.
 
-The tray does not have to be running for this. The Launcher window lists the same server actions, see [Tray and Launcher window](pipeline-tools.md#tray-and-launcher-window).
+The tray does not have to be running for this. The Launcher window lists the same server actions, see [Actions pane](tray-and-launcher-window.md#actions-pane).
 
 :::note The launcher has to run once
 The shim and the `ayon-launcher://` protocol are set up by the launcher itself: the installer does it at the end of the installation, and the launcher repeats it on every start. On a machine where the launcher was not installed with its installer, for example a shared installation, web actions work only after the launcher has been started there at least once.
@@ -112,7 +112,7 @@ The commands, arguments and addon commands are listed in [Launcher command line]
 
 ## Related
 
-- [Pipeline tools](pipeline-tools.md): the tray menu and the Launcher window.
+- [Tray and Launcher window](tray-and-launcher-window.md): the tray menu and the Launcher window.
 - [Launcher command line](launcher-command-line.md): the executables, arguments, commands and addon commands.
 - [Artist workstation setup](../ayon/workstation-setup.md): installing the launcher, its folders and shared storage.
 - [Bundles](../ayon/how-ayon-works/bundles.md) and [Site IDs](../ayon/how-ayon-works/site-ids.md).

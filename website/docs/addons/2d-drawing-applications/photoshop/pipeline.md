@@ -55,7 +55,7 @@ The panel is the CEP extension `extension.zxp` (extension id `io.ynput.PS.panel`
 
 ## Products
 
-The creators of the Publisher make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -66,7 +66,7 @@ The creators of the Publisher make these products:
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Publish...** in the AYON panel). The **Image** creator marks layers with the publish icon (℗) and has these options:
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON panel). The **Image** creator marks layers with the publish icon (℗) and has these options:
 
 - **Create only for selected** (on by default): uses the selected layers. When it is off, all visible layers are wrapped in one group.
 - **Create separate instance for each selected** (on by default): one image per selected layer or group. When it is off, the selected layers are grouped into one image.
@@ -111,7 +111,7 @@ For publishing that is started without an artist, such as the [Web Publisher](..
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the AYON panel):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON panel):
 
 | Loader | Products | What it does |
 |---|---|---|
@@ -121,11 +121,11 @@ Products are loaded with the Loader (**Load...** in the AYON panel):
 
 ### Scene Inventory
 
-The Scene Inventory (**Manage...** in the AYON panel) lists the layers loaded with **Load image** and **Load reference**, to update or switch them.
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON panel) lists the layers loaded with **Load image** and **Load reference**, to update or switch them.
 
 ## Workfiles
 
-Workfiles are opened and saved with the Workfiles tool (**Workfiles...** in the AYON panel), which names and places them by the project's templates. <kbd>Ctrl</kbd>+<kbd>S</kbd> still saves the current workfile.
+Workfiles are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel), which names and places them by the project's templates. <kbd>Ctrl</kbd>+<kbd>S</kbd> still saves the current workfile.
 
 ### PSD and PSB
 

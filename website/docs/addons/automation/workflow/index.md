@@ -62,7 +62,7 @@ The Workflow addon is in initial development: backwards incompatible changes are
 
 ### Workflow editor
 
-The [Workflow editor](workflow-editor.md) builds workflows in the browser, runs them, submits them to a farm through dispatch graphs, and registers them on the server. It is opened from **Workflow editor** in the AYON [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window), or with `ayon addon workflow editor`. The editor palette lists the built-in nodes, described on [Workflow nodes](nodes.md); any addon can register more.
+The [Workflow editor](workflow-editor.md) builds workflows in the browser, runs them, submits them to a farm through dispatch graphs, and registers them on the server. It is opened from **Workflow editor** in the AYON [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu), or with `ayon addon workflow editor`. The editor palette lists the built-in nodes, described on [Workflow nodes](nodes.md); any addon can register more.
 
 ### Execution modes
 
@@ -136,7 +136,7 @@ The event processor runs the registered workflows whose trigger fires. It scans 
 
 The event processor can run in two ways, and only one should run at a time:
 
-**Light Server Mode**: the AYON service `WorkflowEventProcessor`, started on the Services page with **Spawn a new service**: addon **Workflow** and service **WorkflowEventProcessor**. It runs workflows in memory next to the server; the nodes `NukeRender`, `BlenderRender`, `BlenderWorkfile`, `Publish` and `Representation` are not available there.
+**Light Server Mode**: the AYON service `WorkflowEventProcessor`, started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Workflow** and service **WorkflowEventProcessor**. It runs workflows in memory next to the server; the nodes `NukeRender`, `BlenderRender`, `BlenderWorkfile`, `Publish` and `Representation` are not available there.
 
 :::note Credentials for the service
 The service image needs credentials to be pulled. Reach out to Ynput to get them before spawning the service.

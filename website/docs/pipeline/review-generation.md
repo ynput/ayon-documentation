@@ -35,13 +35,13 @@ Review output is meant to be display-referred. The transform is applied before e
 
 ## From the studio storage to the web app
 
-The review representations are published to the studio storage like any other representation. A representation tagged `webreview` is also uploaded to the AYON server by **Integrate AYON Review**, which makes it a reviewable that plays in the web viewer and in review sessions. The default `h264` and `png` outputs of Extract Review carry this tag.
+The review representations are published to the studio storage like any other representation. A representation tagged `webreview` is also uploaded to the AYON server by **Integrate AYON Review**, which makes it a [reviewable](../ayon/web-ui/details-panel.md#version-files-tab) that plays in the [web viewer](../ayon/web-ui/web-viewer.md) and in review sessions. The default `h264` and `png` outputs of Extract Review carry this tag.
 
 :::note
 A reviewable on disk is not always on the server. When a version has review files but the web app shows no reviewable, the representation was published without the `webreview` tag, or the upload failed.
 :::
 
-A version can also get a reviewable without the pipeline, by uploading a file in the web app. Such an upload is used as it is: no transcoding, color conversion or burnins are applied.
+A version can also get a reviewable without the pipeline, by [uploading a file](../ayon/web-ui/dialogs/upload-version.md) in the web app. Such an upload is used as it is: no transcoding, color conversion or burnins are applied.
 
 ## Where it is set
 

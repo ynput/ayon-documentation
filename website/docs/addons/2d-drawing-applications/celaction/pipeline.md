@@ -26,7 +26,7 @@ CelAction has no AYON menu or tools inside the application. The addon works at t
 
 ### AYON menu
 
-CelAction has no AYON menu. Workfiles are opened at launch, and products are published from CelAction's submit dialog.
+CelAction has no [AYON menu](../../../pipeline/ayon-menu.md). Workfiles are opened at launch, and products are published from CelAction's submit dialog.
 
 ## Products
 
@@ -52,7 +52,7 @@ The addon also sets `LOGLEVEL` to `DEBUG` for the application when it is not set
 
 ## Publishing
 
-How a publish runs is described in [Publishing](../../../pipeline/publishing.md). The submit command opens the Publisher for the scene, with the host `celaction` and the `local` target.
+How a publish runs is described in [Publishing](../../../pipeline/publishing.md). The submit command opens the [Publisher](../../../pipeline/publisher.md) for the scene, with the host `celaction` and the `local` target.
 
 ### What a publish does
 

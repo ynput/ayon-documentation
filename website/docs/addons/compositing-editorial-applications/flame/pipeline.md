@@ -55,7 +55,7 @@ A launch hook installs OpenTimelineIO into the Python environment of Flame, whic
 <Columns widths="60 40">
 <Column>
 
-The addon adds an **AYON** menu, the Flame form of the AYON menu, in several places: the main menu, opened with the **Flame** button at the bottom right, and the menus that open on a right click in the timeline, Batch and the Media Panel, for example on a clip. Each menu starts with a disabled line that shows the current project name. The right-click menus have the Publisher and Loader entries; the main menu has only the Loader entry. There is no Workfiles tool, Scene Inventory or workfile action.
+The addon adds an **AYON** menu, the Flame form of the [AYON menu](../../../pipeline/ayon-menu.md), in several places: the main menu, opened with the **Flame** button at the bottom right, and the menus that open on a right click in the timeline, Batch and the Media Panel, for example on a clip. Each menu starts with a disabled line that shows the current project name. The right-click menus have the Publisher and Loader entries; the main menu has only the Loader entry. There is no Workfiles tool, Scene Inventory or workfile action.
 
 A studio menu of scripts can be added to these menus with the [Custom menu](settings.md#custom-menu) settings.
 
@@ -71,7 +71,7 @@ A studio menu of scripts can be added to these menus with the [Custom menu](sett
 
 ## Products
 
-The creators of the Publisher make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -86,7 +86,7 @@ The creators of the Publisher make these products:
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Create...** in an AYON menu). Which creators are offered depends on the Flame context the Publisher was opened from: the timeline for **Create Publishable Clip**, the Media Panel for **Plate Reel Clip**, Batch for **Batch** and **Batch Render**.
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in an AYON menu). Which creators are offered depends on the Flame context the Publisher was opened from: the timeline for **Create Publishable Clip**, the Media Panel for **Plate Reel Clip**, Batch for **Batch** and **Batch Render**.
 
 ### Publishable clips
 
@@ -133,7 +133,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in an AYON menu). Loaders place media in the Media Panel, using OpenClip files, and can't place it directly in a timeline, since the Flame Python API doesn't allow it. They handle the product base types `render2d`, `source`, `plate`, `render` and `review`; the **Product types** list in the [Loader plugins](settings.md#loader-plugins) settings is empty by default.
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in an AYON menu). Loaders place media in the Media Panel, using OpenClip files, and can't place it directly in a timeline, since the Flame Python API doesn't allow it. They handle the product base types `render2d`, `source`, `plate`, `render` and `review`; the **Product types** list in the [Loader plugins](settings.md#loader-plugins) settings is empty by default.
 
 | Loader | Products | Creates |
 |---|---|---|

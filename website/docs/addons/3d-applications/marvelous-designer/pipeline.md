@@ -22,7 +22,7 @@ sources:
 <Columns widths="60 40">
 <Column>
 
-The AYON menu of Marvelous Designer is the **Ayon tools** dialog, opened by the **ayon_plugins** script under **Plugins > Plug-in**. The script ships with the addon (`ayon_marvelousdesigner/deploy/ayon_plugins.py`), and every launch registers it in `pluginSettings.json` of the [Plugins Directory](settings.md#prelaunch-settings).
+The [AYON menu](../../../pipeline/ayon-menu.md) of Marvelous Designer is the **Ayon tools** dialog, opened by the **ayon_plugins** script under **Plugins > Plug-in**. The script ships with the addon (`ayon_marvelousdesigner/deploy/ayon_plugins.py`), and every launch registers it in `pluginSettings.json` of the [Plugins Directory](settings.md#prelaunch-settings).
 
 </Column>
 <Column>
@@ -43,7 +43,7 @@ The AYON menu of Marvelous Designer is the **Ayon tools** dialog, opened by the 
 
 ## Creating products
 
-Products are created in the **Create** tab of the Publisher. An instance stays in the workfile, so later versions are published again without creating it anew.
+Products are created in the **Create** tab of the [Publisher](../../../pipeline/publisher.md). An instance stays in the workfile, so later versions are published again without creating it anew.
 
 - **Model** and **Point Cache** export the whole **2D Pattern** group. Their export options are set on the instance in the Publisher:
   - **Export Garment** (on): exports the garment.
@@ -76,7 +76,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the Loader:
+Products are loaded with the [Loader](../../../pipeline/loader.md):
 
 | Loader | Loads | What it does |
 |---|---|---|
@@ -85,11 +85,11 @@ Products are loaded with the Loader:
 
 ### Scene Inventory
 
-Loaded products are listed in the Scene Inventory (**Manage...** in the tools dialog), for example to update an avatar when the animation it comes from has a new version. Fabrics can also be switched to another version, which replaces the fabric in the list, and removing their container removes the fabric.
+Loaded products are listed in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the tools dialog), for example to update an avatar when the animation it comes from has a new version. Fabrics can also be switched to another version, which replaces the fabric in the list, and removing their container removes the fabric.
 
 ## Workfiles
 
-Marvelous Designer projects (`.zprj`) are opened and saved with the Workfiles tool (**Workfile...** in the tools dialog). At launch, Marvelous Designer opens the workfile chosen in the launcher, or the last workfile when [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch) is on; otherwise it starts from an empty project copied to a temporary folder, to be saved with the Workfiles tool.
+Marvelous Designer projects (`.zprj`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfile...** in the tools dialog). At launch, Marvelous Designer opens the workfile chosen in the launcher, or the last workfile when [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch) is on; otherwise it starts from an empty project copied to a temporary folder, to be saved with the Workfiles tool.
 
 ## Troubleshooting
 
@@ -100,4 +100,5 @@ Marvelous Designer projects (`.zprj`) are opened and saved with the Workfiles to
 
 - [Marvelous Designer addon](index.md)
 - [Marvelous Designer addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Product types](../../../pipeline/product-types.md)

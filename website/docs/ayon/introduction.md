@@ -1,5 +1,5 @@
 ---
-title: AYON for admins and pipeline TDs
+title: Introduction to AYON
 sidebar_label: Introduction
 description: "What AYON is, how it can be used partly or fully, its main components, the ways it can be set up and hosted, and the projects it grew from: Pyblish, Avalon and OpenPype."
 verified: 2026-12-17
@@ -11,7 +11,7 @@ sources:
   - https://ayon.app/product/pipeline
 ---
 
-# AYON for admins and pipeline TDs
+# Introduction to AYON
 
 AYON is a production platform for creative studios that make VFX, animation, games and other media. It joins two things that studios usually run as separate systems:
 
@@ -76,7 +76,7 @@ flowchart LR
 
 The table above is the text version of this diagram.
 
-Where to read more: [how AYON works](how-ayon-works/index.md) (bundles, addons, project anatomy), [pipeline](../pipeline/index.md), [ASH](deployment/ash.md) and the [addons](../addons/index.md).
+Where to read more: [how AYON works](how-ayon-works/index.md) (bundles, addons, project anatomy), [pipeline](../pipeline/index.md), the [web UI](web-ui/app-header.md), [ASH](deployment/ash.md) and the [addons](../addons/index.md).
 
 ## Studio setups
 

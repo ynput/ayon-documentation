@@ -33,10 +33,10 @@ In an application that supports OpenAssetIO, an `ayon+entity://` URI of a repres
 
 With an application that supports OpenAssetIO fully, AYON's tools could take the place of the application's own dialogs. This is not available in shipped applications; it was shown as a proof of concept with Katana at the [OpenAssetIO Virtual Town Hall 2025](https://www.youtube.com/watch?v=VhfruPvJTCE&t=2070):
 
-- The application's **Browse** button for loading opens the AYON Loader.
-- Loading through a URI applies the representation's data, such as the frame range, and the loaded item shows in the Scene Inventory.
-- **Open file** opens the Workfiles tool.
-- **Render** and **Export** publish through the Publisher.
+- The application's **Browse** button for loading opens the AYON [Loader](loader.md).
+- Loading through a URI applies the representation's data, such as the frame range, and the loaded item shows in the [Scene Inventory](scene-inventory.md).
+- **Open file** opens the [Workfiles](workfiles.md) tool.
+- **Render** and **Export** publish through the [Publisher](publisher.md).
 
 An application would then work with AYON without a host integration of its own.
 

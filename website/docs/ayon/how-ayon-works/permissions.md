@@ -11,7 +11,7 @@ sources:
 
 # Permissions
 
-AYON decides what a request may do in two layers. The first layer is the access level of the account: admin, manager, user, service or guest. It decides what kind of account it is, and admins, managers and services stop there, with access to every project. The second layer applies to accounts with the **User** level only: access groups, assigned per project, define what the user can see and change inside that project. Managers and admins are not limited by access groups, as the Permissions page of the studio settings also says. This page explains how the two layers are evaluated on every request. The pages where levels and groups are set are described in Users, Permissions, Project permissions and Project access.
+AYON decides what a request may do in two layers. The first layer is the access level of the account: admin, manager, user, service or guest. It decides what kind of account it is, and admins, managers and services stop there, with access to every project. The second layer applies to accounts with the **User** level only: access groups, assigned per project, define what the user can see and change inside that project. Managers and admins are not limited by access groups, as the [Permissions](../web-ui/studio/permissions.md) page of the studio settings also says. This page explains how the two layers are evaluated on every request. The pages where levels and groups are set are described in [Users](../web-ui/studio/users.md), [Permissions](../web-ui/studio/permissions.md), [Project permissions](../web-ui/project/project-permissions.md) and [Project access](../web-ui/project/project-access.md).
 
 Permissions cover AYON data and actions only. They do not change who can read or write files on the studio storage.
 
@@ -146,6 +146,8 @@ The folder restrictions take a list of **Assigned**, **Hierarchy** and **Childre
 
 ## Related
 
+- [Users](../web-ui/studio/users.md)
+- [Attributes](../web-ui/studio/attributes.md)
 - [AYON entities](entities.md)
 - [Settings](settings.md)
 - [Bundles](bundles.md)

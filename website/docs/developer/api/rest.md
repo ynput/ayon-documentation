@@ -29,6 +29,8 @@ Every AYON server also generates its own reference from the OpenAPI specificatio
 
 The reference on this site is built from Ynput's public playground server, so its version and addon endpoints can differ from those of a studio's server.
 
+See [REST API](../../ayon/web-ui/rest-api.md) in the Web UI section.
+
 </Column>
 <Column>
 
@@ -50,7 +52,7 @@ This method expects a **Bearer token**, which you typically get by logging in wi
 ```
 
 ### Access as a Service User
-This method expects an AYON API key. You set the `X-Api-Key` header to your **AYON API Key**.
+This method expects an [AYON API key](../../ayon/web-ui/studio/users.md#service-users-and-api-keys). You set the `X-Api-Key` header to your **AYON API Key**.
 ```json
 {
   "X-Api-Key": "veryinsecureapikey"

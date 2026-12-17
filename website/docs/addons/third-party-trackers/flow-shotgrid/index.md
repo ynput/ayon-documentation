@@ -23,7 +23,7 @@ The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Product
 
 ## Requirements
 
-- A Flow site and a Flow script (script name and API key) with access to the projects to synchronize. The script name and key are stored as AYON secrets.
+- A Flow site and a Flow script (script name and API key) with access to the projects to synchronize. The script name and key are stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
 - For a manual synchronization from Flow, a Flow project name without spaces and a project code that doesn't start with a number.
 
 ## Features
@@ -36,7 +36,7 @@ The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Product
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In Flow, create a script for AYON, and store its name and API key as secrets.
+2. In Flow, create a script for AYON, and store its name and API key as [secrets](../../../ayon/web-ui/studio/secrets.md).
 3. In the studio settings, set the Flow site URL and the project code field (see [Connection](settings.md#connection)), and select the two secrets in [Service settings](settings.md#service-settings).
 4. Choose the synchronized entity types and the attribute mapping in the [compatibility settings](settings.md#shotgrid--ayon-compatibility-settings).
 5. Start the `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` services, see [Services](#services).
@@ -64,7 +64,7 @@ The addon also registers the representation trait `shotgrid.moviepath.v1` (**Use
 
 ## Services
 
-The services are started on the Services page with **Spawn a new service**: addon **Shotgrid**, the addon version of the production bundle, and the service. They log in to Flow with the script of the [service settings](settings.md#service-settings), which also set how often they process events.
+The services are started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **Shotgrid**, the addon version of the production bundle, and the service. They log in to Flow with the script of the [service settings](settings.md#service-settings), which also set how often they process events.
 
 ### `ShotgridLeecher`
 
@@ -169,3 +169,4 @@ The Flow site, project code field, local storage and service settings are studio
 ## Related
 
 - [Addon services](../../../ayon/how-ayon-works/services.md)
+- [Lists](../../../ayon/web-ui/production-tracking/lists.md)

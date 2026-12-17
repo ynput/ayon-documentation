@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [SyncSketch addon](index.md) are in **Studio settings > SyncSketch**, with overrides in **Project settings > SyncSketch**. Pasting a location below into the URI bar of the web app opens that setting. The SyncSketch credentials themselves are not addon settings: they are stored as secrets, and the settings only name them.
+The settings of the [SyncSketch addon](index.md) are in **Studio settings > SyncSketch**, with overrides in **Project settings > SyncSketch**. Pasting a location below into the URI bar of the web app opens that setting. The SyncSketch credentials themselves are not addon settings: they are stored as [secrets](../../../ayon/web-ui/studio/secrets.md), and the settings only name them.
 
 ## SyncSketch server config
 
@@ -73,4 +73,5 @@ Shown when **Project Mapping** is **Select from list**. Adds a `< Custom project
 ## Related
 
 - [SyncSketch addon](index.md)
+- [Secrets](../../../ayon/web-ui/studio/secrets.md)
 - [Settings and scopes](../../../ayon/how-ayon-works/settings.md)

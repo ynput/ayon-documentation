@@ -24,7 +24,7 @@ How AYON works in 3DEqualizer (3DE): the menu the [3DEqualizer addon](index.md) 
 <Columns widths="60 40">
 <Column>
 
-The AYON menu in the 3DE main window has only the AYON tools: no context line, workfile actions or workfile builder. The tools run in Qt inside 3DE, which hands control to them at the [Heartbeat Interval](settings.md#general). The Qt binding comes from a launch hook, which installs PySide2 into the Python of 3DE (PySide6 for Python newer than 3.10) when it is missing.
+The [AYON menu](../../../pipeline/ayon-menu.md) in the 3DE main window has only the AYON tools: no context line, workfile actions or workfile builder. The tools run in Qt inside 3DE, which hands control to them at the [Heartbeat Interval](settings.md#general). The Qt binding comes from a launch hook, which installs PySide2 into the Python of 3DE (PySide6 for Python newer than 3.10) when it is missing.
 
 </Column>
 <Column>
@@ -40,7 +40,7 @@ The addon adds the menu through the `PYTHON_CUSTOM_SCRIPTS_3DE4` environment var
 
 ## Products
 
-The creators of the Publisher make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -52,7 +52,7 @@ Each creator can make other product types on the same base type, set in its **Pr
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Create ...** in the AYON menu). The creators don't use a selection. What a `matchmove` product exports is set with its attributes in the Publisher:
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create ...** in the AYON menu). The creators don't use a selection. What a `matchmove` product exports is set with its attributes in the Publisher:
 
 - **Camera(s) to publish**: **All Cameras**, **Current Camera** (the default), **Reference Cameras**, **Sequence Cameras**, or one enabled camera by name.
 - **Model(s) to publish**: **No 3D Models At All** (the default), **All 3D Models**, or one model by name.
@@ -90,7 +90,7 @@ The published `matchmove` scripts are run in Nuke by its **Run matchmove script*
 
 ## Loading
 
-Products are loaded with the Loader (**Load ...** in the AYON menu):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load ...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -99,7 +99,7 @@ Products are loaded with the Loader (**Load ...** in the AYON menu):
 
 ### Scene Inventory and project notes
 
-The Scene Inventory (**Manage ...** in the AYON menu) lists the loaded containers; both loaders can update and switch their versions there.
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage ...** in the AYON menu) lists the loaded containers; both loaders can update and switch their versions there.
 
 AYON keeps track of the loaded containers and the publish instances in the **Project Notes** of the 3DE project, in a block between `AYON_CONTEXT::` and `::AYON_CONTEXT_END`. The rest of the notes can be used as before.
 
@@ -109,7 +109,7 @@ Changing the `AYON_CONTEXT::` block breaks the version management of the loaded 
 
 ## Workfiles
 
-3DE projects (`.3de`) are opened and saved with the Workfiles tool (**Work files ...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). A launch hook then starts 3DE with that project, or with the workfile given to the launch.
+3DE projects (`.3de`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work files ...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). A launch hook then starts 3DE with that project, or with the workfile given to the launch.
 
 ## Troubleshooting
 
@@ -120,4 +120,5 @@ Changing the `AYON_CONTEXT::` block breaks the version management of the loaded 
 
 - [3DEqualizer addon](index.md)
 - [3DEqualizer addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Nuke addon](../../compositing-editorial-applications/nuke/index.md)

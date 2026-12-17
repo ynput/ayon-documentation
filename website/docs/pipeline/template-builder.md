@@ -121,7 +121,7 @@ There is no separate publish placeholder type. Publishing is prepared by create 
 | Option | Meaning |
 |---|---|
 | **Folder Builder Type** | Where the products are searched. **Current folder**: the folder of the current task. **Linked folders**: folders linked to the current folder by the chosen link type (incoming links). **All folders**: all folders of the project, narrowed by the folder filter. |
-| **Link Type** | Folder-to-folder link type used for linked folders. Lists the project's link types whose input and output are both folders; a placeholder without a stored link type uses `template`. |
+| **Link Type** | Folder-to-folder link type used for linked folders. Lists the project's [link types](../ayon/web-ui/project/anatomy.md#link-types) whose input and output are both folders; a placeholder without a stored link type uses `template`. |
 | **Product base type** | Product type of the products to load. The list contains the types supported by the host's loaders. |
 | **Representation name** | Name of the representation to load (for example `ma`, `abc`, `usd`). Empty means any representation. |
 | **Version** | **Latest** (default) loads the last version of each product. **Hero** loads the hero version; products without a hero version, or without the representation in the hero version, are skipped. |
@@ -264,4 +264,9 @@ The menu entries (**Build Workfile from template**, **Update Workfile from templ
 ## Related
 
 - [Naming conventions](naming-conventions.md): path templates, which place the built workfile
+- [Workfiles](workfiles.md)
+- [Loader](loader.md)
+- [Publisher](publisher.md)
+- [Scene inventory](scene-inventory.md)
 - [Product types](product-types.md)
+- [Anatomy: link types](../ayon/web-ui/project/anatomy.md#link-types)

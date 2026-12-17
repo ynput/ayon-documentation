@@ -30,7 +30,7 @@ The launch also starts PureRef with these settings: `OpenFilesIn=CurrentWindow`,
 
 ### AYON menu
 
-The AYON menu of PureRef is the **Ayon tools** window, which stays on top while PureRef runs. It has the AYON tools without the Scene Inventory.
+The [AYON menu](../../../pipeline/ayon-menu.md) of PureRef is the **Ayon tools** window, which stays on top while PureRef runs. It has the AYON tools without the Scene Inventory.
 
 <!-- screenshot: the Ayon tools window next to a PureRef board -->
 
@@ -43,7 +43,7 @@ The AYON menu of PureRef is the **Ayon tools** window, which stays on top while 
 
 ## Creating products
 
-Products are created in the **Create** tab of the Publisher. The **Image** creator has one attribute, **Review** (on by default), which marks the published image as reviewable.
+Products are created in the **Create** tab of the [Publisher](../../../pipeline/publisher.md). The **Image** creator has one attribute, **Review** (on by default), which marks the published image as reviewable.
 
 ## Publishing
 
@@ -71,18 +71,18 @@ In version 0.1.0 the values of **Canvas background**, **Image borders** and **In
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the tools window):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the tools window):
 
 | Loader | Loads | What it does |
 |---|---|---|
 | **Load Image** | `render2d`, `source`, `plate`, `render`, `prerender`, `review`, `image` (the image extensions known to AYON core) | Opens the image in PureRef, which adds it to the current board, and records a container for it. |
 | **Load Workfile** | `workfile` (`.pur`) | Opens the board in PureRef as the current workfile. |
 
-The loaders have no update or remove actions, so loaded images can't be updated or removed from the Scene Inventory.
+The loaders have no update or remove actions, so loaded images can't be updated or removed from the [Scene Inventory](../../../pipeline/scene-inventory.md).
 
 ## Workfiles
 
-Boards are opened and saved as `.pur` with the Workfiles tool (**Workfile...** in the tools window). At launch, PureRef opens the last workfile, and `CURRENT_PUR` points to it. When the last workfile is not used or does not exist, PureRef starts with an empty `untitled.pur` in the temporary folder of the project.
+Boards are opened and saved as `.pur` with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfile...** in the tools window). At launch, PureRef opens the last workfile, and `CURRENT_PUR` points to it. When the last workfile is not used or does not exist, PureRef starts with an empty `untitled.pur` in the temporary folder of the project.
 
 A `.pur` file has no place for AYON data, so the addon keeps it as JSON files in a `.pureref_metadata` folder in the work directory (`AYON_WORKDIR`):
 
@@ -97,4 +97,5 @@ The last three are kept in a subfolder named after the workfile, and are copied 
 
 - [PureRef addon](index.md)
 - [PureRef addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Product types](../../../pipeline/product-types.md)

@@ -24,7 +24,7 @@ How AYON works in Blender: the menu the [Blender addon](index.md) adds, how prod
 <Columns widths="60 40">
 <Column>
 
-The AYON menu in Blender's top bar has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Set Frame Range** and **Set Resolution**, and the **Templated Workfile** submenu, see [Templated workfile build](#templated-workfile-build). Blender adds:
+The [AYON menu](../../../pipeline/ayon-menu.md) in Blender's top bar has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Set Frame Range** and **Set Resolution**, and the **Templated Workfile** submenu, see [Templated workfile build](#templated-workfile-build). Blender adds:
 
 - **Set Unit Scale**: applies the unit scale of the [Unit scale](settings.md#unit-scale) settings.
 - **Create Render Setup**: builds the compositor setup for rendering from the project settings, see [Render setup](#render-setup).
@@ -47,7 +47,7 @@ A launch hook starts Blender with `--python-use-system-env`, so that it uses the
 
 ## Products
 
-The creators of the Publisher make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -69,7 +69,7 @@ A legacy convertor finds products created by earlier versions of the addon and c
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Create...** in the AYON menu). With **Use selection** on, the default, a creator takes the objects selected in the Outliner.
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). With **Use selection** on, the default, a creator takes the objects selected in the Outliner.
 
 - **Where instances live**: each instance is an object or a collection inside the `AYON_INSTANCES` collection of the scene. It holds the instance data; don't remove it.
 - **Model**, **Rig**, **Layout**: the selected objects are parented under a new empty that stands for the product. Select only the top-level parent of a hierarchy, so the existing parenting is kept.
@@ -115,7 +115,7 @@ The farm path is described in [Farm](../../../pipeline/farm.md). Render instance
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the AYON menu). The loader options are in the [Loader plugins](settings.md#loader-plugins) settings.
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu). The loader options are in the [Loader plugins](settings.md#loader-plugins) settings.
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -135,13 +135,13 @@ Products are loaded with the Loader (**Load...** in the AYON menu). The loader o
 
 ### Scene Inventory and version locks
 
-The Scene Inventory (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them, also when they were appended rather than linked. Removing a loaded rig there also removes the animation instances made from it. Blender adds:
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them, also when they were appended rather than linked. Removing a loaded rig there also removes the animation instances made from it. Blender adds:
 
 - **Lock versions** and **Unlock versions**: the lock is stored in the AYON data of the container, and a locked container is skipped when versions are updated and by the outdated-content check.
 
 ## Workfiles
 
-Scenes are opened and saved with the Workfiles tool (**Work Files...**). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
+Scenes are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...**). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
 
 ### New and opened scenes
 
@@ -181,4 +181,5 @@ The **Workfile** group of the same settings sets the scene color management: the
 
 - [Blender addon](index.md)
 - [Blender addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Templated workfile builder](../../../pipeline/template-builder.md)

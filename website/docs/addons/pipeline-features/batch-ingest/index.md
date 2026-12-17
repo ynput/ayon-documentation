@@ -116,4 +116,5 @@ The settings are the presets offered by the creator: product definitions with th
 ## Related
 
 - [Tray Publisher addon](../../essentials/traypublisher/index.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Product types](../../../pipeline/product-types.md)

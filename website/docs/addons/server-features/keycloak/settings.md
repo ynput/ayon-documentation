@@ -16,7 +16,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Keycloak addon](index.md) are in **Studio settings > Keycloak**. Pasting a location below into the URI bar of the web app opens that setting. The addon reads the connection and button settings when the server starts, so changing them needs a server restart; the role mappings and the default role are read at each login. The Keycloak realm and client themselves are set up in Keycloak, and the client ID and secret are stored as AYON secrets, which the settings refer to by name.
+The settings of the [Keycloak addon](index.md) are in **Studio settings > Keycloak**. Pasting a location below into the URI bar of the web app opens that setting. The addon reads the connection and button settings when the server starts, so changing them needs a server restart; the role mappings and the default role are read at each login. The Keycloak realm and client themselves are set up in Keycloak, and the client ID and secret are stored as [AYON secrets](../../../ayon/web-ui/studio/secrets.md), which the settings refer to by name.
 
 :::note Project settings have no effect
 The Keycloak settings also appear in **Project settings > Keycloak**, but values set there have no effect. Keycloak is a system addon and reads only the studio settings. Its version can't be set in a [project bundle](../../../ayon/how-ayon-works/bundles.md#project-bundles): every project uses the version of the studio bundle.

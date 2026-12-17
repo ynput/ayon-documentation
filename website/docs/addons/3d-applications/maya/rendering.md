@@ -33,7 +33,7 @@ The scene's renderer is read when the render settings are applied. Another rende
 
 ## Creating render instances
 
-The **Render** creator (`renderlayer`) in the Publisher makes one instance for each render layer of the scene's Render Setup. Its attributes:
+The **Render** creator (`renderlayer`) in the [Publisher](../../../pipeline/publisher.md) makes one instance for each render layer of the scene's Render Setup. Its attributes:
 
 - **Render target**: where the render is made: **Local machine rendering**, **Use existing frames (local)** or **Farm Rendering**. The farm option publishes through the render farm integration, such as the Deadline addon. The default comes from the [Default Render Target](settings.md#render-settings) setting, **Farm Rendering** by default.
 - **Local render method**: shown for **Local machine rendering**: **Batch Render** or **Render Sequence**, see [Local render and farm](#local-render-and-farm). The default comes from the [Default Local Render Method](settings.md#render-settings) setting, **Batch Render** by default.
@@ -101,7 +101,7 @@ The cache products (`ass`, `animation`, `pointcache`, `oxcache`, `proxyAbc`, `re
 
 | Loader | Loads | What it does |
 |---|---|---|
-| **Load as Arnold standin** | `ass`, `assProxy`, `animation`, `model`, `proxyAbc`, `pointcache`, `usd`, `oxcache` (`.ass`, `.abc`, `.usd`, `.usda`, `.usdc`) | Loads the file as an Arnold standin node, so caches such as animation can be placed without a file reference. Looks can be assigned to a loaded scene source or Alembic standin from the Look Assigner; a standin proxy does not take look assignments. |
+| **Load as Arnold standin** | `ass`, `assProxy`, `animation`, `model`, `proxyAbc`, `pointcache`, `usd`, `oxcache` (`.ass`, `.abc`, `.usd`, `.usda`, `.usdc`) | Loads the file as an Arnold standin node, so caches such as animation can be placed without a file reference. Looks can be assigned to a loaded scene source or Alembic standin from the [Look Assigner](../../../pipeline/look-assigner.md); a standin proxy does not take look assignments. |
 | **Load VDB to Arnold** | `vdbcache` (`.vdb`) | Loads OpenVDB data into an `aiVolume`. |
 
 ## V-Ray

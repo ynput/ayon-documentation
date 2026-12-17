@@ -20,7 +20,7 @@ sources:
 
 <!-- screenshot: SiteSync tab with the site selection and the representation table -->
 
-The SiteSync addon adds this tab to every project. It shows where the published representations of the project are, between two sites; the sites and states are described on the [addon page](index.md#sites-and-providers). The tab only shows states: transfers are marked from the Loader and done by the sync.
+The SiteSync addon adds this tab to every project. It shows where the published representations of the project are, between two sites; the sites and states are described on the [addon page](index.md#sites-and-providers). The tab only shows states: transfers are marked from the [Loader](../../../pipeline/loader.md#site-sync) and done by the sync.
 
 ## Representation table
 
@@ -34,7 +34,7 @@ Selecting a representation in the representation table opens **Site sync details
 
 ### Site selection
 
-**Local site** and **Remote site** choose the two sites to compare. Their options are the active and remote sites that the current user has set for the project in the site settings.
+**Local site** and **Remote site** choose the two sites to compare. Their options are the active and remote sites that the current user has set for the project in the [site settings](../../../ayon/web-ui/project/site-settings.md).
 
 ### Filters and sorting
 

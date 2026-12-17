@@ -36,14 +36,14 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. In each project, an administrator starts **Initialize history** on the Reports tab, once. It builds the daily history used by historical timelines and rebuilds the earlier days from the events of the project.
 3. Optionally, set the [review statuses](settings.md#review-statuses).
 
 ## Frontend
 
 - [Reports tab](reports-tab.md), in the project tab row: dashboards of charts and text cards.
-- **Chart tasks by {column}** and **Chart folders by {column}** in the column menu of the Overview chart the values of that column, following the table's filters and slicer.
+- **Chart tasks by {column}** and **Chart folders by {column}** in the column menu of the [Overview](../../../ayon/web-ui/production-tracking/overview.md) chart the values of that column, following the table's filters and slicer.
 - **Show in Reports** in the folder context menu of the Overview opens the Reports tab for that folder.
 
 ## Server
@@ -53,7 +53,7 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 - **Dashboards**: dashboard cards are stored in AYON's documents table, behind views. Card access follows the access of the view. Dashboards from older versions move there the first time someone who can edit them opens them.
 - **History**: a per-project table with one snapshot of each folder, task and version per day. **Initialize history** creates it and reconstructs earlier states from entity events; afterwards, the addon follows the server's `entity.*` events and adds snapshots as they happen, while it is in the production bundle. Long queries stop after two minutes.
 - **Metrics catalog**: metrics such as counts, overdue and unassigned tasks, cycle and lead time, throughput, review turnaround, rework, on-time rate and frames delivered, which the [AYON MCP server addon](../mcp/index.md) registers as tools for AI agents.
-- **Access**: users who are not managers or administrators only count entities in folders they can access. Charts follow the **Show sibling tasks** and **Restrict attribute read** settings of access groups: hidden tasks are not counted, and hidden attributes can't be used to group, filter or aggregate.
+- **Access**: users who are not managers or administrators only count entities in folders they can access. Charts follow the **Show sibling tasks** and **Restrict attribute read** settings of access groups (see [permissions](../../../ayon/web-ui/studio/permissions.md)): hidden tasks are not counted, and hidden attributes can't be used to group, filter or aggregate.
 
 ### Endpoints
 
@@ -80,4 +80,6 @@ The settings are studio settings with project overrides, and are described on th
 
 ## Related
 
+- [Views](../../../ayon/web-ui/views.md)
+- [Task progress](../../../ayon/web-ui/production-tracking/task-progress.md)
 - [AYON MCP server addon](../mcp/index.md)

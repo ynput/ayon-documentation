@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [core addon](index.md) are in **Studio settings > Core**, and projects can override most of them in **Project settings > Core**. Pasting a location below into the URI bar of the web app opens that setting. How studio values and project overrides combine is described in [Settings](../../../ayon/how-ayon-works/settings.md). The templates that the profiles below select by name (work, publish, hero and staging templates) are defined in the project anatomy, not here, and the color management switch and file rules of each application are in the settings of its host addon.
+The settings of the [core addon](index.md) are in **Studio settings > Core**, and projects can override most of them in **Project settings > Core**. Pasting a location below into the URI bar of the web app opens that setting. How studio values and project overrides combine is described in [Settings](../../../ayon/how-ayon-works/settings.md). The templates that the profiles below select by name (work, publish, hero and staging templates) are defined in the [project anatomy](../../../ayon/web-ui/project/anatomy.md), not here, and the color management switch and file rules of each application are in the settings of its host addon.
 
 Most lists are **profile lists**: each profile has filters, such as **Host names**, **Task types**, **Task names**, **Product base types** or **Product names**, and values. An empty filter matches everything, and filter values can be regular expressions. The profile whose filters match the most values of the context is used; when several match equally, the earlier one in the list wins. A profile without filters acts as the default. When no profile matches, the feature uses its built-in behavior, which is given for each list.
 
@@ -97,7 +97,7 @@ Sorts tasks in the tools by the order of task types in the project anatomy. Loca
 
 <SettingLocation uri="ayon+settings://core/tools/creator" scope="studio project" />
 
-Product naming and the creators offered in the Publisher. How product names are built is described in [Naming conventions](../../../pipeline/naming-conventions.md).
+Product naming and the creators offered in the [Publisher](../../../pipeline/publisher.md). How product names are built is described in [Naming conventions](../../../pipeline/naming-conventions.md).
 
 <!-- screenshot: settings editor, Creator -->
 
@@ -165,7 +165,7 @@ Creator labels as shown in the Publisher. Regular expressions are supported.
 
 <SettingLocation uri="ayon+settings://core/tools/Workfiles" scope="studio project" />
 
-Behavior of the Workfiles tool and of application launches. The actions of the tool are switched in [Workfile actions](#workfile-actions).
+Behavior of the [Workfiles tool](../../../pipeline/workfiles.md) and of application launches. The actions of the tool are switched in [Workfile actions](#workfile-actions).
 
 <!-- screenshot: settings editor, Workfiles -->
 
@@ -246,7 +246,7 @@ Workfile locking per host. While enabled, an integration that supports locks wri
 
 <SettingLocation uri="ayon+settings://core/tools/loader" scope="studio project" />
 
-The interface of the Loader (also opened from the tray as the Browser), the core loader actions it shows, and the product type filter of its legacy interface.
+The interface of the [Loader](../../../pipeline/loader.md) (also opened from the tray as the Browser), the core loader actions it shows, and the product type filter of its legacy interface.
 
 <!-- screenshot: settings editor, Loader -->
 
@@ -394,7 +394,7 @@ Minimum length of the comment before the Publisher continues.
 
 <SettingLocation uri="ayon+settings://core/tools/delivery" scope="studio project" />
 
-The templates and recipes offered in the delivery dialog of the Loader. A recipe delivers with its default template, and with another template for representations that match one of its overrides, for example EXRs into a plates folder. The templates are the `delivery` templates of the project anatomy.
+The templates and recipes offered in the delivery dialog of the [Loader](../../../pipeline/loader.md#delivery). A recipe delivers with its default template, and with another template for representations that match one of its overrides, for example EXRs into a plates folder. The templates are the `delivery` templates of the [project anatomy](../../../ayon/web-ui/project/anatomy.md#delivery).
 
 <!-- screenshot: settings editor, Delivery -->
 
@@ -1498,7 +1498,7 @@ After a successful farm publish, deletes the staging folders the rendered files 
 
 <SettingLocation uri="ayon+settings://core/workfile_actions" scope="studio project" />
 
-Shows or hides the core actions of the Workfiles tool, which appear in the context menu of the file list and as quick action buttons. Each action has one field, **Enabled**. Actions that other addons add are switched in the settings of those addons.
+Shows or hides the core actions of the [Workfiles tool](../../../pipeline/workfiles.md#workfile-actions), which appear in the context menu of the file list and as quick action buttons. Each action has one field, **Enabled**. Actions that other addons add are switched in the settings of those addons.
 
 <!-- screenshot: settings editor, Workfile actions -->
 
@@ -1608,7 +1608,8 @@ In 1.10.7 the replacement does not work as described: the code swaps the argumen
 
 - [Core addon](index.md): the tools, plugins and hooks these settings shape.
 - [Settings](../../../ayon/how-ayon-works/settings.md): scopes and overrides.
+- [Project anatomy](../../../ayon/web-ui/project/anatomy.md): the templates selected by the profiles.
 - [Naming conventions](../../../pipeline/naming-conventions.md): product names, templates and their keys.
 - [Color management on launch](../../../pipeline/color-management-on-launch.md) and [Color management in publishing](../../../pipeline/color-management-in-publishing.md).
-- [Publishing](../../../pipeline/publishing.md) and Publisher.
+- [Publishing](../../../pipeline/publishing.md) and [Publisher](../../../pipeline/publisher.md).
 - [Applications addon settings](../applications/settings.md): applications, tools and environment values.

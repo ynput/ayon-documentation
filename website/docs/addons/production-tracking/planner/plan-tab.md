@@ -187,7 +187,7 @@ The display settings of the Plan and [Schedule](schedule-tab.md) timelines; they
 | Event sorting (Plan) | **Auto** stacks events compactly; otherwise one row per event, sorted by **Start Date**, **Duration**, **Name**, **Task Type** or **Resource Count**. |
 | **Snap to events** | On by default: a dragged event snaps to the edges of nearby events. Times snap to the grid of the zoom level: hours in day view, days in week view. |
 | Event preview | Hover preview, on by default. |
-| Views | Filters, grouping, sorting, zoom and the settings above are saved in views. |
+| [Views](../../../ayon/web-ui/views.md) | Filters, grouping, sorting, zoom and the settings above are saved in views. |
 | **Export** (Plan only) | **Export** in the menu of the sidebar header (all groups) or of a group row. Exports the bookings of a date range and selected groups as CSV (spreadsheet) or ICS (calendar), or copies them to the clipboard. On the Schedule, tasks can only be copied as tab-separated rows. |
 
 ## Related
@@ -195,3 +195,4 @@ The display settings of the Plan and [Schedule](schedule-tab.md) timelines; they
 - [Planner addon](index.md)
 - [Resources tab](resources-tab.md)
 - [Schedule tab](schedule-tab.md)
+- [Views](../../../ayon/web-ui/views.md)

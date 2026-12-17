@@ -32,7 +32,7 @@ All of this applies to local launches only.
 <Columns widths="60 40">
 <Column>
 
-The AYON menu of SpeedTree is a floating window next to SpeedTree, since SpeedTree has no menu API for AYON. It stays on top, can't be closed with the standard close icon, and has the AYON tools without the Scene Inventory.
+The [AYON menu](../../../pipeline/ayon-menu.md) of SpeedTree is a floating window next to SpeedTree, since SpeedTree has no menu API for AYON. It stays on top, can't be closed with the standard close icon, and has the AYON tools without the Scene Inventory.
 
 </Column>
 <Column>
@@ -53,7 +53,7 @@ More product types for the Model creator are set in the [Create plugins](setting
 
 ## Creating products
 
-Products are created in the **Create** tab of the Publisher. The **Model** creator has no options: it always publishes the whole scene.
+Products are created in the **Create** tab of the [Publisher](../../../pipeline/publisher.md). The **Model** creator has no options: it always publishes the whole scene.
 
 ## Publishing
 
@@ -68,7 +68,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the tools window):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the tools window):
 
 | Loader | Loads | What it does |
 |---|---|---|
@@ -78,7 +78,7 @@ Other product types can't be loaded, because of limits of the SpeedTree API. A S
 
 ## Workfiles
 
-Scenes are opened and saved as `.spm` with the Workfiles tool (**Workfile...** in the tools window). When the launch asks for the last workfile and it exists, or a specific workfile is given, that file is opened. Otherwise the addon copies a template `.spm` file to a temporary folder and opens it: the [Custom Template Path](settings.md#general) when the file exists, or else `tree_templates/Games/Blank.spm` next to the SpeedTree installation.
+Scenes are opened and saved as `.spm` with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfile...** in the tools window). When the launch asks for the last workfile and it exists, or a specific workfile is given, that file is opened. Otherwise the addon copies a template `.spm` file to a temporary folder and opens it: the [Custom Template Path](settings.md#general) when the file exists, or else `tree_templates/Games/Blank.spm` next to the SpeedTree installation.
 
 :::caution Save the temporary copy
 Work that stays in the temporary copy of the template is lost when SpeedTree closes, unless it is saved with the Workfiles tool.
@@ -92,4 +92,5 @@ Work that stays in the temporary copy of the template is lost when SpeedTree clo
 
 - [SpeedTree addon](index.md)
 - [SpeedTree addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Product types](../../../pipeline/product-types.md)
