@@ -45,5 +45,5 @@ Most changes on the server apply at once, without a server restart. When one nee
 
 ## Related
 
-- [AYON for admins and pipeline TDs](../introduction.md)
+- [Introduction](../introduction.md)
 - [Artist workstation setup](../workstation-setup.md)
