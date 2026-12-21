@@ -37,9 +37,9 @@ The Kitsu addon provides a one-way sync from a [Kitsu](https://www.cg-wire.com/k
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the email and password of the Kitsu account as secrets.
-3. In the studio settings, set the Kitsu server URL and select the two secrets (see [General](settings.md#general)).
-4. Start the `processor` service, see [`processor`](#processor).
+2. Store the email and password of the Kitsu account as secrets on the **Secrets** page of the studio settings.
+3. In the studio settings, set the Kitsu server URL and select the two secrets (see [General](settings.md#general)). Use an address that the AYON server and the service host can reach: `localhost` or `127.0.0.1` points to the container of the server or of the service, not to a Kitsu server on the same machine.
+4. Start the `processor` service, with the addon version of the production bundle, see [`processor`](#processor) and [Addon services](../../../ayon/how-ayon-works/services.md).
 5. Pair the Kitsu projects on the [Kitsu tab](kitsu-tab.md) of the Studio Settings.
 6. Artists sign in to Kitsu once with **Kitsu Connect** in the tray, see [Kitsu login](#kitsu-login).
 
@@ -144,7 +144,7 @@ The addon adds no attributes. The link to Kitsu is kept in the data of the AYON 
 | Person | AYON user, named `first.last` | Only when [Sync users](settings.md#sync-users) is on. A new user gets the default password from the settings, which the user should change. The AYON role comes from the Kitsu role by the role mapping, the user gets the configured access group, and a person deactivated in Kitsu becomes an inactive user. Existing users are not renamed. |
 | Casting | Links of the configured link type between shots or assets and the assets cast in them | Only when [Sync casting](settings.md#sync-casting) is on. Links removed from the casting are deleted. |
 
-Deleting an entity in Kitsu deletes the matching folder or task in AYON, with its content.
+Deleting an entity in Kitsu deletes the matching folder or task in AYON, with its content. Folder names come from Kitsu: a folder renamed in Kitsu is renamed in AYON, and a folder renamed in AYON gets its Kitsu name back at the next synchronization of the entity.
 
 ### Endpoints
 

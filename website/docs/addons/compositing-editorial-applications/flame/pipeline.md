@@ -25,15 +25,17 @@ Before Flame starts on the local machine, a launch hook creates the Flame projec
 
 With **Automated Project setup** off in the [Hooks](settings.md#hooks) settings, the Wiretap setup is skipped: the Flame project with the AYON project name must already exist, and Flame starts in it with a new workspace.
 
-The hook also adds the launch arguments and opens the file permissions of the project data. The Wiretap setup needs these environment variables on the Flame application variant:
+The hook also adds the launch arguments and opens the file permissions of the project data. The launch reads these environment variables of the Flame application; the first three are set per variant and must match the Flame version installed:
 
 | Variable | Purpose |
 |---|---|
 | `AYON_FLAME_PYTHON_EXEC` | The Python executable of Flame. Required by the pre-launch hook. |
 | `AYON_FLAME_PYTHONPATH` | The Python path of Flame. Required by the pre-launch hook. |
 | `AYON_WIRETAP_TOOLS` | The Wiretap tools used to talk to the Wiretap server. |
-| `FLAME_WIRETAP_VOLUME` | The Wiretap volume that holds the Flame projects. |
-| `FLAME_WIRETAP_HOSTNAME`, `FLAME_WIRETAP_GROUP` | Optional. The Wiretap host and group. |
+| `FLAME_WIRETAP_VOLUME` | The Wiretap volume that holds the Flame projects, `stonefs` by default. Flame's `vic` tool lists the volumes, for example `/opt/Autodesk/io/<Flame version>/bin/vic -v stonefs`. Flame 2026 and later have no volumes and ignore it. |
+| `FLAME_WIRETAP_HOSTNAME` | Optional. The host of the Wiretap server; empty means the Flame machine (`localhost`). |
+| `FLAME_WIRETAP_GROUP` | Optional. The group of the Flame project, `staff` by default. Empty means `staff` before Flame 2026, and the group of the current user from Flame 2026; a group that is set must exist on the Wiretap host. |
+| `FLAME_SCRIPT_DIRS` | Optional. Folders of studio Flame Python scripts. The launch copies them, with the AYON scripts, into `/opt/Autodesk/shared/python`. |
 
 ### Bookmarks and export presets
 

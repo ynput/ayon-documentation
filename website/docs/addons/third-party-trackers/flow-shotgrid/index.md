@@ -23,7 +23,7 @@ The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Product
 
 ## Requirements
 
-- A Flow site and a Flow script (script name and API key) with access to the projects to synchronize. The script name and key are stored as AYON secrets.
+- A Flow site, with admin access to create a script for AYON and to change the tracking settings of the projects.
 - For a manual synchronization from Flow, a Flow project name without spaces and a project code that doesn't start with a number.
 
 ## Features
@@ -36,11 +36,19 @@ The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Product
 ## Setting up
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In Flow, create a script for AYON, and store its name and API key as secrets.
-3. In the studio settings, set the Flow site URL and the project code field (see [Connection](settings.md#connection)), and select the two secrets in [Service settings](settings.md#service-settings).
-4. Choose the synchronized entity types and the attribute mapping in the [compatibility settings](settings.md#shotgrid--ayon-compatibility-settings).
-5. Start the `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` services, see [Services](#services).
-6. Synchronize the projects and import the users on the [Shotgrid tab](shotgrid-tab.md), then turn on automatic synchronization, see [Automatic synchronization](#automatic-synchronization).
+2. In Flow, open **Admin > Scripts** and add a script for AYON with the **API Admin** permission group. Copy the application key when the script is saved, since Flow shows it only once.
+3. Store the application key as a secret on the **Secrets** page of the studio settings.
+4. In the studio settings, set the Flow site URL and the project code field (see [Connection](settings.md#connection)). In [Service settings](settings.md#service-settings), select the secret in **ShotGrid's Script api key** and enter the name of the Flow script in **ShotGrid's Script Name**.
+5. In each Flow project, open **Project Actions > Tracking Settings**, make the entity types to synchronize visible, and set their hierarchy, for example `Shot` under `Sequence`, `Sequence` under `Episode` and `Asset` under its asset type. A hidden entity type is skipped. An entity type with a flat hierarchy is synchronized directly under the project folder, unless [Folder re-parenting](settings.md#folder-re-parenting) places it elsewhere.
+6. Choose the synchronized entity types and the attribute mapping in the [compatibility settings](settings.md#shotgrid--ayon-compatibility-settings). Tasks need `Task` and comments need `Note` in **ShotGrid Enabled Entities**.
+7. Start the `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` services, see [Services](#services). The leecher and the processor read the addon settings when they start: restart them after changing the settings.
+8. Synchronize each project once on the [Shotgrid tab](shotgrid-tab.md), which also creates the project on the side where it is missing:
+   - A project from Flow: **Flow ► AYON** adds the Flow entity types, statuses and pipeline steps to the AYON project anatomy as folder types, statuses and task types.
+   - A project from AYON: **AYON ► Flow** creates the Flow project and its AYON fields. It stops with an error when a folder type of the AYON project is an enabled entity type that is hidden in the tracking settings of the Flow project.
+
+   Synchronize again after enabling entity types or changing the tracking settings.
+9. Import the Flow users with **Sync Active Users** on the [Shotgrid tab](shotgrid-tab.md), and give them access to the projects on the **Project access** page, see [Permissions](../../../ayon/how-ayon-works/permissions.md#layer-2-access-groups). Task assignees are matched through the imported users.
+10. Turn on automatic synchronization for each project, see [Automatic synchronization](#automatic-synchronization).
 
 ## Frontend
 
@@ -122,7 +130,7 @@ So the shot `SH010-a` gets the name `SH010_a`. Where the folders go in the hiera
 
 | Synchronized data | Direction |
 |---|---|
-| Creation, removal and renaming of folders, tasks and versions | Both directions |
+| Creation, removal and renaming of folders, tasks and versions | Both directions, except the creation of versions in Flow (see below) |
 | Statuses of folders, tasks and versions | Both directions |
 | Task assignees | Both directions, matched through the imported users |
 | Tags | AYON to Flow from the tag changes of folders and tasks; Flow to AYON with the hierarchy |
@@ -131,7 +139,7 @@ So the shot `SH010-a` gets the name `SH010_a`. Where the folders go in the hiera
 | Reviewables | AYON to Flow: a reviewable created in AYON is uploaded to the matching Flow version |
 | Playlists and lists | Both directions |
 
-Hero versions are not sent to Flow. A comment that fails to synchronize is logged and skipped, without stopping the others.
+Hero versions are not sent to Flow, and a version created in Flow is not created in AYON, since Flow has no product name or version number for it. A comment that fails to synchronize is logged and skipped, without stopping the others.
 
 ### Automatic synchronization
 

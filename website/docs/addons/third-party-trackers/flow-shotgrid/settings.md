@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Flow (ShotGrid) addon](index.md) are in **Studio settings > Shotgrid**, and some of them can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Flow script credentials are stored as AYON [secrets](../../../ayon/how-ayon-works/settings.md), and the [services](index.md#services) that synchronize the data run on a worker; neither is configured here beyond picking the secrets.
+The settings of the [Flow (ShotGrid) addon](index.md) are in **Studio settings > Shotgrid**, and some of them can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The API key of the Flow script is stored as an AYON [secret](../../../ayon/how-ayon-works/settings.md), and the [services](index.md#services) that synchronize the data run on a worker; neither is configured here beyond picking the secret.
 
 ## Connection
 
@@ -187,7 +187,7 @@ AYON secret that holds the API key of the Flow script.
 </Setting>
 <Setting name="ShotGrid's Script Name">
 
-AYON secret that holds the name of the Flow script.
+Name of the Flow script, as plain text, not a secret.
 
 </Setting>
 </Settings>
