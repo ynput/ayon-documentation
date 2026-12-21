@@ -28,9 +28,9 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 
 ## Features
 
-- **Dashboards**: charts and text cards per project, saved as views, with slicer, filters and export to PDF or CSV, see [Reports tab](reports-tab.md).
-- **Current state and history**: charts of the data as it is now, or over days, weeks, months or years from a daily history, see [Data types](reports-tab.md#data-types).
-- **Metrics**: counts, sums, averages, cycle time and days overdue, see [Chart editor](reports-tab.md#settings).
+- **Dashboards**: charts and text cards per project, saved as views, with slicer, filters and export to PDF or CSV.
+- **Current state and history**: charts of the data as it is now, or over days, weeks, months or years from a daily history.
+- **Metrics**: counts, sums, averages, cycle time and days overdue.
 - **Charts from the Overview**: chart a column or open a folder in Reports from the Overview, see [Frontend](#frontend).
 - **Metrics catalog for AI agents**: production metrics that the AYON MCP server offers as tools, see [Server](#server).
 
@@ -42,7 +42,7 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 
 ## Frontend
 
-- [Reports tab](reports-tab.md), in the project tab row: dashboards of charts and text cards.
+- **Reports tab**, in the project tab row: dashboards of charts and text cards.
 - **Chart tasks by {column}** and **Chart folders by {column}** in the column menu of the Overview chart the values of that column, following the table's filters and slicer.
 - **Show in Reports** in the folder context menu of the Overview opens the Reports tab for that folder.
 

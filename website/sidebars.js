@@ -452,15 +452,7 @@ const sidebars = {
                 "addons/3d-applications/motionbuilder/settings",
             ],
         },
-        {
-            type: "category",
-            label: "Node Graph",
-            collapsed: true,
-            link: { type: "doc", id: "addons/production-tracking/node-graph/index" },
-            items: [
-                "addons/production-tracking/node-graph/node-graph-tab",
-            ],
-        },
+        "addons/production-tracking/node-graph/index",
         {
             type: "category",
             label: "Nuke",
@@ -507,10 +499,6 @@ const sidebars = {
             collapsed: true,
             link: { type: "doc", id: "addons/production-tracking/planner/index" },
             items: [
-                "addons/production-tracking/planner/plan-tab",
-                "addons/production-tracking/planner/resources-tab",
-                "addons/production-tracking/planner/schedule-tab",
-                "addons/production-tracking/planner/subtasks",
                 "addons/production-tracking/planner/settings",
             ],
         },
@@ -559,7 +547,6 @@ const sidebars = {
             collapsed: true,
             link: { type: "doc", id: "addons/production-tracking/reports/index" },
             items: [
-                "addons/production-tracking/reports/reports-tab",
                 "addons/production-tracking/reports/settings",
             ],
         },
@@ -569,7 +556,6 @@ const sidebars = {
             collapsed: true,
             link: { type: "doc", id: "addons/production-tracking/review/index" },
             items: [
-                "addons/production-tracking/review/review-tab",
                 "addons/production-tracking/review/settings",
             ],
         },

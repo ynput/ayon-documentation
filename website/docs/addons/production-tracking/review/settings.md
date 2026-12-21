@@ -27,7 +27,7 @@ The settings of the [Review addon](index.md) are in **Studio settings > Review**
 <Settings>
 <Setting name="Allow guest links" default="Enabled">
 
-Lets users share a review session through an open link, which anyone who has it can use to view the session without signing in; see [Open links](review-tab.md#open-links). When it is off, open links can't be created and existing ones no longer sign new visitors in. Guests already signed in through a link keep their session until it expires. The links are kept, so turning the setting on again makes them work again. Guests invited by email are not affected.
+Lets users share a review session through an open link, which anyone who has it can use to view the session without signing in. When it is off, open links can't be created and existing ones no longer sign new visitors in. Guests already signed in through a link keep their session until it expires. The links are kept, so turning the setting on again makes them work again. Guests invited by email are not affected.
 
 </Setting>
 </Settings>

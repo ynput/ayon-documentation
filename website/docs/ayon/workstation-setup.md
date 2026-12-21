@@ -69,15 +69,15 @@ Read more: [Applications addon](../addons/essentials/applications/index.md).
 
 ## AYON launcher
 
-The launcher is downloaded from the studio's AYON Server and can be installed in different ways:
+Workstations install the launcher from the installers on the studio's AYON Server: the official releases, or custom builds uploaded as described in the [launcher developer docs](../developer/launcher/index.md). The studio decides how it is installed:
 
 - **For all users** of a machine. This needs administrative privileges.
 - **For one user only.**
 - In a **shared location**, so that machines use the same installation.
 
-:::note Supported platforms
+:::note Launcher builds
 
-The official AYON launcher releases are made for:
+The official AYON launcher builds are made for:
 
 - **Windows:** `win-setup.exe`
 - **macOS:** `.dmg`, for Apple silicon (M1 or newer) since launcher 1.5.0, with a dependency package built for `arm64` as well. A bundle has one launcher and one dependency package for macOS, so a studio with Intel Macs uses Intel builds on all its Macs, see [Intel and Apple silicon Macs](../developer/launcher/index.md#intel-and-apple-silicon-macs).
@@ -110,7 +110,7 @@ AYON
 
 The **launcher storage** can be shared between machines of the same operating system. The **launcher local folder** is never shared: each user on each machine has their own.
 
-The launcher updates itself to the version the studio's bundle specifies every time it starts. The environment variables are described in the [launcher developer docs](../developer/launcher/index.md#environment-variables).
+The bundle sets the launcher version: when it names another version than the installed one, the launcher installs that version from the server at its next start, see [How a workstation picks and installs its bundle](how-ayon-works/bundles.md#how-a-workstation-picks-and-installs-its-bundle). The environment variables are described in the [launcher developer docs](../developer/launcher/index.md#environment-variables).
 
 Read more: [AYON launcher](../pipeline/launcher.md) and the community guide [Use a shared location for the launcher and addons](https://community.ynput.io/t/use-shared-location-for-ayon-launcher-and-addons/1175).
 

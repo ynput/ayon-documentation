@@ -16,7 +16,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Planner addon](index.md) are in **Studio settings > Planner**. Pasting a location below into the URI bar of the web app opens that setting. Resources, resource types, booking statuses and attributes are not addon settings: they are managed on the [Resources tab](resources-tab.md). Settings saved by older versions of the addon are converted when a new version is used; see [What changes when addon versions change](../../../ayon/how-ayon-works/settings.md#what-changes-when-addon-versions-change).
+The settings of the [Planner addon](index.md) are in **Studio settings > Planner**. Pasting a location below into the URI bar of the web app opens that setting. Resources, resource types, booking statuses and attributes are not addon settings: they are managed on the Resources tab. Settings saved by older versions of the addon are converted when a new version is used; see [What changes when addon versions change](../../../ayon/how-ayon-works/settings.md#what-changes-when-addon-versions-change).
 
 ## Event access
 
@@ -47,7 +47,7 @@ Each rule gives **Everyone**, a user or an access group one of three levels:
 
 For example, to let users edit the events of some projects and only view others: create two access groups, such as *Planner edit* and *Planner view*, assign them to users per project in the project access, and in **Project event access** give *Planner edit* the **Editor** level and *Planner view* the **Viewer** level. A user with *Planner edit* on one project and *Planner view* on another can edit the events of the first, only view those of the second, and sees the events of other projects redacted, unless another rule (such as one for **Everyone**) gives a level.
 
-Access to single attributes, such as a day rate, is set on each attribute on the Resources page, with the same three levels; see [Attributes, resource types and statuses](resources-tab.md#attributes-resource-types-and-statuses).
+Access to single attributes, such as a day rate, is set on each attribute on the Resources page, with the same three levels.
 
 ## Default durations
 
@@ -133,7 +133,7 @@ For developers: the tags endpoint returns the presets with the tags, under the r
 
 <SettingLocation uri="ayon+settings://planner/tags" scope="studio project" />
 
-The tags that task events on the [Schedule](schedule-tab.md) can carry, for example to mark retakes or client notes.
+The tags that task events on the Schedule can carry, for example to mark retakes or client notes.
 
 :::note
 These tags are separate from the tags of AYON tasks: they are stored with the task events of the Planner and are not synced to the tasks.

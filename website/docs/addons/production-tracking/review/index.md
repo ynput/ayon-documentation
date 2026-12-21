@@ -32,10 +32,10 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 ## Features
 
 - **Review sessions**: playlists of versions, temporary or saved as lists, see [Review sessions](#review-sessions).
-- **Session player**: frame-accurate playback with a playlist, timelines, keyboard control and the version's activity feed, see [The session window](review-tab.md#the-session-window).
-- **Annotations and comparison**: drawing on frames, a laser pointer, and versions compared side by side, see [Annotations and comparison](review-tab.md#annotations-and-comparison).
-- **Synchronized sessions**: one session followed live by several people, with a presenter, see [Synchronized sessions](review-tab.md#synchronized-sessions).
-- **Guest access**: external reviewers invited by email or through an open link, with comments and approvals, see [Guest access](review-tab.md#guest-access).
+- **Session player**: frame-accurate playback with a playlist, timelines, keyboard control and the version's activity feed.
+- **Annotations and comparison**: drawing on frames, a laser pointer, and versions compared side by side.
+- **Synchronized sessions**: one session followed live by several people, with a presenter.
+- **Guest access**: external reviewers invited by email or through an open link, with comments and approvals.
 - **Sessions from a selection**: actions on folders, tasks, versions and lists that create or extend sessions, see [Frontend](#frontend).
 
 ## Setting up
@@ -48,7 +48,7 @@ The **Review** tab of a project is only active when the addon is in the producti
 
 ## Frontend
 
-- [Review tab](review-tab.md), in the project tab row: the review sessions of the project and the session window.
+- **Review tab**, in the project tab row: the review sessions of the project and the session window.
 - **Review** submenu of the context menu of folders, tasks and versions: **Open in review**, **Create new session**, **Add to review list**. The submenu is disabled, with the note "need reviewable", when a selected entity is known to have no reviewable.
 - **Create review** in the context menu of a list, which turns the list into a review session.
 - **Additions from other addons**: other addons can add small controls to the header of a saved session.

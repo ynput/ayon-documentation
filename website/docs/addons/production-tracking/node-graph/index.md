@@ -1,7 +1,7 @@
 ---
 title: Node Graph addon
 icon: node-graph
-sidebar_label: Overview
+sidebar_label: Node Graph
 description: "The AYON Node Graph addon: the Node Graph tab it adds to projects, which draws the folder hierarchy and the entity links of a project as a node graph and creates and deletes links between entities."
 addon: nodegraph
 addon_repo: ayon-nodegraph
@@ -26,10 +26,10 @@ The Node Graph addon adds a **Node Graph** tab to every project of the AYON web 
 
 ## Features
 
-- **Hierarchy graph**: folders, products, tasks, versions, representations and workfiles around the selected folders, see [Modes](node-graph-tab.md#modes).
-- **Links graph**: the entity links of the project, drawn in the color and line style of their link type, see [Modes](node-graph-tab.md#modes).
-- **Creating and deleting links**: links made by connecting nodes, stored on the server, see [Managing links](node-graph-tab.md#managing-links).
-- **Shared graphs**: a URL that restores the current graph, see [Sharing a graph](node-graph-tab.md#sharing-a-graph).
+- **Hierarchy graph**: folders, products, tasks, versions, representations and workfiles around the selected folders.
+- **Links graph**: the entity links of the project, drawn in the color and line style of their link type.
+- **Creating and deleting links**: links made by connecting nodes, stored on the server.
+- **Shared graphs**: a URL that restores the current graph.
 
 ## Setting up
 
@@ -37,5 +37,5 @@ Install the addon from the **Market** and set its version in the production bund
 
 ## Frontend
 
-- [Node Graph tab](node-graph-tab.md), in the project tab row: the node graph of the project, with the folder hierarchy on the left. Every user who can open the project sees the tab.
+- **Node Graph tab**, in the project tab row: the node graph of the project, with the folder hierarchy on the left. Every user who can open the project sees the tab.
 
