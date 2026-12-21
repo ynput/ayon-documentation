@@ -82,7 +82,7 @@ The profiles are described in [Core addon settings](../../addons/essentials/core
 | Project or folder created in AYON | Nothing on disk. | |
 | Web action **Create Project Folder Structure** | The directories of the Core setting **Project folder structure** are created, with their root and project keys filled from the project anatomy. Existing directories are left as they are. The action runs through the AYON launcher of the user who starts it. | The user's workstation |
 | An application is launched in a task | The work directory is filled from the work template and created if it is missing. It is passed to the application as `AYON_WORKDIR`. | The workstation |
-| A work file is saved | The file name is filled from the work template; the version is the next free one in the work directory. | The workstation |
+| A work file is saved | The file name is filled from the work template; the version is one above the highest version in the work directory, whatever the file names. | The workstation |
 | A publish integrates an instance | The server receives the product and version first. The workstation then copies (or hard-links) the files to the publish directory and registers the representations with their rootless paths, sizes and hashes. A failed copy is rolled back. | The publishing workstation, or the farm worker for instances published on a farm |
 | A hero version is integrated | The latest version is copied to the hero directory. | The publishing workstation |
 

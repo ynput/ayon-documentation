@@ -150,7 +150,9 @@ Each section below pairs an anatomy group with the setting that picks from it. E
 
 <!-- screenshot: Anatomy tab, Templates > Work expanded with the default entry -->
 
-The directory template gives the work directory of a task, the file name template the name of each workfile. The Workfiles tool fills them when an artist saves:
+The directory template gives the work directory of a task, the file name template the name of each workfile. Any key of the [token reference](#token-reference) can go into a template to set paths and files apart, such as `{app}` or `{user[name]}`. A key in the directory template gives each value its own folder and version sequence; a key in the file template only names the files apart. Files with different names in the same directory share one version sequence, whatever the file template.
+
+The Workfiles tool fills the templates when an artist saves:
 
 | Token | Value |
 |---|---|
@@ -291,7 +293,7 @@ Besides the tokens of the sections above, templates can use:
 | `{studio[name]}`, `{studio[code]}` | Studio name and code from the Core addon settings | `Acme Studio`, `acme` |
 | `{folder[path]}`, `{parent}` | The full folder path, and the name of the parent folder (the project for top-level folders) | `/shots/sq01/sh010`, `sq01` |
 | `{app}` | The application, the same as `{host[name]}` | `maya` |
-| `{user[name]}`, `{user[attrib][...]}`, `{user[data][...]}` | Login name of the user, one of their attributes such as `{user[attrib][email]}`, or a value of their custom data set through the REST API | `jane` |
+| `{user[name]}`, `{user[attrib][...]}`, `{user[data][...]}` | Login name of the user, one of their attributes such as `{user[attrib][email]}`, or a value of their custom data set through the REST API. Plain `{user}` is an older alias of `{user[name]}`; `{username}` exists only in publish data, such as burnins and publish templates | `jane` |
 | `{product[name]}`, `{product[type]}`, `{product[basetype]}` | The product | `modelMain`, `model` |
 | `{version}`, `{frame}` | The plain numbers behind `{@version}` and `{@frame}` | `3`, `1001` |
 | `{colorspace}` | Colorspace of the representation, spaces replaced by `_` | `ACEScg` |
