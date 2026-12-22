@@ -143,7 +143,7 @@ def main() -> None:
         "",
         "The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not "
         "described here. They are downloaded from their repositories, packaged as described in their README, and "
-        "installed with **Upload Addons** on the **Bundles** page. Their "
+        "installed with **Upload Addons** on the [Bundles](../ayon/web-ui/studio/bundles.md#toolbar) page. Their "
         "authors support them.",
         "",
         "For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its "

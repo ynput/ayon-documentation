@@ -41,7 +41,8 @@
     box-shadow: var(--ayon-overlay-shadow);
 }
 
-.open {
+/* two classes, so the minifier can't merge it into an earlier rule that .menu then overrides */
+.menu.open {
     display: flex;
 }
 

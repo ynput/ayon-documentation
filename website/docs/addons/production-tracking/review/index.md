@@ -24,7 +24,7 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 ## Requirements
 
 - The [Power Pack](../power-pack/index.md) in the production bundle.
-- A subscription that includes the addon, linked to the server on [Ynput Cloud](https://ynput.cloud/). Without it, a screen with the text "Your license to the Review addon has expired." replaces the session.
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md). Without it, a screen with the text "Your license to the Review addon has expired." replaces the session.
 - A secure connection: the browser only allows video decoding (WebCodecs) over HTTPS or on localhost. Over plain HTTP the session shows "Review needs a secure connection".
 - Versions with a reviewable file: only those can be added. Media the GPU cannot decode is decoded in software.
 - Mailing enabled on the AYON server, for guest invitations by email.
@@ -32,15 +32,15 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 ## Features
 
 - **Review sessions**: playlists of versions, temporary or saved as lists, see [Review sessions](#review-sessions).
-- **Session player**: frame-accurate playback with a playlist, timelines, keyboard control and the version's activity feed.
-- **Annotations and comparison**: drawing on frames, a laser pointer, and versions compared side by side.
-- **Synchronized sessions**: one session followed live by several people, with a presenter.
-- **Guest access**: external reviewers invited by email or through an open link, with comments and approvals.
+- **Session player**: frame-accurate playback with a playlist, timelines, keyboard control and the version's activity feed, see [The session window](review-tab.md#the-session-window).
+- **Annotations and comparison**: drawing on frames, a laser pointer, and versions compared side by side, see [Annotations and comparison](review-tab.md#annotations-and-comparison).
+- **Synchronized sessions**: one session followed live by several people, with a presenter, see [Synchronized sessions](review-tab.md#synchronized-sessions).
+- **Guest access**: external reviewers invited by email or through an open link, with comments and approvals, see [Guest access](review-tab.md#guest-access).
 - **Sessions from a selection**: actions on folders, tasks, versions and lists that create or extend sessions, see [Frontend](#frontend).
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. For guest comments, set up the [comment categories](../power-pack/settings.md#comment-categories) of the Power Pack that guests may use.
 3. Optionally, turn guest links off for the studio or a project with [Allow guest links](settings.md#allow-guest-links).
 
@@ -48,7 +48,7 @@ The **Review** tab of a project is only active when the addon is in the producti
 
 ## Frontend
 
-- **Review tab**, in the project tab row: the review sessions of the project and the session window.
+- [Review tab](review-tab.md), in the project tab row: the review sessions of the project and the session window.
 - **Review** submenu of the context menu of folders, tasks and versions: **Open in review**, **Create new session**, **Add to review list**. The submenu is disabled, with the note "need reviewable", when a selected entity is known to have no reviewable.
 - **Create review** in the context menu of a list, which turns the list into a review session.
 - **Additions from other addons**: other addons can add small controls to the header of a saved session.
@@ -96,7 +96,7 @@ In a synchronized session, everyone sees the same playback position and playing 
 - **Open links** create a new anonymous guest for each visit. Open links work only while [Allow guest links](settings.md#allow-guest-links) is on for the project.
 - **Approvals** of guests are posted to the version's activity feed as the activity type `version.review`.
 
-A saved review session is a list, so what a user can do with it follows their access to that list:
+A saved review session is a list, so what a user can do with it follows their access to that list, see [List access](../../../ayon/web-ui/production-tracking/lists.md#list-access):
 
 | Access | Needed for |
 |---|---|
@@ -131,3 +131,6 @@ The settings turn guest links on or off for the studio, with project overrides; 
 ## Related
 
 - [Review Desktop addon](../review-desktop/index.md)
+- [Client review](../../../production-tracking/client-review.md)
+- [Lists](../../../ayon/web-ui/production-tracking/lists.md)
+- [Products and versions](../../../ayon/web-ui/production-tracking/products.md)

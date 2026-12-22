@@ -24,7 +24,7 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
 
 ## Requirements
 
-- An ftrack user with the **Administrator** role and its API key for the services, stored as AYON secrets, see [Setting up](#setting-up).
+- An ftrack user with the **Administrator** role and its API key for the services, stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md), see [Setting up](#setting-up).
 - The [Applications addon](../../essentials/applications/index.md) in the bundle, for the application actions in ftrack.
 - The [Timers Manager addon](../../integrations/timers-manager/index.md), optional: needed for ftrack timers that start when an application is launched or the task changes.
 - ftrack entity names with letters, numbers and underscores only, unique names within a project, and no tasks directly on the project.
@@ -43,7 +43,7 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. In ftrack, create a user for the services, with the **Administrator** role and access to the private projects to synchronize, and get its API key. Don't use this user for artist work: the services skip some changes made by their own user, such as task status changes for **Sync status from Task to Version**.
-3. Store the ftrack user name and API key of the services as secrets on the **Secrets** page of the studio settings.
+3. Store the ftrack user name and API key of the services as secrets on the [Secrets](../../../ayon/web-ui/studio/secrets.md) page of the studio settings.
 4. In the studio settings, set the ftrack server URL (see [General](settings.md#general)) and select the secrets in [Service settings](settings.md#service-settings).
 5. Start the `leecher`, `processor` and `transmitter` services, see [Services](#services). They run on a machine that reaches both the AYON server and the ftrack server, and are kept running: ftrack events that happen while the `leecher` is stopped are not stored.
 6. With AYON running and signed in to ftrack in the tray, run **AYON Admin > Create/Update Custom Attributes** in ftrack. It is a [user action](#user-actions), run by the tray of the administrator. See [Custom attributes](#custom-attributes).
@@ -109,9 +109,9 @@ The settings also list **Delete old versions** and **Fill workfile Custom attrib
 
 ### Tray and launcher
 
-The addon adds an **ftrack** menu to the [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) with **Credentials** (the artist's ftrack login), **Action server** (**Run action server**, **Reset action server**, **Stop action server**) and **Open ftrack...**.
+The addon adds an **ftrack** menu to the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu) with **Credentials** (the artist's ftrack login), **Action server** (**Run action server**, **Reset action server**, **Stop action server**) and **Open ftrack...**.
 
-A **Show in ftrack** action in the AYON [launcher](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) opens the selected project, folder or task in ftrack. The **Action server** runs the [user actions](#user-actions) shown in ftrack; it starts with the tray when the stored ftrack login is valid, or when the user signs in.
+A **Show in ftrack** action in the AYON [launcher](../../../pipeline/tray-and-launcher-window.md#actions-pane) opens the selected project, folder or task in ftrack. The **Action server** runs the [user actions](#user-actions) shown in ftrack; it starts with the tray when the stored ftrack login is valid, or when the user signs in.
 
 The addon connects to the [Timers Manager](../../integrations/timers-manager/index.md): it starts and stops ftrack timers and reads the time logged on a task.
 
@@ -144,7 +144,7 @@ The [shared validators](../../essentials/core/pipeline.md#shared-validators) of 
 
 ## Services
 
-The services are started on the Services page with **Spawn a new service**: addon **ftrack**, the addon version of the production bundle, and the service. Their version must match the addon version. They log in to ftrack with the user and API key of the [service settings](settings.md#service-settings).
+The services are started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **ftrack**, the addon version of the production bundle, and the service. Their version must match the addon version. They log in to ftrack with the user and API key of the [service settings](settings.md#service-settings).
 
 ### `leecher`
 
@@ -224,5 +224,6 @@ The server, the service credentials and the custom attributes are studio setting
 ## Related
 
 - [Addon services](../../../ayon/how-ayon-works/services.md)
+- [Creating a project](../../../ayon/how-ayon-works/creating-a-project.md)
 - [Timers Manager addon](../../integrations/timers-manager/index.md)
 - [Custom ftrack actions](../../../developer/addons/ftrack-event-handlers.md)

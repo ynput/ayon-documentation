@@ -16,7 +16,7 @@ import trace from "@site/src/data/flows/publishing-stages.json";
 
 Publishing turns work in progress into a shared, versioned and registered result. An artist selects what to share, AYON checks it, writes the files, stores them in the project's publish folder and registers them on the AYON server, so that other artists and tools can find and load them. A publish is the checkpoint between one person's work and the next person in the pipeline: problems are caught before they travel downstream, and nobody has to dig through someone else's work files to find the right model or camera.
 
-Publishing takes a little time up front and saves much more later. Everything downstream in AYON builds on it: the Loader and the Scene Inventory work with published versions, review media is made during the publish, and the production tracking side sees each publish as a new version linked to its task.
+Publishing takes a little time up front and saves much more later. Everything downstream in AYON builds on it: the [Loader](loader.md) and the [Scene Inventory](scene-inventory.md) work with published versions, review media is made during the publish, and the production tracking side sees each publish as a new version linked to its task.
 
 ## What a publish produces
 
@@ -34,7 +34,7 @@ Each publish of a product creates a new **version** of it, for example `v003` of
 
 A publish has two phases. The **Create** phase defines *what* is published: a **creator** plugin of the host integration makes a **publish instance**, a record with a product type, a variant, a target folder and task and the creator's options. The instance is stored in the workfile, so it is created once and published again and again. Automatic creators add some instances by themselves, such as the `workfile` instance most hosts keep. The **Publish** phase then runs the publish stages on the instances.
 
-Artists do both in the Publisher. Developers find the creator API in [Host integration](../developer/addon-development/host-integration.md).
+Artists do both in the [Publisher](publisher.md). Developers find the creator API in [Host integration](../developer/addon-development/host-integration.md).
 
 ### Where instances live
 
@@ -134,11 +134,12 @@ Heavy outputs, such as renders, caches or long playblasts, can be produced on a 
 | Targets | A plugin limited to targets runs only for those, for example the collector of farm-rendered files only for `farm`. |
 | Instance data | `publish` false skips an instance. `integrate` false extracts it without registering it. `farm` true defers integration to the farm job. |
 
-Artists also switch instances off, stop a publish or only validate in the Publisher.
+Artists also switch instances off, stop a publish or only validate in the [Publisher](publisher.md).
 
 ## Related
 
 - [Product types](product-types.md)
+- [Publisher](publisher.md)
 - [Naming conventions](naming-conventions.md)
 - [Review generation](review-generation.md)
 - [Color management in publishing](color-management-in-publishing.md)

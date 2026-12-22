@@ -24,7 +24,7 @@ How AYON works in Cinema 4D: the menu the [Cinema4D addon](index.md) adds, how p
 <Columns widths="60 40">
 <Column>
 
-The AYON menu in Cinema 4D's main menu bar, after the Extensions menu, has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Reset Frame Range**, **Reset Scene Resolution** and **Reset Colorspace**, and **Experimental Tools**. Cinema 4D adds:
+The [AYON menu](../../../pipeline/ayon-menu.md) in Cinema 4D's main menu bar, after the Extensions menu, has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile actions **Reset Frame Range**, **Reset Scene Resolution** and **Reset Colorspace**, and **Experimental Tools**. Cinema 4D adds:
 
 - **Reset Render Settings**: applies the default render setup, see [Render takes](#render-takes).
 
@@ -44,7 +44,7 @@ A studio setup that replaces `g_additionalModulePath` in the environment of the 
 
 ## Products
 
-The creators of the Publisher make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -59,7 +59,7 @@ The creators are set in the [Create plugins](settings.md#create-plugins) setting
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Create...** in the AYON menu). With **Use selection**, the instance holds the selected objects. Each instance is a selection object under a null named `AYON` in the Object Manager.
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). With **Use selection**, the instance holds the selected objects. Each instance is a selection object under a null named `AYON` in the Object Manager.
 
 - **Camera**: **Bake to World Space**, on by default, bakes the camera in world space; when it is off, the parent hierarchy is included in the baked result.
 
@@ -96,7 +96,7 @@ The farm path is described in [Farm](../../../pipeline/farm.md). Render instance
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the AYON menu):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -112,11 +112,11 @@ A loaded Alembic can be made editable (Cinema 4D shortcut <kbd>C</kbd>) and its 
 
 ### Scene Inventory
 
-The Scene Inventory (**Manage...** in the AYON menu) lists the loaded containers, to update, switch or remove them. The containers are kept on a hidden, locked layer named `AYON_CONTAINERS`, and each one stores the project it was loaded from.
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update, switch or remove them. The containers are kept on a hidden, locked layer named `AYON_CONTAINERS`, and each one stores the project it was loaded from.
 
 ## Workfiles
 
-Cinema 4D scenes (`.c4d`) are opened and saved with the Workfiles tool (**Workfiles...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). The scene's frame range, resolution and colorspace are not changed when a scene is opened; the **Reset** entries of the AYON menu apply them. When the task changes, the context line of the menu follows.
+Cinema 4D scenes (`.c4d`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). The scene's frame range, resolution and colorspace are not changed when a scene is opened; the **Reset** entries of the AYON menu apply them. When the task changes, the context line of the menu follows.
 
 ## Color management
 
@@ -141,4 +141,5 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 - [Cinema4D addon](index.md)
 - [Cinema4D addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Deadline addon](../../farm-managers/deadline/index.md)

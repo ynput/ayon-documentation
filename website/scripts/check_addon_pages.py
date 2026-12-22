@@ -93,7 +93,7 @@ def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
 
 
 INSTALL_STEP = ("Install the addon and add it to the production bundle",
-                "Install the addon from the **Market**")  # the second for addons without a client part
+                "Install the addon from the [Market]")  # the second for addons without a client part
 INSTALL_LINK = "bundles.md#adding-an-addon-to-production"
 ENDPOINTS_HEAD = "| Endpoint | What it does |"
 EVENTS_HEAD = "| Event | When | Used by |"
@@ -106,11 +106,6 @@ def sections(body: str) -> dict[str, str]:
     return {parts[i]: parts[i + 1] for i in range(1, len(parts) - 1, 2)}
 
 
-# Production tracking addons whose screens are documented only on the help center: their
-# Features bullets name what the addon contains, with no page here to link to.
-HELP_CENTER_SCREENS = {"planner", "review", "reports", "node-graph"}
-
-
 def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
     """Shape rules of an addon index page in the surface shape (README.md > Addon pages)."""
     out = []
@@ -121,7 +116,7 @@ def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
     for line in re.findall(r"^- .*$", sec.get("Features", ""), re.M):
         if not line.startswith("- **"):
             out.append(f"{name}: Features bullet without a bold label: {line[:50]}")
-        elif "see [" not in line and addon.name not in HELP_CENTER_SCREENS:
+        elif "see [" not in line:
             out.append(f"{name}: Features bullet without a `see [...]` link: {line[:50]}")
     setup = sec.get("Setting up")
     if setup is not None:

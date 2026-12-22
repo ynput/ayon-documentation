@@ -26,7 +26,7 @@ sources:
 
 The AYON server records what happens on it as events. Events are used for logging, audit trails, job control and notifications. Services use them to find work and to report progress.
 
-Stored events can be browsed in the Event Viewer of the web app.
+Stored events can be browsed in the web app. See [Event Viewer](../../ayon/web-ui/event-viewer.md).
 
 ## Event types
 

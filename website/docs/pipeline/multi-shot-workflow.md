@@ -22,7 +22,7 @@ It works like the edit task of [editorial publishing](editorial-publishing.md), 
 
 ## How it works
 
-- **One instance per shot**: each publish instance has its own folder and task, set in the context of the instance in the Publisher. The workfile itself stays in the context of the shot it was opened in.
+- **One instance per shot**: each publish instance has its own folder and task, set in the context of the instance in the [Publisher](publisher.md). The workfile itself stays in the context of the shot it was opened in.
 - **Context validators**: several hosts check that an instance belongs to the current context, with an optional validator such as **Instance in same Context** in Maya, Houdini, 3ds Max and Fusion, **Validate Folder context** in Nuke, **Validate Instance in Context** in After Effects or **Validate Instance Folder** in Photoshop. Turn it off in the Publisher for the instances of other shots.
 
 ## Host support
@@ -37,4 +37,5 @@ Some host addons have features made for multi-shot work:
 ## Related
 
 - [Editorial publishing](editorial-publishing.md)
+- [Publisher](publisher.md)
 - [OpenUSD](openusd.md)

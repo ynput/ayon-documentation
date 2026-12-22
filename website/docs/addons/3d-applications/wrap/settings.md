@@ -105,7 +105,7 @@ The template file, with a field per operating system. The path is used as writte
 </Setting>
 </Settings>
 
-The workfiles of each template need their own folder, so the work template that the core addon selects for the host `wrap` must use `{template_name}`. A studio adds a work template to the anatomy, for example named `wrap_multi`, and selects it for the host `wrap` in the **Workfile template profiles** of the [core addon settings](../../essentials/core/settings.md#workfiles). For example:
+The workfiles of each template need their own folder, so the work template that the core addon selects for the host `wrap` must use `{template_name}`. A studio adds a work template to the [anatomy](../../../ayon/web-ui/project/anatomy.md), for example named `wrap_multi`, and selects it for the host `wrap` in the **Workfile template profiles** of the [core addon settings](../../essentials/core/settings.md#workfiles). For example:
 
 | Key | Value |
 |---|---|

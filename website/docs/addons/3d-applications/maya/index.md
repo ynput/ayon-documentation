@@ -35,7 +35,7 @@ The Maya addon connects [Autodesk Maya](https://www.autodesk.com/products/maya) 
 - **Validated publishing**: extractors per product and validators for scenes, models, rigs, animation, cameras and looks, see [Publishing](pipeline.md#publishing).
 - **Rendering**: render layers of Render Setup rendered locally or on the farm, with the render settings of the project, for Arnold, V-Ray, Redshift, Renderman and Maya Hardware 2.0, see [Maya rendering and renderers](rendering.md).
 - **Third-party plugins**: Yeti, XGen, Ornatrix and Multiverse products created, published and loaded, see [Maya third-party plugins](third-party-plugins.md).
-- **Load and manage**: references, imports, GPU caches, USD proxies and image planes, updated, locked or reloaded in the Scene Inventory, see [Loading](pipeline.md#loading).
+- **Load and manage**: references, imports, GPU caches, USD proxies and image planes, updated, locked or reloaded in the [Scene Inventory](../../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
 - **Workfiles**: open, save and version up scenes in their task context, also with all references unloaded, see [Workfiles](pipeline.md#workfiles).
 - **Workfile building**: new scenes built from profiles or from templates with placeholders, see [Workfile build](pipeline.md#workfile-build).
 - **Scene setup**: units, frame handles, dirmap, explicit plugin loading, the Maya workspace and color management from the project, see [Scene setup](pipeline.md#scene-setup).
@@ -62,4 +62,6 @@ The settings are studio settings with project overrides. They cover the `cbId` w
 - [Maya pipeline](pipeline.md)
 - [Maya rendering and renderers](rendering.md)
 - [Maya third-party plugins](third-party-plugins.md)
+- [AYON menu](../../../pipeline/ayon-menu.md)
+- [Look Assigner](../../../pipeline/look-assigner.md)
 - [OpenUSD](../../../pipeline/openusd.md)

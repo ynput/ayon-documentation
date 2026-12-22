@@ -33,8 +33,8 @@ The Nuke addon connects [Nuke](https://www.foundry.com/products/nuke-family/nuke
 - **AYON menu**: the pipeline tools and the project's resolution, frame range and colorspace, one menu away, see [AYON menu](pipeline.md#ayon-menu).
 - **Render from managed nodes**: render groups around a Write or DeepWrite node that render locally or on the farm, see [Render groups](pipeline.md#render-groups).
 - **Supported products**: renders, still images, nodes, gizmos, cameras, models and Silhouette shapes, see [Products](pipeline.md#products).
-- **Load and switch versions**: plates, renders, effects, cameras, geometry and `.nk` products, updated or switched in the Scene Inventory, see [Loading](pipeline.md#loading).
-- **Workfiles tool**: open, save and version up scripts in their task context, see [Artist tools](../../essentials/core/pipeline.md#artist-tools).
+- **Load and switch versions**: plates, renders, effects, cameras, geometry and `.nk` products, updated or switched in the [Scene Inventory](../../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
+- **Workfiles tool**: open, save and version up scripts in their task context, see [Workfiles](../../../pipeline/workfiles.md).
 - **Workfile templates**: new scripts built from templates, see [Workfile templates](pipeline.md#workfile-templates).
 - **Color management**: the script's color settings from the project, see [Color management](pipeline.md#color-management).
 - **Directory mapping**: file paths in the script rewritten to the paths of the current site, see [Directory mapping](pipeline.md#directory-mapping).

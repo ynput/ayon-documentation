@@ -26,7 +26,7 @@ When Open RV is launched through the AYON launcher, the addon creates a temporar
 <Columns widths="60 40">
 <Column>
 
-The AYON menu in Open RV, before the **Window** menu, comes from the `ayon_menus` package and has the AYON tools. Open RV adds:
+The [AYON menu](../../../pipeline/ayon-menu.md) in Open RV, before the **Window** menu, comes from the `ayon_menus` package and has the AYON tools. Open RV adds:
 
 - **Review Desktop panels**: when the [Review Desktop addon](../../production-tracking/review-desktop/index.md) is enabled in the project settings, its panels are added as further entries with the shortcuts Ctrl+Shift+1, 2 and so on. The panels that were visible in the last session are reopened on startup when they are still available.
 
@@ -48,7 +48,7 @@ The `ayon_scripteditor` package adds **Tools > Script Editor**, a Python console
 
 ## Creating products
 
-Open RV has no creator to run: the **Workfile** instance is created automatically when the Publisher opens. Publishing needs a saved workfile, see [Workfiles](#workfiles).
+Open RV has no creator to run: the **Workfile** instance is created automatically when the [Publisher](../../../pipeline/publisher.md) opens. Publishing needs a saved workfile, see [Workfiles](#workfiles).
 
 ## Publishing
 
@@ -67,7 +67,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the AYON menu):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
 
 | Loader | Loads | What it does |
 |---|---|---|
@@ -81,7 +81,7 @@ When the representation has colorspace data and an OCIO config is set, the color
 
 ### Scene Inventory
 
-Loaded products are listed in the Scene Inventory (**Manage...** in the AYON menu), where they can be updated, switched or removed. A new version is added as another media representation of the same switch group and becomes the active one in the view.
+Loaded products are listed in the [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu), where they can be updated, switched or removed. A new version is added as another media representation of the same switch group and becomes the active one in the view.
 
 ## Open in RV from other applications
 
@@ -98,7 +98,7 @@ The representations can come from another project than the one the running Open 
 
 ## Workfiles
 
-RV sessions are opened and saved as `.rv` workfiles with the Workfiles tool (**Work Files...** in the AYON menu).
+RV sessions are opened and saved as `.rv` workfiles with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu).
 
 ## Command line
 
@@ -116,3 +116,4 @@ Without `--app`, the latest available `openrv` variant is used. A published work
 - [Open RV addon](index.md)
 - [Open RV addon settings](settings.md)
 - [Review Desktop addon](../../production-tracking/review-desktop/index.md)
+- [Loader](../../../pipeline/loader.md)

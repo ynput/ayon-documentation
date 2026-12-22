@@ -24,7 +24,7 @@ How AYON works in Boris FX Silhouette: the menu the [Silhouette addon](index.md)
 <Columns widths="60 40">
 <Column>
 
-The AYON menu in Silhouette's top menu bar has the context line, the AYON tools (with **Version Up Workfile** when its [core setting](../../essentials/core/settings.md#tools-version-up-workfile) is on), the workfile actions **Set Frame Range** and **Set Resolution**, which set the frame range and frame rate, or the resolution, of the active session from the current task, the **Template Builder** submenu, see [Templated workfile build](#templated-workfile-build), and **Experimental Tools...**. The workfile actions can be hidden, and the main entries given keyboard shortcuts, in the [AYON menu](settings.md#ayon-menu) settings.
+The [AYON menu](../../../pipeline/ayon-menu.md) in Silhouette's top menu bar has the context line, the AYON tools (with **Version Up Workfile** when its [core setting](../../essentials/core/settings.md#tools-version-up-workfile) is on), the workfile actions **Set Frame Range** and **Set Resolution**, which set the frame range and frame rate, or the resolution, of the active session from the current task, the **Template Builder** submenu, see [Templated workfile build](#templated-workfile-build), and **Experimental Tools...**. The workfile actions can be hidden, and the main entries given keyboard shortcuts, in the [AYON menu](settings.md#ayon-menu) settings.
 
 The addon adds its startup folder to the `SFX_SCRIPT_IMPORTS` environment variable, after the folders already set there, so Silhouette runs the AYON startup code on launch; Silhouette versions without this variable, older than 2023.5, aren't supported. Silhouette 2026 and later no longer add `PYTHONPATH` to Python's path, so the addon passes it through `SFX_SCRIPT_PATH`.
 
@@ -42,7 +42,7 @@ A studio setup that replaces `SFX_SCRIPT_IMPORTS` in the environment of the laun
 
 ## Products
 
-The creators of the Publisher make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -55,7 +55,7 @@ The default variants of each creator and whether it is available are set in the 
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Create...** in the AYON menu). Unlike most integrations, a node can hold more than one instance, for example matte shapes and track points from one Roto node.
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). Unlike most integrations, a node can hold more than one instance, for example matte shapes and track points from one Roto node.
 
 - **Matte Shapes**, **Track Points**: with **Use selection**, the instance is added to the selected node when it is of a supported type, instead of a new node. **Export shapes** or **Export trackers** limits the export to chosen shapes or trackers; with no selection, all shapes and layers, or all trackers, are exported.
 - **Render**: adds an Output node, whose path is preset to `$(AYON_WORKDIR)/renders/silhouette/<product name>/<product name>`, to connect to the node graph. The instance has frame range attributes.
@@ -81,7 +81,7 @@ How a publish runs is described in [Publishing](../../../pipeline/publishing.md)
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the AYON menu):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -94,7 +94,7 @@ Products are loaded with the Loader (**Load...** in the AYON menu):
 
 ### Scene Inventory
 
-The Scene Inventory (**Manage...** in the AYON menu) lists the loaded items, to update or remove them.
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded items, to update or remove them.
 
 :::caution Updates recreate loaded shapes and trackers
 Updating a loaded shape or tracker recreates its child objects, so changes made to them by hand are lost.
@@ -102,7 +102,7 @@ Updating a loaded shape or tracker recreates its child objects, so changes made 
 
 ## Workfiles
 
-Projects are opened and saved with the Workfiles tool (**Work Files...** in the AYON menu). Silhouette workfiles use the `.sfx` extension, which is a folder, not a file; `.zip` is accepted too. Publishing a workfile zips the folder.
+Projects are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). Silhouette workfiles use the `.sfx` extension, which is a folder, not a file; `.zip` is accepted too. Publishing a workfile zips the folder.
 
 On startup, when no project with sessions is open, the addon creates a default project with a session labeled `Main` and applies the settings of the current task to it.
 

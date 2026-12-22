@@ -24,7 +24,7 @@ How AYON works in Houdini: the menus and nodes the [Houdini addon](index.md) add
 <Columns widths="60 40">
 <Column>
 
-The AYON menu in Houdini's main menu bar has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile action **Set Frame Range**, **Experimental tools...** and the **Template Builder** submenu, see [Templated workfile build](#templated-workfile-build). Houdini adds:
+The [AYON menu](../../../pipeline/ayon-menu.md) in Houdini's main menu bar has the context line, the AYON tools (with **Version Up Workfile** when its core setting is on), the workfile action **Set Frame Range**, **Experimental tools...** and the **Template Builder** submenu, see [Templated workfile build](#templated-workfile-build). Houdini adds:
 
 - **Update Houdini Vars**: updates the Houdini variables of the [General](settings.md#general) settings and shows what changes, see [Scene setup](#scene-setup).
 - **Clear AYON USD Resolver Cache**: clears the cache of the AYON USD resolver.
@@ -56,7 +56,7 @@ A `houdini.env` file or a studio package that sets `HOUDINI_PATH` without keepin
 
 ## Products
 
-The creators of the Publisher make these products, most of them by creating a ROP node in `/out`:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products, most of them by creating a ROP node in `/out`:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -86,7 +86,7 @@ A legacy convertor finds products created by earlier versions of the addon and c
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Create...** in the AYON menu), or from the TAB menu. With **Use selection**, the creator uses the selected node. The output path and frame range of the ROP are set when it is created, unless **Set ROP Output Directory on Create** is turned off in the [Creator plugins](settings.md#creator-plugins) settings.
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu), or from the TAB menu. With **Use selection**, the creator uses the selected node. The output path and frame range of the ROP are set when it is created, unless **Set ROP Output Directory on Create** is turned off in the [Creator plugins](settings.md#creator-plugins) settings.
 
 The ROP is named after the product, for example `cameraMain` for a `camera` product with the variant `Main`. Renaming the node is safe; changing the product name in its **Extra** attributes isn't.
 
@@ -186,7 +186,7 @@ Reviews are chosen by the **AOV regex** of [Collect Local Render Instances](sett
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the AYON menu), from the current project or a library project. The loader options are in the [Loader plugins](settings.md#loader-plugins) settings. Most loaded nodes are wrapped in a container subnet inside `/obj/AYON_CONTAINERS` (formerly `AVALON_CONTAINERS`); the nodes can be moved out of it and still be managed.
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu), from the current project or a library project. The loader options are in the [Loader plugins](settings.md#loader-plugins) settings. Most loaded nodes are wrapped in a container subnet inside `/obj/AYON_CONTAINERS` (formerly `AVALON_CONTAINERS`); the nodes can be moved out of it and still be managed.
 
 | Loader | Products | Formats |
 |---|---|---|
@@ -215,7 +215,7 @@ A loaded camera gets the resolution and pixel aspect of the task the version was
 
 ### Scene Inventory
 
-The Scene Inventory (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them. Houdini adds:
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them. Houdini adds:
 
 - **Select in scene**: selects the nodes of the container.
 - **Set Camera Resolution**: shown for cameras loaded with **Load Camera (abc)**; applies the resolution and pixel aspect of the current task to the camera.
@@ -242,7 +242,7 @@ For a multi-shot workflow, Houdini's context options can hold the shot: an expre
 
 ## Workfiles
 
-Scenes are opened and saved with the Workfiles tool (**Work Files...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). Houdini starts with the work directory as its current directory.
+Scenes are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch). Houdini starts with the work directory as its current directory.
 
 ### License extension
 
@@ -282,5 +282,6 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 - [Houdini addon](index.md)
 - [Houdini addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Templated workfile builder](../../../pipeline/template-builder.md)
 - [Deadline addon](../../farm-managers/deadline/index.md)

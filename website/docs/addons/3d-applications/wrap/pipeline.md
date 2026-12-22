@@ -36,7 +36,7 @@ Wrap is started from the AYON launcher. Before it opens, the launch:
 
 1. Offers a choice of templates: when a profile of [Multiple templates per task](settings.md#multiple-templates-per-task) matches the task, a Workfiles dialog opens where the artist picks a template workfile. The launch fails when the chosen file doesn't exist.
 2. Fills the load placeholders of the workfile, see [Load placeholders](#load-placeholders).
-3. Shows the Scene Inventory with the products that the placeholders loaded, see [Scene Inventory](#scene-inventory). Wrap starts when that window is closed.
+3. Shows the [Scene Inventory](../../../pipeline/scene-inventory.md) with the products that the placeholders loaded, see [Scene Inventory](#scene-inventory). Wrap starts when that window is closed.
 
 Wrap itself is started through an AYON Python script, with the workfile path as argument.
 
@@ -89,7 +89,7 @@ Each placeholder is replaced by the path of the representation when the workfile
 
 ### Scene Inventory
 
-The addon has one loader, **Load file**, for `image`, `plate`, `render`, `prerender`, `review` and `model` products. It doesn't load products by itself, since loading is done by the placeholders. It serves the Scene Inventory shown before Wrap opens, where the artist changes the version of a loaded item with the right-click menu.
+The addon has one loader, **Load file**, for `image`, `plate`, `render`, `prerender`, `review` and `model` products. It doesn't load products by itself, since loading is done by the placeholders. It serves the [Scene Inventory](../../../pipeline/scene-inventory.md) shown before Wrap opens, where the artist changes the version of a loaded item with the right-click menu.
 
 ## Workfiles
 
@@ -116,3 +116,4 @@ It holds the loaded items of the workfile. Without it, AYON can't update the loa
 - [Wrap addon](index.md)
 - [Wrap addon settings](settings.md)
 - [Tray Publisher addon](../../essentials/traypublisher/index.md)
+- [Scene Inventory](../../../pipeline/scene-inventory.md)

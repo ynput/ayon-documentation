@@ -40,14 +40,14 @@ The Perforce addon connects AYON to a Perforce (Helix Core) server, for studios 
 
 1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Turn Perforce on for the project and set the server, the workspace and depot name templates and, for stream depots, the stream profiles in the [settings](settings.md).
-3. Make the Unreal work template of the project anatomy point to the folder the workspace should use.
+3. Make the Unreal work template of the [project anatomy](../../../ayon/web-ui/project/anatomy.md) point to the folder the workspace should use.
 4. Each artist enters their Perforce login in the tray, see [Perforce login](#perforce-login).
 
 ## Pipeline
 
 ### Perforce login
 
-With Perforce enabled in the studio settings, the [tray menu](../../../pipeline/pipeline-tools.md#tray-and-launcher-window) gets a **Perforce** submenu. It shows the Perforce server (`<host>:<port>`) and an entry that opens the **AYON - Perforce Login** dialog for the Perforce user name and password. The values are saved in the secure local registry of the machine and `P4USER` is set. Clearing the user name opens the dialog again.
+With Perforce enabled in the studio settings, the [tray menu](../../../pipeline/tray-and-launcher-window.md#tray-menu) gets a **Perforce** submenu. It shows the Perforce server (`<host>:<port>`) and an entry that opens the **AYON - Perforce Login** dialog for the Perforce user name and password. The values are saved in the secure local registry of the machine and `P4USER` is set. Clearing the user name opens the dialog again.
 
 ### Launch hooks
 

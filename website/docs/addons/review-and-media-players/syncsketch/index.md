@@ -29,7 +29,7 @@ Release 0.4.0 replaced the earlier design of the SyncSketch addon (an ftrack syn
 ## Requirements
 
 - AYON server 1.15.9 or newer.
-- A SyncSketch account with an API key. The username and key are stored as AYON secrets.
+- A SyncSketch account with an API key. The username and key are stored as AYON [secrets](../../../ayon/web-ui/studio/secrets.md).
 - The SyncSketch projects to push to. The addon does not create SyncSketch projects.
 
 ## Features
@@ -40,28 +40,28 @@ Release 0.4.0 replaced the earlier design of the SyncSketch addon (an ftrack syn
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the SyncSketch API username and API key as secrets.
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+2. Store the SyncSketch API username and API key as [secrets](../../../ayon/web-ui/studio/secrets.md).
 3. In the studio settings, select the two secrets and, for a SyncSketch server other than `https://www.syncsketch.com`, set its URL (see [SyncSketch server config](settings.md#syncsketch-server-config)).
 4. Start the `processor` service, see [`processor`](#processor).
 5. Optionally, set how AYON projects map to SyncSketch projects in the [Sync options](settings.md#sync-options).
 
 ## Frontend
 
-The SyncSketch addon adds two web actions to version lists, in the actions of the Lists page, in the category **SyncSketch**. They are offered inside a project and work on the selected version lists; lists of other entity types are ignored.
+The SyncSketch addon adds two web actions to version lists, in the actions of the [Lists](../../../ayon/web-ui/production-tracking/lists.md#toolbar) page, in the category **SyncSketch**. They are offered inside a project and work on the selected version lists; lists of other entity types are ignored.
 
 - **Push to SyncSketch**: see [Push](#push).
 - **Pull from SyncSketch**: see [Pull](#pull).
 
 <!-- screenshot: the SyncSketch actions on a version list -->
 
-Each action creates one job per list for the `processor` service and returns at once. The job is an event, shown in the Event viewer, with its status (pending, in progress, finished or failed) and a description of the result or the error.
+Each action creates one job per list for the `processor` service and returns at once. The job is an event, shown in the [Event viewer](../../../ayon/web-ui/event-viewer.md), with its status (pending, in progress, finished or failed) and a description of the result or the error.
 
 ## Services
 
 ### `processor`
 
-Started on the Services page with **Spawn a new service**: addon **SyncSketch**, the addon version of the production bundle, and service **processor** (image `ynput/ayon-syncsketch-processor:1.0.0`). The service:
+Started on the [Services](../../../ayon/web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **SyncSketch**, the addon version of the production bundle, and service **processor** (image `ynput/ayon-syncsketch-processor:1.0.0`). The service:
 
 - checks the SyncSketch credentials from the addon settings against the SyncSketch API before it takes jobs;
 - polls for pending push and pull jobs every 10 seconds and runs them one at a time;
@@ -115,5 +115,7 @@ The SyncSketch settings hold the SyncSketch server and the secrets of the API us
 
 ## Related
 
+- [Lists](../../../ayon/web-ui/production-tracking/lists.md)
+- [Secrets](../../../ayon/web-ui/studio/secrets.md)
 - [Addon services](../../../ayon/how-ayon-works/services.md)
 - [Review addon](../../production-tracking/review/index.md)

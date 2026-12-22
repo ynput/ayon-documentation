@@ -21,33 +21,33 @@ sources:
 
 ![The Plan of the Planner addon: four artists over one week, with their capacity, their bookings on wing_it shots, a workload line per person and time off](assets/plan.webp)
 
-The Planner addon adds resource planning and task scheduling to the AYON web app: a studio **Plan** of bookings, a **Resources** page, and a **Schedule** tab in each project. Producers and coordinators use it to book people and other resources on work and to schedule the tasks of a project. How planning is used in a production is described in Planning.
+The Planner addon adds resource planning and task scheduling to the AYON web app: a studio **Plan** of bookings, a **Resources** page, and a **Schedule** tab in each project. Producers and coordinators use it to book people and other resources on work and to schedule the tasks of a project. How planning is used in a production is described in [Planning](../../../production-tracking/planning.md).
 
 ## Requirements
 
 - The [Power Pack](../power-pack/index.md) in the production bundle.
-- A subscription that includes the addon, linked to the server on [Ynput Cloud](https://ynput.cloud/). Without it, the Planner pages show a license screen.
+- A subscription that includes the addon, linked to the server on [Ynput Cloud](../../../ynput-cloud/index.md). Without it, the Planner pages show a license screen.
 
 ## Features
 
-- **Plan**: a studio-level timeline of bookings that put people, rooms, hardware and software licences on work, across all projects.
-- **Capacity and workload**: the hours each resource can work, and a workload line that shows when bookings exceed them.
-- **Time off and milestones**: absences that remove capacity, and key dates such as deliveries.
-- **Recurring events**: events that repeat, such as a working week or dailies, with exceptions for single occurrences.
-- **Scenarios**: separate versions of the studio plan and of each project's schedule, one of them live.
-- **Resources**: resources, resource types, booking statuses and custom attributes, with access per attribute.
-- **Schedule**: a timeline of a project's tasks with their dates and assignees, with the studio plan shown above it, kept in sync with the tasks.
-- **Subtasks**: tasks split into dated subtasks, also shown in the details panel and task tables.
-- **Views and export**: saved timeline views, and export of bookings as CSV or ICS.
+- **Plan**: a studio-level timeline of bookings that put people, rooms, hardware and software licences on work, across all projects, see [Plan tab](plan-tab.md).
+- **Capacity and workload**: the hours each resource can work, and a workload line that shows when bookings exceed them, see [Capacity and workload](plan-tab.md#capacity-and-workload).
+- **Time off and milestones**: absences that remove capacity, and key dates such as deliveries, see [Time off](plan-tab.md#time-off).
+- **Recurring events**: events that repeat, such as a working week or dailies, with exceptions for single occurrences, see [Recurring events](plan-tab.md#recurring-events).
+- **Scenarios**: separate versions of the studio plan and of each project's schedule, one of them live, see [Scenarios](plan-tab.md#scenarios).
+- **Resources**: resources, resource types, booking statuses and custom attributes, with access per attribute, see [Resources tab](resources-tab.md).
+- **Schedule**: a timeline of a project's tasks with their dates and assignees, with the studio plan shown above it, kept in sync with the tasks, see [Schedule tab](schedule-tab.md).
+- **Subtasks**: tasks split into dated subtasks, also shown in the details panel and task tables, see [Subtasks](subtasks.md).
+- **Views and export**: saved timeline views, and export of bookings as CSV or ICS, see [Timeline settings](plan-tab.md#timeline-settings).
 - **Event access**: who can see and edit events, for the studio and per project, see [Access and permissions](#access-and-permissions).
 
 ## Setting up
 
-1. Install the addon from the **Market** and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
 2. Optionally, set the [Event access](settings.md#event-access) and the [Default durations](settings.md#default-durations) in the addon settings.
-3. On the Resources tab, add the resources other than people, and the attributes, resource types and booking statuses the studio needs. Every AYON user already has a person resource.
+3. On the [Resources tab](resources-tab.md), add the resources other than people, and the attributes, resource types and booking statuses the studio needs. Every AYON user already has a person resource.
 
-The addon can also be added to a staging or developer bundle, which is then selected in the **Bundle mode** of the App header.
+The addon can also be added to a staging or developer bundle, which is then selected in the **Bundle mode** of the [App header](../../../ayon/web-ui/app-header.md).
 
 :::caution
 All bundles share the same Planner data, so changes made while testing in a staging or developer bundle are real. To try changes safely, use a scenario that is not live.
@@ -55,10 +55,10 @@ All bundles share the same Planner data, so changes made while testing in a stag
 
 ## Frontend
 
-- **Plan tab**, **Home > Plan**: the studio timeline of bookings, capacity, time off and milestones.
-- **Resources tab**, **Home > Resources**: resources, resource types, booking statuses and attributes.
-- **Schedule tab**, in the project tab row: the timeline of the project's tasks and subtasks.
-- **Subtasks**: the **Subtasks** tab of the details panel and the **Subtasks** column of task tables.
+- [Plan tab](plan-tab.md), **Home > Plan**: the studio timeline of bookings, capacity, time off and milestones.
+- [Resources tab](resources-tab.md), **Home > Resources**: resources, resource types, booking statuses and attributes.
+- [Schedule tab](schedule-tab.md), in the project tab row: the timeline of the project's tasks and subtasks.
+- [Subtasks](subtasks.md): the **Subtasks** tab of the details panel and the **Subtasks** column of task tables.
 - **Additions from other addons**: other addons can add items to the right-click menus of booking and task events, controls to the header of the booking form, tabs to the docked booking form, and small badges and items to the event bars of the Plan and Schedule timelines.
 
 The studio-level **Projects** page belongs to the AYON web app itself and is available without the addon. Without the addon, `/dashboard/planner` and the project **Schedule** tab show a feature overview, and the subtasks views show a notice about the Planner addon.
@@ -84,9 +84,9 @@ With the addon in a staging or developer bundle, the Planner tabs show a dot; it
 
 ### Access and permissions
 
-- **Opening the Planner and reading events:** the **Plan**, **Resources** and **Schedule** tabs are open to every user. The [Event access](settings.md#event-access) addon settings decide how much of an event each user sees: without access, the event shows with its details redacted. Attribute values follow the access of each attribute.
+- **Opening the Planner and reading events:** the **Plan**, **Resources** and **Schedule** tabs are open to every user. The [Event access](settings.md#event-access) addon settings decide how much of an event each user sees: without access, the event shows with its details redacted. Attribute values follow the access of each [attribute](resources-tab.md#attributes-resource-types-and-statuses).
 - **Editing bookings on the Plan:** needs the **Editor** level in [Event access](settings.md#event-access), for the event's project or, for an event without a project, at studio level; setting an attribute also needs **Editor** access to that attribute. This level comes from the Event access rules only, not from the task permissions of the user's access groups.
-- **Editing the Schedule:** follows the project permissions of AYON, not Event access. A user who is not an admin or manager needs an access group on the project that allows updating the task's folder (reading it is enough to see the task events) and, when the access group limits attribute writes, write access to `startDate`, `endDate` and `assignees`.
+- **Editing the Schedule:** follows the project permissions of AYON, not Event access. A user who is not an admin or manager needs an [access group](../../../ayon/web-ui/studio/permissions.md) on the project that allows updating the task's folder (reading it is enough to see the task events) and, when the access group limits attribute writes, write access to `startDate`, `endDate` and `assignees`.
 - **Managing resources:** only admins and managers create, edit and delete resources, resource types, booking statuses, attributes and scenarios.
 
 Event access rules are evaluated by the AYON server's entity access helper. In the open-source server that helper is a placeholder that allows everything, so rules take effect only on a server that implements it.
@@ -110,7 +110,7 @@ Event access and attribute access are not stored in these tables but in the [add
 
 ### Synchronization with tasks
 
-The Planner follows the server events `entity.task.created`, `entity.task.attrib_changed`, `entity.task.assignees_changed` and `entity.task.data_changed` to update the task events of the live scenario of the Schedule, and `entity.user.created` to create a person resource. Changes in the live scenario are written back to the tasks: `attrib.startDate`, `attrib.endDate`, `assignees`, `data.subtasks`, `data.subtaskSyncID` and `data.schedulerSyncData`. The handlers are active only when the addon version is the production bundle's version; `bundle.updated` runs the setup again.
+The Planner follows the server events `entity.task.created`, `entity.task.attrib_changed`, `entity.task.assignees_changed` and `entity.task.data_changed` to update the task events of the live scenario of the Schedule, and `entity.user.created` to create a person resource. Changes in the live scenario are written back to the tasks: `attrib.startDate`, `attrib.endDate`, `assignees`, `data.subtasks`, `data.subtaskSyncID` and `data.schedulerSyncData`. The handlers are active only when the addon version is the production bundle's version; `bundle.updated` runs the setup again. The directions and triggers are described in [Synchronization with tasks](schedule-tab.md#synchronization-with-tasks).
 
 ### For other addons
 
@@ -148,5 +148,12 @@ The endpoints need a signed-in user. Changes to resources, resource types, booki
 
 <SettingLocation uri="ayon+settings://planner" scope="studio project" />
 
-The settings cover event access, the default durations of new events, color presets and the tags of Schedule events. Event access is a studio setting; the others can be overridden per project. Resources, resource types, booking statuses and attributes are not addon settings: they are managed on the Resources tab. See the [settings page](settings.md).
+The settings cover event access, the default durations of new events, color presets and the tags of Schedule events. Event access is a studio setting; the others can be overridden per project. Resources, resource types, booking statuses and attributes are not addon settings: they are managed on the [Resources tab](resources-tab.md). See the [settings page](settings.md).
 
+## Related
+
+- [Planning](../../../production-tracking/planning.md)
+- [Split work into small steps](../../../production-tracking/split-work-into-small-steps.md)
+- [Views](../../../ayon/web-ui/views.md)
+- [Teams](../../../ayon/web-ui/project/teams.md)
+- [Users](../../../ayon/web-ui/studio/users.md)

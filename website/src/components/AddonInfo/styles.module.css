@@ -39,17 +39,20 @@
     color: #16191d;
 }
 
+/* The variants are .chip.x (two classes): the production minifier merges a one-class rule into an
+   earlier one, and .chip, which comes later, then wins. */
+
 /* An addon that needs a subscription, in the AYON Market mint. */
-.subscription {
+.chip.subscription {
     background: var(--ayon-brand-mint);
 }
 
-.free {
+.chip.free {
     background: var(--md-sys-color-surface-container-highest);
     color: var(--md-sys-color-on-surface);
 }
 
-.flag {
+.chip.flag {
     background: transparent;
     border: 1px solid var(--md-sys-color-outline);
     color: var(--md-sys-color-on-surface);
@@ -63,7 +66,7 @@
 }
 
 /* Archived addons: development has stopped. Greyed out, like in the sidebar. */
-.archived {
+.chip.archived {
     background: var(--md-sys-color-surface-container-highest);
     color: var(--md-sys-color-on-surface-variant);
     border: 1px dashed var(--md-sys-color-outline);
@@ -75,13 +78,13 @@
 }
 
 /* Addon type: pipeline addons (client part on workstations) vs server-only addons. */
-.pipeline {
+.chip.pipeline {
     background: transparent;
     color: var(--md-sys-color-on-surface);
     border: 1px solid var(--ayon-brand-mint);
 }
 
-.server {
+.chip.server {
     background: transparent;
     color: var(--md-sys-color-on-surface);
     border: 1px solid var(--ayon-brand-blue);
@@ -123,7 +126,7 @@ a.surface:hover {
 }
 
 /* Requirements from package.py. */
-.requirement {
+.chip.requirement {
     background: var(--md-sys-color-surface-container-highest);
     color: var(--md-sys-color-on-surface);
     font-weight: 600;

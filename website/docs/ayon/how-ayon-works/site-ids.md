@@ -29,3 +29,5 @@ Sites can be listed and deleted through the server API (`/api/system/sites`); th
 
 - [Settings](settings.md)
 - [Artist workstation setup](../workstation-setup.md)
+- [Site settings (studio)](../web-ui/studio/site-settings.md)
+- [Site settings (project)](../web-ui/project/site-settings.md)

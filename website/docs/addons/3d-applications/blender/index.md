@@ -51,7 +51,7 @@ Blender versions are variants of the Blender definition in the [Applications add
 
 - **Arguments**: `--python-use-system-env`. The [Hooks](settings.md#hooks) setting adds it at launch when it is missing; with the hook off, put it in the arguments of each platform.
 - **Environment**: for Blender 4.4 and newer, `"AYON_BLENDER_USE_SYSTEM_PATH": "1"`, as in the default 4.4 and 5.0 variants. The addon then registers its startup scripts through `BLENDER_SYSTEM_SCRIPTS`, which works from Blender 4.4, instead of replacing `BLENDER_USER_SCRIPTS`.
-- **Redirect output to Process Monitor**: when on, the output goes to the [Process Monitor](../../../pipeline/pipeline-tools.md#process-monitor) and not to Blender's system console. Turn it off on the variant to keep the logs in Blender.
+- **Redirect output to Process Monitor**: when on, the output goes to the [Process Monitor](../../../pipeline/process-monitor.md) and not to Blender's system console. Turn it off on the variant to keep the logs in Blender.
 :::
 
 ### Installing the Qt binding by hand

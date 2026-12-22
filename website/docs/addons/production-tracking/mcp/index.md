@@ -47,7 +47,7 @@ The AYON MCP server addon (addon name `mcp`) exposes an AYON server to AI assist
 ## Setting up
 
 1. Install the addon and add it to the production bundle. Its version can be set directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. On the Services page, add a service: the AYON Service Host, the **AYON MCP server** addon, its version and the service `mcp`. A service run by the Service Host uses [tunnel mode](#tunnel-mode).
+2. On the [Services](../../../ayon/web-ui/services.md) page, add a service: the AYON Service Host, the **AYON MCP server** addon, its version and the service `mcp`. A service run by the Service Host uses [tunnel mode](#tunnel-mode).
 3. Each person who connects gets an API key, see [API keys](#api-keys).
 4. Each person adds the server address `https://<ayon-server>/api/mcp` and their key to their assistant, see [Assistant configuration](#assistant-configuration).
 
@@ -58,7 +58,7 @@ Each person connects with their own AYON credentials, so the assistant acts with
 | | How a person connects |
 |---|---|
 | Free | With an API key created through the REST API (`POST /api/users/<user>/apikeys`, AYON server 1.17.3 or newer). Each person manages their own key by hand, see [Creating a key through the REST API](#creating-a-key-through-the-rest-api). |
-| With a subscription | With an API key created on the Profile page, in Personal API keys, part of the [Power Pack](../power-pack/index.md). A new key comes with ready-made configurations for Claude Code, VS Code and Claude Desktop, filled in with the key and this server's address. Later also by approving the assistant in AYON through OAuth, without creating a key, which suits larger studios. OAuth is not released yet, see below. |
+| With a subscription | With an API key created on the Profile page, in [Personal API keys](../../../ayon/web-ui/account/profile.md#personal-api-keys), part of the [Power Pack](../power-pack/index.md). A new key comes with ready-made configurations for Claude Code, VS Code and Claude Desktop, filled in with the key and this server's address. Later also by approving the assistant in AYON through OAuth, without creating a key, which suits larger studios. OAuth is not released yet, see below. |
 
 A restricted key, such as one of a user with a read-only access group, limits what the assistant can change; see the caution at the top of this page.
 
@@ -99,7 +99,7 @@ The exact configuration files for each assistant, and running the server locally
 
 ### `mcp`
 
-The `mcp` service implements the MCP tools, applies the [guardrails](tools.md#guardrails) and calls the AYON API on behalf of the caller. It is started on the Services page, see [Setting up](#setting-up). The tools it offers are described on [MCP tools](tools.md).
+The `mcp` service implements the MCP tools, applies the [guardrails](tools.md#guardrails) and calls the AYON API on behalf of the caller. It is started on the [Services](../../../ayon/web-ui/services.md) page, see [Setting up](#setting-up). The tools it offers are described on [MCP tools](tools.md).
 
 When it starts, the service fetches the OpenAPI specification of the AYON server to build its [REST tools](tools.md#rest-tools), so it is restarted after an AYON server upgrade. In the background, it then asks the addons of the bundle for their [addon tools](tools.md#addon-tools).
 
@@ -164,5 +164,7 @@ The MCP endpoint needs a signed-in user; the WebSocket accepts only service user
 ## Related
 
 - [MCP tools](tools.md)
+- [Personal API keys](../../../ayon/web-ui/account/profile.md#personal-api-keys)
+- [Services](../../../ayon/web-ui/services.md)
 - [Reports addon](../reports/index.md)
 - [Power Pack addon](../power-pack/index.md)

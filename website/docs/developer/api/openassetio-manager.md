@@ -60,7 +60,7 @@ This page sets up the [manager plugin](https://github.com/ynput/ayon-openassetio
 
 ## Troubleshooting
 
-The errors of the plugin are in the output of the application, which the [Process Monitor](../../pipeline/pipeline-tools.md#process-monitor) shows for applications launched from AYON. The plugin prefixes them with `[Asset System Error]`.
+The errors of the plugin are in the output of the application, which the [Process Monitor](../../pipeline/process-monitor.md) shows for applications launched from AYON. The plugin prefixes them with `[Asset System Error]`.
 
 ![The AYON Process Monitor with a Nuke process selected; its output shows "[Asset System Error] Failed to create the default OpenAssetIO Manager" with a connection error to localhost port 5000](assets/openassetio/process-monitor-connection-error.webp)
 

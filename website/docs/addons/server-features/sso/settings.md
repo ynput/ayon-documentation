@@ -22,7 +22,7 @@ The settings of the [SSO addon](index.md) are in **Studio settings > SSO**, with
 The SSO settings also appear in **Project settings > SSO**, but values set there have no effect. SSO is a system addon and reads only the studio settings. Its version can't be set in a [project bundle](../../../ayon/how-ayon-works/bundles.md#project-bundles): every project uses the version of the studio bundle.
 :::
 
-The settings editor asks for a server restart after a change: the providers and their login buttons are loaded when the server starts. Each SSO sign-in also reloads the provider settings and secrets, so a rotated secret is picked up without a restart. Fields named **Client ID**, **Client Secret** and **Directory ID** hold the name of an AYON secret, not the value itself; they offer the existing secrets. The applications or clients on the provider side are set up in the provider's own console.
+The settings editor asks for a server restart after a change: the providers and their login buttons are loaded when the server starts. Each SSO sign-in also reloads the provider settings and secrets, so a rotated secret is picked up without a restart. Fields named **Client ID**, **Client Secret** and **Directory ID** hold the name of an [AYON secret](../../../ayon/web-ui/studio/secrets.md), not the value itself; they offer the existing secrets. The applications or clients on the provider side are set up in the provider's own console.
 
 ## Authentik
 

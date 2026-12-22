@@ -56,3 +56,4 @@ The settings point to the template `.wrap` files of the workfile builder and to 
 ## Related
 
 - [Tray Publisher addon](../../essentials/traypublisher/index.md)
+- [Workfiles](../../../pipeline/workfiles.md)

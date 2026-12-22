@@ -21,7 +21,7 @@ How AYON works in Blackmagic Fusion: the window the [Fusion addon](index.md) add
 
 ### AYON menu
 
-The Fusion integration shows the AYON menu as a small window, opened with **AYON > AYON Menu** in Fusion's menu bar. It can open when Fusion starts with **Launch AYON Menu on Fusion Start** in the [Hooks](settings.md#hooks) settings (Fusion 18 and newer, off by default). The window has the context line with the current folder path, the AYON tools and the workfile actions **Set Frame Range** and **Set Resolution**. Fusion adds:
+The Fusion integration shows the [AYON menu](../../../pipeline/ayon-menu.md) as a small window, opened with **AYON > AYON Menu** in Fusion's menu bar. It can open when Fusion starts with **Launch AYON Menu on Fusion Start** in the [Hooks](settings.md#hooks) settings (Fusion 18 and newer, off by default). The window has the context line with the current folder path, the AYON tools and the workfile actions **Set Frame Range** and **Set Resolution**. Fusion adds:
 
 - **Duplicate with input connections**: duplicates the selected tools together with their input connections.
 
@@ -39,7 +39,7 @@ The AYON tools need a Qt binding in the Python of Fusion: the **Install PySide2*
 
 ## Products
 
-The creators of the Publisher make these products:
+The creators of the [Publisher](../../../pipeline/publisher.md) make these products:
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -51,7 +51,7 @@ The Saver creators can make other product types on their base type, listed in th
 
 ## Creating products
 
-Products are created on the create tab of the Publisher (**Create...** in the AYON menu). The Saver creators add a new Saver tool to the composition and store the instance data on it; removing the instance deletes the Saver. The Saver's output path is set from the [creator settings](settings.md#creator-plugins), and is updated when the product name changes. They share these attributes in the Publisher:
+Products are created on the [create tab](../../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). The Saver creators add a new Saver tool to the composition and store the instance data on it; removing the instance deletes the Saver. The Saver's output path is set from the [creator settings](settings.md#creator-plugins), and is updated when the product name changes. They share these attributes in the Publisher:
 
 - **Render target**: **Local machine rendering**, **Use existing frames**, and **Farm rendering** when it is among the creator's instance attributes.
 - **Review**: a reviewable is made. On by default when `reviewable` is among the instance attributes.
@@ -99,7 +99,7 @@ The farm path is described in [Farm](../../../pipeline/farm.md). Instances with 
 
 ## Loading
 
-Products are loaded with the Loader (**Load...** in the AYON menu):
+Products are loaded with the [Loader](../../../pipeline/loader.md) (**Load...** in the AYON menu):
 
 | Loader | Products | Creates |
 |---|---|---|
@@ -112,14 +112,14 @@ Products are loaded with the Loader (**Load...** in the AYON menu):
 
 ### Scene Inventory
 
-The Scene Inventory (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them. Fusion adds:
+The [Scene Inventory](../../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them. Fusion adds:
 
 - **Select Containers**: selects the tools of the containers in the composition.
 - **Set Tool Color**: sets the tile color of the container tools.
 
 ## Workfiles
 
-Compositions (`.comp`) are opened and saved with the Workfiles tool (**Workfiles...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
+Compositions (`.comp`) are opened and saved with the [Workfiles tool](../../../pipeline/workfiles.md) (**Workfiles...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../../essentials/core/settings.md#workfiles-open-last-workfile-on-launch).
 
 ## Color management
 
@@ -137,4 +137,5 @@ When enabled in the [Color management](settings.md#color-management-imageio) set
 
 - [Fusion addon](index.md)
 - [Fusion addon settings](settings.md)
+- [Publisher](../../../pipeline/publisher.md)
 - [Resolve addon](../resolve/index.md)
