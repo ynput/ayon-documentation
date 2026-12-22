@@ -289,6 +289,7 @@ function toMarkdown(file, ctx, seen = new Set()) {
                     : statusText(a.flags, !!a.archived, a.license !== false).filter((c) => !a.only || c === a.only);
             return list.map((c) => `**${c}**`).join(", ");
         });
+        t = replaceTags(t, ["GuideCard"], (_n, a) => `- [${a.name}](${link(a.to)}): ${a.text}.`);
         t = replaceTags(t, ["AddonCard"], (_n, a) => {
             const adds = surfaceText(a.adds, a.scope).join(", ");
             const status = statusText(a.flags, !!a.archived).join(", ");

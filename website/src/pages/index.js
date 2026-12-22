@@ -9,6 +9,12 @@ import SearchBar from "@theme/SearchBar";
 
 const links = [
     {
+        title: "Guides",
+        bio: "How to do something in AYON, step by step: for artists, production and admins",
+        to: "docs/guides",
+        button: "All guides",
+    },
+    {
         title: "AYON",
         bio: "What AYON is, how it works, and how to set it up and run it",
         to: "docs/ayon/introduction",
@@ -45,10 +51,10 @@ const links = [
         button: "Introduction",
     },
     {
-        title: "Help center",
-        bio: "Using AYON day to day: guides for artists, producers and supervisors",
-        to: "https://help.ayon.app/",
-        button: "Help center",
+        title: "API",
+        bio: "The REST, GraphQL, Python and C++ APIs, and the API docs of the addons",
+        to: "api/addons",
+        button: "API references",
     },
 ];
 
@@ -105,7 +111,7 @@ export default function Home() {
                 </div>
                 <div className={styles.linksWrapper}>
                     <h2 className={clsx("hero__subtitle", styles.getStarted)}>
-                        Explore the reference
+                        Explore the docs
                     </h2>
                     <div className={styles.links}>
                         {links.map((link, i) => (

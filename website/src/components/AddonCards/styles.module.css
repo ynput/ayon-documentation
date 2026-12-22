@@ -97,3 +97,12 @@
 .apiCard:hover .external {
     color: var(--md-sys-color-primary);
 }
+
+/* the application guide cards (<GuideCard />): what the guide covers, under the name */
+.text {
+    grid-area: chips;
+    align-self: start;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--md-sys-color-on-surface-variant);
+}

@@ -1,7 +1,7 @@
 import React from "react";
 import MDXComponents from "@theme-original/MDXComponents";
 import AddonInfo, { AddonChips } from "@site/src/components/AddonInfo";
-import { AddonApiCard, AddonCard, AddonCards } from "@site/src/components/AddonCards";
+import { AddonApiCard, AddonCard, AddonCards, GuideCard } from "@site/src/components/AddonCards";
 import PageInfo from "@site/src/components/PageInfo";
 import { Card, Cards } from "@site/src/components/Cards";
 import Chip from "@site/src/components/Chip";
@@ -64,6 +64,7 @@ export default {
     Embed,
     FlowTrace,
     Gallery,
+    GuideCard,
     Icon,
     PageInfo,
     Setting,

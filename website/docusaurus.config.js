@@ -11,6 +11,13 @@
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
+    customFields: {
+        // the other docs.ayon.dev sites (MkDocs API docs) behind the API tabs; for a local test,
+        // e.g. DOCS_SITES_URL=http://localhost:8000/, or ADDON_DOCS_URL to open one site for every addon
+        docsSitesUrl: process.env.DOCS_SITES_URL || "https://docs.ayon.dev/",
+        apiSitesUrl: process.env.API_SITES_URL || "https://docs.ayon.dev/",
+        addonDocsUrl: process.env.ADDON_DOCS_URL || "",
+    },
     title: "AYON Docs",
     tagline:
         "A reference for AYON, the production management and pipeline platform for creative studios",
@@ -90,54 +97,130 @@ const config = {
                             top: -2,
                         },
                     },
-                    // The groups are the navbar items (placeholder set: not final).
+                    // The tabs. Each belongs to a place of the left sidebar (src/components/NavRail), which
+                    // shows only its own: the rail-<place> class (src/css/ayon-theme.css).
+                    {
+                        type: "docSidebar",
+                        sidebarId: "GuidesStart",
+                        label: "Get started",
+                        position: "left",
+                        className: "rail-tab rail-guides",
+                    },
+                    {
+                        type: "docSidebar",
+                        sidebarId: "GuidesArtists",
+                        label: "Artists",
+                        position: "left",
+                        className: "rail-tab rail-guides",
+                    },
+                    {
+                        type: "docSidebar",
+                        sidebarId: "GuidesProduction",
+                        label: "Production",
+                        position: "left",
+                        className: "rail-tab rail-guides",
+                    },
+                    {
+                        type: "docSidebar",
+                        sidebarId: "GuidesAdmin",
+                        label: "Admin",
+                        position: "left",
+                        className: "rail-tab rail-guides",
+                    },
                     {
                         type: "docSidebar",
                         sidebarId: "Ayon",
                         label: "AYON",
                         position: "left",
+                        className: "rail-tab rail-reference",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "ProductionTracking",
                         label: "Production tracking",
                         position: "left",
+                        className: "rail-tab rail-reference",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "Pipeline",
                         label: "Pipeline",
                         position: "left",
-                    },
-                    {
-                        type: "docSidebar",
-                        sidebarId: "YnputCloud",
-                        label: "Ynput Cloud",
-                        position: "left",
+                        className: "rail-tab rail-reference",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "Addons",
                         label: "Addons",
                         position: "left",
+                        className: "rail-tab rail-reference",
+                    },
+                    {
+                        type: "docSidebar",
+                        sidebarId: "YnputCloud",
+                        label: "Ynput Cloud",
+                        position: "left",
+                        className: "rail-tab rail-reference",
                     },
                     {
                         type: "docSidebar",
                         sidebarId: "Developer",
                         label: "Developer",
                         position: "left",
+                        className: "rail-tab rail-developer",
+                    },
+                    // the API docs of every addon (src/pages/api/addons.js)
+                    {
+                        to: "/api/addons",
+                        label: "Addons",
+                        position: "left",
+                        className: "rail-tab rail-api",
                     },
                     {
-                        // Interactive REST API reference (redocusaurus, route /api)
+                        to: "/api/libraries",
+                        label: "Libraries",
+                        position: "left",
+                        className: "rail-tab rail-api",
+                    },
+                    // interactive REST API reference (redocusaurus); only /api itself, not the pages under it
+                    {
                         to: "/api",
                         label: "REST API",
                         position: "left",
+                        activeBaseRegex: "^/api/?$",
+                        className: "rail-tab rail-api",
                     },
+                    // generated docs, routeBasePath /graphql
                     {
-                        // GraphQL API reference (generated docs, routeBasePath /graphql)
                         to: "/graphql",
                         label: "GraphQL API",
                         position: "left",
+                        className: "rail-tab rail-api",
+                    },
+                    // API references with a site of their own, shown in a page (src/pages/api)
+                    {
+                        to: "/api/python",
+                        label: "Python API",
+                        position: "left",
+                        className: "rail-tab rail-api",
+                    },
+                    {
+                        to: "/api/cpp",
+                        label: "C++ API",
+                        position: "left",
+                        className: "rail-tab rail-api",
+                    },
+                    {
+                        to: "/api/usd-resolver",
+                        label: "USD resolver",
+                        position: "left",
+                        className: "rail-tab rail-api",
+                    },
+                    {
+                        to: "/api/react-components",
+                        label: "React components",
+                        position: "left",
+                        className: "rail-tab rail-api",
                     },
                     {
                         type: "search",

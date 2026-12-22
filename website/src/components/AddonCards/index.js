@@ -68,3 +68,23 @@ export function AddonApiCard({ href, icon, name, repo }) {
         </a>
     );
 }
+
+/**
+ * The applications of the Get started guides (docs/guides/index.md):
+ *
+ *   <GuideCard to="/docs/guides/artists/dcc/blender" icon="blender" name="Blender" text="Models, rigs, layouts" />
+ *
+ * The same tile as the catalogue, with a few words on what the guide covers instead of the chips.
+ * A row for <TableFilter />, so the search finds the application and the words.
+ */
+export function GuideCard({ to, icon, name, text }) {
+    return (
+        <Link to={to} className={styles.card} data-filter-row="">
+            <span className={styles.icon}>
+                <Icon name={icon} />
+            </span>
+            <span className={styles.name}>{name}</span>
+            <span className={styles.text}>{text}</span>
+        </Link>
+    );
+}

@@ -41,6 +41,87 @@ function sorted(a, b) {
 // item in the navbar, so a page's folder, sidebar and navbar item agree and
 // URLs stay clean: /docs/<group>/<topic>/...
 const sidebars = {
+    // Guides: how to do something, step by step. One sidebar per tab of the Guides place.
+    GuidesStart: ["guides/index"],
+    GuidesArtists: [
+        "guides/artists/index",
+        {
+            type: "category",
+            label: "DCC",
+            collapsed: false,
+            items: [
+                "guides/artists/dcc/3dequalizer",
+                "guides/artists/dcc/3dsmax",
+                "guides/artists/dcc/after-effects",
+                "guides/artists/dcc/blender",
+                "guides/artists/dcc/cinema4d",
+                "guides/artists/dcc/resolve",
+                {
+                    type: "category",
+                    label: "Flame",
+                    link: { type: "doc", id: "guides/artists/dcc/flame/index" },
+                    items: [
+                        "guides/artists/dcc/flame/editorial-walkthrough",
+                    ],
+                },
+                "guides/artists/dcc/harmony",
+                "guides/artists/dcc/hiero",
+                {
+                    type: "category",
+                    label: "Houdini",
+                    link: { type: "doc", id: "guides/artists/dcc/houdini/index" },
+                    items: [
+                        "guides/artists/dcc/houdini/loader-hdas",
+                    ],
+                },
+                "guides/artists/dcc/marvelous-designer",
+                {
+                    type: "category",
+                    label: "Maya",
+                    link: { type: "doc", id: "guides/artists/dcc/maya/index" },
+                    items: [
+                        "guides/artists/dcc/maya/publish-a-model",
+                        "guides/artists/dcc/maya/arnold",
+                        "guides/artists/dcc/maya/redshift",
+                        "guides/artists/dcc/maya/vray",
+                        "guides/artists/dcc/maya/xgen",
+                        "guides/artists/dcc/maya/yeti",
+                        "guides/artists/dcc/maya/ornatrix",
+                        "guides/artists/dcc/maya/multiverse",
+                    ],
+                },
+                "guides/artists/dcc/mocha-pro",
+                "guides/artists/dcc/motionbuilder",
+                {
+                    type: "category",
+                    label: "Nuke",
+                    link: { type: "doc", id: "guides/artists/dcc/nuke/index" },
+                    items: [
+                        "guides/artists/dcc/nuke/workflow-tutorials",
+                    ],
+                },
+                "guides/artists/dcc/open-rv",
+                "guides/artists/dcc/photoshop",
+                "guides/artists/dcc/premiere-pro",
+                "guides/artists/dcc/silhouette",
+                "guides/artists/dcc/speedtree",
+                "guides/artists/dcc/substance-designer",
+                "guides/artists/dcc/substance-painter",
+                "guides/artists/dcc/tvpaint",
+                "guides/artists/dcc/unreal",
+                "guides/artists/dcc/wrap",
+                "guides/artists/dcc/zbrush",
+            ],
+        },
+    ],
+    GuidesProduction: [
+        "guides/production/index",
+        "guides/production/import-shots-from-a-spreadsheet",
+    ],
+    GuidesAdmin: [
+        "guides/admin/index",
+        "guides/admin/add-a-user",
+    ],
     Ayon: [
         "ayon/introduction",
         {

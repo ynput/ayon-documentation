@@ -49,7 +49,11 @@ module.exports = function llmsPlugin(context) {
             // the sections of the navbar, in its order, with their sidebars
             const sections = siteConfig.themeConfig.navbar.items
                 .filter((i) => i.type === "docSidebar" && version.sidebars[i.sidebarId])
-                .map((i) => ({ label: i.label, items: version.sidebars[i.sidebarId] }));
+                .map((i) => ({
+                    // "Artists" alone says little in a flat list: the tabs of the Guides place are "Guides: Artists"
+                    label: /\brail-guides\b/.test(i.className || "") ? `Guides: ${i.label}` : i.label,
+                    items: version.sidebars[i.sidebarId],
+                }));
 
             const order = [];
             const entry = (d) => {

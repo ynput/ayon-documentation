@@ -9,8 +9,8 @@ the sidebar: a new addon shows up after it is added to sidebars.js and this scri
 runs. Needs Node.js to read sidebars.js. The page is written completely; do not
 edit docs/addons/index.md by hand.
 
-Also fills the addon API reference table of docs/developer/index.md (between its
-addon-api-docs markers) from src/data/addon-api-docs.json.
+Also writes src/data/addon-api-catalogue.json, the addons with API docs (from
+src/data/addon-api-docs.json), for the Addons tab of the API (src/pages/api/addons.js).
 """
 from __future__ import annotations
 
@@ -22,8 +22,7 @@ from pathlib import Path
 WEBSITE = Path(__file__).resolve().parent.parent
 ADDONS = WEBSITE / "docs" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
-DEV_INDEX = WEBSITE / "docs" / "developer" / "index.md"
-LIBRARY_DOCS = WEBSITE / "src" / "data" / "library-api-docs.json"
+API_CATALOGUE = WEBSITE / "src" / "data" / "addon-api-catalogue.json"
 ADDON_DOC = re.compile(r"^addons/([^/]+)/([^/]+)/index$")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
@@ -156,62 +155,37 @@ def main() -> None:
     ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
     print(f"{len(rows)} addons -> docs/addons/index.md")
-    build_dev_api_table(addon_labels)
+    build_api_catalogue(addon_labels)
 
 
-def build_dev_api_table(addon_labels: dict) -> None:
-    """Fill the addon API cards of docs/developer/index.md between its markers: the addons with API docs."""
+def build_api_catalogue(addon_labels: dict) -> None:
+    """Write src/data/addon-api-catalogue.json: the addons with API docs, for src/pages/api/addons.js."""
     api = json.loads(API_DOCS.read_text(encoding="utf-8"))
     urls = {repo: f"https://docs.ayon.dev/{repo}/latest/" for repo in api["repos"]}
     urls.update(api.get("other", {}))
-    text = DEV_INDEX.read_text(encoding="utf-8")
-    start = text.index("<!-- addon-api-docs:start")
-    start = text.index("\n", start) + 1
-    end = text.index("<!-- addon-api-docs:end -->")
-    cards = []
+    catalogue = []
+    repos = set()
     for idx in ADDONS.glob("*/*/index.md"):
         fm = front_matter(idx)
         repo = fm.get("addon_repo", "")
+        repos.add(repo)
         if repo not in urls:
             continue
         cat, slug = idx.parent.parent.name, idx.parent.name
-        label = addon_labels.get((cat, slug), slug).replace(" (archived)", "")
-        icon = f'icon="{fm["icon"]}" ' if fm.get("icon") else ""
-        cards.append((label.lower(), f'<AddonApiCard href="{urls[repo]}" {icon}name="{label}" repo="{repo}" />'))
-    missing = set(urls) - {r for r in (front_matter(i).get("addon_repo", "") for i in ADDONS.glob("*/*/index.md"))}
+        catalogue.append({
+            "label": addon_labels.get((cat, slug), slug).replace(" (archived)", ""),
+            "repo": repo,
+            "icon": fm.get("icon", ""),
+            "category": cat,
+            "page": f"/docs/addons/{cat}/{slug}",
+            "url": urls[repo],
+        })
+    missing = set(urls) - repos
     if missing:
         raise SystemExit(f"no addon page for {sorted(missing)} in {API_DOCS.name}")
-    # HTML comments as markers: MDX v1 drops them, while it prints a {/* */} comment as text
-    table = [
-        "",
-        '<TableFilter columns={[]} noun="addons" placeholder="Search the addons">',
-        "<AddonCards>",
-        *(card for _key, card in sorted(cards)),
-        "</AddonCards>",
-        "</TableFilter>",
-        "",
-    ]
-    DEV_INDEX.write_text(text[:start] + "\n".join(table) + "\n" + text[end:], encoding="utf-8", newline="\n")
-    print(f"{len(cards)} addons with API docs -> docs/developer/index.md")
-    build_dev_libraries()
-
-
-def build_dev_libraries() -> None:
-    """Fill the library cards of docs/developer/index.md between their markers, from src/data/library-api-docs.json."""
-    libs = json.loads(LIBRARY_DOCS.read_text(encoding="utf-8"))["libraries"]
-    text = DEV_INDEX.read_text(encoding="utf-8")
-    start = text.index("<!-- library-api-docs:start")
-    start = text.index("\n", start) + 1
-    end = text.index("<!-- library-api-docs:end -->")
-    cards = ["", '<Cards variant="compact">']
-    for lib in sorted(libs, key=lambda x: x["name"].lower()):
-        # the whole card is a link, so the addons are plain text (no nested links)
-        used = ", ".join(u["label"] for u in lib.get("used_by", []))
-        body = lib["description"] + (f" Used by {used}." if used else "")
-        cards += [f'<Card icon="{lib["icon"]}" title="{lib["name"]}" href="{lib["url"]}">', body, "</Card>"]
-    cards += ["</Cards>", ""]
-    DEV_INDEX.write_text(text[:start] + "\n".join(cards) + "\n" + text[end:], encoding="utf-8", newline="\n")
-    print(f"{len(libs)} libraries -> docs/developer/index.md")
+    catalogue.sort(key=lambda e: e["label"].lower())
+    API_CATALOGUE.write_text(json.dumps(catalogue, indent=4) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(catalogue)} addons with API docs -> {API_CATALOGUE.relative_to(WEBSITE).as_posix()}")
 
 
 if __name__ == "__main__":
