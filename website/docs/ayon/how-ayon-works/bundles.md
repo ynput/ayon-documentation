@@ -93,6 +93,8 @@ On a server connected to Ynput Cloud, addons that the subscription requires are 
 
 ## Adding an addon to production
 
+The steps are in [Install and update addons](../../guides/admin/install-and-update-addons.md). This is what each one does.
+
 Bundles keep their pipeline addon versions once created, so a new addon or a new version reaches production through a new bundle.
 
 ```mermaid

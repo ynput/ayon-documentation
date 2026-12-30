@@ -11,7 +11,7 @@ guide_for: flow-shotgrid
 
 Your producers stay in Flow, your artists work in AYON, and shots, tasks, statuses and notes go back and forth. In AYON, the addon is still called **Shotgrid**.
 
-You need admin access to both. Try it with a small project first.
+You need admin access to both, and the Shotgrid addon in your production bundle, see [Install and update addons](../install-and-update-addons.md). Try it with a small project first.
 
 ## 1. Let AYON into Flow
 
@@ -30,7 +30,7 @@ In your Flow project, open **Project Actions → Tracking Settings**. AYON uses 
 
 So make sure that shots are under sequences, and assets under their type.
 
-In AYON's settings, **ShotGrid Enabled Entities** says what's synced at all. Add `Task` for tasks and `Note` for comments.
+In AYON's settings, **ShotGrid Enabled Entities** says what's synced at all. Add `Task` for tasks and `Note` for comments. The **attribute mapping** next to it says which Flow field goes into which AYON attribute.
 
 ## 3. Start the services
 
@@ -49,7 +49,9 @@ The services read the settings when they start. **After every change in the sett
 Restart the server, and you find a **Shotgrid** page in the studio settings. Click **Fetch Projects**.
 
 - **Flow ► AYON** for a project that already exists in Flow.
-- **AYON ► Flow** for one that you've started in AYON.
+- **AYON ► Flow** for one that you've started in AYON. If it stops with an error, one of your folder types is hidden in Flow's tracking settings.
+
+Do it again whenever you change the synced entities or the tracking settings.
 
 Then click **Sync Active Users**, and give them access to the project. People are matched by their login. Without that, tasks arrive with nobody on them.
 

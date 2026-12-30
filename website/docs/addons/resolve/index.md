@@ -42,11 +42,15 @@ The Resolve addon connects [DaVinci Resolve](https://www.blackmagicdesign.com/pr
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the DaVinci Resolve versions are listed in `ayon+settings://applications/applications/resolve`, and add missing ones as variants with their executables. The defaults have one variant, `stable`, for Resolve in its default Windows install folder. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Install Python with PySide and OpenTimelineIO on each workstation, see [Installing the Python dependencies](#installing-the-python-dependencies), and point `RESOLVE_PYTHON3_HOME` to it in the environment of the Resolve application. The default points to a Python 3.9 install: `{LOCALAPPDATA}/Programs/Python/Python39` on Windows, `~/Library/Python/3.9` on macOS and `/opt/Python/3.9` on Linux; change it when Python is installed elsewhere.
-4. In Resolve's preferences, set **External scripting using** to **Local**.
-5. For intermediate renders of plates and editorial packages, add profiles to the [Extract Product Resources](settings.md#extract-product-resources) settings.
+[Set up DaVinci Resolve](../../guides/admin/applications/resolve.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/resolve` |
+| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
+| Python of the AYON tools | `RESOLVE_PYTHON3_HOME` in the environment of the application, see [Installing the Python dependencies](#installing-the-python-dependencies) |
+| Scripting | **External scripting using** in the preferences of Resolve, set to **Local** |
+| Intermediate renders of plates and editorial packages | [Extract Product Resources](settings.md#extract-product-resources) |
 
 ### Installing the Python dependencies
 

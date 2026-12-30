@@ -40,12 +40,16 @@ The Deadline addon connects AYON to the AWS Thinkbox Deadline render farm manage
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Add the Deadline web service URL to [System Deadline Webservice Info](settings.md#system-deadline-webservice-info), and select the server of each project in [Selected Deadline server name](settings.md#selected-deadline-server-name).
-3. Copy the folder `client/ayon_deadline/repository` of the addon into the Deadline repository, and set the AYON executable, server URL and API key in the `AYON` plug-in configuration in the Deadline Monitor.
-4. Install the AYON launcher on the Workers, see [Render nodes](../../ayon/workstation-setup.md#render-nodes).
-5. When the Deadline web service needs authentication, turn on **Require authentication** for the server and have users enter their credentials in the [site settings](settings.md#site-settings).
-6. Set the default job parameters in the [Render Job Settings](settings.md#render-job-settings).
+[Setting up Deadline](../../guides/admin/addons/deadline.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Deadline servers, and whether they need a sign-in | [System Deadline Webservice Info](settings.md#system-deadline-webservice-info) |
+| The server of a project | [Selected Deadline server name](settings.md#selected-deadline-server-name) |
+| User name and password of an artist | [Site settings](settings.md#site-settings) |
+| Default job parameters | [Render Job Settings](settings.md#render-job-settings) |
+| AYON executable, server URL and API key on the farm | The `AYON` plug-in in the Deadline Monitor, see [Deadline repository plug-ins](#deadline-repository-plug-ins) |
+| AYON launcher on the Workers | [Render nodes](../../ayon/workstation-setup.md#render-nodes) |
 
 ## Deadline repository plug-ins
 

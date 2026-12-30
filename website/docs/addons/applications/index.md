@@ -38,10 +38,15 @@ The Applications addon defines the software AYON can launch and the tools added 
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A [pipeline release](../../ayon/web-ui/studio/bundles.md#pipeline-releases) already includes it.
-2. Check the executables of the application variants against the installations of the studio, and turn off the groups the studio doesn't use, in the [Applications Definitions](settings.md#applications-definitions).
-3. Add the studio's tools, such as renderers and plugins, in the [Tools Definitions](settings.md#tools-definitions).
-4. Set which applications each task type gets in the [Applications Filters](settings.md#applications-filters), and which tools each context gets in the [Tool Filters](settings.md#tool-filters).
+[Applications and tools](../../guides/admin/applications-and-tools.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Versions, executables and environment of the applications | [Applications Definitions](settings.md#applications-definitions) |
+| Applications AYON has no integration for | [Additional Applications](settings.md#additional-applications) |
+| Renderers, plugins and other tools | [Tools Definitions](settings.md#tools-definitions) |
+| Which tasks get which application | [Applications Filters](settings.md#applications-filters) |
+| Where a tool is used | [Tool Filters](settings.md#tool-filters) |
 
 ## Frontend
 

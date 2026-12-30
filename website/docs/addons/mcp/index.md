@@ -1,7 +1,7 @@
 ---
-title: AYON MCP server addon
+title: MCP server addon
 sidebar_label: Overview
-description: "The AYON MCP server addon (mcp), not released yet: what it gives AI assistants through the Model Context Protocol, its requirements, connecting an assistant with an API key, the mcp service with its transports and configuration, and the MCP endpoint and tunnel it adds to the server."
+description: "The MCP server addon (mcp), not released yet: what it gives AI assistants through the Model Context Protocol, its requirements, connecting an assistant with an API key, the mcp service with its transports and configuration, and the MCP endpoint and tunnel it adds to the server."
 addon: mcp
 addon_repo: ayon-mcp
 addon_category: production-tracking
@@ -14,12 +14,12 @@ sources:
   - https://github.com/ynput/ayon-mcp/tree/v0.3.0
 ---
 
-# AYON MCP server addon
+# MCP server addon
 
 <AddonInfo />
 
 :::danger Experimental
-The AYON MCP server addon is experimental (alpha) and is **not recommended for production use**.
+The MCP server addon is experimental (alpha) and is **not recommended for production use**.
 
 - An AI assistant can call the wrong tool, or call the right tool with wrong arguments.
 - Write tools go through the AYON operations endpoint with the real permissions of the user the assistant acts as. A mistake can change or delete production data.
@@ -27,7 +27,7 @@ The AYON MCP server addon is experimental (alpha) and is **not recommended for p
 - The [guardrails](tools.md#guardrails) are defense in depth. They are not a substitute for these precautions.
 :::
 
-The AYON MCP server addon (addon name `mcp`) exposes an AYON server to AI assistants such as Claude through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). An assistant can browse projects, folder hierarchies, tasks, products, versions, representations, events and addon settings, and, when allowed, change them. The addon serves data of the whole AYON server, production tracking and pipeline alike, for anyone who works with AYON through an assistant.
+The MCP server addon (addon name `mcp`) exposes an AYON server to AI assistants such as Claude through the [Model Context Protocol](https://modelcontextprotocol.io) (MCP). An assistant can browse projects, folder hierarchies, tasks, products, versions, representations, events and addon settings, and, when allowed, change them. The addon serves data of the whole AYON server, production tracking and pipeline alike, for anyone who works with AYON through an assistant.
 
 ## Requirements
 

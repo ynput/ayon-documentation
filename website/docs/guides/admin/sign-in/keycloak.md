@@ -17,6 +17,8 @@ Keycloak needs a subscription that includes single sign-on.
 
 :::
 
+You need the Keycloak addon in your production bundle. It only runs on the server, so you can add it right there, see [Install and update addons](../install-and-update-addons.md#update-or-add-a-single-addon).
+
 ## 1. Create a client in Keycloak
 
 Choose your **realm**, or make a new one. Don't use the `master` realm, as that one is for managing Keycloak itself.

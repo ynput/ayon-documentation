@@ -40,9 +40,13 @@ The Web Publisher addon lets users publish files from the AYON web app, without 
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set the upload directory, the retention time and the task type mapping in the [settings](settings.md).
-3. Start the `Webpublisher` service on a worker with access to the studio storage, see [Services](#services).
+[Setting up the Web Publisher](../../guides/admin/addons/web-publisher.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Upload directory, retention time and maintenance mode | [General](settings.md#general) |
+| What can be uploaded for each task type | [Collect published files](settings.md#collect-published-files) |
+| `Webpublisher` | [Services](#services) |
 
 ## Frontend
 

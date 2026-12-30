@@ -10,6 +10,8 @@ guide_for: web-publisher
 
 Freelancers upload in the browser, and a service in your studio publishes the files. So the service is the part that needs your attention.
 
+You need the Web Publisher addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## 1. Start the service where your storage is
 
 The service writes to your project folders, so it has to run **inside your network**, on an [AYON Service Host](../../../ayon/deployment/ash.md) that can reach the storage. This is also true if your AYON server is in the cloud.
@@ -45,7 +47,7 @@ Publish a few frames as a user who has only the `artist` or `freelancer` group. 
 
 Open the **Event Viewer** by pressing `E` twice, and look for `webpublisher.process`. If that doesn't say enough, there's a log for each publish in the upload folder of the service.
 
-Uploaded files are deleted after the **retention time**. Before an update, turn on **Maintenance mode**, so nobody loses an upload.
+Uploaded files are deleted after the **retention time**, normally seven days. You set it in the addon's settings, together with the folder on the server they're kept in. Before an update, turn on **Maintenance mode**, so nobody loses an upload.
 
 :::note
 

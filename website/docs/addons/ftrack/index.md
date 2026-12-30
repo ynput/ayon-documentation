@@ -42,14 +42,17 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In ftrack, create a user for the services, with the **Administrator** role and access to the private projects to synchronize, and get its API key. Don't use this user for artist work: the services skip some changes made by their own user, such as task status changes for **Sync status from Task to Version**.
-3. Store the ftrack user name and API key of the services as secrets on the [Secrets](../../ayon/web-ui/studio/secrets.md) page of the studio settings.
-4. In the studio settings, set the ftrack server URL (see [General](settings.md#general)) and select the secrets in [Service settings](settings.md#service-settings).
-5. Start the `leecher`, `processor` and `transmitter` services, see [Services](#services). They run on a machine that reaches both the AYON server and the ftrack server, and are kept running: ftrack events that happen while the `leecher` is stopped are not stored.
-6. With AYON running and signed in to ftrack in the tray, run **AYON Admin > Create/Update Custom Attributes** in ftrack. It is a [user action](#user-actions), run by the tray of the administrator. See [Custom attributes](#custom-attributes).
-7. In ftrack, run **AYON Admin > Prepare Project for AYON** on each project, then **AYON Admin > Sync to AYON**, see [Server actions](#server-actions).
-8. Artists sign in to ftrack once with **Credentials** in the tray menu, see [Tray and launcher](#tray-and-launcher).
+[Connect ftrack](../../guides/admin/trackers/ftrack.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| ftrack server URL | [General](settings.md#general) |
+| User name and API key of the services | [Secrets](../../ayon/web-ui/studio/secrets.md), selected in [Service settings](settings.md#service-settings) |
+| `leecher`, `processor` and `transmitter` | [Services](#services) |
+| Custom attributes in ftrack | The user action **Create/Update Custom Attributes**, see [Custom attributes](#custom-attributes) |
+| Preparing and synchronizing a project | [Server actions](#server-actions) |
+| Status automation | [Server actions and events](settings.md#server-actions-and-events) |
+| Sign-in of an artist | **Credentials** in the tray menu, see [Tray and launcher](#tray-and-launcher) |
 
 ## ftrack actions
 
@@ -225,6 +228,6 @@ The server, the service credentials and the custom attributes are studio setting
 ## Related
 
 - [Addon services](../../ayon/how-ayon-works/services.md)
-- [Creating a project](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
 - [Timers Manager addon](../timers-manager/index.md)
 - [Custom ftrack actions](../../developer/addons/ftrack-event-handlers.md)

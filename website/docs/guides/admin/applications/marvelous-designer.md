@@ -11,6 +11,8 @@ guide_for: marvelous-designer
 
 You set up a path, a folder for a library, and who should get it. CLO works the same way, so do it twice if you use both.
 
+You need the Marvelous Designer addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## Add the application
 
 In the settings of the **Applications** addon, enable **Marvelous Designer**, add your version as a variant and enter its executable.
@@ -27,7 +29,9 @@ Open the settings of the Marvelous Designer addon and set the **Qt Binding Direc
 C:\Users\Public\Documents\MarvelousDesigner\Configuration\python311\Lib\site-packages
 ```
 
-The first launch needs internet access, and the right to write to that folder. If a machine has neither, copy the library there yourself.
+The first launch needs internet access, and the right to write to that folder. If a machine has neither, copy the library there yourself. The [addon page](../../../addons/marvelous-designer/index.md#installing-the-qt-binding-by-hand) has the commands.
+
+Check the **Plugins Directory** below it, too. It's the folder with the file `pluginSettings.json`, where AYON adds its plugin.
 
 Each artist then [adds the AYON menu](../../artists/dcc/marvelous-designer/publishing-and-loading.md#add-the-ayon-menu) once.
 

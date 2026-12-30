@@ -49,11 +49,14 @@ The Workflow addon is in initial development: backwards incompatible changes are
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Set up Blender and Nuke in the [Applications addon](../applications/settings.md#applications-definitions) when workflows use the application nodes, and a farm manager addon for farm submission.
-3. For dispatched workflows, set a [dispatch directory](settings.md#dispatch-directory) that the dispatching machine and the farm machines can reach.
-4. Start one event processor, in Light Server Mode (the `WorkflowEventProcessor` service) or in Full Pipeline Mode (from a workstation), see [`WorkflowEventProcessor`](#workfloweventprocessor).
-5. Register workflows from the editor, and expose them as [simple actions](settings.md#simple-actions) where needed.
+[Your first workflows](../../guides/admin/addons/workflow.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Blender and Nuke for the application nodes | [Applications Definitions](../applications/settings.md#applications-definitions) |
+| Folder of the dispatched workflows | [Dispatch directory](settings.md#dispatch-directory) |
+| Workflows started by events and schedules | [`WorkflowEventProcessor`](#workfloweventprocessor) |
+| Workflows as actions in the web app | [Simple actions](settings.md#simple-actions) |
 
 ## Frontend
 

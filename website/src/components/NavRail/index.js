@@ -14,7 +14,7 @@ import styles from "./styles.module.css";
  */
 const PLACES = [
     { id: "guides", label: "Guides", icon: "school", to: "/docs/guides" },
-    { id: "reference", label: "Reference", icon: "book_2", to: "/docs/ayon/introduction" },
+    { id: "reference", label: "Reference", icon: "book_2", to: "/docs/ayon/how-ayon-works" },
     { id: "developer", label: "Developer", icon: "code", to: "/docs/developer" },
     { id: "api", label: "API", icon: "api", to: "/api/addons" },
 ];

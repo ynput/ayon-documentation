@@ -13,13 +13,15 @@ The standard burnins put text on a review. With the premium ones, you design two
 
 :::note
 
-Premium burnins need a subscription that includes them.
+Premium burnins need a subscription that includes them. Then add the addon to your production bundle, see [Install and update addons](../install-and-update-addons.md).
 
 :::
 
 ## Switch over
 
 You don't want both at once. In the **Core** settings, turn off **Extract Burnin**. Then turn on the one in the Premium burnins addon. You can do it for one project first.
+
+Burnins only go on reviews that have the tag `burnin`. The standard movie output, `h264`, has it. If you made your own under **Extract Review** in the Core settings, check that it's there.
 
 ## Build a bar
 

@@ -13,6 +13,8 @@ An artist at home doesn't need the whole project, only the files of their shot. 
 
 It syncs **published files**. Work files stay where they are, except for the [last published one](#start-from-the-last-work-file).
 
+You need the SiteSync addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## Sites
 
 A site is a place where files are. Two always exist:

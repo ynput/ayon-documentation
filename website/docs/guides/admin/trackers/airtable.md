@@ -11,6 +11,8 @@ guide_for: airtable
 
 If your producers keep their overview in Airtable, AYON can add a record for every new version there, and keep its status the same on both sides.
 
+You need the Airtable addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## 1. Prepare your table
 
 You need a base with a table that has a field for each thing AYON will write: the project, the product, the version, the status and the tags. You can choose the names of the fields.

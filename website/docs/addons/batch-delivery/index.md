@@ -42,10 +42,16 @@ The Batch delivery addon prepares published versions for hand-off to clients and
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Add a delivery template to the [project anatomy](../../ayon/web-ui/project/anatomy.md) and set its name in the [delivery presets](settings.md#delivery-presets).
-3. Set the Nuke the farm uses in [Extract Offloaded Transcoding](settings.md#publish-plugins), and the Deadline job parameters in [Deadline submitter](settings.md#deadline-submitter).
-4. Start the `DeadlineSubmitter` service, see [Services](#services).
+[Setting up Batch Delivery](../../guides/admin/addons/batch-delivery.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Paths and names of the delivered files | The delivery templates of the [project anatomy](../../ayon/web-ui/project/anatomy.md) |
+| How the files are converted | [Transcoding presets](settings.md#transcoding-presets) |
+| Which versions are delivered, and with which template | [Delivery presets](settings.md#delivery-presets) |
+| The Nuke the farm uses | **Extract Offloaded Transcoding** in the [publish plugins](settings.md#publish-plugins) |
+| Deadline job parameters | [Deadline submitter](settings.md#deadline-submitter) |
+| `DeadlineSubmitter` | [Services](#services) |
 
 ## Frontend
 

@@ -35,10 +35,13 @@ The Premium burnins addon adds an alternative burnin extractor to publishing. Bu
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Add profiles with burnin definitions to [Premium Extract Burnin](settings.md#premium-extract-burnin).
-3. Turn off [Extract Burnin](../core/settings.md#extract-burnin) of Core for the same products.
-4. Make sure the review outputs of [Extract Review](../core/settings.md#extract-review) tag the representations with `burnin`.
+[Setting up premium burnins](../../guides/admin/addons/premium-burnins.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Profiles and burnin definitions | [Premium Extract Burnin](settings.md#premium-extract-burnin) |
+| Core's own burnins, turned off for the same products | [Extract Burnin](../core/settings.md#extract-burnin) of Core |
+| The `burnin` tag of the review outputs | [Extract Review](../core/settings.md#extract-review) of Core |
 
 ## Pipeline
 

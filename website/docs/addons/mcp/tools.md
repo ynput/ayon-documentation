@@ -1,7 +1,7 @@
 ---
 title: MCP tools
 sidebar_label: MCP tools
-description: "The tools the AYON MCP server addon, not released yet, gives AI assistants: curated tools for projects, entities, events, attributes and settings, the AYON REST API as tools, tools declared by other addons, the discovery tool surface with its confirmation for changes, and the guardrails and read-only mode."
+description: "The tools the MCP server addon, not released yet, gives AI assistants: curated tools for projects, entities, events, attributes and settings, the AYON REST API as tools, tools declared by other addons, the discovery tool surface with its confirmation for changes, and the guardrails and read-only mode."
 addon: mcp
 addon_repo: ayon-mcp
 addon_version: 0.3.0
@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The `mcp` service of the [AYON MCP server addon](index.md) offers AI assistants three kinds of tools: curated tools written for assistants, REST tools built from the AYON REST API, and tools that other addons declare. Each tool either only reads, writes, or is destructive, and every call runs with the AYON permissions of the person the assistant acts as.
+The `mcp` service of the [MCP server addon](index.md) offers AI assistants three kinds of tools: curated tools written for assistants, REST tools built from the AYON REST API, and tools that other addons declare. Each tool either only reads, writes, or is destructive, and every call runs with the AYON permissions of the person the assistant acts as.
 
 ## Tool surface
 
@@ -137,5 +137,5 @@ What the guardrails do not cover:
 
 ## Related
 
-- [AYON MCP server addon](index.md)
+- [MCP server addon](index.md)
 - [Reports addon](../reports/index.md)

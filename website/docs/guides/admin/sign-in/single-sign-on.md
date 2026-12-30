@@ -17,6 +17,8 @@ Single sign-on needs a subscription that includes it.
 
 :::
 
+You need the SSO addon in your production bundle. It only runs on the server, so you can add it right there, see [Install and update addons](../install-and-update-addons.md#update-or-add-a-single-addon).
+
 ## How it works for everyone
 
 It's the same three steps for each provider:

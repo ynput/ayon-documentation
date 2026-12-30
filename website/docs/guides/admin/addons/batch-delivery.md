@@ -11,11 +11,13 @@ guide_for: batch-delivery
 
 A delivery answers three questions: **how** is it converted, **where** do the files go, and **which** versions does it take? Each has its own setting. Let's set them up for one client.
 
-You need the Deadline and the Nuke addon in your bundle, and Nuke on the farm.
+You need the Batch Delivery, the Deadline and the Nuke addon in your production bundle, see [Install and update addons](../install-and-update-addons.md), and Nuke on the farm.
 
 ## 1. Start the service
 
 Press `V` twice and create the **Deadline Submitter** service. It needs an [AYON Service Host](../../../ayon/deployment/ash.md) that can reach your Deadline web service.
+
+The pool, the group and the priority of its jobs are in the addon's settings, under **Deadline submitter**.
 
 ## 2. Make a place for the files
 

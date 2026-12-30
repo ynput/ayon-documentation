@@ -13,7 +13,7 @@ A shot with a hundred versions of its render uses a hundred times the space, and
 
 :::note
 
-The ArchivalTool needs a subscription that includes it.
+The ArchivalTool needs a subscription that includes it. Then add it to your production bundle, see [Install and update addons](../install-and-update-addons.md).
 
 :::
 
@@ -25,7 +25,7 @@ It deletes files from your storage, and there's no undo. Try it on a test projec
 
 ## 1. Decide what stays
 
-In the addon's settings, there are profiles for two areas.
+In the addon's settings, there are profiles for two areas. Each already has one, called `default`. It matches **everything**, and it deletes. So change these two before you do anything else.
 
 **Published files:** which products, and how many of the **last versions** to keep. A good start is `render` with two. Then decide if only the **files** go, or also the entries in AYON. If you keep the entries, you can still see that the version existed.
 

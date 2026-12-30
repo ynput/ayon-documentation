@@ -546,7 +546,7 @@ A profile in the Core addon settings names a template that the project anatomy d
 - [Project configuration](index.md)
 - [Anatomy presets](../studio/anatomy-presets.md)
 - [Roots](roots.md)
-- [Creating a project](../../how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../how-ayon-works/creating-a-project.md)
 - [Storage](../../how-ayon-works/storage.md)
 - [AYON entities](../../how-ayon-works/entities.md)
 - [Naming conventions](../../../pipeline/naming-conventions.md)

@@ -11,9 +11,11 @@ guide_for: unreal
 
 Unreal needs a plugin from AYON inside the engine. You can let AYON build it on every machine, but for a whole studio, there's a better way.
 
+You need the Unreal addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## Add your engine
 
-In the settings of the **Applications** addon, add a variant for each engine. Name it after the version with a dash, such as `5-4`. Any other name stops the launch.
+In the settings of the **Applications** addon, add a variant for each engine. Name it after the version with a dash, such as `5-4`. Any other name stops the launch. Then add it to the [filters](../applications-and-tools.md#decide-who-gets-it) of the tasks that should have it.
 
 ## Provide the plugin
 
@@ -22,6 +24,12 @@ In the settings of the **Applications** addon, add a variant for each engine. Na
 **For a studio, build it once.** Put the compiled plugin in a shared folder, and set `AYON_BUILT_UNREAL_PLUGIN` to it in the environment of that variant. Everyone uses the same one, and nobody waits.
 
 Each engine version needs its own compiled plugin.
+
+**Or install it from Fab**, where it's called *AYON Pipeline Integration*.
+
+## Decide how projects start
+
+When a task has no Unreal project yet, AYON makes one. In the settings of the Unreal addon, under **Project setup**, you can give it a template project of your studio. If your projects come from Perforce, turn off **Allow project creation**.
 
 ## If the AYON windows don't open
 
@@ -43,7 +51,7 @@ New projects have one, called `unrealuasset`. For an older project, open its **A
 - **Directory:** `{root[work]}/{project[name]}/{hierarchy}/{folder[name]}/publish/{product[type]}/{product[name]}/{@version}`
 - **File:** `{originalBasename}.{ext}`
 
-Then tell AYON to use it. In the **Core** settings, under the publish template profiles, add a profile for `uasset` with that template.
+AYON already uses this template for `uasset` and `umap`. If you've changed the **Template name profiles** in the Core settings, check that they're still in there.
 
 ## Render on the farm
 

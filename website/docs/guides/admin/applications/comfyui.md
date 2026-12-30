@@ -11,6 +11,8 @@ guide_for: comfyui
 
 First decide where ComfyUI runs: on the artist's own machine, or on a server with a big graphics card. You can offer both.
 
+You need the ComfyUI addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## Add the application
 
 AYON doesn't know ComfyUI as an application yet. In the settings of the **Applications** addon, add it under **Additional applications**. The name and the host name both have to be `comfyui`, in lowercase.

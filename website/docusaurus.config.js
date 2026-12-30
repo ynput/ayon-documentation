@@ -20,7 +20,7 @@ const config = {
     },
     title: "AYON Docs",
     tagline:
-        "A reference for AYON, the production management and pipeline platform for creative studios",
+        "Guides and reference for AYON, the production management and pipeline platform for creative studios",
     url: "https://docs.ayon.dev", // Your website URL
     baseUrl: "/",
     onBrokenLinks: "warn",
@@ -136,6 +136,13 @@ const config = {
                     },
                     {
                         type: "docSidebar",
+                        sidebarId: "WebUi",
+                        label: "Web UI",
+                        position: "left",
+                        className: "rail-tab rail-reference",
+                    },
+                    {
+                        type: "docSidebar",
                         sidebarId: "Pipeline",
                         label: "Pipeline",
                         position: "left",
@@ -220,7 +227,7 @@ const config = {
                         position: "right",
                     },
                     {
-                        // 9-dot grid of links to the website, cloud, help center, community...
+                        // 9-dot grid of links to the website, cloud, community...
                         // (src/components/AppMenu); shown last, after the theme picker
                         type: "custom-app-menu",
                         position: "right",
@@ -477,7 +484,8 @@ const config = {
                         { from: "/docs/artist_inbox", to: "/docs/ayon/web-ui/inbox" },
                         { from: "/docs/artist_task_progress_page", to: "/docs/ayon/web-ui/production-tracking/task-progress" },
                         { from: "/docs/addon_planner", to: "/docs/addons/planner" },
-                        { from: "/docs/system_introduction", to: "/docs/ayon/introduction" },
+                        { from: "/docs/system_introduction", to: "/docs/guides/start/what-is-ayon" },
+                        { from: "/docs/ayon/introduction", to: "/docs/guides/start/what-is-ayon" },
                         { from: "/docs/admin_import_openpype_project", to: "/docs/ayon/migrating-openpype-projects" },
                         { from: "/docs/admin_server_deployment", to: "/docs/ayon/deployment/on-premise" },
                         { from: "/docs/admin_server_configuration", to: "/docs/ayon/deployment/on-premise" },

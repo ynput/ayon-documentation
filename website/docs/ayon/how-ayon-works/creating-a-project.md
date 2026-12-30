@@ -1,5 +1,5 @@
 ---
-title: Creating a project
+title: What a new project gets
 description: "Projects in AYON: the project types (production, planning, library), creating a project and its name, code and label, the anatomy and anatomy presets, the project attributes, building the project hierarchy (in the web app, with Import CSV, by syncing a production tracker, or by editorial publishing from the Tray Publisher, Hiero, Resolve or Flame), web actions on projects, folders and tasks, what to configure afterward, and entity templates with the Power Pack."
 verified: 2026-11-15
 sources:
@@ -7,9 +7,9 @@ sources:
   - https://github.com/ynput/ayon-backend/blob/develop/api/projects/projects.py
 ---
 
-# Creating a project
+# What a new project gets
 
-All production data in AYON lives in a project: its folders and tasks, everything published to it, its own anatomy and its own settings. This page explains the kinds of projects, how a project is created and set up, and the ways its folders and tasks are filled in. The dialog and the pages mentioned here are described on their reference pages, linked below.
+All production data in AYON lives in a project: its folders and tasks, everything published to it, its own anatomy and its own settings. This page explains the kinds of projects, what a project receives when it is created, and the ways its folders and tasks are filled in. The dialog and the pages mentioned here are described on their reference pages, linked below.
 
 ## Types of projects
 
@@ -19,14 +19,9 @@ All production data in AYON lives in a project: its folders and tasks, everythin
 | Planning | A project that is not started yet: it appears in the project lists with the state **Planning** and can carry attributes and a thumbnail, but it has no anatomy editor and holds no hierarchy. Creating a production project with the same name later turns it into a full project. | **Project state** **Planning** |
 | Library | A production project that stores reusable data, such as assets, which other projects load from. | The **Library project** switch, offered for production projects |
 
-## Creating a project
+## Names and code
 
-**Create new project** on the [Projects](../web-ui/home/projects.md) tab of Home, or the add button of a project list, opens the **Create a new project** dialog.
-
-1. Enter the **Project label**; the name and code are suggested from it.
-2. Check the **Project name** and **Project code**.
-3. Choose the anatomy preset, and change any value of the anatomy for this project, see [Project configuration](#project-configuration).
-4. **Create Project**, or `Enter`, creates the project and opens its **Anatomy** page. `Shift+Enter` creates it and keeps the dialog open for the next one.
+A project is created in the **Create a new project** dialog, opened from the [Projects](../web-ui/home/projects.md) tab of Home, see [Set up a project](../../guides/production/set-up-a-project.md) for the steps and the choices worth thinking about. The dialog asks for three values:
 
 | Value | Rules | Used for |
 |---|---|---|
@@ -62,7 +57,7 @@ The **Attributes** section of the anatomy editor holds the project's values of e
 
 ### Ways to build it
 
-The folders and tasks of a project are created in one or more of these ways:
+The steps are in [Build the shots and assets](../../guides/production/build-the-shots-and-assets.md). The folders and tasks of a project are created in one or more of these ways:
 
 | Way | How | Described in |
 |---|---|---|

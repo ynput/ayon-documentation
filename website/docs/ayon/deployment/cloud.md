@@ -14,7 +14,8 @@ Cloud hosting means the studio's AYON server runs on [Ynput Cloud](../../ynput-c
 
 :::tip Step-by-step guide
 
-[AYON on Cloud: A Complete Studio Walkthrough](https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough) in the AYON help center goes from a new cloud server to a running production: preparing the server and its users, creating projects, bundles and addons, the pipeline and the artist workflow, and delivery.
+[Get your own server](../../guides/start/get-your-own-server.md) starts a trial, and [Set up your studio](../../guides/start/set-up-your-studio.md) goes from the empty server to a first published model.
+
 :::
 
 ## How a cloud server runs
@@ -34,10 +35,6 @@ Cloud hosting means the studio's AYON server runs on [Ynput Cloud](../../ynput-c
 
 - **Addons:** the official addons are installed from the [Market](../web-ui/market.md). Uploading custom addons is turned off by default and can be turned on by contacting Ynput support.
 - **Logs:** the server's events and log messages are in the [Event Viewer](../web-ui/event-viewer.md). Ynput support can help with anything deeper.
-
-## Create a cloud server
-
-A cloud server is created from an organization on [Ynput Cloud](../../ynput-cloud/index.md), which also manages its subscription, seats and billing.
 
 ## Related
 

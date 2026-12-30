@@ -14,7 +14,7 @@ sources:
 # Migrating OpenPype projects
 
 :::note Legacy
-OpenPype is the predecessor of AYON, see [History](introduction.md#history). The OpenPype Import addon is kept for studios that still have OpenPype 3 projects; the screenshots on this page show older versions of OpenPype and of the AYON web app.
+OpenPype is the predecessor of AYON, see [History](../guides/start/what-is-ayon.md#history). The OpenPype Import addon is kept for studios that still have OpenPype 3 projects; the screenshots on this page show older versions of OpenPype and of the AYON web app.
 :::
 
 The OpenPype Import addon (`ayon-openpype-import`) imports OpenPype 3 projects into AYON. It is meant for finished projects, so that they stay accessible without running two pipelines side by side. It is not recommended for moving a project in the middle of production, and the imported project does not match the original exactly, see [OpenPype and AYON](#openpype-and-ayon).
@@ -150,7 +150,7 @@ This makes it possible to write a tool that updates the IDs in workfiles, but no
 
 ## Related
 
-- [History](introduction.md#history)
+- [History](../guides/start/what-is-ayon.md#history)
 - [Bundles](web-ui/studio/bundles.md)
 - [Services](web-ui/services.md)
 - [AYON Service Host](deployment/ash.md)

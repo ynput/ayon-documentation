@@ -135,8 +135,8 @@ An artist who works outside the studio network, without access to the studio sto
 
 ## Related
 
-- [Introduction](introduction.md#studio-setups)
+- [Studio setups](how-ayon-works/index.md#studio-setups)
 - [AYON launcher](../pipeline/launcher.md)
 - [Roots](web-ui/project/roots.md)
-- [Creating a project](how-ayon-works/creating-a-project.md)
+- [What a new project gets](how-ayon-works/creating-a-project.md)
 - [Site Sync addon](../addons/sitesync/index.md)

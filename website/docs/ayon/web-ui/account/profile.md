@@ -101,7 +101,7 @@ The **Personal API keys** card lets users create API keys of their own, for exam
 
 A new key appears in a panel above the list with the text "Copy it now: you won't be able to see it again" and a copy button. **Done** closes the panel; after that only the masked preview remains.
 
-From Power Pack 1.8.3, when the production bundle has the [AYON MCP server addon](../../../addons/mcp/index.md), the panel also has **Connect an MCP client...**, which lists ready-made configurations that connect an AI assistant to this server with the new key:
+From Power Pack 1.8.3, when the production bundle has the [MCP server addon](../../../addons/mcp/index.md), the panel also has **Connect an MCP client...**, which lists ready-made configurations that connect an AI assistant to this server with the new key:
 
 - **Claude Code: terminal command**
 - **Claude Code: entry for a project's .mcp.json**

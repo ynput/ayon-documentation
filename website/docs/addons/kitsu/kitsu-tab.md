@@ -64,4 +64,4 @@ The pairing dialog has two fields, filled from the Kitsu project:
 
 - [Kitsu addon](index.md)
 - [Kitsu settings](settings.md)
-- [Creating a project](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)

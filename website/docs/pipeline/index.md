@@ -14,7 +14,7 @@ sources:
 
 The AYON pipeline connects the applications artists work in to the AYON server. It starts an application in the context of a task, gives artists tools inside it to open, load and publish work, and registers every publish on the server as a named, versioned product that the rest of the production can find and use right away. It runs where the work is made: on artist workstations, on render nodes and in services next to the server.
 
-This section shows what the pipeline features are useful for and how they work, for technical directors and artists. The screens of the web app are described in the [AYON section](../ayon/introduction.md), and the settings of each addon in the [Addons section](../addons/index.md).
+This section shows what the pipeline features are useful for and how they work, for technical directors and artists. The screens of the web app are described in the [Web UI section](../ayon/web-ui/index.md), and the settings of each addon in the [Addons section](../addons/index.md).
 
 ## The parts of the pipeline
 

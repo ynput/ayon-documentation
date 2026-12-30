@@ -11,6 +11,8 @@ guide_for: usd
 
 Normally, a USD file points to other files by their path, and always to that one version. With the resolver, it can point to *the latest chair*, and AYON finds out what that is when the file is opened.
 
+You need the OpenUSD addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 Such a reference looks like this:
 
 ```
@@ -24,7 +26,7 @@ Instead of `latest`, it can be `hero` or a fixed number.
 In the settings of the OpenUSD addon:
 
 1. Turn on **Binary distribution**, so workstations get the resolver by themselves.
-2. Enter the **LakeFS credentials**. You get them from Ynput support.
+2. Enter the **LakeFS credentials**. You get them from Ynput support. If you'd rather keep the resolver in a folder of your own, set the **Distribution type** to *Configure via local path* instead.
 3. Under **Resolver application paths**, add your versions as aliases. If your Houdini variant is called `21-0-596`, that's `houdini/21-0-596`.
 
 ![The application aliases](assets/usd-resolver/usd-resolver-04.webp)

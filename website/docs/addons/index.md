@@ -20,7 +20,6 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 <AddonCard to="/docs/addons/airtable" icon="airtable" name="Airtable" adds="pipeline services server" flags="" />
 <AddonCard to="/docs/addons/applications" icon="ayon" name="Applications" adds="frontend pipeline server" flags="" />
 <AddonCard to="/docs/addons/archival-tool" icon="archival-tool" name="ArchivalTool" adds="frontend pipeline server" flags="licensed power-feature" />
-<AddonCard to="/docs/addons/mcp" name="AYON MCP server" adds="services server" flags="alpha unreleased" />
 <AddonCard to="/docs/addons/batch-delivery" icon="batch-delivery" name="Batch delivery" adds="frontend pipeline services server" flags="licensed power-feature" />
 <AddonCard to="/docs/addons/batch-ingest" name="BatchIngest" adds="pipeline" flags="licensed power-feature" />
 <AddonCard to="/docs/addons/blender" icon="blender" name="Blender" adds="pipeline" flags="" />
@@ -46,6 +45,7 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 <AddonCard to="/docs/addons/kitsu" icon="kitsu" name="Kitsu" adds="frontend pipeline services server" flags="" />
 <AddonCard to="/docs/addons/marvelous-designer" icon="marvelous-designer" name="Marvelous Designer" adds="pipeline" flags="" />
 <AddonCard to="/docs/addons/maya" icon="maya" name="Maya" adds="pipeline" flags="" />
+<AddonCard to="/docs/addons/mcp" name="MCP server" adds="services server" flags="alpha unreleased" />
 <AddonCard to="/docs/addons/mocha-pro" icon="mocha-pro" name="Mocha Pro" adds="pipeline" flags="" />
 <AddonCard to="/docs/addons/motionbuilder" icon="motionbuilder" name="Motionbuilder" adds="pipeline" flags="" />
 <AddonCard to="/docs/addons/node-graph" icon="node-graph" name="Node Graph" adds="frontend" flags="licensed" />

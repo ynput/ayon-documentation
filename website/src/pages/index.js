@@ -16,9 +16,15 @@ const links = [
     },
     {
         title: "AYON",
-        bio: "What AYON is, how it works, and how to set it up and run it",
-        to: "docs/ayon/introduction",
-        button: "Introduction",
+        bio: "How AYON works, and how to deploy the server and set up workstations",
+        to: "docs/ayon/how-ayon-works",
+        button: "How AYON works",
+    },
+    {
+        title: "Web UI",
+        bio: "Every page, button and setting of the web app, in the order of the app",
+        to: "docs/ayon/web-ui",
+        button: "Overview",
     },
     {
         title: "Pipeline",

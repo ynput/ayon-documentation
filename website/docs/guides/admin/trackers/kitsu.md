@@ -11,6 +11,8 @@ guide_for: kitsu
 
 Kitsu stays the place where you plan and track. AYON takes over its shots, assets, tasks and people, and sends comments and previews back when artists publish.
 
+You need the Kitsu addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## 1. Enter your Kitsu account
 
 AYON needs a Kitsu account that can see all the projects you want to sync. Store its email and password as two [secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings).

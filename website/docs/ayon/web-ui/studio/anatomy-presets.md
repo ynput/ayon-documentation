@@ -86,7 +86,7 @@ Right-clicking a field or a section offers **Copy** and **Paste** for that part 
 
 ## Related
 
-- [Creating a project](../../how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../how-ayon-works/creating-a-project.md)
 - [Project anatomy](../project/anatomy.md)
 - [Storage](../../how-ayon-works/storage.md)
 - [Naming conventions](../../../pipeline/naming-conventions.md)

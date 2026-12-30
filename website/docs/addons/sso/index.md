@@ -36,12 +36,14 @@ The SSO addon lets users sign in to AYON with an account of an external identity
 
 ## Setting up
 
-1. Install the addon from the [Market](../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. On the provider side, create the application or client with the redirect URI `<AYON server URL>/login/<provider>`.
-3. Store its client ID and client secret (and for Entra the directory ID) as [secrets](../../ayon/web-ui/studio/secrets.md).
-4. In the studio settings, enable the provider, select the secrets, and set its [role mappings](settings.md) and new user options.
-5. Restart the server.
-6. Optionally, hide the password form of the login page with **Hide Password Authentication**, see [Global settings: Authentication](../../ayon/web-ui/studio/global.md#authentication).
+[Single sign-on](../../guides/admin/sign-in/single-sign-on.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Application or client | The provider, with the redirect URI `<AYON server URL>/login/<provider>` |
+| Client ID and secret, and the directory ID of Entra | [Secrets](../../ayon/web-ui/studio/secrets.md), selected in the settings of the provider |
+| Provider, role mappings and new users | The [settings](settings.md) of each provider |
+| Hiding the password form | **Hide Password Authentication** in the [Global settings](../../ayon/web-ui/studio/global.md#authentication) |
 
 ## Server
 

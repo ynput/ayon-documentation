@@ -10,6 +10,8 @@ guide_for: applications
 
 When an artist clicks on Maya, AYON has to know where Maya is, which plugins it needs, and if this task should have Maya at all. You decide that in the **Applications** addon.
 
+The addon is part of every pipeline release, so you already have it in your bundle if you installed one.
+
 ## Add a version
 
 Open the studio settings, choose **Applications**, and find your application under the definitions. Each version is a **variant**. Click **+**, name it like the others, for example `2026`, and enter the path to its executable for each system you use.

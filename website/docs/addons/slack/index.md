@@ -36,11 +36,13 @@ The Slack addon posts a message to Slack channels when products are published fr
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Create the Slack app from `manifest.yml` and install it in the Slack workspace, see [Slack app](#slack-app).
-3. Enter the bot token in the [Authentication](settings.md#authentication) settings.
-4. Add the notification profiles, with their channels and messages, in [Notification to Slack](settings.md#notification-to-slack).
-5. Add the Slack app to the private channels it should post to.
+[Setting up Slack](../../guides/admin/addons/slack.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| The app in the Slack workspace | `manifest.yml` of the addon, see [Slack app](#slack-app) |
+| Bot token | [Authentication](settings.md#authentication) |
+| When a message is sent, where, and its text | [Notification to Slack](settings.md#notification-to-slack) |
 
 ### Slack app
 

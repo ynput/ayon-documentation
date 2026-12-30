@@ -37,8 +37,13 @@ The ArchivalTool addon frees storage by removing old published versions and work
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Review the profiles in the [settings](settings.md) before the first analysis: the default profiles match every product and task, and their deleting switches are on.
+[Archiving projects](../../guides/admin/addons/archival-tool.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Which published versions are kept | [Publish area configs](settings.md#publish-area-configs) |
+| Which work files are deleted | [Work area configs](settings.md#work-area-configs) |
+| The configuration of a single report | [Report page](archival-tool-tab.md#report-page) |
 
 ## Frontend
 

@@ -36,10 +36,14 @@ The ComfyUI addon connects [ComfyUI](https://github.com/Comfy-Org/ComfyUI), a no
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Add a `comfyui` application in the [Applications addon](../applications/settings.md#applications-definitions) settings and make it available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Define the local profiles in [ComfyUI local launch options](settings.md#comfyui-local-launch-options), the remote profiles in [ComfyUI remote launch options](settings.md#comfyui-remote-launch-options), or both.
-4. For a remote ComfyUI server, copy the `ayon_menu` plugin into its `custom_nodes` folder.
+[Set up ComfyUI](../../guides/admin/applications/comfyui.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| The `comfyui` application | [Additional Applications](../applications/settings.md#additional-applications) |
+| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
+| ComfyUI on the workstations | [ComfyUI local launch options](settings.md#comfyui-local-launch-options) |
+| ComfyUI on a server | [ComfyUI remote launch options](settings.md#comfyui-remote-launch-options), and the `ayon_menu` plugin in the `custom_nodes` folder of the server |
 
 ## Pipeline
 

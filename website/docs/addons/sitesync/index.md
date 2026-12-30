@@ -43,10 +43,15 @@ The SiteSync addon (Site Sync) keeps published files in step between storage loc
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Define the sites and their providers in the studio settings, and enable SiteSync for the projects that use them, see [Sites](settings.md#sites).
-3. Each user sets the active and remote site, and the root of the `local` site, in the [site settings](../../ayon/web-ui/project/site-settings.md) of the project, see [Local setting](settings.md#local-setting).
-4. To sync the studio storage with a remote storage, set up a sync host, see [Run sync host service](#run-sync-host-service).
+[Setting up Site Sync](../../guides/admin/addons/site-sync.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Sites and their providers | [Sites](settings.md#sites) |
+| Projects that use SiteSync | [Enabled](settings.md#enabled) in the project settings |
+| Default sites of a project | [Config](settings.md#config) |
+| Sites and local root of a user | The [site settings](../../ayon/web-ui/project/site-settings.md) of the project, see [Local setting](settings.md#local-setting) |
+| Sync between the studio and a remote storage | [Run sync host service](#run-sync-host-service) |
 
 ## Sync
 

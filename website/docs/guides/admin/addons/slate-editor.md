@@ -11,6 +11,8 @@ guide_for: slater
 
 A slate is the card before the shot: name, version, date, a small picture. You design it once, and AYON fills it in for every publish.
 
+You need the Slater addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ![The Slate Editor](assets/slate-editor/slate-editor-01.webp)
 
 ## Open the editor
@@ -47,7 +49,9 @@ Each image has the option **Apply Colorspace**. Turn it on for your logo, so it 
 
 ## Use it
 
-**File → Upload Layout** puts it on the server. Only then can you choose it in the addon's settings, where you say which publishes get this slate.
+**File → Upload Layout** puts it on the server. Only then can you choose it in the addon's settings, under **Extract Slates**, where you say which publishes get this slate.
+
+Then say which reviews it goes on. In the **Core** settings, open **Extract Review**, and add the tag `slate-frame` to those outputs. Without the tag, there's no slate.
 
 Publish one shot, and look at the first frame.
 

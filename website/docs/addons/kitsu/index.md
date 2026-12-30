@@ -37,12 +37,15 @@ The Kitsu addon provides a one-way sync from a [Kitsu](https://www.cg-wire.com/k
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the email and password of the Kitsu account as secrets on the [Secrets](../../ayon/web-ui/studio/secrets.md) page of the studio settings.
-3. In the studio settings, set the Kitsu server URL and select the two secrets (see [General](settings.md#general)). Use an address that the AYON server and the service host can reach: `localhost` or `127.0.0.1` points to the container of the server or of the service, not to a Kitsu server on the same machine.
-4. Start the `processor` service, with the addon version of the production bundle, see [`processor`](#processor) and [Addon services](../../ayon/how-ayon-works/services.md).
-5. Pair the Kitsu projects on the [Kitsu tab](kitsu-tab.md) of the Studio Settings.
-6. Artists sign in to Kitsu once with **Kitsu Connect** in the tray, see [Kitsu login](#kitsu-login).
+[Connect Kitsu](../../guides/admin/trackers/kitsu.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Kitsu server URL | [General](settings.md#general) |
+| Email and password of the Kitsu account | [Secrets](../../ayon/web-ui/studio/secrets.md), selected in [General](settings.md#general) |
+| `processor` | [Services](#services) |
+| Pairing the projects | [Kitsu tab](kitsu-tab.md) |
+| Sign-in of an artist | **Kitsu Connect** in the tray, see [Kitsu login](#kitsu-login) |
 
 ## Frontend
 
@@ -180,4 +183,4 @@ The server URL and login secrets are studio settings; the publish and sync setti
 ## Related
 
 - [Addon services](../../ayon/how-ayon-works/services.md)
-- [Creating a project](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)

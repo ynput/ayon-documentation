@@ -36,20 +36,18 @@ The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Product
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In Flow, open **Admin > Scripts** and add a script for AYON with the **API Admin** permission group. Copy the application key when the script is saved, since Flow shows it only once.
-3. Store the application key as a secret on the [Secrets](../../ayon/web-ui/studio/secrets.md) page of the studio settings.
-4. In the studio settings, set the Flow site URL and the project code field (see [Connection](settings.md#connection)). In [Service settings](settings.md#service-settings), select the secret in **ShotGrid's Script api key** and enter the name of the Flow script in **ShotGrid's Script Name**.
-5. In each Flow project, open **Project Actions > Tracking Settings**, make the entity types to synchronize visible, and set their hierarchy, for example `Shot` under `Sequence`, `Sequence` under `Episode` and `Asset` under its asset type. A hidden entity type is skipped. An entity type with a flat hierarchy is synchronized directly under the project folder, unless [Folder re-parenting](settings.md#folder-re-parenting) places it elsewhere.
-6. Choose the synchronized entity types and the attribute mapping in the [compatibility settings](settings.md#shotgrid--ayon-compatibility-settings). Tasks need `Task` and comments need `Note` in **ShotGrid Enabled Entities**.
-7. Start the `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` services, see [Services](#services). The leecher and the processor read the addon settings when they start: restart them after changing the settings.
-8. Synchronize each project once on the [Shotgrid tab](shotgrid-tab.md), which also creates the project on the side where it is missing:
-   - A project from Flow: **Flow ► AYON** adds the Flow entity types, statuses and pipeline steps to the AYON project anatomy as folder types, statuses and task types.
-   - A project from AYON: **AYON ► Flow** creates the Flow project and its AYON fields. It stops with an error when a folder type of the AYON project is an enabled entity type that is hidden in the tracking settings of the Flow project.
+[Connect Flow (ShotGrid)](../../guides/admin/trackers/flow.md) goes through it step by step. This is where each part is set:
 
-   Synchronize again after enabling entity types or changing the tracking settings.
-9. Import the Flow users with **Sync Active Users** on the [Shotgrid tab](shotgrid-tab.md), and give them access to the projects on the **Project access** page, see [Permissions](../../ayon/how-ayon-works/permissions.md#layer-2-access-groups). Task assignees are matched through the imported users.
-10. Turn on automatic synchronization for each project, see [Automatic synchronization](#automatic-synchronization).
+| Part | Where |
+|---|---|
+| Script and its key in Flow | **Admin > Scripts** in Flow, with the permission group **API Admin** |
+| Script name and key in AYON | [Secrets](../../ayon/web-ui/studio/secrets.md) and [Service settings](settings.md#service-settings) |
+| Flow site URL and project code field | [Connection](settings.md#connection) |
+| Entity types to synchronize, and attributes | [Compatibility settings](settings.md#shotgrid--ayon-compatibility-settings) |
+| Hierarchy | **Project Actions > Tracking Settings** in Flow, and [Folder re-parenting](settings.md#folder-re-parenting) |
+| `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` | [Services](#services) |
+| Synchronizing projects and users | [Shotgrid tab](shotgrid-tab.md) |
+| Automatic synchronization of a project | [Automatic synchronization](#automatic-synchronization) |
 
 ## Frontend
 
@@ -178,5 +176,5 @@ The Flow site, project code field, local storage and service settings are studio
 ## Related
 
 - [Addon services](../../ayon/how-ayon-works/services.md)
-- [Creating a project](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
 - [Lists](../../ayon/web-ui/production-tracking/lists.md)

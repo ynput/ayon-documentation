@@ -11,6 +11,8 @@ guide_for: deadline
 
 A render from AYON takes a trip: from the artist's computer to Deadline, to a render node, and back to AYON. You prepare each of these stops once.
 
+You need the Deadline addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## 1. Prepare the farm
 
 **Install AYON on every render node.** After the render, a node publishes the frames, and it needs the launcher for that.
@@ -38,7 +40,9 @@ In the Deadline Monitor, turn on **Super User Mode**, open **Configure Plugins**
 
 ## 3. Tell AYON about Deadline
 
-In the addon's settings, enter the address of the web service under **Deadline URLs**. If it asks for a password, turn on **Require authentication** and enter it here, or let each artist use their own.
+In the addon's settings, enter the address of the web service under **Deadline URLs**. If it asks for a password, turn on **Require authentication** and enter it here, or let each artist enter their own in the [site settings](../../../addons/deadline/settings.md#site-settings).
+
+Do you have more than one Deadline? Add each with its own name, and choose the one a project uses under **Selected Deadline server name** in the project's settings.
 
 ## 4. Test it
 

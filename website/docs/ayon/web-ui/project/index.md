@@ -59,14 +59,14 @@ The [project list](../project-list.md) on the left selects the project the tabs 
 
 ## Create a new project
 
-**Add new project** (the **+** button of the project list) opens the **Create a new project** dialog, for users who can create projects. On success the new project is selected in the list. The fields, the rules for name and code, and what the server creates are described in [Creating a project](../../how-ayon-works/creating-a-project.md).
+**Add new project** (the **+** button of the project list) opens the **Create a new project** dialog, for users who can create projects. On success the new project is selected in the list. The fields, the rules for name and code, and what the server creates are described in [What a new project gets](../../how-ayon-works/creating-a-project.md).
 
 ![The Create a new project dialog with Project state, Project label, Project name, Project code, the anatomy preset dropdown set to My Default (primary), the anatomy editor, the Library project switch and the Create Project button](../../assets/web-ui/project/new-project.png)
 
 ## Related
 
 - [Project list](../project-list.md)
-- [Creating a project](../../how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../how-ayon-works/creating-a-project.md)
 - [Permissions (how AYON works)](../../how-ayon-works/permissions.md)
 - [Settings](../../how-ayon-works/settings.md)
 - [Studio configuration](../studio/index.md)

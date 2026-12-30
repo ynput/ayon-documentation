@@ -39,9 +39,14 @@ The Flame addon connects Autodesk Flame to AYON, for editors and finishing artis
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Flame, Flame Assist and Flare versions are listed in `ayon+settings://applications/applications/flame`, `ayon+settings://applications/applications/flameassist` and `ayon+settings://applications/applications/flare`, and add missing ones as variants with their executables. The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup. Check that the Python and Wiretap tools paths of each variant match its Flame version, and set the Wiretap volume, host and group, see [Project setup](pipeline.md#project-setup). Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Set where the Flame projects are stored for each variant in the [Flame project roots](settings.md#flame-project-roots) settings, for the bookmarks and export presets.
+[Set up Flame](../../guides/admin/applications/flame.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/flame`, `ayon+settings://applications/applications/flameassist`, `ayon+settings://applications/applications/flare` |
+| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
+| Python and Wiretap variables | The environment of the application and its variants, see [Project setup](pipeline.md#project-setup) |
+| Where the Flame projects are stored | [Flame project roots](settings.md#flame-project-roots) |
 
 ## Pipeline
 

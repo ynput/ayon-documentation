@@ -33,7 +33,7 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 - **Current state and history**: charts of the data as it is now, or over days, weeks, months or years from a daily history, see [Data types](reports-tab.md#data-types).
 - **Metrics**: counts, sums, averages, cycle time and days overdue, see [Chart editor](reports-tab.md#settings).
 - **Charts from the Overview**: chart a column or open a folder in Reports from the Overview, see [Frontend](#frontend).
-- **Metrics catalog for AI agents**: production metrics that the AYON MCP server offers as tools, see [Server](#server).
+- **Metrics catalog for AI agents**: production metrics that the MCP server offers as tools, see [Server](#server).
 
 ## Setting up
 
@@ -53,7 +53,7 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 
 - **Dashboards**: dashboard cards are stored in AYON's documents table, behind views. Card access follows the access of the view. Dashboards from older versions move there the first time someone who can edit them opens them.
 - **History**: a per-project table with one snapshot of each folder, task and version per day. **Initialize history** creates it and reconstructs earlier states from entity events; afterwards, the addon follows the server's `entity.*` events and adds snapshots as they happen, while it is in the production bundle. Long queries stop after two minutes.
-- **Metrics catalog**: metrics such as counts, overdue and unassigned tasks, cycle and lead time, throughput, review turnaround, rework, on-time rate and frames delivered, which the [AYON MCP server addon](../mcp/index.md) registers as tools for AI agents.
+- **Metrics catalog**: metrics such as counts, overdue and unassigned tasks, cycle and lead time, throughput, review turnaround, rework, on-time rate and frames delivered, which the [MCP server addon](../mcp/index.md) registers as tools for AI agents.
 - **Access**: users who are not managers or administrators only count entities in folders they can access. Charts follow the **Show sibling tasks** and **Restrict attribute read** settings of access groups (see [permissions](../../ayon/web-ui/studio/permissions.md)): hidden tasks are not counted, and hidden attributes can't be used to group, filter or aggregate.
 
 ### Endpoints
@@ -69,7 +69,7 @@ Under `/api/addons/reports/<version>`:
 | `POST /dashboards/{dashboard_id}/cards/migrate` | Moves the cards of a dashboard from an older version. |
 | `GET`, `POST /initialize/{project_name}` | The history state of a project, and **Initialize history**. |
 | `GET /metrics`, `GET /metrics/{metric_id}`, `POST /metrics/query` | The metrics catalog, and the value of a metric. |
-| `GET /mcp/tools` | The metrics as tool definitions for the AYON MCP server. |
+| `GET /mcp/tools` | The metrics as tool definitions for the MCP server. |
 
 The endpoints need a signed-in user and access to the project; **Initialize history** is for administrators only.
 
@@ -84,4 +84,4 @@ The settings are studio settings with project overrides, and are described on th
 - [Report on the production](../../guides/production/report-on-the-production.md)
 - [Views](../../ayon/web-ui/views.md)
 - [Task progress](../../ayon/web-ui/production-tracking/task-progress.md)
-- [AYON MCP server addon](../mcp/index.md)
+- [MCP server addon](../mcp/index.md)

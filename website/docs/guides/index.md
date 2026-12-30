@@ -21,6 +21,7 @@ Here you'll find your way in: a first look at AYON, guides for artists, producti
 ## Bringing AYON to your studio
 
 <Cards>
+<Card icon="lightbulb" title="What is AYON?" href="/docs/guides/start/what-is-ayon">What it does, and who it's for.</Card>
 <Card icon="play_arrow" title="Try AYON" href="/docs/guides/start/try-ayon">Look around in a finished project. Nothing to install.</Card>
 <Card icon="ayon" title="Get your own server" href="/docs/guides/start/get-your-own-server">Start a free trial, or run AYON yourself.</Card>
 <Card icon="domain" title="Set up your studio" href="/docs/guides/start/set-up-your-studio">From an empty server to the first published model.</Card>
@@ -88,4 +89,3 @@ Every application, tracker and extra tool that AYON works with is an addon. Find
 </AddonCards>
 </TableFilter>
 
-New to AYON? The [introduction](../ayon/introduction.md) explains what it is and how its parts fit together.

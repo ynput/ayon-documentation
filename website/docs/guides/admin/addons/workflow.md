@@ -11,9 +11,18 @@ guide_for: workflow
 
 A workflow is a chain of steps that you connect with lines instead of writing code: *render this file, wait for the frames, publish them*.
 
+## Before you start
+
+The addon needs a subscription that includes it. Then add it to your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
+- **To render with Blender or Nuke**, set them up in the [Applications addon](../applications-and-tools.md).
+- **To use the farm**, you need the addon of your farm manager, for example [Deadline](deadline.md). In the settings of the Workflow addon, set the **Dispatch directory** to a folder that the render nodes can reach.
+
+## Three examples
+
 Let's build three, each a bit bigger than the last. If you'd rather start from the finished ones, open them with **File → Open**: [Hello World](./assets/workflow/hello_world.json), [render a file](./assets/workflow/render_a_blender_file.json) with its [Blender scene](./assets/workflow/example_render.blend), and [render it on the farm](./assets/workflow/render_a_blender_file_on_farm.json).
 
-## 1. Hello World
+### 1. Hello World
 
 Start AYON on your computer, click its icon in the tray, and choose **Workflow Editor**. It opens in your browser.
 
@@ -25,7 +34,7 @@ Click **Execute**, and open the **Output** panel. There's your text.
 
 Give it a name at the top, and save it with **File → Save**. It's a small JSON file, so you can send it to someone.
 
-## 2. Render and publish a Blender file
+### 2. Render and publish a Blender file
 
 This needs four nodes:
 
@@ -46,7 +55,7 @@ Connect them:
 
 Click **Execute**. After a while, there's a new version in your project.
 
-## 3. Send it to the farm
+### 3. Send it to the farm
 
 Take the same workflow. Now you only decide which steps belong in one job.
 
@@ -58,6 +67,15 @@ Take the same workflow. Now you only decide which steps belong in one job.
 ![The workflow with two groups](assets/workflow/workflow-10.webp)
 
 Click **Submit**. You're asked for a folder. Choose one that the **render nodes can reach**, because they read the workflow from there.
+
+## Start workflows by themselves
+
+A workflow can also start on an event, such as a new version, or at a fixed time. For that, register it from the editor, and run **one** event processor:
+
+- **As a service on the server**, for small steps. It can't render or publish.
+- **On a workstation with AYON**, for everything, including the farm.
+
+[WorkflowEventProcessor](../../../addons/workflow/index.md#workfloweventprocessor) says how to start each of them. To let people start a workflow from the web app, add it under **Simple actions** in the settings.
 
 ## Good to know
 

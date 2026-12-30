@@ -40,8 +40,14 @@ The [USD contribution workflow](../../pipeline/openusd.md#the-contribution-workf
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Turn on the binary distribution and set the lakeFS access keys, or the local resolver paths, in the [settings](settings.md#binary-distribution).
+[Setting up the USD resolver](../../guides/admin/addons/usd-resolver.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Distribution of the resolver | [Binary distribution](settings.md#binary-distribution) |
+| lakeFS access keys and application aliases | [LakeFS Distribution Settings](settings.md#lakefs-distribution-settings) |
+| A resolver from a folder of the studio | [Local Distribution Settings](settings.md#local-distribution-settings) |
+| Log level and pinning | [AYON USD Resolver Config](settings.md#ayon-usd-resolver-config) and [Publish plugins](settings.md#publish-plugins) |
 
 ## Pipeline
 

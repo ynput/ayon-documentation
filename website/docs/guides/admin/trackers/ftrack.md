@@ -11,6 +11,8 @@ guide_for: ftrack
 
 Once they're connected, your ftrack projects show up in AYON with their shots, tasks and people, and changes go both ways.
 
+You need the ftrack addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 ## 1. Prepare a user for the services
 
 Create a user in ftrack that only AYON uses. Give it the **Administrator** role, and access to the private projects you want to sync. Then create an API key for it.
@@ -41,6 +43,10 @@ Run these two on each project:
 If the sync refuses something, it's usually a **name**. AYON only accepts letters, numbers and underscores, and each name only once in a project. Tasks can't be directly under the project either.
 
 [Managing ftrack projects](../../production/ftrack-projects.md) is the part for your producers.
+
+## 6. Tell your artists
+
+They sign in to ftrack once, with **Credentials** in the menu of the AYON icon in the tray. [Working with ftrack](../../artists/addons/ftrack.md) is the page to send them.
 
 ## Automate your statuses
 

@@ -40,9 +40,14 @@ The Marvelous Designer addon (addon name `marvelous_designer`) connects [Marvelo
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Marvelous Designer and CLO 3D versions are listed in `ayon+settings://applications/applications/marvelousdesigner` and `ayon+settings://applications/applications/clo`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Set the **Qt Binding Directory** and **Plugins Directory** of the Marvelous Designer installation in the [Prelaunch settings](settings.md#prelaunch-settings).
+[Set up Marvelous Designer](../../guides/admin/applications/marvelous-designer.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/marvelousdesigner`, `ayon+settings://applications/applications/clo` |
+| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
+| Qt binding and plugins folders | [Prelaunch settings](settings.md#prelaunch-settings) |
+| Export formats | [Publishers](settings.md#publishers) |
 
 ### Installing the Qt binding by hand
 

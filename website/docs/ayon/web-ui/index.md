@@ -1,6 +1,6 @@
 ---
 title: Web UI
-sidebar_label: Web UI
+sidebar_label: Overview
 description: "The Web UI section of AYON Docs: a reference of the AYON server web app that mirrors it one page per tab, covering the native features available without a subscription, and where the explanations and the features of addons are described."
 verified: 2026-11-15
 ui_purpose: "A reference of the AYON web app, one page per tab, grouped the way the app groups them."
@@ -23,10 +23,10 @@ The section covers the native features of the AYON server, the ones every server
 |---|---|
 | Screens, tabs, buttons and controls of the native web app | This section |
 | How things work: bundles, projects, permissions, storage, daily work | [How AYON works](../how-ayon-works/index.md) |
-| Entities, attributes and settings scopes | [Backend](../how-ayon-works/entities.md) |
-| Production tracking features explained, and the features added by addons, such as review sessions, the Planner and its **Schedule** tab, **Reports** and the Power features | [Production tracking](../../guides/production/index.md) and [Addons](../../addons/index.md) |
+| Entities, attributes and settings scopes | [AYON entities](../how-ayon-works/entities.md) and [Settings](../how-ayon-works/settings.md) |
+| Production tracking features explained, and the features added by addons, such as review sessions, the Planner and its **Schedule** tab, **Reports** and the Power features | [Production guides](../../guides/production/index.md) and [Addons](../../addons/index.md) |
 
-Some screens show a control only when an addon is installed or the server has a plan that includes it. Those controls are named where they appear, and the feature itself is described with its addon or in the Production tracking section.
+Some screens show a control only when an addon is installed or the server has a plan that includes it. Those controls are named where they appear, and the feature itself is described with its addon or in the production guides.
 
 ## Spaces
 

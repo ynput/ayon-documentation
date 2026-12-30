@@ -81,7 +81,7 @@ An automation the whole studio relies on is better packaged as an **addon**. The
 
 ## Automations through an AI assistant
 
-An AI assistant connected through the [AYON MCP server addon](../addons/mcp/index.md) automates on request rather than on events. A TD describes the change in plain language, such as setting the frame range of every shot of a sequence or fixing a misspelled tag on all assets, and the assistant prepares it, shows what it will change and runs it after the TD confirms, with the TD's permissions. The changes go through the AYON API, so they raise the usual events, which workflows and services can react to. The assistant also helps to write the other two routes: it reads the API of the actual server and drafts a script, a service, an addon or a custom Workflow node. See [AI assistants](ai-assistants.md#for-tds).
+An AI assistant connected through the [MCP server addon](../addons/mcp/index.md) automates on request rather than on events. A TD describes the change in plain language, such as setting the frame range of every shot of a sequence or fixing a misspelled tag on all assets, and the assistant prepares it, shows what it will change and runs it after the TD confirms, with the TD's permissions. The changes go through the AYON API, so they raise the usual events, which workflows and services can react to. The assistant also helps to write the other two routes: it reads the API of the actual server and drafts a script, a service, an addon or a custom Workflow node. See [AI assistants](ai-assistants.md#for-tds).
 
 ## Related
 

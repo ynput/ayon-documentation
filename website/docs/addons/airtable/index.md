@@ -36,11 +36,15 @@ The Airtable addon provides a two-way sync of version statuses between one table
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Store the Airtable personal access token as a [secret](../../ayon/web-ui/studio/secrets.md).
-3. In the studio settings, set the base name, the table name and the secret in [Service settings](settings.md#service-settings), and the field names in the [attribute mapping](settings.md#airtable--ayon-attributes-mapping).
-4. Start the `leecher`, `processor` and `transmitter` services, see [Services](#services).
-5. Turn off the `airtablePush` attribute on the projects that should not be sent to Airtable, see [Attributes](#attributes).
+[Connect Airtable](../../guides/admin/trackers/airtable.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Airtable personal access token | [Secrets](../../ayon/web-ui/studio/secrets.md), selected in [Service settings](settings.md#service-settings) |
+| Base and table | [Service settings](settings.md#service-settings) |
+| Field names | [Attribute mapping](settings.md#airtable--ayon-attributes-mapping) |
+| `leecher`, `processor` and `transmitter` | [Services](#services) |
+| Projects that aren't sent to Airtable | The `airtablePush` attribute of the project, see [Attributes](#attributes) |
 
 ## Pipeline
 
@@ -127,4 +131,4 @@ The attribute mapping can be overridden per project, and the project values are 
 
 - [Addon services](../../ayon/how-ayon-works/services.md)
 - [Secrets](../../ayon/web-ui/studio/secrets.md)
-- [Creating a project](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)

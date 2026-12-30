@@ -71,19 +71,9 @@ An artist starts work from a task: the [AYON launcher](launcher.md#launching-in-
 
 The full path of an artist through a task is described in [Artist workflow](../guides/artists/a-task-from-start-to-finish.md).
 
-## Production tracking without the pipeline
+## Without the pipeline
 
-A studio that does not use the AYON pipeline still gets the web app: the hierarchy, tasks, assignees, statuses, planning, reports and review. Versions can be created by uploading media in the web app; see [Versions without a pipeline](../guides/production/work-without-the-pipeline.md). Such versions hold only reviewables stored on the AYON server.
-
-What such a studio misses:
-
-- Shots built from the edit, with frame ranges and handles taken from the cut.
-- Versions that hold the published files, which other departments and applications load.
-- Review media made automatically at each publish.
-- Delivering versions with the delivery templates of the anatomy, which works only on published files.
-- File names and locations set by the anatomy.
-
-A studio that uses another pipeline can keep it and still track the production in AYON, uploading review media or connecting its tools through the API.
+A studio that uses another pipeline, or none, still tracks its production in AYON and uploads its review media in the web app. How that works, and what it doesn't cover, is in [Work without the pipeline](../guides/production/work-without-the-pipeline.md).
 
 ## Related
 
@@ -94,4 +84,3 @@ A studio that uses another pipeline can keep it and still track the production i
 - [Hiero](../addons/hiero/index.md), [Resolve](../addons/resolve/index.md) and [Flame](../addons/flame/index.md)
 - [Review Desktop addon](../addons/review-desktop/index.md)
 - [Loader](loader.md), opened from the tray as the Browser
-- [Versions without a pipeline](../guides/production/work-without-the-pipeline.md)

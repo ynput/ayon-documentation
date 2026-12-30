@@ -11,6 +11,8 @@ guide_for: resolve
 
 Resolve doesn't come with its own Python, so AYON needs one on every workstation.
 
+You need the Resolve addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+
 :::caution Which edition?
 
 From version 21, only **Resolve Studio** works with AYON, because the free edition no longer allows external scripts.
@@ -25,13 +27,13 @@ Install **Python 3.9 or 3.10** on the workstation. Then add the two libraries AY
 python.exe -m pip install PySide6 OpenTimelineIO
 ```
 
-On macOS and Linux, use `./python3` instead of `python.exe`.
+On macOS and Linux, use `./python3` instead of `python.exe`. The [addon page](../../../addons/resolve/index.md#installing-the-python-dependencies) has the versions that go with Resolve 18 and 19.
 
 ## Tell AYON where it is
 
 In the settings of the **Applications** addon, find Resolve. In its environment, `RESOLVE_PYTHON3_HOME` points to the folder of that Python. It's already set to the usual place for Python 3.9, so you only have to change it if yours is somewhere else.
 
-Check the executable of your version too.
+Check the executable of your version too. The one that's there is Resolve in its normal Windows folder. Then add it to the [filters](../applications-and-tools.md#decide-who-gets-it) of the tasks that should have it.
 
 ## Allow scripts in Resolve
 

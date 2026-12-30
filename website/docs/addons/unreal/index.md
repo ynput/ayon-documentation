@@ -46,12 +46,17 @@ The editor side of the integration is the AYON Unreal plugin, which the addon bu
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Unreal Engine versions are listed in `ayon+settings://applications/applications/unreal`, and add missing ones as variants named after the engine version, such as `5-4`, with their executables; any other name stops the launch with an error. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Make the AYON plugin available to the engines: install it from Fab, point `AYON_BUILT_UNREAL_PLUGIN` to a compiled plugin for a studio-wide setup, or let the first launch build it, see [Launch and project preparation](pipeline.md#launch-and-project-preparation).
-4. Choose how task projects are made in the [Project setup](settings.md#project-setup) settings, for example from a studio template project, or not at all when Perforce provides them.
-5. Check that the anatomy of each project has the `unrealuasset` publish template in **Anatomy > Templates > Publish**, which keeps the original names of published `.uasset` and `.umap` files so that they load back into Unreal. The default anatomy has it; for a project without it, add it with the directory `{root[work]}/{project[name]}/{hierarchy}/{folder[name]}/publish/{product[type]}/{product[name]}/{@version}` and the file `{originalBasename}.{ext}`. The Core [Template name profiles](../core/settings.md#publish-tool) assign it to the `uasset` and `umap` products of Unreal by default.
-6. For rendering, add render presets (Movie Render Queue configurations or Movie Render Graphs) to the Unreal project, and for the farm, set up the [Deadline addon](../deadline/index.md).
+[Set up Unreal Engine](../../guides/admin/applications/unreal.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/unreal` |
+| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
+| AYON plugin of the engine | Fab, `AYON_BUILT_UNREAL_PLUGIN` or the first launch, see [Launch and project preparation](pipeline.md#launch-and-project-preparation) |
+| Qt binding | [Prelaunch settings](settings.md#prelaunch-settings), or [by hand](#installing-the-qt-binding-by-hand) |
+| How the Unreal project of a task is made | [Project setup](settings.md#project-setup) |
+| Publish template of `.uasset` and `.umap` files | `unrealuasset` in the [project anatomy](../../ayon/web-ui/project/anatomy.md), assigned in the [Template name profiles](../core/settings.md#publish-tool) of Core |
+| Rendering | [Render setup](settings.md#render-setup), and the [Deadline addon](../deadline/index.md) for the farm |
 
 ### Installing the Qt binding by hand
 

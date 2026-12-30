@@ -11,7 +11,8 @@ Checks, for every docs/addons/<addon>/ folder:
     (SECTIONS), and a section for every surface and none for a missing one
   - pages with addon_surfaces, the shape rules of README.md > Addon pages:
       Requirements as bullets, not a table; every Features bullet starts with a bold label
-      and has a "see [...]" link; Setting up starts with the fixed install step; Server ends
+      and has a "see [...]" link; Setting up starts with the fixed install step, or, for an
+      addon with a setup guide, links the guide and has a table (| Part | Where |); Server ends
       with `### Endpoints` (| Endpoint | What it does |) and `### Events` (| Event | When |
       Used by |), in that order, when it has them; settings.md exists if and only if the
       settings surface does; sidebar_label is "Overview" if and only if the folder has
@@ -40,6 +41,7 @@ from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
 ADDONS = DOCS / "addons"
+GUIDES = DOCS.parent / "src" / "data" / "addon-guides.json"
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 REQUIRED = ("title", "description", "addon", "addon_repo", "addon_version", "verified")
 # The H2s of an addon index page, in this order. The surface ones must match addon_surfaces.
@@ -96,6 +98,7 @@ def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
 INSTALL_STEP = ("Install the addon and add it to the production bundle",
                 "Install the addon from the [Market]")  # the second for addons without a client part
 INSTALL_LINK = "bundles.md#adding-an-addon-to-production"
+GUIDE_HEAD = "| Part | Where |"  # Setting up of an addon with a setup guide
 ENDPOINTS_HEAD = "| Endpoint | What it does |"
 EVENTS_HEAD = "| Event | When | Used by |"
 
@@ -105,6 +108,12 @@ def sections(body: str) -> dict[str, str]:
     body = re.sub(r"^```.*?^```", "", body, flags=re.M | re.S)
     parts = re.split(r"^## (.+?)\s*$", body, flags=re.M)
     return {parts[i]: parts[i + 1] for i in range(1, len(parts) - 1, 2)}
+
+
+def setup_guide(addon: str) -> str | None:
+    """The setup guide of an addon, as docs/guides/... without the .md, from build_addon_guides.py."""
+    guides = json.loads(GUIDES.read_text(encoding="utf-8"))["addons"].get(addon, {}).get("guides", [])
+    return next((g["url"].removeprefix("/docs/") for g in guides if g["kind"] == "setup"), None)
 
 
 def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
@@ -123,7 +132,15 @@ def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
     if setup is not None:
         first = next((l for l in setup.splitlines() if l.strip()), "")
         steps = re.findall(r"^\d+\. ", setup, re.M)
-        if not first.removeprefix("1. ").startswith(INSTALL_STEP) or INSTALL_LINK not in first:
+        guide = setup_guide(addon.name)
+        if guide:
+            if not re.match(rf"\[[^\]]+\]\(\.\./\.\./{re.escape(guide)}(?:/index)?\.md\)", first):
+                out.append(f"{name}: Setting up must start with a link to the setup guide, {guide}.md")
+            if GUIDE_HEAD not in setup:
+                out.append(f"{name}: Setting up of an addon with a setup guide needs a table with the header `{GUIDE_HEAD}`")
+            if INSTALL_LINK in setup:
+                out.append(f"{name}: the setup steps belong in the guide, {guide}.md")
+        elif not first.removeprefix("1. ").startswith(INSTALL_STEP) or INSTALL_LINK not in first:
             out.append(f"{name}: Setting up must start with the install step (`{INSTALL_STEP[0]}`, or `{INSTALL_STEP[1]}` without a client part, linking {INSTALL_LINK})")
         elif len(steps) == 1:
             out.append(f"{name}: Setting up has a single step: write it as a sentence, not as a numbered list")

@@ -35,11 +35,15 @@ The Keycloak addon lets users sign in to AYON with their account in a [Keycloak]
 
 ## Setting up
 
-1. Install the addon from the [Market](../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. In Keycloak, create the OpenID Connect client with client authentication and the redirect URI `<AYON server URL>/login/keycloak`, and the client roles to map.
-3. Store the client ID and client secret as [secrets](../../ayon/web-ui/studio/secrets.md).
-4. In the studio settings, set the Keycloak URL and realm, select the secrets, and add the [role mappings](settings.md#role-mappings) (or allow the [default role](settings.md#default-role)).
-5. Restart the server.
+[Keycloak](../../guides/admin/sign-in/keycloak.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| OpenID Connect client | Keycloak, with client authentication and the redirect URI `<AYON server URL>/login/keycloak` |
+| Client ID and secret | [Secrets](../../ayon/web-ui/studio/secrets.md), selected in [Connection](settings.md#connection) |
+| Keycloak URL and realm | [Connection](settings.md#connection) |
+| Access of each role | [Role mappings](settings.md#role-mappings) |
+| Users without a mapped role | [Default role](settings.md#default-role) |
 
 ## Server
 

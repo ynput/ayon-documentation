@@ -35,10 +35,13 @@ The Slater addon adds slates to review media. A slate is an image drawn from a l
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
-2. Design a layout in the [Slate Editor](slate-editor.md) and upload it with **Upload Layout...**.
-3. Select the template in the [Extract Slates](settings.md#extract-slates) profiles.
-4. Tag the review outputs that get a slate with `slate-frame` in [Extract Review](../core/settings.md#extract-review) of Core.
+[Making slates](../../guides/admin/addons/slate-editor.md) goes through it step by step. This is where each part is set:
+
+| Part | Where |
+|---|---|
+| Layout of a slate | [Slate Editor](slate-editor.md) |
+| Which publishes get which slate | [Extract Slates](settings.md#extract-slates) |
+| The `slate-frame` tag of the review outputs | [Extract Review](../core/settings.md#extract-review) of Core |
 
 ## Frontend
 
