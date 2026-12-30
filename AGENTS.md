@@ -12,6 +12,7 @@ The rules for contributors are in [README.md](README.md); read the sections that
 | Icons: page icons (`icon:` front matter), `<Icon>`, files in `website/static/img/icons/`, `icons.js` | Contribute > Icons |
 | Shared text | Contribute > Shared snippets |
 | Anything in `website/docs/addons/` | Addon pages |
+| Anything in `website/docs/guides/artists/dcc/` | App guides |
 
 Don't restate these rules in other files; link to the README section.
 
@@ -30,7 +31,7 @@ Run from `website/`, before a PR and when reviewing one. Each prints its problem
 
 ## Files for AI agents
 
-`yarn build` also writes `llms.txt`, `llms-full.txt` and a Markdown copy of every doc page (its URL plus `.md`) into the build, from `website/src/plugins/llms/`. Nothing is committed, and the dev server doesn't make them. A new component used in pages needs a rule in `src/plugins/llms/markdown.js`, or its tag ends up in the Markdown copies: add one, then build and check a page that uses it. `website/static/robots.txt` is written by hand.
+`yarn build` also writes `llms.txt`, `llms-full.txt` and a Markdown copy of every doc page and API page (its URL plus `.md`) into the build, from `website/src/plugins/llms/`. The REST and GraphQL references have no copy: `llms.txt` links their `openapi.json` and `schema.graphql`. Nothing is committed, and the dev server doesn't make them. A new component used in pages needs a rule in `src/plugins/llms/markdown.js`, or its tag ends up in the Markdown copies: add one, then build and check a page that uses it. `website/static/robots.txt` is written by hand.
 
 ## Moving or renaming a page
 

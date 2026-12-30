@@ -1,0 +1,174 @@
+{
+  "name": "Render a Blender File",
+  "description": "",
+  "execution_graph": {
+    "name": "Render a Blender File",
+    "description": "",
+    "all_nodes": [
+      {
+        "plugin_ref": {
+          "name": "BlenderRender",
+          "version": "0.0.1"
+        },
+        "name": "BlenderRender1",
+        "label": "BlenderRender1",
+        "static_values": {
+          "input_resource_path": "",
+          "output_media": {
+            "__type__": "ayon_workflow.datatypes.ImageSequence",
+            "directory": "",
+            "head": "",
+            "tail": "",
+            "padding": 4,
+            "frame_range": null
+          },
+          "blender_script_path": "E:/Ynput/tests/workflows/3_test_Render_blender/example_render.blend",
+          "frame_range": {
+            "__type__": "ayon_workflow.datatypes.FrameRange",
+            "first_frame": 1001,
+            "last_frame": 1005,
+            "step": 1
+          },
+          "blender_application_variant": "4-5"
+        },
+        "input_connections": {
+          "context": {
+            "origin_node_name": "Context1",
+            "origin_node_output": "context"
+          },
+          "blender_script_path": null,
+          "input_resource_path": null,
+          "output_media": {
+            "origin_node_name": "ImageSequence1",
+            "origin_node_output": "image_sequence"
+          },
+          "python_script_path": null,
+          "frame_range": null,
+          "blender_application_variant": null,
+          "log_file": null,
+          "restrict_to_task": null
+        },
+        "ui": {
+          "position": [
+            939.4138846609466,
+            514.7823665816526
+          ],
+          "color": null,
+          "size": null
+        }
+      },
+      {
+        "plugin_ref": {
+          "name": "Context",
+          "version": "0.0.1"
+        },
+        "name": "Context1",
+        "label": "Context1",
+        "static_values": {
+          "project_name": "Experiments",
+          "folder_path": "/testing/test_render/",
+          "task_name": "generic",
+          "task_type": "Generic"
+        },
+        "input_connections": {
+          "project_name": null,
+          "folder_id": null,
+          "folder_path": null,
+          "task_name": null,
+          "task_type": null,
+          "ensure_exists": null
+        },
+        "ui": {
+          "position": [
+            549.9011028414103,
+            349.14069097255015
+          ],
+          "color": null,
+          "size": null
+        }
+      },
+      {
+        "plugin_ref": {
+          "name": "ImageSequence",
+          "version": "0.0.1"
+        },
+        "name": "ImageSequence1",
+        "label": "ImageSequence1",
+        "static_values": {
+          "directory": "E:/Ynput/tests/workflows/3_test_Render_blender/render",
+          "head": "img_seq",
+          "tail": ".png",
+          "frame_range": {
+            "__type__": "ayon_workflow.datatypes.FrameRange",
+            "first_frame": 1001,
+            "last_frame": 1005,
+            "step": 1
+          }
+        },
+        "input_connections": {
+          "directory": null,
+          "head": null,
+          "tail": null,
+          "frame_range": null,
+          "padding": null
+        },
+        "ui": {
+          "position": [
+            571.2799624625961,
+            734.3693575371855
+          ],
+          "color": null,
+          "size": null
+        }
+      },
+      {
+        "plugin_ref": {
+          "name": "Publish",
+          "version": "0.0.1"
+        },
+        "name": "Publish1",
+        "label": "Publish1",
+        "static_values": {
+          "product_type": "render",
+          "product_base_type": "render",
+          "username": "mustafa",
+          "comment": ""
+        },
+        "input_connections": {
+          "input_paths": [
+            {
+              "origin_node_name": "BlenderRender1",
+              "origin_node_output": "rendered_media"
+            }
+          ],
+          "context": {
+            "origin_node_name": "Context1",
+            "origin_node_output": "context"
+          },
+          "product_type": null,
+          "product_base_type": null,
+          "username": null,
+          "variant": null,
+          "comment": null,
+          "host_name": null
+        },
+        "ui": {
+          "position": [
+            1286.5249608120798,
+            384.24272286468334
+          ],
+          "color": null,
+          "size": null
+        }
+      }
+    ],
+    "ui": {
+      "viewport_framing": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  },
+  "dispatch_graphs": []
+}

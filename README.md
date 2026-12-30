@@ -22,7 +22,7 @@ If you spot something incorrect or think a page could be better, help us out! Re
 ### Images
 
 - **Page images**: screenshots, diagrams and anything else used by one page or one section live in the section's `assets/<page>/` folder, next to the page, and are referenced with Markdown: `![Alt text](assets/<page>/name.png)`.
-- **Images on several pages**: a screenshot stays with the page that explains what it shows (for example `addons/production-tracking/planner/assets/`), and the other pages link to it with a relative path: `![Alt text](../planner/assets/name.webp)`. Don't copy it.
+- **Images on several pages**: a screenshot stays with the page that explains what it shows (for example `addons/planner/assets/`), and the other pages link to it with a relative path: `![Alt text](../planner/assets/name.webp)`. Don't copy it.
 - **Icons**: anything shown as an icon next to text, including the AYON tray icons and addon logos, goes through the icon registry, see [Icons](#icons), never as a Markdown image.
 - **Brand images**: the AYON, Ynput and AYON Docs logos of the site and the favicon live in `website/static/img/`.
 - **Size the file, not the tag**: Markdown can't set a width, so save an image at the size it should show.
@@ -99,9 +99,38 @@ Then run it in one of two ways:
 
 For additional info, refer to the [Official Docusaurus Documentation](https://docusaurus.io/docs/installation#running-the-development-server).
 
+## App guides
+
+The guides for artists in `website/docs/guides/artists/dcc/`, one folder per application. A guide tells an artist how to work with AYON in their application. What every option does is in the addon pages, so the guides link there and don't repeat it. [Houdini](website/docs/guides/artists/dcc/houdini/index.md) is a good example to look at.
+
+### The main page
+
+Every app has the same main page, `index.md`, with four parts:
+
+1. **Intro**: one or two sentences on what AYON brings to the application.
+2. **Quick Start**: one full round in the application, in short paragraphs: start it, save, publish, load. It explains the *context* and the *product* on the way, since it may be the only page someone reads. It also has the tip **Does AYON need a specific way of doing things?**, at the start or the end.
+3. **Walkthroughs**: a card for each topic page. Keep this part even when there is only one topic, so the next writer has a place to add one.
+4. **Learn more**: links to the addon pages.
+
+### Topic pages
+
+Everything else is a topic page, and its shape is free. There is one topic, or one group of related topics, per page: something an artist sets out to do, such as **Rendering in Solaris**, not a list of features.
+
+- **Split** a page when a part is for someone else, or for another way of working.
+- **Merge** pages when one is too thin to be worth a click, or when both have to be open to finish one job.
+- **Tell one example in full**, and for the others say only what is different.
+- **Use direct titles** that name what is in the section.
+- **Write to the reader** ("you"), in full sentences. Images and videos have to show something the text can't.
+
+### Adding a topic
+
+1. Create `website/docs/guides/artists/dcc/<app>/<topic>.md`.
+2. Add its card to **Walkthroughs** on the main page.
+3. Add it to the app in `website/sidebars.js`.
+
 ## Addon pages
 
-Every addon has a folder `website/docs/addons/<category>/<addon>/`. The pages describe the latest released version, by what the addon adds to AYON. `scripts/check_addon_pages.py` checks the rules below; run it, and `scripts/check_anchors.py`, before a PR.
+Every addon has a folder `website/docs/addons/<addon>/`, side by side with no groups. The pages describe the latest released version, by what the addon adds to AYON. `scripts/check_addon_pages.py` checks the rules below; run it, and `scripts/check_anchors.py`, before a PR.
 
 ### Front matter
 
@@ -111,6 +140,7 @@ sidebar_label: Overview          # "Overview" when the folder has other pages, e
 description: "..."               # one sentence of what the page covers, for search
 addon: kitsu                     # name of the addon in the Market
 addon_repo: ayon-kitsu           # github.com/ynput/<repo>
+addon_category: third-party-trackers   # index.md only: the category filter of the Addon API page (src/pages/api/addons.js)
 addon_version: 1.2.8             # the version the page was checked against; the same on every page of the folder; no -dev or +dev suffix for unreleased addons
 addon_surfaces: [frontend, pipeline, services, server, settings]   # what the addon adds
 addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}   # copied as is from package.py
@@ -207,12 +237,12 @@ Read them from the addon's settings models: a field's `scope=[...]`, where no `s
 - Impersonal, for the whole docs: no "you" or "your" ("the link types to create", "the studio's workflow"); steps use the imperative ("Install the addon"). Interface text is quoted exactly, even when it says "you". Developer tutorials may address the reader.
 - Facts come from the code of the released tag. A help article is a source to absorb and verify, not to link.
 - Released features only, no PR links.
-- Shared content is written once and linked: the [AYON menu](website/docs/pipeline/ayon-menu.md), the [shared validators](website/docs/addons/essentials/core/pipeline.md) of Core, the user guides.
+- Shared content is written once and linked: the [AYON menu](website/docs/pipeline/ayon-menu.md), the [shared validators](website/docs/addons/core/pipeline.md) of Core, the user guides.
 - Screenshots: webp in the page's `assets/` folder. A small screenshot next to the point it shows goes in `<Columns widths="60 40">`, saved at the size it should show. Screenshots not taken yet are an HTML comment: `<!-- screenshot: what it shows -->`.
 - Notes that matter go in admonitions (`:::tip`, `:::note`, `:::caution`, `:::info`), not in plain text.
 - Written for admins and artists, not developers: no class names, internal ids (action identifiers, creator identifiers, families, numeric access levels), storage or transport details (Redis, WebSockets, temp folders), or URL formats. Name a plugin by the label users see, such as **Extract burnins (Premium)**.
 - Requirements list only what the reader has to provide, one short line each, without "tested with" versions; an optional addon says "optional:" and what it is needed for: another addon and what it is for ("The 3rd party binaries addon, for FFmpeg"), an application, credentials. Python libraries come with the bundle's dependency package: say so and ask for a recent one, since users can't check its contents. A requirement of another addon on this one belongs on that other page.
-- Publish plugins are bold-label bullets of what happens (Collect, Validate, Extract…), like Core's [Publishing](website/docs/addons/essentials/core/pipeline.md#publishing), not plugin tables. Launcher commands are a `| Command | What it does |` table.
+- Publish plugins are bold-label bullets of what happens (Collect, Validate, Extract…), like Core's [Publishing](website/docs/addons/core/pipeline.md#publishing), not plugin tables. Launcher commands are a `| Command | What it does |` table.
 - Settings that appear in the project settings but are read only from the studio settings get a `:::note Project settings have no effect` (see SSO, Keycloak, 3rd party binaries). No "off by default" notes: the settings page shows the defaults.
 - A setting, page or term that is deprecated goes in a section of its own with a `:::danger` or `:::caution` (see Applications > Legacy application and tool attributes).
 - A feature that is in the released code but doesn't work stays documented, with a `:::warning` that says what fails and the workaround (see Clockify > ftrack actions), and gets an issue in the addon's repo.

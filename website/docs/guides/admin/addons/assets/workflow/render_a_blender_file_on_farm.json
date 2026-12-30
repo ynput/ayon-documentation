@@ -1,0 +1,225 @@
+{
+  "name": "Render a Blender File on Farm",
+  "description": "",
+  "execution_graph": {
+    "name": "Render a Blender File on Farm",
+    "description": "",
+    "all_nodes": [
+      {
+        "plugin_ref": {
+          "name": "BlenderRender",
+          "version": "0.0.1"
+        },
+        "name": "BlenderRender1",
+        "label": "BlenderRender1",
+        "static_values": {
+          "input_resource_path": "",
+          "output_media": {
+            "__type__": "ayon_workflow.datatypes.ImageSequence",
+            "directory": "",
+            "head": "",
+            "tail": "",
+            "padding": 4,
+            "frame_range": null
+          },
+          "blender_script_path": "E:/Ynput/tests/workflows/3_test_Render_blender/example_render.blend",
+          "frame_range": {
+            "__type__": "ayon_workflow.datatypes.FrameRange",
+            "first_frame": 1001,
+            "last_frame": 1005,
+            "step": 1
+          },
+          "blender_application_variant": "4-5"
+        },
+        "input_connections": {
+          "context": {
+            "origin_node_name": "Context1",
+            "origin_node_output": "context"
+          },
+          "blender_script_path": null,
+          "input_resource_path": null,
+          "output_media": {
+            "origin_node_name": "ImageSequence1",
+            "origin_node_output": "image_sequence"
+          },
+          "python_script_path": null,
+          "frame_range": null,
+          "blender_application_variant": null,
+          "log_file": null,
+          "restrict_to_task": null
+        },
+        "ui": {
+          "position": [
+            890.3026565439199,
+            504.62142283330223
+          ],
+          "color": null,
+          "size": null
+        }
+      },
+      {
+        "plugin_ref": {
+          "name": "Context",
+          "version": "0.0.1"
+        },
+        "name": "Context1",
+        "label": "Context1",
+        "static_values": {
+          "project_name": "Experiments",
+          "folder_path": "/testing/test_render/",
+          "task_name": "generic",
+          "task_type": "Generic"
+        },
+        "input_connections": {
+          "project_name": null,
+          "folder_id": null,
+          "folder_path": null,
+          "task_name": null,
+          "task_type": null,
+          "ensure_exists": null
+        },
+        "ui": {
+          "position": [
+            500.7898747243836,
+            338.9797472241998
+          ],
+          "color": null,
+          "size": null
+        }
+      },
+      {
+        "plugin_ref": {
+          "name": "ImageSequence",
+          "version": "0.0.1"
+        },
+        "name": "ImageSequence1",
+        "label": "ImageSequence1",
+        "static_values": {
+          "directory": "E:/Ynput/tests/workflows/3_test_Render_blender/render",
+          "head": "img_seq",
+          "tail": ".png",
+          "frame_range": {
+            "__type__": "ayon_workflow.datatypes.FrameRange",
+            "first_frame": 1001,
+            "last_frame": 1005,
+            "step": 1
+          }
+        },
+        "input_connections": {
+          "directory": null,
+          "head": null,
+          "tail": null,
+          "frame_range": null,
+          "padding": null
+        },
+        "ui": {
+          "position": [
+            522.1687343455694,
+            724.2084137888351
+          ],
+          "color": null,
+          "size": null
+        }
+      },
+      {
+        "plugin_ref": {
+          "name": "Publish",
+          "version": "0.0.1"
+        },
+        "name": "Publish1",
+        "label": "Publish1",
+        "static_values": {
+          "product_type": "render",
+          "product_base_type": "render",
+          "username": "mustafa",
+          "comment": ""
+        },
+        "input_connections": {
+          "input_paths": [
+            {
+              "origin_node_name": "BlenderRender1",
+              "origin_node_output": "rendered_media"
+            }
+          ],
+          "context": {
+            "origin_node_name": "Context1",
+            "origin_node_output": "context"
+          },
+          "product_type": null,
+          "product_base_type": null,
+          "username": null,
+          "variant": null,
+          "comment": null,
+          "host_name": null
+        },
+        "ui": {
+          "position": [
+            1286.5249608120798,
+            384.24272286468334
+          ],
+          "color": null,
+          "size": null
+        }
+      }
+    ],
+    "ui": {
+      "viewport_framing": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  },
+  "dispatch_graphs": [
+    {
+      "name": "Deadline Dispatch",
+      "description": "",
+      "default_task_cls": "DeadlineThinkbox",
+      "ui": {
+        "viewport_framing": null
+      },
+      "all_nodes": [
+        {
+          "name": "DeadlineThinkbox1",
+          "label": "Render",
+          "class_name": "DeadlineThinkbox",
+          "node_names": [
+            "BlenderRender1",
+            "Context1",
+            "ImageSequence1"
+          ],
+          "ui": {
+            "color": null,
+            "position": [
+              468.7898747243836,
+              282.9797472241998
+            ],
+            "size": [
+              702,
+              650
+            ]
+          },
+          "metadata": {}
+        },
+        {
+          "name": "DeadlineThinkbox2",
+          "label": "Publish",
+          "class_name": "DeadlineThinkbox",
+          "node_names": [],
+          "ui": {
+            "color": null,
+            "position": [
+              1254.5249608120798,
+              328.24272286468334
+            ],
+            "size": [
+              312,
+              349
+            ]
+          },
+          "metadata": {}
+        }
+      ]
+    }
+  ]
+}
