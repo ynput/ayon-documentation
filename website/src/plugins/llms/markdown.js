@@ -47,6 +47,13 @@ function statusText(flags, archived, license = true) {
     return [...(license ? licenseChips(f) : []), ...(archived ? ["Archived"] : []), ...f.filter((x) => EXTRA[x]).map((x) => EXTRA[x])];
 }
 
+/** "License: Free" and "Status: Alpha, Unreleased", each only when the addon has one. */
+function licenseAndStatus(flags, archived) {
+    const license = licenseChips(words(flags));
+    const status = statusText(flags, archived, false);
+    return [...(license.length ? [`License: ${license.join(", ")}`] : []), ...(status.length ? [`Status: ${status.join(", ")}`] : [])];
+}
+
 function addonName(name) {
     if (NAMES[name]) return NAMES[name];
     const t = name.replace(/^ayon_/, "").replace(/_/g, " ");
@@ -63,8 +70,7 @@ function addonInfo(fm) {
     const lines = [`- Documented version: ${fm.addon_version}`];
     const adds = surfaceText(fm.addon_surfaces, fm.addon_scope);
     if (adds.length) lines.push(`- Adds: ${adds.join(", ")}`);
-    const status = statusText(fm.addon_flags, fm.addon_archived);
-    if (status.length) lines.push(`- License: ${status.join(", ")}`);
+    lines.push(...licenseAndStatus(fm.addon_flags, fm.addon_archived).map((l) => `- ${l}`));
     if (fm.addon_requires && Object.keys(fm.addon_requires).length) lines.push(`- Requires: ${specs(fm.addon_requires)}`);
     if (fm.addon_compatible && Object.keys(fm.addon_compatible).length) lines.push(`- Works with: ${specs(fm.addon_compatible)}`);
     if (fm.addon_repo && fm.addon_repo !== "-" && !fm.addon_private) lines.push(`- Source: https://github.com/ynput/${fm.addon_repo}`);
@@ -207,12 +213,48 @@ function mapProse(text, fn) {
     return out;
 }
 
+/** Changes the text outside inline code, which starts and ends with the same number of backticks. */
+function mapOutsideCode(text, fn) {
+    const re = /(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
+    let out = "";
+    let last = 0;
+    for (const m of text.matchAll(re)) {
+        out += fn(text.slice(last, m.index)) + m[0];
+        last = m.index + m[0].length;
+    }
+    return out + fn(text.slice(last));
+}
+
+/** Removes the HTML that only lays out or colors a page: icon spans with their name, then the tags
+ *  of div, span and p, keeping their text. Inline code is left alone. */
+function dropLayoutTags(text) {
+    return mapOutsideCode(text, (part) =>
+        part
+            .replace(/<span\b[^>]*material-symbols[^>]*>[^<]*<\/span>/g, "")
+            .replace(/<\/?(div|span|p)(\s[^>]*)?>/g, "")
+            .replace(/<\/?em>/g, "*")
+    );
+}
+
+/** What a page should not have after the conversion: a missing value or a component without a rule. */
+function leftovers(body) {
+    const found = new Set();
+    mapProse(body, (t) =>
+        mapOutsideCode(t, (part) => {
+            for (const m of part.matchAll(/\bundefined\b|\[object Object\]|<[A-Z]\w*/g)) found.add(m[0]);
+            return part;
+        })
+    );
+    return [...found];
+}
+
 const DROP = ["Swatches", "TypeScale", "TemplateExplorer", "Icon"];
 const UNWRAP = ["Settings", "Columns", "Column", "Tabs", "Cards", "Gallery", "TableFilter", "AddonCards", "details"];
 
 /**
  * @param {string} file    absolute path of the .md source
- * @param {object} ctx     { siteUrl, docsDir, permalinkOf(absPath) -> permalink or null, mdUrl(permalink) }
+ * @param {object} ctx     { siteUrl, docsDir, permalinkOf(absPath) -> permalink or null,
+ *                         descriptionOf(permalink) -> text, mdUrl(permalink) }
  */
 function toMarkdown(file, ctx, seen = new Set()) {
     // the checkout may have Windows line ends
@@ -278,6 +320,11 @@ function toMarkdown(file, ctx, seen = new Set()) {
             const scope = a.scope ? ` (${words(a.scope).join(", ")})` : "";
             return `- **${a.name}**${def}${scope}${kind === "self" ? "" : ":"}`;
         });
+        // a tab label written as HTML: label=<span ...>Windows</span>
+        t = t.replace(
+            /(<TabItem\b[^\n]*?\slabel=)(<[^\n]*>)(\s*(?:default\s*)?>)$/gm,
+            (_, start, html, end) => `${start}"${html.replace(/<[^>]*>/g, "")}"${end}`
+        );
         t = replaceTags(t, ["TabItem"], (_n, a, kind) => (kind === "close" ? "" : `**${typeof a.label === "string" ? a.label : a.value}:**`));
         t = replaceTags(t, ["Card"], (_n, a, kind) => (kind === "close" ? "" : `**[${a.title}](${link(a.href || "")})**`));
         t = replaceTags(t, ["Embed"], (_n, a) => (a.src ? `[${a.title || a.src}](${a.src})` : ""));
@@ -287,15 +334,18 @@ function toMarkdown(file, ctx, seen = new Set()) {
                 a.adds !== undefined || a.scope
                     ? surfaceText(a.adds, a.scope)
                     : statusText(a.flags, !!a.archived, a.license !== false).filter((c) => !a.only || c === a.only);
-            return list.map((c) => `**${c}**`).join(", ");
+            // used in the legend of the catalogue, where the meaning follows the chip
+            return list.map((c) => `**${c}:**`).join(" ");
         });
         t = replaceTags(t, ["GuideCard"], (_n, a) => `- [${a.name}](${link(a.to)}): ${a.text}.`);
         t = replaceTags(t, ["AddonCard"], (_n, a) => {
             const adds = surfaceText(a.adds, a.scope).join(", ");
-            const status = statusText(a.flags, !!a.archived).join(", ");
-            return `- [${a.name}](${link(a.to)}): ${a.category}. Adds: ${adds}. License: ${status}.`;
+            // what the addon does, from its page: the card itself shows only the chips
+            const about = ctx.descriptionOf(a.to).replace(/\.$/, "");
+            const parts = [...(about ? [about] : []), ...(adds ? [`Adds: ${adds}`] : []), ...licenseAndStatus(a.flags, !!a.archived)];
+            return `- [${a.name}](${link(a.to)})${parts.length ? `: ${parts.join(". ")}.` : ""}`;
         });
-        return t;
+        return dropLayoutTags(t);
     });
 
     // the title as the first heading when the page has none
@@ -312,4 +362,4 @@ function toMarkdown(file, ctx, seen = new Set()) {
     return { body, fm };
 }
 
-module.exports = { toMarkdown };
+module.exports = { toMarkdown, leftovers };

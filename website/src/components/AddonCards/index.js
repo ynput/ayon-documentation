@@ -9,7 +9,7 @@ import styles from "./styles.module.css";
  *
  *   <TableFilter columns={["Adds", "License", "Status"]} combine="Filter" noun="addons" placeholder="Search the addons">
  *   <AddonCards>
- *   <AddonCard to="/docs/addons/3d-applications/blender" icon="blender" name="Blender"
+ *   <AddonCard to="/docs/addons/blender" icon="blender" name="Blender"
  *       adds="pipeline" flags="" />
  *   </AddonCards>
  *   </TableFilter>
