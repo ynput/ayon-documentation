@@ -30,14 +30,14 @@ The pipeline is not a single program: a bundle combines addons that each do one 
 
 | Part | Addon | Role in the pipeline |
 |---|---|---|
-| Core | [Core](../addons/essentials/core/index.md) | The base: the publish framework, the [pipeline tools](pipeline-tools.md) (Workfiles, Loader, Publisher, Scene Inventory and others), the launch hooks and color management that apply to every application, and the studio-wide settings. It also handles the launcher's command line. Almost every other addon requires it. |
-| Applications | [Applications](../addons/essentials/applications/index.md) | The software AYON can start: versions, executables, environment and tools. It decides which applications a task offers and starts them in the task context. |
-| Host integrations | One per application, for example [Maya](../addons/3d-applications/maya/index.md) or [Nuke](../addons/compositing-editorial-applications/nuke/index.md) | The pipeline inside one application, see [What a host integration provides](#what-a-host-integration-provides). |
-| Farm managers | [Deadline](../addons/farm-managers/deadline/index.md), [AWS Deadline Cloud](../addons/farm-managers/deadline-cloud/index.md), [Royal Render](../addons/farm-managers/royal-render/index.md) | Send render and publish jobs to a render farm, with their own submit plugins for the applications they support. See [Farm](farm.md). |
-| 3rd party binaries | [3rd party binaries](../addons/essentials/3rd-party-binaries/index.md) | FFmpeg and OpenImageIO for reviews, thumbnails, burn-ins, slates and transcoding. |
-| OCIO configs | [OCIO configs](../addons/essentials/ocio/index.md) | The built-in OpenColorIO configs that the default color management settings point to. See [Color management on launch](color-management-on-launch.md). |
+| Core | [Core](../addons/core/index.md) | The base: the publish framework, the [pipeline tools](pipeline-tools.md) (Workfiles, Loader, Publisher, Scene Inventory and others), the launch hooks and color management that apply to every application, and the studio-wide settings. It also handles the launcher's command line. Almost every other addon requires it. |
+| Applications | [Applications](../addons/applications/index.md) | The software AYON can start: versions, executables, environment and tools. It decides which applications a task offers and starts them in the task context. |
+| Host integrations | One per application, for example [Maya](../addons/maya/index.md) or [Nuke](../addons/nuke/index.md) | The pipeline inside one application, see [What a host integration provides](#what-a-host-integration-provides). |
+| Farm managers | [Deadline](../addons/deadline/index.md), [AWS Deadline Cloud](../addons/deadline-cloud/index.md), [Royal Render](../addons/royal-render/index.md) | Send render and publish jobs to a render farm, with their own submit plugins for the applications they support. See [Farm](farm.md). |
+| 3rd party binaries | [3rd party binaries](../addons/3rd-party-binaries/index.md) | FFmpeg and OpenImageIO for reviews, thumbnails, burn-ins, slates and transcoding. |
+| OCIO configs | [OCIO configs](../addons/ocio/index.md) | The built-in OpenColorIO configs that the default color management settings point to. See [Color management on launch](color-management-on-launch.md). |
 
-Core lists 3rd party binaries and OCIO configs only as compatible addons, so a bundle without them is accepted, but publishing then fails where FFmpeg, OpenImageIO or a built-in config is needed (see [Core](../addons/essentials/core/index.md#requirements)). Features such as USD, Site Sync, burn-ins or slates come from further addons, listed in the [Addons section](../addons/index.md).
+Core lists 3rd party binaries and OCIO configs only as compatible addons, so a bundle without them is accepted, but publishing then fails where FFmpeg, OpenImageIO or a built-in config is needed (see [Core](../addons/core/index.md#requirements)). Features such as USD, Site Sync, burn-ins or slates come from further addons, listed in the [Addons section](../addons/index.md).
 
 ### What a host integration provides
 
@@ -74,7 +74,7 @@ flowchart LR
 
 ## Workflows
 
-Workflows here are ways of working that run through several pipeline tools. The node graphs of the [Workflow addon](../addons/automation/workflow/index.md), also called workflows, are a different thing.
+Workflows here are ways of working that run through several pipeline tools. The node graphs of the [Workflow addon](../addons/workflow/index.md), also called workflows, are a different thing.
 
 - [Templated workfile builder](template-builder.md): new work files built from a template, with the right published work already loaded.
 - [Review generation](review-generation.md): review movies with color conversion, burnins and slates made while publishing, and uploaded to the server to play in the web app. The color side is in [Color management in publishing](color-management-in-publishing.md#review-media).
@@ -97,7 +97,7 @@ The pipeline also feeds production tracking: it can build the project from the e
 | Topic | Where |
 |---|---|
 | The addons of the pipeline, one page per addon with its settings | [Addons](../addons/index.md) |
-| The settings that drive the pipeline | [Core addon settings](../addons/essentials/core/settings.md) |
+| The settings that drive the pipeline | [Core addon settings](../addons/core/settings.md) |
 | Bundles, addons and dependency packages on the server | [Bundles](../ayon/how-ayon-works/bundles.md) |
 | Installing the launcher on workstations and render nodes | [Artist workstation setup](../ayon/workstation-setup.md) |
 | Tracking the production in the web app | [Production tracking](../production-tracking/index.md) |

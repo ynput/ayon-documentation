@@ -87,7 +87,7 @@ def main() -> int:
                     help="exit with 1 if a page is at least this many releases behind")
     args = ap.parse_args()
 
-    pages = sorted(DOCS.glob("*/*/index.md"))
+    pages = sorted(DOCS.glob("*/index.md"))
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows = list(pool.map(check, pages))
 

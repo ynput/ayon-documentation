@@ -11,7 +11,7 @@ sources:
 
 ![The Plan of four artists for one week: capacity and bookings on wing_it shots, a workload line that is green where the bookings match the capacity and red where one artist is booked on two pieces of work at once, and time off at the end of the week](assets/planning/plan.webp)
 
-The [Planner addon](../addons/production-tracking/planner/index.md) plans a studio at three levels, each one against the level above it:
+The [Planner addon](../addons/planner/index.md) plans a studio at three levels, each one against the level above it:
 
 - **Capacity:** the people of the studio, and the time each of them can work.
 - **Projects:** who is booked on which project, sequence or department, and for how long.
@@ -79,7 +79,7 @@ Smaller projects often need no schedule: the start and end dates of tasks can be
 
 ## Prepare scenarios
 
-![The scenario bar below the Plan: the live scenario and two other scenarios, each with its menu, and the button to add one](../addons/production-tracking/planner/assets/scenarios.png)
+![The scenario bar below the Plan: the live scenario and two other scenarios, each with its menu, and the button to add one](../addons/planner/assets/scenarios.png)
 
 A scenario is a separate version of the plan. Only one scenario is live; changes in the others stay in them. Scenarios serve two purposes:
 
@@ -90,7 +90,7 @@ In the Schedule, only the live scenario changes the real task dates, so a scenar
 
 ## Related
 
-- [Planner addon](../addons/production-tracking/planner/index.md)
+- [Planner addon](../addons/planner/index.md)
 - [Subtasks](split-work-into-small-steps.md)
 - [Production workflow](../ayon/how-ayon-works/production-workflow.md#4-plan)
 - [Project overview](../ayon/web-ui/production-tracking/overview.md)

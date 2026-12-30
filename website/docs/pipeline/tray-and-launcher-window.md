@@ -46,7 +46,7 @@ The tray menu is built from fixed entries and from addons. Entries that addons a
 | Entry | Source | What it does |
 |---|---|---|
 | **Launcher** | Core | Opens the [Launcher window](#launcher-window). |
-| **Publisher** | Tray Publisher addon | Opens the standalone publisher. See [Tray Publisher](../addons/essentials/traypublisher/index.md). |
+| **Publisher** | Tray Publisher addon | Opens the standalone publisher. See [Tray Publisher](../addons/traypublisher/index.md). |
 | Other addon entries | Addons | For example the Kitsu and Workflow addons. |
 | **Browser** | Core | Opens the [Loader](loader.md) without an application (title **AYON Browser**), with the actions for delivery, hero versions and cleaning up versions. |
 | **Admin** | Core and addons | Submenu with [Console](#console), [Publish report viewer](#publish-report-viewer), and [Process Monitor](process-monitor.md) from the Applications addon. Visible when it has at least one entry. |
@@ -183,7 +183,7 @@ How addons define web actions and their responses is described in [server code o
 
 Tool settings are set in the studio settings and can be overridden per project. The tray and the Launcher window have no personal settings for artists. The only settings a user keeps for one machine are the [site settings](../ayon/how-ayon-works/site-ids.md), edited in the web app per site, for example local root paths or Site Sync sites. Besides those, the windows only remember their layout, such as the grouped hosts of the workfiles list.
 
-What the Launcher window lists depends on the signed-in user's access and on the active bundle, which sets the addons and therefore the actions (see [Bundles](../ayon/how-ayon-works/bundles.md)). The applications, tools and the task types that can launch them are set in the [Applications addon](../addons/essentials/applications/index.md). The [Core addon settings](../addons/essentials/core/settings.md) hold the launch behavior (**Open last workfile on launch** and **Open workfile tool on launch** under [Workfiles](../addons/essentials/core/settings.md#workfiles)), the task order (**Use task type sorting**) and the tray's **Update check interval (minutes)** under [General](../addons/essentials/core/settings.md#general).
+What the Launcher window lists depends on the signed-in user's access and on the active bundle, which sets the addons and therefore the actions (see [Bundles](../ayon/how-ayon-works/bundles.md)). The applications, tools and the task types that can launch them are set in the [Applications addon](../addons/applications/index.md). The [Core addon settings](../addons/core/settings.md) hold the launch behavior (**Open last workfile on launch** and **Open workfile tool on launch** under [Workfiles](../addons/core/settings.md#workfiles)), the task order (**Use task type sorting**) and the tray's **Update check interval (minutes)** under [General](../addons/core/settings.md#general).
 
 ## Related
 
@@ -192,4 +192,4 @@ What the Launcher window lists depends on the signed-in user's access and on the
 - [Workfiles](workfiles.md), the tool that opens and saves workfiles inside an application, and the [Templated workfile builder](template-builder.md).
 - [Browser](loader.md) and [Loader](loader.md), the tools for published products.
 - [Process Monitor](process-monitor.md), the tray tool of the Applications addon.
-- [Publisher](publisher.md) and [Tray Publisher](../addons/essentials/traypublisher/index.md).
+- [Publisher](publisher.md) and [Tray Publisher](../addons/traypublisher/index.md).

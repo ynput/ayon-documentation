@@ -141,7 +141,7 @@ The mouse and keyboard interactions with the tasks on this page.
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../../addons/power-pack/index.md) and a license.
 
 ### Related panel
 

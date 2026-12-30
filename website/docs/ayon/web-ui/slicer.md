@@ -29,7 +29,7 @@ The slicer is the panel on the left of the Overview, Task progress and Products 
 
 ### Slice types
 
-The dropdown in the header chooses what the slicer lists. Without the Power Pack, only **Hierarchy**, the folder tree of the project, is available; the other slice types are marked with a lightning icon and open the Power Pack dialog, see [More slice types](#more-slice-types). The [Reports](../../addons/production-tracking/reports/index.md) addon has a slicer of its own.
+The dropdown in the header chooses what the slicer lists. Without the Power Pack, only **Hierarchy**, the folder tree of the project, is available; the other slice types are marked with a lightning icon and open the Power Pack dialog, see [More slice types](#more-slice-types). The [Reports](../../addons/reports/index.md) addon has a slicer of its own.
 
 ## Controls and interactions
 
@@ -73,7 +73,7 @@ Addons can add entries of their own to the right-click menu and to the `...` men
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### More slice types
 
@@ -119,4 +119,4 @@ The rows of these slice types show how many entities on the page match each valu
 - [Task progress](production-tracking/task-progress.md)
 - [Products](production-tracking/products.md)
 - [Views](views.md)
-- [Power Pack](../../addons/production-tracking/power-pack/index.md)
+- [Power Pack](../../addons/power-pack/index.md)

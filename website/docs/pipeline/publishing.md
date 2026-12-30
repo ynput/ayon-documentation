@@ -49,7 +49,7 @@ Each host integration decides where the instance data is stored. AYON does not o
 
 ## The publish stages
 
-Publishing is built on [Pyblish](https://learn.pyblish.com/), a plugin framework in which every plugin belongs to one stage and runs in the order of its number. AYON adds the Create phase in front of it and the Publisher window around it. The plugins come from the Core addon, which provides the stages shared by all hosts, and from the host and feature addons. Plugins can be switched on, off or made optional in the addon settings; see [Core addon settings](../addons/essentials/core/settings.md#publish-plugins).
+Publishing is built on [Pyblish](https://learn.pyblish.com/), a plugin framework in which every plugin belongs to one stage and runs in the order of its number. AYON adds the Create phase in front of it and the Publisher window around it. The plugins come from the Core addon, which provides the stages shared by all hosts, and from the host and feature addons. Plugins can be switched on, off or made optional in the addon settings; see [Core addon settings](../addons/core/settings.md#publish-plugins).
 
 ### Explore the stages
 
@@ -91,7 +91,7 @@ A new publish normally gets the latest version of the product plus one. A studio
 
 - **Collect Version from Workfile** lists the hosts that read the version from the workfile name.
 - **Follow workfile version** in **Collect Anatomy Instance Data** applies it to every product of those hosts.
-- The Nuke addon can apply it to chosen product base types only, with **Collect Sync Workfile Version** in its [publish settings](../addons/compositing-editorial-applications/nuke/settings.md#collectors). The global Core option overrides this list.
+- The Nuke addon can apply it to chosen product base types only, with **Collect Sync Workfile Version** in its [publish settings](../addons/nuke/settings.md#collectors). The global Core option overrides this list.
 
 The order in which the version number is chosen is described in [Version numbers](naming-conventions.md#publish).
 
@@ -115,9 +115,9 @@ flowchart TB
 | Entry point | How instances come to exist |
 |---|---|
 | Publisher in a DCC | Creators of the host addon (Maya, Nuke, Houdini, Blender and others) store instances in the workfile. The artist publishes interactively and can stop, validate only and fix problems. |
-| [Tray Publisher](../addons/essentials/traypublisher/index.md) | Creators make instances from files the artist picks (plates, images, models, edit files, CSV lists and others), without a DCC. |
+| [Tray Publisher](../addons/traypublisher/index.md) | Creators make instances from files the artist picks (plates, images, models, edit files, CSV lists and others), without a DCC. |
 | Farm publish job | A job on the render farm publishes what a DCC submitted, see below. |
-| [Web publisher](../addons/pipeline-features/web-publisher/index.md) | A user uploads files in the web app and a background service publishes them headless, for example for freelancers without access to the studio storage. |
+| [Web publisher](../addons/web-publisher/index.md) | A user uploads files in the web app and a background service publishes them headless, for example for freelancers without access to the studio storage. |
 
 Publishing from an edit, which creates shots as well as products, is described in [Editorial publishing](editorial-publishing.md).
 
@@ -145,6 +145,6 @@ Artists also switch instances off, stop a publish or only validate in the [Publi
 - [Color management in publishing](color-management-in-publishing.md)
 - [Editorial publishing](editorial-publishing.md)
 - [Farm](farm.md)
-- [Core addon settings](../addons/essentials/core/settings.md)
-- [Tray Publisher](../addons/essentials/traypublisher/index.md)
+- [Core addon settings](../addons/core/settings.md)
+- [Tray Publisher](../addons/traypublisher/index.md)
 - [Host integration](../developer/addon-development/host-integration.md) (developer)

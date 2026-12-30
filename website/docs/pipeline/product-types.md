@@ -46,7 +46,7 @@ Types that several integrations create, or that are part of a common workflow. E
 | `layout` | Simple representation of an environment or of shot staging. | Main, Anim | `ma` and `json`, `blend`, `json` | Maya, Blender, Unreal |
 | `assembly` | A bigger asset composed of published products, for example a table with its chairs and cutlery. Holds the contained products, their versions and transforms rather than geometry. | Table, ForestElements | `usd` | Houdini |
 | `setdress` | Environment that contains only referenced assets, ready to render with instancing and assignments, in the native scene format of the host. | Main, Clean | `ma`, `mb` | Maya |
-| `usd` | USD layers and asset or shot contributions. See [OpenUSD](../addons/pipeline-features/usd/index.md). | Main | `usd` | Maya, Houdini, Blender |
+| `usd` | USD layers and asset or shot contributions. See [OpenUSD](../addons/usd/index.md). | Main | `usd` | Maya, Houdini, Blender |
 | `vdbcache` | Sparse volumetric data. | Fire, Smoke | `vdb` | Houdini, Tray Publisher |
 | `pointcloud` | Animated point cloud. | Particles, Rain | `prt` | Houdini, 3ds Max |
 | `redshiftproxy` | Redshift proxy geometry. | Main | `rs` | Maya, Houdini, 3ds Max, Cinema 4D |
@@ -98,4 +98,4 @@ Two levels of customization exist:
 - [Editorial publishing](editorial-publishing.md)
 - [Publisher](publisher.md)
 - [Product Types in the anatomy](../ayon/web-ui/project/anatomy.md#product-types)
-- [Core addon settings](../addons/essentials/core/settings.md)
+- [Core addon settings](../addons/core/settings.md)

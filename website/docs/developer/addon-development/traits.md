@@ -21,7 +21,7 @@ A representation is the lowest entity of a publish: one form of a version, such 
 
 Traits are meant for what can't be read cheaply from the file or from the AYON context, such as the units and axis of an Alembic file, for content made of several files that must stay together, and for data that plugins can check and rely on. Some of them follow [OpenAssetIO MediaCreation](https://github.com/OpenAssetIO/OpenAssetIO-MediaCreation), so that they can be converted between the two.
 
-Traits come with ayon-core 1.4.0 and newer. The server stores them on the representation from AYON server 1.17.0. Classic and trait-based representations work side by side: the classic integrator still handles most publishes, and few integrations publish traits so far, for example the [Deadline Cloud](../../addons/farm-managers/deadline-cloud/pipeline.md) file publish.
+Traits come with ayon-core 1.4.0 and newer. The server stores them on the representation from AYON server 1.17.0. Classic and trait-based representations work side by side: the classic integrator still handles most publishes, and few integrations publish traits so far, for example the [Deadline Cloud](../../addons/deadline-cloud/pipeline.md) file publish.
 
 ## Representation and traits
 
@@ -128,7 +128,7 @@ class AlembicTraitLoader(MyHostLoader):
 
 ## Addon traits
 
-An addon adds its own traits by implementing `ITraits` on its addon class and returning the trait classes from `get_addon_traits`, see [Client](client.md). Use the addon name as the id prefix. The [Flow addon](../../addons/third-party-trackers/flow-shotgrid/index.md) registers `shotgrid.moviepath.v1`, which marks the representation whose path is sent to Flow:
+An addon adds its own traits by implementing `ITraits` on its addon class and returning the trait classes from `get_addon_traits`, see [Client](client.md). Use the addon name as the id prefix. The [Flow addon](../../addons/flow-shotgrid/index.md) registers `shotgrid.moviepath.v1`, which marks the representation whose path is sent to Flow:
 
 ```python
 from ayon_core.addon import AYONAddon, ITraits

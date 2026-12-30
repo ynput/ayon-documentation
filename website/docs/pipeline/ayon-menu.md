@@ -32,7 +32,7 @@ From top to bottom, a menu typically has these groups:
 1. **Context**: the folder and task the application was launched in, as a disabled entry. Not every integration shows it.
 2. **AYON tools**: the [pipeline tools](pipeline-tools.md) opened in the task context:
    - **Work Files...**: the [Workfiles](workfiles.md) tool. Some integrations place it first, others last in this group, and its label varies (**Workfiles...**, **Workfile...**).
-   - **Version Up Workfile**: saves the open file as the next version. Only shown when [Version Up Workfile](../addons/essentials/core/settings.md#tools-version-up-workfile) is on in the core settings; it sits next to **Work Files...**.
+   - **Version Up Workfile**: saves the open file as the next version. Only shown when [Version Up Workfile](../addons/core/settings.md#tools-version-up-workfile) is on in the core settings; it sits next to **Work Files...**.
    - **Create...** and **Publish...**: the [Publisher](publisher.md) on its create or publish tab. Integrations without **Create...** create from the Publisher.
    - **Load...**: the [Loader](loader.md).
    - **Manage...**: the [Scene Inventory](scene-inventory.md).
@@ -48,43 +48,43 @@ From top to bottom, a menu typically has these groups:
 - **Create...** and **Experimental tools...**: not in every integration.
 - **Their own entries**: see below.
 
-Integrations add their own entries to these groups, such as **Look assigner...** in Maya or **Push to Project** in Nuke; the addon pages describe them. A few integrations also take shortcuts for the menu entries from their settings, such as [Nuke](../addons/compositing-editorial-applications/nuke/settings.md#general).
+Integrations add their own entries to these groups, such as **Look assigner...** in Maya or **Push to Project** in Nuke; the addon pages describe them. A few integrations also take shortcuts for the menu entries from their settings, such as [Nuke](../addons/nuke/settings.md#general).
 
 ## Per integration
 
 | Integration | Kind | Context | Workfile actions | Workfile builder | Experimental |
 |---|---|---|---|---|---|
-| [3DEqualizer](../addons/3d-applications/3dequalizer/index.md) | Menu | – | – | – | – |
-| [3ds Max](../addons/3d-applications/3dsmax/index.md) | Menu | Yes | Set Resolution, Set Frame Range, Set Colorspace, Set Unit Scale | Template Builder | – |
-| [After Effects](../addons/compositing-editorial-applications/after-effects/index.md) | Panel | – | Set Resolution, Set Frame Range, Apply All Settings | Template entries | Yes |
-| [Blender](../addons/3d-applications/blender/index.md) | Menu | Yes | Set Frame Range, Set Resolution, Set Unit Scale | Templated Workfile | – |
-| [Cinema4D](../addons/3d-applications/cinema4d/index.md) | Menu | Yes | Reset Frame Range, Reset Scene Resolution, Reset Colorspace, Reset Render Settings | – | Yes |
-| [ComfyUI](../addons/ai/comfyui/index.md) | Sidebar panel | – | – | – | – |
-| [Flame](../addons/compositing-editorial-applications/flame/index.md) | Menus in several places | Project only | – | – | – |
-| [Fusion](../addons/compositing-editorial-applications/fusion/index.md) | Tools window | Folder only | Set Frame Range, Set Resolution | – | – |
-| [Harmony](../addons/2d-drawing-applications/harmony/index.md) | Menu | – | Set Scene Settings | – | Yes |
-| [Hiero](../addons/compositing-editorial-applications/hiero/index.md) | Menu | Yes | Apply Colorspace Project, Apply Colorspace Clips | – | Yes |
-| [Houdini](../addons/3d-applications/houdini/index.md) | Menu | Yes | Set Frame Range, Update Houdini Vars | Template Builder | Yes |
-| [Marvelous Designer](../addons/3d-applications/marvelous-designer/index.md) | Tools window | – | – | – | – |
-| [Maya](../addons/3d-applications/maya/index.md) | Menu | Yes | Set workfile attributes: Colorspace, Frame Range, Render Settings, Resolution | Build Workfile (Legacy), Build Workfile (Templates) | Yes |
-| [Mocha Pro](../addons/compositing-editorial-applications/mocha-pro/index.md) | Menu | Yes | Reset Frame Range and FPS | – | Yes |
-| [MotionBuilder](../addons/3d-applications/motionbuilder/index.md) | Menu | – | – | – | – |
-| [Nuke](../addons/compositing-editorial-applications/nuke/index.md) | Menu | Yes | Set Resolution, Set Frame Range, Set Colorspace, Apply All Settings | Build Workfile, Template Builder | Yes |
-| [Open RV](../addons/review-and-media-players/open-rv/index.md) | Menu | – | – | – | – |
-| [Photoshop](../addons/2d-drawing-applications/photoshop/index.md) | Panel | – | – | – | Yes |
-| [Premiere Pro](../addons/compositing-editorial-applications/premiere-pro/index.md) | Panel | – | – | – | Yes |
-| [PureRef](../addons/3d-applications/pureref/index.md) | Tools window | – | – | – | – |
-| [Resolve](../addons/compositing-editorial-applications/resolve/index.md) | Tools window | – | – | – | – |
-| [Silhouette](../addons/compositing-editorial-applications/silhouette/index.md) | Menu | Yes | Set Frame Range, Set Resolution | Template Builder | Yes |
-| [SpeedTree](../addons/3d-applications/speedtree/index.md) | Tools window | – | – | – | – |
-| [Substance Designer](../addons/3d-applications/substance-designer/index.md) | Menu | – | – | – | – |
-| [Substance Painter](../addons/3d-applications/substance-painter/index.md) | Menu | – | – | – | – |
-| [TVPaint](../addons/2d-drawing-applications/tvpaint/index.md) | Tools window | – | – | – | Yes |
-| [Unreal](../addons/3d-applications/unreal/index.md) | Tools window | Button that opens the context dialog | – | – | Yes |
-| [ZBrush](../addons/3d-applications/zbrush/index.md) | Palette | – | – | – | – |
+| [3DEqualizer](../addons/3dequalizer/index.md) | Menu | – | – | – | – |
+| [3ds Max](../addons/3dsmax/index.md) | Menu | Yes | Set Resolution, Set Frame Range, Set Colorspace, Set Unit Scale | Template Builder | – |
+| [After Effects](../addons/after-effects/index.md) | Panel | – | Set Resolution, Set Frame Range, Apply All Settings | Template entries | Yes |
+| [Blender](../addons/blender/index.md) | Menu | Yes | Set Frame Range, Set Resolution, Set Unit Scale | Templated Workfile | – |
+| [Cinema4D](../addons/cinema4d/index.md) | Menu | Yes | Reset Frame Range, Reset Scene Resolution, Reset Colorspace, Reset Render Settings | – | Yes |
+| [ComfyUI](../addons/comfyui/index.md) | Sidebar panel | – | – | – | – |
+| [Flame](../addons/flame/index.md) | Menus in several places | Project only | – | – | – |
+| [Fusion](../addons/fusion/index.md) | Tools window | Folder only | Set Frame Range, Set Resolution | – | – |
+| [Harmony](../addons/harmony/index.md) | Menu | – | Set Scene Settings | – | Yes |
+| [Hiero](../addons/hiero/index.md) | Menu | Yes | Apply Colorspace Project, Apply Colorspace Clips | – | Yes |
+| [Houdini](../addons/houdini/index.md) | Menu | Yes | Set Frame Range, Update Houdini Vars | Template Builder | Yes |
+| [Marvelous Designer](../addons/marvelous-designer/index.md) | Tools window | – | – | – | – |
+| [Maya](../addons/maya/index.md) | Menu | Yes | Set workfile attributes: Colorspace, Frame Range, Render Settings, Resolution | Build Workfile (Legacy), Build Workfile (Templates) | Yes |
+| [Mocha Pro](../addons/mocha-pro/index.md) | Menu | Yes | Reset Frame Range and FPS | – | Yes |
+| [MotionBuilder](../addons/motionbuilder/index.md) | Menu | – | – | – | – |
+| [Nuke](../addons/nuke/index.md) | Menu | Yes | Set Resolution, Set Frame Range, Set Colorspace, Apply All Settings | Build Workfile, Template Builder | Yes |
+| [Open RV](../addons/open-rv/index.md) | Menu | – | – | – | – |
+| [Photoshop](../addons/photoshop/index.md) | Panel | – | – | – | Yes |
+| [Premiere Pro](../addons/premiere-pro/index.md) | Panel | – | – | – | Yes |
+| [PureRef](../addons/pureref/index.md) | Tools window | – | – | – | – |
+| [Resolve](../addons/resolve/index.md) | Tools window | – | – | – | – |
+| [Silhouette](../addons/silhouette/index.md) | Menu | Yes | Set Frame Range, Set Resolution | Template Builder | Yes |
+| [SpeedTree](../addons/speedtree/index.md) | Tools window | – | – | – | – |
+| [Substance Designer](../addons/substance-designer/index.md) | Menu | – | – | – | – |
+| [Substance Painter](../addons/substance-painter/index.md) | Menu | – | – | – | – |
+| [TVPaint](../addons/tvpaint/index.md) | Tools window | – | – | – | Yes |
+| [Unreal](../addons/unreal/index.md) | Tools window | Button that opens the context dialog | – | – | Yes |
+| [ZBrush](../addons/zbrush/index.md) | Palette | – | – | – | – |
 
 :::info Integrations without an AYON menu
-[CelAction](../addons/2d-drawing-applications/celaction/index.md) and [Wrap](../addons/3d-applications/wrap/index.md) have no AYON menu: CelAction publishes from the command line, and Wrap opens the Scene Inventory when it starts.
+[CelAction](../addons/celaction/index.md) and [Wrap](../addons/wrap/index.md) have no AYON menu: CelAction publishes from the command line, and Wrap opens the Scene Inventory when it starts.
 :::
 
 ## Related

@@ -24,7 +24,7 @@ sources:
 
 ![The Teams tab for wing_it: the toolbar with Add New Team, Filter users and Hide Other Team Members, the team list with 3D_Team selected, the members table grouped into On A Selected Team and On Other Teams, Member Settings for Kenan Lüders with the roles Lighter and Renderer and Leader on, and Team Settings for 3D_Team with its name and roles](../../assets/web-ui/teams/page.webp)
 
-The **Teams** tab of the [Projects Manager](index.md) groups the users of the selected project into named teams. A team has members, and each member has any number of roles and can be a leader; a team can have several leaders and a user can be on several teams. Teams are stored with the project. Roles and leader flags describe people; they grant no permissions. Teams are offered as mention targets in comments (see [Activity feed](../details-panel.md#activity-feed)) and as entries in the access lists of the [Power Pack](../../../addons/production-tracking/power-pack/index.md), such as comment categories. Which users can work in the project is set on the [Project access](project-access.md) tab.
+The **Teams** tab of the [Projects Manager](index.md) groups the users of the selected project into named teams. A team has members, and each member has any number of roles and can be a leader; a team can have several leaders and a user can be on several teams. Teams are stored with the project. Roles and leader flags describe people; they grant no permissions. Teams are offered as mention targets in comments (see [Activity feed](../details-panel.md#activity-feed)) and as entries in the access lists of the [Power Pack](../../../addons/power-pack/index.md), such as comment categories. Which users can work in the project is set on the [Project access](project-access.md) tab.
 
 The tab is shown to managers and admins, and the server allows only them to create, change and delete teams.
 
@@ -140,5 +140,5 @@ A right-clicked user outside the selection is acted on alone, without changing t
 - [Activity feed](../details-panel.md#activity-feed)
 - [Project access](project-access.md)
 - [Users](../studio/users.md)
-- [Power Pack](../../../addons/production-tracking/power-pack/index.md)
+- [Power Pack](../../../addons/power-pack/index.md)
 - [Project configuration](index.md)

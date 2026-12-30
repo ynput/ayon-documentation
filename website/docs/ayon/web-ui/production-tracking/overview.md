@@ -121,7 +121,7 @@ The entries depend on the cell and the selection:
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../../addons/power-pack/index.md) and a license.
 
 ### Advanced filters
 
@@ -176,7 +176,7 @@ Two web actions in the **Server** group of the actions menu make and use them: i
 - **Apply template** (project, folders): creates the template's folders and tasks. The form chooses the **Template**, the **Fields to apply** (Status, Attributes, Task assignees) and **On conflict** (Skip, Merge, Replace); counts such as the number of shots can be changed before applying.
 - **Create template** (folders): saves the selected folders as a template, with **Template name**, **Template scope** (Project or Studio), **Overwrite existing** and **Children only**.
 
-Templates are not written by hand: **Create template** saves them in the **Studio Templates** or **Project Templates** of the [Power Pack settings](../../../addons/production-tracking/power-pack/settings.md#hierarchy-templates), where they can be renamed, reordered or removed.
+Templates are not written by hand: **Create template** saves them in the **Studio Templates** or **Project Templates** of the [Power Pack settings](../../../addons/power-pack/settings.md#hierarchy-templates), where they can be renamed, reordered or removed.
 
 </Column>
 <Column>
@@ -190,7 +190,7 @@ Templates are not written by hand: **Create template** saves them in the **Studi
 
 - **Slicer:** slice types other than **Hierarchy**, and split panels, see [Slicer](../slicer.md#power-features).
 - **Saved and shared views**, see [Views](../views.md#power-features).
-- **[Calculated attributes](../../../addons/production-tracking/power-pack/calculated-attributes.md):** attributes computed from a formula on the server.
+- **[Calculated attributes](../../../addons/power-pack/calculated-attributes.md):** attributes computed from a formula on the server.
 
 ## Related
 

@@ -71,7 +71,7 @@ class MayaAddon(AYONAddon, IHostAddon):
 
 | Member | Required | Used by |
 |---|---|---|
-| `host_name` | Yes | The name of the integration. It must match the **Host name** of the application group in the [Applications addon settings](../../addons/essentials/applications/settings.md) and `app_host_name` in [package.py](overview.md#packagepy). |
+| `host_name` | Yes | The name of the integration. It must match the **Host name** of the application group in the [Applications addon settings](../../addons/applications/settings.md) and `app_host_name` in [package.py](overview.md#packagepy). |
 | `get_workfile_extensions()` | No | The Applications addon, to find the last workfile of the task at launch. The first extension is used for a new workfile name. |
 | `add_implementation_envs(env, app)` | No | The Applications addon, while it prepares the environment of the application. It changes `env` in place. Typical use: add the startup folder to `PYTHONPATH`. |
 | `get_launch_hook_paths(app)` | No | The Applications addon collects it from every enabled addon, not only host addons. Returns folders with launch hooks. |
@@ -558,5 +558,5 @@ class AlembicLoader(LoaderPlugin):
 - [Publishing](../../pipeline/publishing.md)
 - [Publisher](../../pipeline/publisher.md)
 - [Product types](../../pipeline/product-types.md)
-- [Applications addon](../../addons/essentials/applications/index.md)
-- [Maya addon](../../addons/3d-applications/maya/index.md)
+- [Applications addon](../../addons/applications/index.md)
+- [Maya addon](../../addons/maya/index.md)

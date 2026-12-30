@@ -160,7 +160,7 @@ submit_workflow_to_farm(
 
 ### Command-Line Interface (CLI)
 
-The addon's commands, such as `execute`, `submit` and `execute-slice-flow`, are listed in [Command line](../../addons/automation/workflow/index.md#command-line) on the Workflow addon page. `addon workflow --help` lists them with their options, see [Addon commands](../../pipeline/launcher-command-line.md#addon-commands).
+The addon's commands, such as `execute`, `submit` and `execute-slice-flow`, are listed in [Command line](../../addons/workflow/index.md#command-line) on the Workflow addon page. `addon workflow --help` lists them with their options, see [Addon commands](../../pipeline/launcher-command-line.md#addon-commands).
 
 :::tip Verbose output
 For full diagnostic output, set `AYON_WORKFLOW_DEBUG=1`, or `AYON_DEBUG=1`, before running a command.
@@ -410,7 +410,7 @@ def get_plugins() -> list[type[WorkflowTaskNode]]:
 
 ## Further Reading
 
-- **User and admin documentation:** [Workflow addon](../../addons/automation/workflow/index.md)
+- **User and admin documentation:** [Workflow addon](../../addons/workflow/index.md)
 - **Event-triggered workflows:** [Event-triggered workflows developer documentation](workflow-events.md)
 - **Node conventions:** [Node Authoring Guide](https://github.com/ynput/ayon-workflow-nodes/blob/develop/docs/node_authoring.md)
 - **API documentation:** [AYON Workflow Addon API Reference](https://docs.ayon.dev/ayon-workflow-docs/latest/)

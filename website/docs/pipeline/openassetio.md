@@ -19,7 +19,7 @@ Both let an application work with [AYON URIs](../ayon/glossary/index.md) of publ
 |---|---|---|
 | Where URIs are used | Asset paths inside USD layers | The file fields of the application, for example the file knob of a Nuke Read node |
 | What the application needs | USD with its resolver plugins, which most 3D applications have | Support for OpenAssetIO in the application itself |
-| State | Part of the [USD addon](../addons/pipeline-features/usd/index.md) | Experimental, set up by hand |
+| State | Part of the [USD addon](../addons/usd/index.md) | Experimental, set up by hand |
 
 The reach of the manager plugin depends on the applications: only an application that has OpenAssetIO built into its handling of files can pass a URI to it. Of the major applications, Nuke 15 and newer has it. Most applications need deep changes in how they handle file paths before they can support it.
 

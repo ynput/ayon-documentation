@@ -124,7 +124,7 @@ The menu entry is shown to admins, and the server returns the catalog only to ad
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### Release history
 

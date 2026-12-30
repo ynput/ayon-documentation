@@ -103,7 +103,7 @@ ayon browser
 </TabItem>
 </Tabs>
 
-These commands come from the [Core addon](../addons/essentials/core/index.md), not from the launcher itself: the launcher loads them from the Core version in the bundle, so they can change with Core releases. `--help` after a command lists its options.
+These commands come from the [Core addon](../addons/core/index.md), not from the launcher itself: the launcher loads them from the Core version in the bundle, so they can change with Core releases. `--help` after a command lists its options.
 
 | Command | Options | What it does |
 |---|---|---|
@@ -143,18 +143,18 @@ ayon addon <addon name> <command> [options]
 
 | Addon | Name on the command line |
 |---|---|
-| [Applications](../addons/essentials/applications/index.md#command-line) | `applications` |
-| [ArchivalTool](../addons/pipeline-features/archival-tool/index.md#command-line) | `archival_tool` |
-| [Batch delivery](../addons/pipeline-features/batch-delivery/index.md#command-line) | `batchdelivery` |
-| [Deadline Cloud](../addons/farm-managers/deadline-cloud/pipeline.md#command-line) | `deadline_cloud` |
-| [Open RV](../addons/review-and-media-players/open-rv/pipeline.md#command-line) | `openrv` |
-| [Review Desktop](../addons/production-tracking/review-desktop/index.md#command-line) | `review_desktop` |
-| [SiteSync](../addons/pipeline-features/sitesync/index.md#command-line) | `sitesync` |
-| [Slater](../addons/pipeline-features/slater/index.md#command-line) | `slater` |
-| [TrayPublisher](../addons/essentials/traypublisher/pipeline.md#command-line) | `traypublisher` |
-| [Web Publisher](../addons/pipeline-features/web-publisher/index.md#command-line) | `webpublisher` |
-| [Workflow](../addons/automation/workflow/index.md#command-line) | `workflow` |
-| [ZBrush](../addons/3d-applications/zbrush/pipeline.md#command-line) | `zbrush` |
+| [Applications](../addons/applications/index.md#command-line) | `applications` |
+| [ArchivalTool](../addons/archival-tool/index.md#command-line) | `archival_tool` |
+| [Batch delivery](../addons/batch-delivery/index.md#command-line) | `batchdelivery` |
+| [Deadline Cloud](../addons/deadline-cloud/pipeline.md#command-line) | `deadline_cloud` |
+| [Open RV](../addons/open-rv/pipeline.md#command-line) | `openrv` |
+| [Review Desktop](../addons/review-desktop/index.md#command-line) | `review_desktop` |
+| [SiteSync](../addons/sitesync/index.md#command-line) | `sitesync` |
+| [Slater](../addons/slater/index.md#command-line) | `slater` |
+| [TrayPublisher](../addons/traypublisher/pipeline.md#command-line) | `traypublisher` |
+| [Web Publisher](../addons/web-publisher/index.md#command-line) | `webpublisher` |
+| [Workflow](../addons/workflow/index.md#command-line) | `workflow` |
+| [ZBrush](../addons/zbrush/pipeline.md#command-line) | `zbrush` |
 
 For example, the Applications addon starts an application in a context:
 

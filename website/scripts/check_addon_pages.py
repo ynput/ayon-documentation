@@ -2,9 +2,10 @@
 
     python scripts/check_addon_pages.py [--status path/to/prepare_status.json]
 
-Checks, for every docs/addons/<category>/<addon>/ folder:
+Checks, for every docs/addons/<addon>/ folder:
   - index.md exists (settings.md only for addons that have settings)
   - front matter keys: title, description, addon, addon_repo, addon_version, verified,
+    addon_category (index.md)
     and addon_surfaces (or addon_scope on pages not yet in the surface shape)
   - pages with addon_surfaces (index.md): only the fixed H2s, in the fixed order
     (SECTIONS), and a section for every surface and none for a missing one
@@ -231,57 +232,58 @@ def main() -> int:
     status = json.loads(Path(args.status).read_text(encoding="utf-8")) if args.status else {}
     expected = {}
     for name, e in status.items():
-        expected[(e["category"], e["slug"])] = (name, e.get("documented_version"))
+        expected[e["slug"]] = (name, e.get("documented_version"))
 
     problems: list[str] = []
     seen = set()
     pages = 0
-    for cat in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
-        for addon in sorted(p for p in cat.iterdir() if p.is_dir()):
-            key = (cat.name, addon.name)
-            seen.add(key)
-            rel = f"{cat.name}/{addon.name}"
-            index = addon / "index.md"
-            if not index.exists():
-                problems.append(f"{rel}: missing index.md")
-                continue
-            for md in sorted(addon.glob("*.md")):
-                pages += 1
-                text = md.read_text(encoding="utf-8").replace("\r\n", "\n")
-                fm = front_matter(text)
-                name = f"{rel}/{md.name}"
-                for k in REQUIRED:
-                    if not fm.get(k):
-                        problems.append(f"{name}: front matter `{k}` missing")
-                if md.name == "index.md" and not (fm.get("addon_surfaces") or fm.get("addon_scope")):
-                    problems.append(f"{name}: front matter `addon_surfaces` missing")
-                body = FRONT.sub("", text, count=1)
-                if md.name == "index.md" and fm.get("addon_surfaces"):
-                    problems += check_sections(name, body, fm["addon_surfaces"])
-                    problems += check_shape(name, addon, body, fm)
-                # Pages of addon tabs (ui_location) use the web UI info box instead.
-                box = "PageInfo" if fm.get("ui_location") else "AddonInfo"
-                m = re.search(rf"^# .+\n\n<{box} />\n", body, re.M)
-                if not m:
-                    problems.append(f"{name}: `<{box} />` must follow the H1 title")
-                for hit in BANNED.finditer(body):
-                    line = body[: hit.start()].count("\n") + 1
-                    problems.append(f"{name}: wording `{hit.group(0)}` (body line {line})")
-                problems += check_scopes(name, body)
-                if fm.get("ui_location"):
-                    problems += check_tab_layout(name, body)
-                for link in LINK.findall(body):
-                    if link.startswith("http"):
-                        continue
-                    if not (md.parent / link).resolve().exists():
-                        problems.append(f"{name}: broken link {link}")
-                if key in expected:
-                    _, want = expected[key]
-                    if want and fm.get("addon_version") != want:
-                        problems.append(f"{name}: addon_version {fm.get('addon_version')} != {want}")
+    for addon in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
+        key = addon.name
+        seen.add(key)
+        rel = addon.name
+        index = addon / "index.md"
+        if not index.exists():
+            problems.append(f"{rel}: missing index.md")
+            continue
+        for md in sorted(addon.glob("*.md")):
+            pages += 1
+            text = md.read_text(encoding="utf-8").replace("\r\n", "\n")
+            fm = front_matter(text)
+            name = f"{rel}/{md.name}"
+            for k in REQUIRED:
+                if not fm.get(k):
+                    problems.append(f"{name}: front matter `{k}` missing")
+            if md.name == "index.md" and not fm.get("addon_category"):
+                problems.append(f"{name}: front matter `addon_category` missing")
+            if md.name == "index.md" and not (fm.get("addon_surfaces") or fm.get("addon_scope")):
+                problems.append(f"{name}: front matter `addon_surfaces` missing")
+            body = FRONT.sub("", text, count=1)
+            if md.name == "index.md" and fm.get("addon_surfaces"):
+                problems += check_sections(name, body, fm["addon_surfaces"])
+                problems += check_shape(name, addon, body, fm)
+            # Pages of addon tabs (ui_location) use the web UI info box instead.
+            box = "PageInfo" if fm.get("ui_location") else "AddonInfo"
+            m = re.search(rf"^# .+\n\n<{box} />\n", body, re.M)
+            if not m:
+                problems.append(f"{name}: `<{box} />` must follow the H1 title")
+            for hit in BANNED.finditer(body):
+                line = body[: hit.start()].count("\n") + 1
+                problems.append(f"{name}: wording `{hit.group(0)}` (body line {line})")
+            problems += check_scopes(name, body)
+            if fm.get("ui_location"):
+                problems += check_tab_layout(name, body)
+            for link in LINK.findall(body):
+                if link.startswith("http"):
+                    continue
+                if not (md.parent / link).resolve().exists():
+                    problems.append(f"{name}: broken link {link}")
+            if key in expected:
+                _, want = expected[key]
+                if want and fm.get("addon_version") != want:
+                    problems.append(f"{name}: addon_version {fm.get('addon_version')} != {want}")
     for key in expected:
         if key not in seen:
-            problems.append(f"{key[0]}/{key[1]}: no page written yet ({expected[key][0]})")
+            problems.append(f"{key}: no page written yet ({expected[key][0]})")
     for p in problems:
         print(p)
     print(f"\n{pages} pages, {len(seen)} addon folders, {len(problems)} problems")

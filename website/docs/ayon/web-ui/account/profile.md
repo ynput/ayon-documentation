@@ -84,7 +84,7 @@ Switching **Desktop notifications** on and saving asks the browser for permissio
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../../addons/power-pack/index.md) and a license.
 
 ### Personal API keys
 
@@ -95,13 +95,13 @@ The **Personal API keys** card lets users create API keys of their own, for exam
 | Element | What it does |
 |---|---|
 | **Name** | What the key is for, up to 100 characters. Two keys of one user cannot have the same name. |
-| **Expires** | The day the key stops working: from tomorrow up to the maximum lifetime, 90 days unless the studio changed it in the [Power Pack settings](../../../addons/production-tracking/power-pack/settings.md#personal-api-keys). The default is 30 days from today, or the maximum lifetime when it is shorter. |
+| **Expires** | The day the key stops working: from tomorrow up to the maximum lifetime, 90 days unless the studio changed it in the [Power Pack settings](../../../addons/power-pack/settings.md#personal-api-keys). The default is 30 days from today, or the maximum lifetime when it is shorter. |
 | **Create key** | Creates the key and shows it once. |
 | Key rows | The keys of the user, each with its name, a masked preview (`8df2*****7f54`), the creation and expiry dates and a delete button that revokes the key at once, after a confirmation. |
 
 A new key appears in a panel above the list with the text "Copy it now: you won't be able to see it again" and a copy button. **Done** closes the panel; after that only the masked preview remains.
 
-From Power Pack 1.8.3, when the production bundle has the [AYON MCP server addon](../../../addons/production-tracking/mcp/index.md), the panel also has **Connect an MCP client...**, which lists ready-made configurations that connect an AI assistant to this server with the new key:
+From Power Pack 1.8.3, when the production bundle has the [AYON MCP server addon](../../../addons/mcp/index.md), the panel also has **Connect an MCP client...**, which lists ready-made configurations that connect an AI assistant to this server with the new key:
 
 - **Claude Code: terminal command**
 - **Claude Code: entry for a project's .mcp.json**

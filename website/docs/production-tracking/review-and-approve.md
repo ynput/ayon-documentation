@@ -37,13 +37,13 @@ Reviewables come from two sources:
 
 The [web viewer](../ayon/web-ui/web-viewer.md) opens over the page the reviewer is on, with `Spacebar` or from a thumbnail, on the Overview, Task progress, Products, Lists or Home tasks. It plays the reviewables of a version next to its activity feed, so watching and commenting happen in one place, without leaving the list of work to review.
 
-Switching to another version of the product keeps the current frame, so the new version can be compared with the previous one, or with the last approved one, at the same moment of the shot. A comment can be linked to a frame or a frame range, and clicking it later jumps back to that frame, so the artist sees exactly what the note is about. With the [Power Pack](../addons/production-tracking/power-pack/index.md), reviewers can also draw on the frame; the drawing is attached to the comment.
+Switching to another version of the product keeps the current frame, so the new version can be compared with the previous one, or with the last approved one, at the same moment of the shot. A comment can be linked to a frame or a frame range, and clicking it later jumps back to that frame, so the artist sees exactly what the note is about. With the [Power Pack](../addons/power-pack/index.md), reviewers can also draw on the frame; the drawing is attached to the comment.
 
 ## Review together
 
 ![The wing_it review session 020_tryout - ANIM: the playlist of 19 animation versions of 020_tryout shots, the player on 020_0050 v004, the clips on the timeline below and the Feedback tab with the activity of the version](assets/review-and-approve/review-session.webp)
 
-Dailies, team reviews and client reviews need a playlist that several people watch together. Review sessions provide it. They come from the [Review addon](../addons/production-tracking/review/index.md), which needs a subscription.
+Dailies, team reviews and client reviews need a playlist that several people watch together. Review sessions provide it. They come from the [Review addon](../addons/review/index.md), which needs a subscription.
 
 A session is a playlist of versions, created from a selection of folders, tasks or versions, or from a [list](../ayon/web-ui/production-tracking/lists.md) such as the shots for tomorrow's dailies. Typical uses:
 
@@ -57,7 +57,7 @@ Comments and annotations made in a session are written to the activity feed of e
 
 <!-- screenshot: OpenRV with a wing_it version list loaded and the AYON activity panel docked next to the player -->
 
-Some reviews need the full quality of the published files and the color tools of a desktop player. The [Review Desktop addon](../addons/production-tracking/review-desktop/index.md), a beta that needs the Review addon, opens a list of versions or a review session in OpenRV on the reviewer's workstation, with the published files instead of the web media. An AYON activity panel inside the player shows the feedback of each version, and the reviewer can comment, draw annotations and change the version status there. The notes reach the same activity feed as notes from the web app, so artists find all of them in one place.
+Some reviews need the full quality of the published files and the color tools of a desktop player. The [Review Desktop addon](../addons/review-desktop/index.md), a beta that needs the Review addon, opens a list of versions or a review session in OpenRV on the reviewer's workstation, with the published files instead of the web media. An AYON activity panel inside the player shows the feedback of each version, and the reviewer can comment, draw annotations and change the version status there. The notes reach the same activity feed as notes from the web app, so artists find all of them in one place.
 
 ## Approve or send back
 
@@ -74,7 +74,7 @@ The outcome of a review is a status: the version is set to **Approved**, or back
 </Column>
 </Columns>
 
-With the Power Pack, [status sync](../addons/production-tracking/power-pack/index.md#status-sync) can change the task status when a version status changes, for example approving the task when its version is approved, so reviewers set one status instead of two. The rules are off by default.
+With the Power Pack, [status sync](../addons/power-pack/index.md#status-sync) can change the task status when a version status changes, for example approving the task when its version is approved, so reviewers set one status instead of two. The rules are off by default.
 
 An approved version is easy to find later: the viewer's **Approved** button (`e`) jumps to the latest version with a done status, and the [Products](../ayon/web-ui/production-tracking/products.md) page can filter on **Product Version: Latest Done**, the highest version of each product with a done status. That is where deliveries start; see [Prepare deliveries](deliveries.md).
 
@@ -82,8 +82,8 @@ An approved version is easy to find later: the viewer's **Approved** button (`e`
 
 - [Reviewables](../ayon/web-ui/details-panel.md#version-files-tab)
 - [Web viewer](../ayon/web-ui/web-viewer.md)
-- [Review addon](../addons/production-tracking/review/index.md)
-- [Review Desktop addon](../addons/production-tracking/review-desktop/index.md)
+- [Review addon](../addons/review/index.md)
+- [Review Desktop addon](../addons/review-desktop/index.md)
 - [Bring clients into review](client-review.md)
 - [Keep the conversation in one place](conversations.md)
 - [Production workflow](../ayon/how-ayon-works/production-workflow.md#7-review)

@@ -32,7 +32,7 @@ A workfile is a scene file that belongs to a task. Besides the file on disk, the
 |---|---|
 | Menu entry | **Work Files...** in the AYON menu of most integrations (for example Maya, Nuke, 3ds Max, Hiero, Blender). Some integrations label it **Workfiles...**, or show it as a button in a panel (Fusion, Resolve). The menu itself is labeled **AYON** unless the launcher sets another `AYON_MENU_LABEL`. |
 | Window title | **AYON Workfiles**, followed by the host name. |
-| On application start | Opens by itself when the core setting [Open workfile tool on launch](../addons/essentials/core/settings.md#workfiles) matches the host, task type and task name. |
+| On application start | Opens by itself when the core setting [Open workfile tool on launch](../addons/core/settings.md#workfiles) matches the host, task type and task name. |
 | From publishing | The failure of the **Validate File Saved** validator offers the action **Show Workfiles Tool...**. |
 | Requirement | The integration must implement the workfile host interface. Otherwise the window shows "Workfiles tool is not supported in this host/DCCs." |
 
@@ -94,7 +94,7 @@ The list contains the files in the work directory of the selected task that have
 The name and the folder of the file come from the work template of the project anatomy, and the subversion is an optional comment in it. How they are built is described in [Naming conventions: Workfiles](naming-conventions.md#workfiles).
 
 :::tip Start versions at 0 or another number
-A new work area starts at version 1. To start at another number, for example `v000` for a first layout pass, add a profile to [Version start](../addons/essentials/core/settings.md#version-start) in the Core addon settings, filtered by host, task type or task.
+A new work area starts at version 1. To start at another number, for example `v000` for a first layout pass, add a profile to [Version start](../addons/core/settings.md#version-start) in the Core addon settings, filtered by host, task type or task.
 :::
 
 ### Published workfiles
@@ -130,7 +130,7 @@ Workfile actions are small plugins that act on the selected workfile or task. Th
 | **Set context** | Quick action | Changes the current context of the application to the selected task without opening a workfile. Off by default. |
 | **Explore here** | Quick action | Opens the file browser of the operating system at the selected workfile, or at the work directory of the task when no file is selected. |
 
-Each action can be switched on or off in the core addon settings group [Workfile actions](../addons/essentials/core/settings.md#workfile-actions), except **Copy file path** / **Copy file**, whose switch has no effect in Core 1.10.7. Addons add their own actions through `get_workfile_action_plugin_paths` of the `IPluginPaths` interface; see [plugin paths](../developer/addon-development/client.md#plugin-paths).
+Each action can be switched on or off in the core addon settings group [Workfile actions](../addons/core/settings.md#workfile-actions), except **Copy file path** / **Copy file**, whose switch has no effect in Core 1.10.7. Addons add their own actions through `get_workfile_action_plugin_paths` of the `IPluginPaths` interface; see [plugin paths](../developer/addon-development/client.md#plugin-paths).
 
 ## Notifications
 
@@ -145,15 +145,15 @@ After an operation, a short notification appears at the top of the window. A bar
 
 ## Workfile locks
 
-When the core setting [Workfile lock profiles](../addons/essentials/core/settings.md#workfiles) is enabled for a host, the integration writes a lock file next to an opened workfile. Integrations that support locks show a **Warning** dialog with the buttons **Cancel** and **Ignore lock** when another user or machine has the file open. The Maya integration implements the lock check.
+When the core setting [Workfile lock profiles](../addons/core/settings.md#workfiles) is enabled for a host, the integration writes a lock file next to an opened workfile. Integrations that support locks show a **Warning** dialog with the buttons **Cancel** and **Ignore lock** when another user or machine has the file open. The Maya integration implements the lock check.
 
 ## Tool settings
 
 Tool settings are set in the studio settings and can be overridden per project. The Workfiles tool reads these Core addon settings:
 
-- [Tools > Workfiles](../addons/essentials/core/settings.md#workfiles): open the last workfile or this tool when an application starts, create extra folders in the work directory, and enable workfile locks.
-- [Workfile actions](../addons/essentials/core/settings.md#workfile-actions): switch the workfile actions on or off.
-- [Use task type sorting](../addons/essentials/core/settings.md#ayon-menu-and-general): orders the task list.
+- [Tools > Workfiles](../addons/core/settings.md#workfiles): open the last workfile or this tool when an application starts, create extra folders in the work directory, and enable workfile locks.
+- [Workfile actions](../addons/core/settings.md#workfile-actions): switch the workfile actions on or off.
+- [Use task type sorting](../addons/core/settings.md#ayon-menu-and-general): orders the task list.
 
 Where workfiles are saved and how they are named is set by the work templates of the project anatomy and the profiles that pick them, see [Naming conventions: Workfiles](naming-conventions.md#workfiles).
 

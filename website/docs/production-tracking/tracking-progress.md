@@ -21,7 +21,7 @@ Every task, folder and version has a status from the list of its project, such a
 
 The [Project overview](../ayon/web-ui/production-tracking/overview.md) shows every folder and task of a project as a spreadsheet: status, assignees, priority, dates and any other attribute, edited in place like cells. Grouping the table by status, assignee or task type turns it into a breakdown of the project, for example everything that is waiting for review, or every task of one artist. New shots and tasks can be added in the same table, or imported from a spreadsheet with [Import CSV](../ayon/web-ui/dialogs/import-csv.md).
 
-With the [Power Pack](../addons/production-tracking/power-pack/index.md), the table also counts and sums its columns, such as the number of tasks per status or the total frame count of a sequence, and exports to Excel or CSV for sharing outside AYON.
+With the [Power Pack](../addons/power-pack/index.md), the table also counts and sums its columns, such as the number of tasks per status or the total frame count of a sequence, and exports to Excel or CSV for sharing outside AYON.
 
 ## How far each shot is, in every department
 
@@ -45,7 +45,7 @@ A filtered and grouped layout can be saved as a [view](../ayon/web-ui/views.md) 
 
 ## Numbers that update themselves
 
-With the Power Pack, attributes can be calculated by formulas instead of being typed in: the frame length of a shot from its frame range, the number of tasks still open in a sequence, or a progress text on each folder. They update as the work changes and can be shown, grouped and filtered like any other attribute; see [Calculated attributes](../addons/production-tracking/power-pack/calculated-attributes.md).
+With the Power Pack, attributes can be calculated by formulas instead of being typed in: the frame length of a shot from its frame range, the number of tasks still open in a sequence, or a progress text on each folder. They update as the work changes and can be shown, grouped and filtered like any other attribute; see [Calculated attributes](../addons/power-pack/calculated-attributes.md).
 
 ## Related
 

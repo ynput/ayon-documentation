@@ -78,7 +78,7 @@ After the version is created, the fields are locked and the upload area stays ac
 | Topic | Behavior |
 |---|---|
 | Processing | Uploads need no local installation or addon. The files are processed and stored on the AYON server. |
-| Storage location | The files are kept in the storage of the AYON server for the project. They are not written to the local or network storage defined in the project anatomy, so pipeline tools in an application cannot load them. To keep versions in the pipeline storage, publish them with the [Tray Publisher](../../../addons/essentials/traypublisher/index.md) instead. |
+| Storage location | The files are kept in the storage of the AYON server for the project. They are not written to the local or network storage defined in the project anatomy, so pipeline tools in an application cannot load them. To keep versions in the pipeline storage, publish them with the [Tray Publisher](../../../addons/traypublisher/index.md) instead. |
 | Product types | Any product type can be chosen. The default is `review`. |
 | File types | Video or image files. For smooth playback the files must be in a format the browser plays; see [Supported formats](../web-viewer.md#supported-formats). Files are not converted on upload. |
 

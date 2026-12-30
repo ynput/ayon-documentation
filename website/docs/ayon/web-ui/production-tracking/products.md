@@ -126,7 +126,7 @@ These settings, the filters and the view mode are part of the page's view, see [
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../../addons/power-pack/index.md) and a license.
 
 The page has the same Power features as the [Overview](overview.md#power-features):
 

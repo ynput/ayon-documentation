@@ -99,7 +99,7 @@ The read restrictions of the user's access group limit which folders and tasks a
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../../addons/power-pack/index.md) and a license.
 
 - **Slicer:** slice types other than **Hierarchy**, and split panels, see [Slicer](../slicer.md#power-features).
 - **Saved and shared views**, see [Views](../views.md#power-features).

@@ -44,12 +44,12 @@ The same flow as a list:
 | Entity templates of folders and tasks | **Overview** |
 | Group settings, advanced filters and slice types other than the hierarchy | **Overview**, **Products** |
 | Task progress, Tasks home, lists, inbox | Web app |
-| Planning and scheduling | **Plan**, **Schedule** ([Planner](../../addons/production-tracking/planner/index.md)) |
-| Reporting dashboards | **Reports** ([Reports](../../addons/production-tracking/reports/index.md)) |
+| Planning and scheduling | **Plan**, **Schedule** ([Planner](../../addons/planner/index.md)) |
+| Reporting dashboards | **Reports** ([Reports](../../addons/reports/index.md)) |
 | Uploading versions and reviewables in the web app | Details panel, **Overview**, **Products** |
 | Annotations | Viewer, review sessions |
-| Review sessions, internal and with guests | **Review** ([Review](../../addons/production-tracking/review/index.md)) |
-| Batch delivery | Version actions ([Batch delivery](../../addons/pipeline-features/batch-delivery/index.md)) |
+| Review sessions, internal and with guests | **Review** ([Review](../../addons/review/index.md)) |
+| Batch delivery | Version actions ([Batch delivery](../../addons/batch-delivery/index.md)) |
 
 ## Who does what
 
@@ -93,7 +93,7 @@ The default task statuses of a new project are **Not ready**, **Ready to start**
 
 ## 4. Plan
 
-Planning works on two levels, both provided by the [Planner addon](../../addons/production-tracking/planner/index.md).
+Planning works on two levels, both provided by the [Planner addon](../../addons/planner/index.md).
 
 | Level | Where | What it holds |
 |---|---|---|
@@ -111,7 +111,7 @@ Without the addon, task dates are still attributes of the tasks and are edited i
 | [Home tasks](../web-ui/home/tasks.md) | What is each person working on? Managers can show the tasks of other users with the **Assignees** selector. |
 | [Task progress](../web-ui/production-tracking/task-progress.md) | How far is each shot or asset, task type by task type? Each folder row shows the share of done tasks. |
 | [Project overview](../web-ui/production-tracking/overview.md) | Which tasks match a condition, for example overdue or unassigned? Filters, slicers and saved [views](../web-ui/views.md) keep these questions one click away. |
-| [Reports](../../addons/production-tracking/reports/index.md) | How do the counts of tasks, folders and versions by status, type or assignee look now, and how did they change over time? |
+| [Reports](../../addons/reports/index.md) | How do the counts of tasks, folders and versions by status, type or assignee look now, and how did they change over time? |
 | [Lists](../web-ui/production-tracking/lists.md) | What is in a hand-picked set, for example this week's priority shots or the shots for the next client session? |
 
 The [inbox](../web-ui/inbox/index.md) collects the activity on everything the producer watches: new versions, comments and status changes.
@@ -123,8 +123,8 @@ Work reaches AYON as versions of products. How it arrives decides what can be do
 | Source | How it arrives | Files stored in | Usable by the pipeline and delivery |
 |---|---|---|---|
 | Pipeline publish | The artist publishes from the DCC application with the [Publisher](../../pipeline/publisher.md), or a render farm job publishes the renders. | The publish folders of the project anatomy, on studio storage | Yes |
-| Tray Publisher | Files such as plates, references or edits are published from the desktop without an application. See [Tray Publisher](../../addons/essentials/traypublisher/index.md). | The publish folders | Yes |
-| Web Publisher | Files are uploaded in the web app and published by a service. See [Web Publisher](../../addons/pipeline-features/web-publisher/index.md). | The publish folders | Yes |
+| Tray Publisher | Files such as plates, references or edits are published from the desktop without an application. See [Tray Publisher](../../addons/traypublisher/index.md). | The publish folders | Yes |
+| Web Publisher | Files are uploaded in the web app and published by a service. See [Web Publisher](../../addons/web-publisher/index.md). | The publish folders | Yes |
 | Upload in the web app | Media files are dropped on the details panel of a folder, task or version, or uploaded with **Upload Version** in the **Overview** or **Products** context menu. See [Versions without a pipeline](../../production-tracking/track-work-without-a-pipeline.md). | The AYON server's own storage | No. The version holds reviewables only. |
 
 Uploading in the web app is the way to run AYON as a tracking and review platform without the pipeline: an artist uploads a movie or images to the task, and sets the task to **Pending review**. In both cases the new version appears in the task's activity feed, on the **Products** page, and in the inbox of the task's watchers.
@@ -142,7 +142,7 @@ There are two ways to review.
 | Way | Where | Suited to |
 |---|---|---|
 | Single review | The viewer, opened with `Spacebar` or from a thumbnail on Tasks home, Task progress, **Overview**, **Products** or **Lists**. It plays the reviewables of a version next to its activity feed, switches between versions of the product and compares them at the same frame. See [Reviewables](../web-ui/details-panel.md#version-files-tab). | A supervisor checking one submission |
-| Review session | The **Review** tab, with the [Review addon](../../addons/production-tracking/review/index.md). A session is a playlist of versions, made from a selection of folders, tasks or versions, or from a list. | Dailies, team reviews, client reviews |
+| Review session | The **Review** tab, with the [Review addon](../../addons/review/index.md). A session is a playlist of versions, made from a selection of folders, tasks or versions, or from a list. | Dailies, team reviews, client reviews |
 
 A review session can be played by one person or synchronized between several people, with one presenter controlling playback for everyone. Temporary sessions are discarded after an hour; saved sessions are kept as lists of the project. External people take part as guests:
 
@@ -165,7 +165,7 @@ Feedback lives in the [activity feed](../web-ui/details-panel.md) of the version
 | Mention | `@` notifies a user or a team, `@@` links a version, `@@@` links a task. |
 | Frame link and annotation | Ties a note to a frame or a frame range; annotations draw on the frame. |
 | Checklist | A to-do list inside a comment, which the artist ticks off. |
-| Comment category | Limits who sees a comment, for example notes meant for the internal team only. A [Power feature](../../addons/production-tracking/power-pack/index.md). |
+| Comment category | Limits who sees a comment, for example notes meant for the internal team only. A [Power feature](../../addons/power-pack/index.md). |
 | Status | The version and the task each have a status. Setting the version to **Approved** or back to **In progress**, and the task to **Approved** or a status for more work, is how the decision is recorded. |
 
 Lists help to organize the feedback rounds: a list of the shots for tomorrow's dailies, a list of client picks, or a list of versions to deliver. A list can be turned into a review session.
@@ -177,7 +177,7 @@ Delivery packages approved work for a client or a vendor. It works on versions p
 | Tool | Where | What it does |
 |---|---|---|
 | **Deliver Versions** | An action of the desktop [Browser](../../pipeline/loader.md), opened from the tray without an application | Copies the files of the selected versions to a delivery location and renames them by the delivery templates of the project anatomy, on the workstation. |
-| [Batch delivery](../../addons/pipeline-features/batch-delivery/index.md) | **Batch Delivery Submit** and **Batch Transcode Submit** actions on versions in the web app | Sends the selected versions to a Deadline render farm, where Nuke re-processes them by a delivery preset (for example a color transform, a resize or a new file format) and publishes the result as a delivery version or as extra representations. |
+| [Batch delivery](../../addons/batch-delivery/index.md) | **Batch Delivery Submit** and **Batch Transcode Submit** actions on versions in the web app | Sends the selected versions to a Deadline render farm, where Nuke re-processes them by a delivery preset (for example a color transform, a resize or a new file format) and publishes the result as a delivery version or as extra representations. |
 
 ## Related
 
@@ -189,9 +189,9 @@ Delivery packages approved work for a client or a vendor. It works on versions p
 - [Home tasks](../web-ui/home/tasks.md)
 - [Lists](../web-ui/production-tracking/lists.md)
 - [Versions without a pipeline](../../production-tracking/track-work-without-a-pipeline.md)
-- [Planner addon](../../addons/production-tracking/planner/index.md)
-- [Reports addon](../../addons/production-tracking/reports/index.md)
-- [Review addon](../../addons/production-tracking/review/index.md)
-- [Batch delivery addon](../../addons/pipeline-features/batch-delivery/index.md)
+- [Planner addon](../../addons/planner/index.md)
+- [Reports addon](../../addons/reports/index.md)
+- [Review addon](../../addons/review/index.md)
+- [Batch delivery addon](../../addons/batch-delivery/index.md)
 - [Quick navigation and server layout](../web-ui/quick-navigation.md)
 - [Artist workflow](artist-workflow.md)

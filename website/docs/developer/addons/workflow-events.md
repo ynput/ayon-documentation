@@ -54,7 +54,7 @@ setting decides which event it emits, and so where the workflow runs:
   event processor runs the workflow.
 
 For setup steps, see
-[Simple actions](../../addons/automation/workflow/settings.md#simple-actions).
+[Simple actions](../../addons/workflow/settings.md#simple-actions).
 
 To react to other event topics, you can write your own trigger node. See
 [Reference: creating your own EventTrigger or OnSchedule input node](#reference-creating-your-own-eventtrigger-or-onschedule-input-node).
@@ -93,7 +93,7 @@ in the Node Authoring Guide.
 Spawn the Workflow Event Processor from the Services page. This requires
 registry credentials, which are currently provided on request, so reach out
 to support to get them. For setup steps, see
-[WorkflowEventProcessor service](../../addons/automation/workflow/index.md#workfloweventprocessor).
+[WorkflowEventProcessor service](../../addons/workflow/index.md#workfloweventprocessor).
 
 ### Through the CLI
 
@@ -138,7 +138,7 @@ Registering uploads a workflow to the server, so the event processor can run
 it. You can register a workflow in two ways:
 
 - **From the Workflow editor**, as shown in
-  [Demo workflows](../../addons/automation/workflow/index.md#demo-workflows).
+  [Demo workflows](../../addons/workflow/index.md#demo-workflows).
 - **Through the API**, with the `api/addons/workflow/{version}/upload`
   endpoint, where `{version}` is the addon version (for example, `0.4.4`).
 
@@ -172,7 +172,7 @@ The demos that dispatch to Deadline need a working Deadline setup, and an
 event processor [running through the CLI](#through-the-cli), since the AYON
 service can't dispatch to the farm. For step-by-step instructions and
 expected results, see
-[Workflow addon](../../addons/automation/workflow/index.md).
+[Workflow addon](../../addons/workflow/index.md).
 
 ## Reference: creating your own EventTrigger or OnSchedule input node
 

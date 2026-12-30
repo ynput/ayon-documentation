@@ -156,7 +156,7 @@ The address of the page holds the filters, the layout and the selected event, fo
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### Saved and shared views
 

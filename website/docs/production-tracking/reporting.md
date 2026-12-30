@@ -9,7 +9,7 @@ verified: 2026-11-20
 
 ![The Reports tab of wing_it with its six default charts: Task types and statuses, Tasks cumulative flow, Folder Priorities and Folder Tags, with Version numbers distribution and Versions by Author (6 months) below, and the slicer with the project hierarchy on the left](assets/reporting/reports-dashboard.webp)
 
-Reporting answers the questions asked above the daily work: how much is done, how fast the work moves, where it is stuck, and what to tell the client or the studio. AYON keeps the data for this in the project: the status, assignees and attributes of every folder and task, and every version published. The [Reports addon](../addons/production-tracking/reports/index.md) turns that data into charts; the project pages give progress and totals without it. Following the state of each task day to day is described in [See where every task stands](tracking-progress.md); this page is about summarizing it.
+Reporting answers the questions asked above the daily work: how much is done, how fast the work moves, where it is stuck, and what to tell the client or the studio. AYON keeps the data for this in the project: the status, assignees and attributes of every folder and task, and every version published. The [Reports addon](../addons/reports/index.md) turns that data into charts; the project pages give progress and totals without it. Following the state of each task day to day is described in [See where every task stands](tracking-progress.md); this page is about summarizing it.
 
 ## See the project at a glance
 
@@ -72,7 +72,7 @@ The counts follow the access of the user: users who are not managers or admins c
 
 ![The Overview of the wing_it sequence 020_tryout grouped by status, each group with its task count and share, Not ready and Ready to start expanded, and the summary footer showing 80 tasks and the average of the FPS column](assets/reporting/overview-status-footer.webp)
 
-With the [Power Pack](../addons/production-tracking/power-pack/index.md), the [Project overview](../ayon/web-ui/production-tracking/overview.md) has a summary footer. It counts the folders, tasks and selected rows, and shows a calculation for each column: the sum, average, minimum or maximum of a number, or how many cells are filled. Combined with the slicer and filters, it gives figures such as the total frame count of a sequence or the number of shots without an assignee.
+With the [Power Pack](../addons/power-pack/index.md), the [Project overview](../ayon/web-ui/production-tracking/overview.md) has a summary footer. It counts the folders, tasks and selected rows, and shows a calculation for each column: the sum, average, minimum or maximum of a number, or how many cells are filled. Combined with the slicer and filters, it gives figures such as the total frame count of a sequence or the number of shots without an assignee.
 
 With the Power Pack, the Overview also exports to Excel or CSV: the whole table or the selected rows, with the values as shown or as stored. The export contains every row the user may read, which makes it the way to hand a shot list or a status report to people outside AYON.
 
@@ -80,14 +80,14 @@ With the Power Pack, the Overview also exports to Excel or CSV: the whole table 
 
 <!-- screenshot: the Overview of wing_it with a calculated progress attribute shown as a column on the sequence rows -->
 
-Some figures a producer reports on are not stored anywhere, such as the share of finished tasks in each sequence or the frame length with handles. With the Power Pack, [calculated attributes](../addons/production-tracking/power-pack/calculated-attributes.md) compute such values with formulas from the other attributes of an entity and, for folders, from the tasks and folders below it. The value is stored as the attribute's value, so it can be shown as a column, filtered, grouped, summed in the Overview footer and used as a grouping field in Reports charts.
+Some figures a producer reports on are not stored anywhere, such as the share of finished tasks in each sequence or the frame length with handles. With the Power Pack, [calculated attributes](../addons/power-pack/calculated-attributes.md) compute such values with formulas from the other attributes of an entity and, for folders, from the tasks and folders below it. The value is stored as the attribute's value, so it can be shown as a column, filtered, grouped, summed in the Overview footer and used as a grouping field in Reports charts.
 
 ## Ask an AI assistant connected to AYON
 
 <Columns widths="45 55">
 <Column>
 
-The [AYON MCP server addon](../addons/production-tracking/mcp/index.md), an experimental addon, lets an AI assistant such as Claude read the project with the permissions of the person asking: its folders, tasks, versions and events. A producer can ask in plain language, such as "how is wing_it doing?" or "which shots are waiting for review?", and get the answer from the project data.
+The [AYON MCP server addon](../addons/mcp/index.md), an experimental addon, lets an AI assistant such as Claude read the project with the permissions of the person asking: its folders, tasks, versions and events. A producer can ask in plain language, such as "how is wing_it doing?" or "which shots are waiting for review?", and get the answer from the project data.
 
 The assistant gathers the data with the addon's tools and presents it in its own way, as text, a table or a chart it draws itself. The example on the right was made by Claude from twelve calls to the addon: the task count and done share, the tasks per status and task type, and the open tasks of each artist. Another assistant, or another question, gives another layout.
 
@@ -105,9 +105,9 @@ Insight cards served by AYON itself, the same in every chat app that supports th
 
 ## Related
 
-- [Reports addon](../addons/production-tracking/reports/index.md)
+- [Reports addon](../addons/reports/index.md)
 - [See where every task stands](tracking-progress.md)
 - [Task progress](../ayon/web-ui/production-tracking/task-progress.md)
 - [Project overview](../ayon/web-ui/production-tracking/overview.md#power-features)
-- [Calculated attributes](../addons/production-tracking/power-pack/calculated-attributes.md)
+- [Calculated attributes](../addons/power-pack/calculated-attributes.md)
 - [Views](../ayon/web-ui/views.md)

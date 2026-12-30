@@ -29,7 +29,7 @@ Each project in the web app has its own pages, shown as a row of tabs under the 
 | **Lists** | `/projects/<project>/lists` | [Lists](lists.md) |
 | **Workfiles** | `/projects/<project>/workfiles` | [Workfiles](workfiles.md) |
 
-The tab row also holds tabs that come with addons: **Review** (the [Review addon](../../../addons/production-tracking/review/index.md)), **Schedule** (the [Planner addon](../../../addons/production-tracking/planner/index.md)) and **Reports** (the [Reports addon](../../../addons/production-tracking/reports/index.md)). They are always in the row; without their addon in the production bundle they show an overview of what the addon provides. Other addons can add tabs of their own. A deprecated **Browser** tab appears only when the server enables it, see [Browser page](browser.md).
+The tab row also holds tabs that come with addons: **Review** (the [Review addon](../../../addons/review/index.md)), **Schedule** (the [Planner addon](../../../addons/planner/index.md)) and **Reports** (the [Reports addon](../../../addons/reports/index.md)). They are always in the row; without their addon in the production bundle they show an overview of what the addon provides. Other addons can add tabs of their own. A deprecated **Browser** tab appears only when the server enables it, see [Browser page](browser.md).
 
 ## Related
 

@@ -103,7 +103,7 @@ Archiving keeps all data. Deleting removes the project with all its entities fro
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### Project folders
 

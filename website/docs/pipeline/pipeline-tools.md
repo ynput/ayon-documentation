@@ -70,7 +70,7 @@ The creator and the publisher in one window: its **Create** tab marks content of
 
 Opens from: AYON menu > **Create...** or **Publish...**. See [Publisher](publisher.md).
 
-The [Tray Publisher](../addons/essentials/traypublisher/index.md) is the standalone publisher: it publishes files that already exist on disk, such as plates, renders or editorial files, without a host application. It opens from the tray menu entry **Publisher**.
+The [Tray Publisher](../addons/traypublisher/index.md) is the standalone publisher: it publishes files that already exist on disk, such as plates, renders or editorial files, without a host application. It opens from the tray menu entry **Publisher**.
 
 ## Process Monitor
 
@@ -89,4 +89,4 @@ Opens from: AYON menu > **Experimental tools...**. See [Experimental tools](expe
 - [AYON launcher](launcher.md): the desktop application that runs the tray.
 - [Publishing](publishing.md): how a publish runs.
 - [Naming conventions](naming-conventions.md): the templates that name and place workfiles and published files.
-- [Core addon](../addons/essentials/core/index.md): provides most of the tools; its [settings](../addons/essentials/core/settings.md#tools) shape them.
+- [Core addon](../addons/core/index.md): provides most of the tools; its [settings](../addons/core/settings.md#tools) shape them.

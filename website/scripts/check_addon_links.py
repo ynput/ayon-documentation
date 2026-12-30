@@ -88,7 +88,7 @@ def main() -> int:
     urls: dict[str, list[str]] = {}
     flags: dict[str, bool] = {}
     private_flags: dict[str, bool] = {}
-    for page in sorted(ADDONS.glob("*/*/*.md")):
+    for page in sorted(ADDONS.glob("*/*.md")):
         text = page.read_text(encoding="utf-8").replace("\r\n", "\n")
         fm = front_matter(text)
         rel = page.relative_to(ADDONS).as_posix()

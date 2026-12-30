@@ -34,13 +34,13 @@ Each supported host addon has a **Templated Workfile Build** settings group with
 
 | Host | Setting |
 |---|---|
-| [Maya](../addons/3d-applications/maya/settings.md#templated-workfile-build-settings) | `ayon+settings://maya/templated_workfile_build` |
-| [Houdini](../addons/3d-applications/houdini/settings.md#templated-workfile-build) | `ayon+settings://houdini/templated_workfile_build` |
-| [Nuke](../addons/compositing-editorial-applications/nuke/settings.md#templated-workfile-build) | `ayon+settings://nuke/templated_workfile_build` |
-| [Blender](../addons/3d-applications/blender/settings.md#templated-workfile-build) | `ayon+settings://blender/templated_workfile_build` |
-| [3ds Max](../addons/3d-applications/3dsmax/settings.md#templated-workfile-build) | `ayon+settings://max/templated_workfile_build` |
-| [After Effects](../addons/compositing-editorial-applications/after-effects/settings.md#templated-workfile-build-settings) | `ayon+settings://aftereffects/templated_workfile_build` |
-| [Silhouette](../addons/compositing-editorial-applications/silhouette/settings.md#templated-workfile-build) | `ayon+settings://silhouette/templated_workfile_build` |
+| [Maya](../addons/maya/settings.md#templated-workfile-build-settings) | `ayon+settings://maya/templated_workfile_build` |
+| [Houdini](../addons/houdini/settings.md#templated-workfile-build) | `ayon+settings://houdini/templated_workfile_build` |
+| [Nuke](../addons/nuke/settings.md#templated-workfile-build) | `ayon+settings://nuke/templated_workfile_build` |
+| [Blender](../addons/blender/settings.md#templated-workfile-build) | `ayon+settings://blender/templated_workfile_build` |
+| [3ds Max](../addons/3dsmax/settings.md#templated-workfile-build) | `ayon+settings://max/templated_workfile_build` |
+| [After Effects](../addons/after-effects/settings.md#templated-workfile-build-settings) | `ayon+settings://aftereffects/templated_workfile_build` |
+| [Silhouette](../addons/silhouette/settings.md#templated-workfile-build) | `ayon+settings://silhouette/templated_workfile_build` |
 
 <!-- screenshot: Maya addon settings, Templated Workfile Build with one profile expanded -->
 
@@ -247,7 +247,7 @@ If the host has no template builder or no placeholder plugins, the dialog shows 
 
 <!-- screenshot: the Workfile Placeholder Manager in create mode with the Maya load plugin selected and its options form -->
 
-The menu entries (**Build Workfile from template**, **Update Workfile from template**, **Open Template**, **Create Placeholder**, **Update Placeholder** and their host-specific variants) are listed on the addon page of each host, for example [Maya](../addons/3d-applications/maya/index.md), [Houdini](../addons/3d-applications/houdini/index.md) and [Nuke](../addons/compositing-editorial-applications/nuke/index.md).
+The menu entries (**Build Workfile from template**, **Update Workfile from template**, **Open Template**, **Create Placeholder**, **Update Placeholder** and their host-specific variants) are listed on the addon page of each host, for example [Maya](../addons/maya/index.md), [Houdini](../addons/houdini/index.md) and [Nuke](../addons/nuke/index.md).
 
 ## Differences between hosts
 

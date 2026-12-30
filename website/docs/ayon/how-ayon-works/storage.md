@@ -73,7 +73,7 @@ The anatomy holds named templates in groups (**Work**, **Publish**, **Hero**, **
 
 Profiles are addon settings, so they follow the settings scopes: studio values, project overrides and the addon version of the active bundle (see [Settings](settings.md)). Templates are part of the project anatomy. A profile that names a template missing from the project anatomy makes the save or publish fail for that context. Because the studio settings are edited against the primary anatomy preset and project settings against the project anatomy, a template name has to exist in the anatomy of every project that uses the profile.
 
-The profiles are described in [Core addon settings](../../addons/essentials/core/settings.md); the default templates and every key in [Naming conventions](../../pipeline/naming-conventions.md).
+The profiles are described in [Core addon settings](../../addons/core/settings.md); the default templates and every key in [Naming conventions](../../pipeline/naming-conventions.md).
 
 ### When directories and files are written
 
@@ -105,7 +105,7 @@ Addons that let users upload files, such as slate templates or workflows, usuall
 
 ## Site Sync
 
-Without the SiteSync addon, every workstation reads and writes the same storage through its root paths, and that location is the `studio` site. With the SiteSync addon enabled for a project, each workstation has an active site, which can be its own local disk or a remote storage provider. Publishes go to the active site, the server keeps the sync state of every representation per site, and the sync service copies the files between sites. The root paths of the active site come from the addon's site settings and replace the anatomy roots. Only published files are synchronized, not work files. See the [SiteSync addon](../../addons/pipeline-features/sitesync/index.md).
+Without the SiteSync addon, every workstation reads and writes the same storage through its root paths, and that location is the `studio` site. With the SiteSync addon enabled for a project, each workstation has an active site, which can be its own local disk or a remote storage provider. Publishes go to the active site, the server keeps the sync state of every representation per site, and the sync service copies the files between sites. The root paths of the active site come from the addon's site settings and replace the anatomy roots. Only published files are synchronized, not work files. See the [SiteSync addon](../../addons/sitesync/index.md).
 
 The Site Sync root overrides come first when a workstation resolves its roots, see [Roots](#roots).
 
@@ -121,8 +121,8 @@ The Site Sync root overrides come first when a workstation resolves its roots, s
 ## Related
 
 - [Naming conventions](../../pipeline/naming-conventions.md)
-- [Core addon settings](../../addons/essentials/core/settings.md)
-- [SiteSync addon](../../addons/pipeline-features/sitesync/index.md)
+- [Core addon settings](../../addons/core/settings.md)
+- [SiteSync addon](../../addons/sitesync/index.md)
 - [On-premise deployment](../deployment/on-premise.md)
 - [Creating a project](creating-a-project.md)
 - [Settings](settings.md)

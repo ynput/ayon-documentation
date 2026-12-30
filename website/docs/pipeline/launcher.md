@@ -23,7 +23,7 @@ A workstation gets the launcher once, usually downloaded from the AYON server (s
 - the launcher version;
 - the addons and their versions;
 - the dependency package with the Python libraries the addons need;
-- third-party binaries such as FFmpeg and OpenImageIO, delivered by the [3rd party binaries addon](../addons/essentials/3rd-party-binaries/index.md).
+- third-party binaries such as FFmpeg and OpenImageIO, delivered by the [3rd party binaries addon](../addons/3rd-party-binaries/index.md).
 
 Changing a bundle on the server therefore changes every workstation that uses it, without anyone installing anything on the machines. Missing pieces are downloaded into the launcher storage when the launcher starts; versions already on the machine are reused. The details of how a bundle is picked and installed are in [How a workstation picks and installs its bundle](../ayon/how-ayon-works/bundles.md#how-a-workstation-picks-and-installs-its-bundle). Administrators upload the launcher installers to the server on the [Bundles](../ayon/web-ui/studio/bundles.md#launchers-and-dependency-package-uploads) page; the official builds are published on the [ayon-launcher releases](https://github.com/ynput/ayon-launcher/releases) page on GitHub.
 
@@ -47,13 +47,13 @@ flowchart TB
     J -- "yes" --> L["Run the command or script"]
 ```
 
-The launcher stops with a message when no bundle is set for its mode on the server. The **Disk mapping** setting of the [Core addon](../addons/essentials/core/settings.md#general) is applied during start-up as well, so a share can be made available under a drive letter before any addon runs.
+The launcher stops with a message when no bundle is set for its mode on the server. The **Disk mapping** setting of the [Core addon](../addons/core/settings.md#general) is applied during start-up as well, so a share can be made available under a drive letter before any addon runs.
 
 ### Updates while the tray runs
 
 The launcher updates itself on every start: when the bundle names another launcher version, it starts that version, and downloads and installs it first if it is missing. A tray that keeps running for days still learns about a new bundle:
 
-- it checks the bundle of its mode on start, on the interval set by **Update check interval (minutes)** in the [Core addon settings](../addons/essentials/core/settings.md#general) (default 5; `0` switches the periodic check off), and right away when the server reports that a bundle was created, changed or got another status;
+- it checks the bundle of its mode on start, on the interval set by **Update check interval (minutes)** in the [Core addon settings](../addons/core/settings.md#general) (default 5; `0` switches the periodic check off), and right away when the server reports that a bundle was created, changed or got another status;
 - when the bundle assigned to the mode is no longer the one running, the tray shows the **AYON update** dialog and the **Restart & Update** menu entry, which restart the launcher with the new bundle (see [Tray menu](tray-and-launcher-window.md#tray-menu)).
 
 Launcher in development mode is not checked, since developers change their bundle on purpose.
@@ -62,7 +62,7 @@ Launcher in development mode is not checked, since developers change their bundl
 
 The main job of the launcher for an artist is to start an application for a project, folder and task. Artists pick the task in the [Launcher window](tray-and-launcher-window.md#launcher-window), or in the web app, and click the application. Before the application starts, AYON prepares:
 
-- **The environment**, from the [Applications addon](../addons/essentials/applications/index.md): the global and project environment of the Core addon, the application group and variant, and the tools selected for the folder, task type or task. Which application variants are offered at all depends on the task type, so an animator and a compositor see different applications. The color management environment is set here too, see [Color management on launch](color-management-on-launch.md).
+- **The environment**, from the [Applications addon](../addons/applications/index.md): the global and project environment of the Core addon, the application group and variant, and the tools selected for the folder, task type or task. Which application variants are offered at all depends on the task type, so an animator and a compositor see different applications. The color management environment is set here too, see [Color management on launch](color-management-on-launch.md).
 - **The work directory** of the task, resolved from the work template of the [project anatomy](naming-conventions.md) and created if needed.
 - **The scene to open**: the last workfile of the task, by default (Core setting **Open last workfile on launch**), or a workfile selected in the Launcher window. When the task has no workfile yet, a new scene can be built from a workfile template, see [Templated workfile builder](template-builder.md#when-a-build-happens).
 
@@ -116,6 +116,6 @@ The commands, arguments and addon commands are listed in [Launcher command line]
 - [Launcher command line](launcher-command-line.md): the executables, arguments, commands and addon commands.
 - [Artist workstation setup](../ayon/workstation-setup.md): installing the launcher, its folders and shared storage.
 - [Bundles](../ayon/how-ayon-works/bundles.md) and [Site IDs](../ayon/how-ayon-works/site-ids.md).
-- [Applications addon](../addons/essentials/applications/index.md).
+- [Applications addon](../addons/applications/index.md).
 - [Farm](farm.md): how farm jobs run the launcher on render nodes.
 - [AYON launcher development](../developer/launcher/index.md): building the launcher, the shim and the environment variables.

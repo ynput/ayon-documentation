@@ -41,7 +41,7 @@ On the project pages, the views button is the small layout icon on the tab of th
 | Page | Notes |
 |---|---|
 | [Overview](production-tracking/overview.md), [Task progress](production-tracking/task-progress.md), [Products](production-tracking/products.md), [Lists](production-tracking/lists.md) | One set of views per page |
-| **Review**, **Schedule** and **Reports** tabs | Pages of the [Review](../../addons/production-tracking/review/index.md), [Planner](../../addons/production-tracking/planner/index.md) and [Reports](../../addons/production-tracking/reports/index.md) addons |
+| **Review**, **Schedule** and **Reports** tabs | Pages of the [Review](../../addons/review/index.md), [Planner](../../addons/planner/index.md) and [Reports](../../addons/reports/index.md) addons |
 | [Projects](home/projects.md) on Home | Not project specific |
 | [Inbox](inbox/index.md) | One set per tab: Important, Other, Cleared |
 | [Event Viewer](event-viewer.md) | A **Views** button in the toolbar |
@@ -118,7 +118,7 @@ Columns are stored with their visibility, pinning and width.
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 Saved views, sharing and project default views need the Power Pack. Without it, only the **Personal view** and the studio default view are available, and **Create new view** and the **Project** button show a lightning icon and open the Power Pack dialog.
 
@@ -159,6 +159,6 @@ Only the owner of a view and admins of the server can change who has access, del
 ## Related
 
 - [Slicer](slicer.md)
-- [Power Pack](../../addons/production-tracking/power-pack/index.md)
-- [Power Pack](../../addons/production-tracking/power-pack/index.md)
+- [Power Pack](../../addons/power-pack/index.md)
+- [Power Pack](../../addons/power-pack/index.md)
 - [Overview](production-tracking/overview.md)

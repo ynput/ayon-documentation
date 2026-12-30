@@ -19,12 +19,12 @@ sources:
 <PageInfo />
 
 :::caution Part of the traditional Maya workflow
-The Look Assigner belongs to the `cbId` workflow of the Maya addon: it finds assets through the `cbId` attribute on the nodes, so it needs **Use cbId workflow** on in the [Maya addon settings](../addons/3d-applications/maya/settings.md#general) (on by default). It fits pipelines that exchange geometry as Maya references and Alembic caches. In the [OpenUSD contribution workflow](openusd.md#the-contribution-workflow), each look product carries its own assignments and is layered over the model, so no separate assignment step is needed.
+The Look Assigner belongs to the `cbId` workflow of the Maya addon: it finds assets through the `cbId` attribute on the nodes, so it needs **Use cbId workflow** on in the [Maya addon settings](../addons/maya/settings.md#general) (on by default). It fits pipelines that exchange geometry as Maya references and Alembic caches. In the [OpenUSD contribution workflow](openusd.md#the-contribution-workflow), each look product carries its own assignments and is layered over the model, so no separate assignment step is needed.
 :::
 
 The Look Assigner connects the lookdev department to everyone downstream. A look artist publishes shaders once; lighting, animation or layout scenes that contain the model, often as a reference or a cache, get those shaders back with a few clicks instead of rebuilding or importing shading networks by hand. Because the assignment is driven by the ids that AYON stores on the published geometry, it keeps working when the geometry comes from a cache, a proxy or another namespace, and a new look version is picked up by assigning again.
 
-A published look product holds two things: the Maya file with the shading networks, and a JSON file with the relationships, meaning which shading group belongs to which node and which render attributes sit on the meshes. The tool reads the AYON folder id stored on the scene nodes (the `cbId` attribute), finds the look products published for those folders, and re-applies the latest version of the chosen look to the matching nodes. It is a Maya-only tool, part of the [Maya addon](../addons/3d-applications/maya/index.md), not of the core addon. The window title reads `Look Manager`, the menu entry **Look assigner...**.
+A published look product holds two things: the Maya file with the shading networks, and a JSON file with the relationships, meaning which shading group belongs to which node and which render attributes sit on the meshes. The tool reads the AYON folder id stored on the scene nodes (the `cbId` attribute), finds the look products published for those folders, and re-applies the latest version of the chosen look to the matching nodes. It is a Maya-only tool, part of the [Maya addon](../addons/maya/index.md), not of the core addon. The window title reads `Look Manager`, the menu entry **Look assigner...**.
 
 ## Where it appears
 
@@ -94,14 +94,14 @@ The table is sorted by label. Entries can be selected with the extended selectio
 
 ## Requirements
 
-The tool has no permission gate and no settings of its own. It needs a project context on the Maya session and read access to the project's products and published files. It lists products of the product type `look`, which the Maya look creator and publish plugins produce (see [Maya addon](../addons/3d-applications/maya/index.md)), and relies on the `cbId` workflow described above.
+The tool has no permission gate and no settings of its own. It needs a project context on the Maya session and read access to the project's products and published files. It lists products of the product type `look`, which the Maya look creator and publish plugins produce (see [Maya addon](../addons/maya/index.md)), and relies on the `cbId` workflow described above.
 
 The [Templated workfile builder](template-builder.md) in Maya offers an **Assign Look** placeholder that applies a look product to the containers loaded by other placeholders, the same kind of assignment without opening the tool.
 
 ## Related
 
-- [Maya addon](../addons/3d-applications/maya/index.md): the AYON menu, the look creator and the look validators.
-- [Maya rendering and renderers](../addons/3d-applications/maya/rendering.md): Arnold standins and V-Ray proxies that can take looks.
+- [Maya addon](../addons/maya/index.md): the AYON menu, the look creator and the look validators.
+- [Maya rendering and renderers](../addons/maya/rendering.md): Arnold standins and V-Ray proxies that can take looks.
 - [Publisher](publisher.md): publishes the look products.
 - [Loader](loader.md) and [Scene Inventory](scene-inventory.md): load and manage published products in a scene. Loaded looks appear as containers.
 - [Product types](product-types.md): the `look` product type.

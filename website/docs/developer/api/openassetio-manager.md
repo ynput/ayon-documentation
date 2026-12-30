@@ -39,7 +39,7 @@ This page sets up the [manager plugin](https://github.com/ynput/ayon-openassetio
 
 2. **Configure the plugin.** `config.toml` in the repository tells OpenAssetIO which manager to use (`io.ynput.ayon.openassetio.manager`). Its `[manager.settings]` section sets `AYON_SERVER_URL` and `AYON_BUNDLE_NAME`. Remove the section to take the values from the environment of the launch, or set them to the server and the bundle. Values in the file take precedence over the environment, so the section of the repository, which points to `http://localhost:5000`, has to be removed or edited.
 
-3. **Add a tool.** In the [Tools Definitions](../../addons/essentials/applications/settings.md#tools-definitions) of the Applications addon, add a tool with this environment, and add the tool to a profile of the [Tool Filters](../../addons/essentials/applications/settings.md#tool-filters) for the project and the application. The `site-packages` folder of the environment differs per platform, so `PYTHONPATH` has a value per platform, see [Environment values](../../addons/essentials/applications/settings.md#environment-values):
+3. **Add a tool.** In the [Tools Definitions](../../addons/applications/settings.md#tools-definitions) of the Applications addon, add a tool with this environment, and add the tool to a profile of the [Tool Filters](../../addons/applications/settings.md#tool-filters) for the project and the application. The `site-packages` folder of the environment differs per platform, so `PYTHONPATH` has a value per platform, see [Environment values](../../addons/applications/settings.md#environment-values):
 
    ```json
    {

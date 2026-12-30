@@ -2,7 +2,7 @@
 
     python scripts/build_addons_index.py
 
-Reads the front matter of every docs/addons/<folder>/<addon>/index.md, and the
+Reads the front matter of every docs/addons/<addon>/index.md, and the
 labels of the addons from the Addons sidebar in sidebars.js (the single place
 where they are written), so the catalogue follows
 the sidebar: a new addon shows up after it is added to sidebars.js and this script
@@ -23,7 +23,7 @@ WEBSITE = Path(__file__).resolve().parent.parent
 ADDONS = WEBSITE / "docs" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
 API_CATALOGUE = WEBSITE / "src" / "data" / "addon-api-catalogue.json"
-ADDON_DOC = re.compile(r"^addons/([^/]+)/([^/]+)/index$")
+ADDON_DOC = re.compile(r"^addons/([^/]+)/index$")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
@@ -48,7 +48,7 @@ def license_text(flags: str) -> str:
 
 
 def sidebar_labels() -> dict:
-    """Labels of the addons, from the Addons sidebar: {(folder, addon folder): label}."""
+    """Labels of the addons, from the Addons sidebar: {addon folder: label}."""
     script = "process.stdout.write(JSON.stringify(require('./sidebars.js').Addons))"
     sidebar = json.loads(subprocess.run(["node", "-e", script], cwd=WEBSITE, check=True,
                                         capture_output=True, text=True, encoding="utf-8").stdout)
@@ -64,12 +64,12 @@ def sidebar_labels() -> dict:
                 doc_id = item if isinstance(item, str) else item["id"]
                 m = ADDON_DOC.match(doc_id)
                 if m:
-                    addons[(m.group(1), m.group(2))] = doc_label(doc_id)
+                    addons[m.group(1)] = doc_label(doc_id)
                 continue
             link = item.get("link") or {}
             m = ADDON_DOC.match(link.get("id", "")) if link.get("type") == "doc" else None
             if m:
-                addons[(m.group(1), m.group(2))] = item["label"]
+                addons[m.group(1)] = item["label"]
             walk(item.get("items", []))
 
     walk(sidebar)
@@ -79,14 +79,11 @@ def sidebar_labels() -> dict:
 def main() -> None:
     addon_labels = sidebar_labels()
     rows = []
-    for folder in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
-        for addon in sorted(p for p in folder.iterdir() if p.is_dir()):
-            idx = addon / "index.md"
-            if not idx.exists():
-                continue
-            fm = front_matter(idx)
-            label = addon_labels.get((folder.name, addon.name), fm.get("title", addon.name))
-            rows.append((label.replace(" (archived)", ""), folder.name, addon.name, fm))
+    for idx in sorted(ADDONS.glob("*/index.md")):
+        slug = idx.parent.name
+        fm = front_matter(idx)
+        label = addon_labels.get(slug, fm.get("title", slug))
+        rows.append((label.replace(" (archived)", ""), slug, fm))
     rows.sort(key=lambda r: r[0].lower())
     out = [
         "---",
@@ -115,7 +112,7 @@ def main() -> None:
         '<TableFilter columns={["Adds", "License", "Status"]} combine="Filter" noun="addons" placeholder="Search the addons">',
         "<AddonCards>",
     ]
-    for addon_label, folder, slug, fm in rows:
+    for addon_label, slug, fm in rows:
         icon = f'icon="{fm["icon"]}" ' if fm.get("icon") else ""
         surfaces = [v.strip() for v in fm.get("addon_surfaces", "").strip("[]").split(",") if v.strip()]
         if surfaces:
@@ -125,7 +122,7 @@ def main() -> None:
             adds = f'scope="{fm.get("addon_scope", "pipeline")}"'
         flags = " ".join(v.strip() for v in fm.get("addon_flags", "").strip("[]").split(",") if v.strip())
         archived = " archived" if fm.get("addon_archived", "").lower() == "true" else ""
-        out.append(f'<AddonCard to="/docs/addons/{folder}/{slug}" {icon}name="{addon_label}" '
+        out.append(f'<AddonCard to="/docs/addons/{slug}" {icon}name="{addon_label}" '
                    f'{adds} flags="{flags}"{archived} />')
     out += [
         "</AddonCards>",
@@ -146,7 +143,7 @@ def main() -> None:
         "authors support them.",
         "",
         "For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its "
-        "[default applications](essentials/applications/settings.md#default-applications). The integration most in "
+        "[default applications](applications/settings.md#default-applications). The integration most in "
         "use is [RVXStudio/ayon-gaffer](https://github.com/RVXStudio/ayon-gaffer), which RVX uses in production. It "
         "follows the way of working of that studio, with its own render layer nodes, and needs Deadline to render. "
         "Questions and experience with it are shared in the "
@@ -165,19 +162,19 @@ def build_api_catalogue(addon_labels: dict) -> None:
     urls.update(api.get("other", {}))
     catalogue = []
     repos = set()
-    for idx in ADDONS.glob("*/*/index.md"):
+    for idx in ADDONS.glob("*/index.md"):
         fm = front_matter(idx)
         repo = fm.get("addon_repo", "")
         repos.add(repo)
         if repo not in urls:
             continue
-        cat, slug = idx.parent.parent.name, idx.parent.name
+        slug = idx.parent.name
         catalogue.append({
-            "label": addon_labels.get((cat, slug), slug).replace(" (archived)", ""),
+            "label": addon_labels.get(slug, slug).replace(" (archived)", ""),
             "repo": repo,
             "icon": fm.get("icon", ""),
-            "category": cat,
-            "page": f"/docs/addons/{cat}/{slug}",
+            "category": fm.get("addon_category", ""),
+            "page": f"/docs/addons/{slug}",
             "url": urls[repo],
         })
     missing = set(urls) - repos

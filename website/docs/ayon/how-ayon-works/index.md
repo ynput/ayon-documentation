@@ -44,7 +44,7 @@ Most changes on the server apply at once, without a server restart. When one nee
 |---|---|
 | Installing an addon version, from the [Market](../web-ui/market.md) or by upload | After a server restart. From server 1.17.9, a new version loads at once on every server instance; a restart is still needed when a version is uploaded again, or when the addon cannot load without one. |
 | Deleting addon versions on the [Addons](../web-ui/studio/addons.md) page | After a server restart. |
-| Changes an addon reads when the server starts, such as the providers of [SSO](../../addons/server-features/sso/index.md) or the connection of [Keycloak](../../addons/server-features/keycloak/index.md) | After a server restart. The addon pages say which settings these are. |
+| Changes an addon reads when the server starts, such as the providers of [SSO](../../addons/sso/index.md) or the connection of [Keycloak](../../addons/keycloak/index.md) | After a server restart. The addon pages say which settings these are. |
 | [Attributes](../web-ui/studio/attributes.md) | At once, from server 1.17.0. How entities get their values is in [Attributes and inheritance](entities.md#attributes-and-inheritance). |
 | [Server configuration](../web-ui/studio/global.md) | At once. |
 | Setting a bundle to Production | At once on the server, without a restart. Web app pages of addons follow the bundle of the user's mode after a page refresh, and running workstations are offered a restart. See [What changes when a bundle becomes Production](bundles.md#what-changes-when-a-bundle-becomes-production). |

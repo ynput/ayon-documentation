@@ -114,7 +114,7 @@ Possible changes include a new representation only (for example from `ma` to `ab
 Tool settings are set in the studio settings and can be overridden per project.
 
 - The integration lists and edits the containers. Which loaders and inventory actions are available depends on the integration and its addon settings.
-- The core publish validator **Validate Outdated Containers** decides per host whether publishing fails on outdated containers; see [Validators](../addons/essentials/core/settings.md#validators). Its failure offers the action **Show Inventory**.
+- The core publish validator **Validate Outdated Containers** decides per host whether publishing fails on outdated containers; see [Validators](../addons/core/settings.md#validators). Its failure offers the action **Show Inventory**.
 - The project statuses give the status names, colors and icons, and which statuses belong to the done state (used by **Update to last approved**).
 - The Site Sync addon adds the site columns and the **Download** and **Upload** entries.
 

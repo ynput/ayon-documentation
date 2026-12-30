@@ -141,7 +141,7 @@ Addons and the REST API create links as well. The API takes the `input` and `out
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### Links dialog
 

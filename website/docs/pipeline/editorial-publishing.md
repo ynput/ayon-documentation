@@ -29,13 +29,13 @@ When the edit changes, publishing the updated cut updates the existing shots and
 
 | Starting point | Addon | Creator |
 |---|---|---|
-| A timeline in an editing application | [Hiero](../addons/compositing-editorial-applications/hiero/index.md) (also Nuke Studio), [DaVinci Resolve](../addons/compositing-editorial-applications/resolve/index.md) (Studio), [Flame](../addons/compositing-editorial-applications/flame/index.md) | **Create Publishable Clip** |
-| An edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with media, no editing application | [Tray Publisher](../addons/essentials/traypublisher/pipeline.md#editorial-workflows) | **Editorial Simple** and **Editorial Advanced** |
+| A timeline in an editing application | [Hiero](../addons/hiero/index.md) (also Nuke Studio), [DaVinci Resolve](../addons/resolve/index.md) (Studio), [Flame](../addons/flame/index.md) | **Create Publishable Clip** |
+| An edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with media, no editing application | [Tray Publisher](../addons/traypublisher/pipeline.md#editorial-workflows) | **Editorial Simple** and **Editorial Advanced** |
 | A timeline as one package, an OpenTimelineIO file with its media | Hiero, Resolve, Tray Publisher | **Editorial Package** |
-| Clips in the Flame Media Panel | [Flame](../addons/compositing-editorial-applications/flame/index.md) | **Plate Reel Clip** |
-| Movie files for shots that already exist | [Tray Publisher](../addons/essentials/traypublisher/index.md) | **Batch Movies** |
-| A spreadsheet that lists files and the shots they belong to, no edit | [Tray Publisher](../addons/essentials/traypublisher/index.md) | **CSV Ingest** |
-| Folders of files whose names or paths tell the shot, no edit | [Batch Ingest](../addons/pipeline-features/batch-ingest/index.md) | **Batch Ingest** |
+| Clips in the Flame Media Panel | [Flame](../addons/flame/index.md) | **Plate Reel Clip** |
+| Movie files for shots that already exist | [Tray Publisher](../addons/traypublisher/index.md) | **Batch Movies** |
+| A spreadsheet that lists files and the shots they belong to, no edit | [Tray Publisher](../addons/traypublisher/index.md) | **CSV Ingest** |
+| Folders of files whose names or paths tell the shot, no edit | [Batch Ingest](../addons/batch-ingest/index.md) | **Batch Ingest** |
 
 All of them build on the same editorial plugins of the Core addon, which work on [OpenTimelineIO](https://opentimeline.io/) (OTIO) data: the host converts its timeline, or the Tray Publisher reads the edit file, into an OTIO timeline, and the shared plugins compute ranges, create the hierarchy and cut the media from it.
 
@@ -62,7 +62,7 @@ flowchart TB
 
 ## Publishing from a timeline: Hiero, Resolve and Flame
 
-The three timeline hosts share one way of working. The artist selects the clips of the cut and runs **Create Publishable Clip** from the Publisher. The creator stores its data on each clip, in a tag in Hiero and a marker in Resolve and Flame, so the same clips can be republished after the edit changes. Its options are the same in all three hosts, and their defaults come from the addon settings ([Hiero](../addons/compositing-editorial-applications/hiero/settings.md#create-shot-clip), [Resolve](../addons/compositing-editorial-applications/resolve/settings.md#create-shot-clip), [Flame](../addons/compositing-editorial-applications/flame/settings.md#create-shot-clip)).
+The three timeline hosts share one way of working. The artist selects the clips of the cut and runs **Create Publishable Clip** from the Publisher. The creator stores its data on each clip, in a tag in Hiero and a marker in Resolve and Flame, so the same clips can be republished after the edit changes. Its options are the same in all three hosts, and their defaults come from the addon settings ([Hiero](../addons/hiero/settings.md#create-shot-clip), [Resolve](../addons/resolve/settings.md#create-shot-clip), [Flame](../addons/flame/settings.md#create-shot-clip)).
 
 ### Shot hierarchy and naming
 
@@ -87,13 +87,13 @@ The review movie of a shot is made from the media chosen as **Reviewable Source*
 | | Hiero / Nuke Studio | DaVinci Resolve Studio | Flame |
 |---|---|---|---|
 | Data stored on the clip as | Tag | Marker | Marker |
-| Tasks of the new shots | Task tags on the clips (default tags are created at startup) | None: the shots are created without tasks | **Add tasks** in the [Collect Shot instances](../addons/compositing-editorial-applications/flame/settings.md#collect-shot-instances) settings (default `compositing`), optionally with a batch group per task |
+| Tasks of the new shots | Task tags on the clips (default tags are created at startup) | None: the shots are created without tasks | **Add tasks** in the [Collect Shot instances](../addons/flame/settings.md#collect-shot-instances) settings (default `compositing`), optionally with a batch group per task |
 | Plate media | Published from the source media | Can be rendered as intermediates by the render queue, by profiles in the addon settings | Transcoded with export presets, by profiles in the addon settings |
 | Host extras | Soft effects of a clip published as `effect` products, loadable in Nuke to recreate the look | | **Plate Reel Clip** for clips in the Media Panel |
 
 ## Publishing from an edit file: Tray Publisher
 
-Without an editing application, the [Tray Publisher](../addons/essentials/traypublisher/pipeline.md#editorial-workflows) reads an edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with its media. Its creator defaults are in the [Tray Publisher settings](../addons/essentials/traypublisher/settings.md#editorial-creators).
+Without an editing application, the [Tray Publisher](../addons/traypublisher/pipeline.md#editorial-workflows) reads an edit file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) with its media. Its creator defaults are in the [Tray Publisher settings](../addons/traypublisher/settings.md#editorial-creators).
 
 ### Editorial Simple
 
@@ -119,11 +119,11 @@ Media often arrives per shot rather than as a cut, for example a vendor delivery
 
 ### CSV Ingest
 
-**CSV Ingest** in the Tray Publisher publishes the files listed in a `.csv` file. Each row is one file with its target: folder path, task, product type, variant, version, frame range, handles, FPS, representation name and colorspace. Several rows can add representations to the same version, for example an EXR sequence and a movie of one shot. A preset of the [Tray Publisher settings](../addons/essentials/traypublisher/pipeline.md#csv-ingest) sets the columns, and can create missing folders and tasks.
+**CSV Ingest** in the Tray Publisher publishes the files listed in a `.csv` file. Each row is one file with its target: folder path, task, product type, variant, version, frame range, handles, FPS, representation name and colorspace. Several rows can add representations to the same version, for example an EXR sequence and a movie of one shot. A preset of the [Tray Publisher settings](../addons/traypublisher/pipeline.md#csv-ingest) sets the columns, and can create missing folders and tasks.
 
 ### Batch Ingest
 
-The [Batch Ingest](../addons/pipeline-features/batch-ingest/index.md) addon adds a creator to the Tray Publisher that scans dropped folders and groups the files into products by rules of a preset. From version 0.3.1 a preset can also find the shot of each file in its path and name: regular expressions capture tokens such as the sequence and shot number, and a template builds the folder name and its parents from them. Missing folders are created as shots, with attributes such as the frame range, FPS and resolution set by the preset. This suits deliveries where files are named and placed in a consistent way.
+The [Batch Ingest](../addons/batch-ingest/index.md) addon adds a creator to the Tray Publisher that scans dropped folders and groups the files into products by rules of a preset. From version 0.3.1 a preset can also find the shot of each file in its path and name: regular expressions capture tokens such as the sequence and shot number, and a template builds the folder name and its parents from them. Missing folders are created as shots, with attributes such as the frame range, FPS and resolution set by the preset. This suits deliveries where files are named and placed in a consistent way.
 
 ## Shot attributes
 
@@ -140,7 +140,7 @@ The shot instance carries the attributes that are written to the shot folder. Th
 
 Retimes on a clip are taken into account: the plate covers the source frames the retime needs, and the retime is recorded on the version.
 
-**Republishing an edit** updates the attributes of shots that already exist, so a changed cut corrects the frame ranges. A studio can turn this off, or protect single attributes from being changed, with the Core settings of **Collect Hierarchy** ([Core addon settings](../addons/essentials/core/settings.md#collectors)); the artist can also switch it off per publish in the Publisher.
+**Republishing an edit** updates the attributes of shots that already exist, so a changed cut corrects the frame ranges. A studio can turn this off, or protect single attributes from being changed, with the Core settings of **Collect Hierarchy** ([Core addon settings](../addons/core/settings.md#collectors)); the artist can also switch it off per publish in the Publisher.
 
 ## What gets published
 
@@ -163,7 +163,7 @@ An **Editorial Package** (`editorial_pkg`) publishes a whole timeline as one pro
 - [Product types](product-types.md)
 - [Naming conventions](naming-conventions.md)
 - [Color management in publishing](color-management-in-publishing.md)
-- [Hiero addon](../addons/compositing-editorial-applications/hiero/index.md)
-- [DaVinci Resolve addon](../addons/compositing-editorial-applications/resolve/index.md)
-- [Flame addon](../addons/compositing-editorial-applications/flame/index.md)
-- [Tray Publisher addon](../addons/essentials/traypublisher/index.md)
+- [Hiero addon](../addons/hiero/index.md)
+- [DaVinci Resolve addon](../addons/resolve/index.md)
+- [Flame addon](../addons/flame/index.md)
+- [Tray Publisher addon](../addons/traypublisher/index.md)

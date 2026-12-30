@@ -15,7 +15,7 @@ sources:
 
 When an artist starts an application from AYON, the color management settings of the context decide two things: which OpenColorIO (OCIO) config the application uses, and which file rules assign a colorspace to a file by its name. The config is passed to the application through the `OCIO` environment variable. Applications that read `OCIO` (nearly all DCCs with OCIO support) then run on that config, so every artist of a project, task or application works in the same color pipeline without setting anything by hand. The AYON integration of each host can additionally apply the host's own color settings (working space, display, view and similar) to the scene, and reads the same config again when it publishes and loads.
 
-This page describes how the config and the file rules are chosen, and how the config is delivered. What happens to color data while publishing and loading is described in [Color management in publishing](color-management-in-publishing.md). The settings themselves, with their defaults, are listed in the [Core addon settings](../addons/essentials/core/settings.md#color-management-imageio) and on the settings page of each host addon.
+This page describes how the config and the file rules are chosen, and how the config is delivered. What happens to color data while publishing and loading is described in [Color management in publishing](color-management-in-publishing.md). The settings themselves, with their defaults, are listed in the [Core addon settings](../addons/core/settings.md#color-management-imageio) and on the settings page of each host addon.
 
 ## Overview
 
@@ -79,7 +79,7 @@ A profile has filters and a source. The filters are **Host names**, **Task types
 
 | Profile type | How the config is found |
 |---|---|
-| **AYON built-in OCIO config** | A config shipped by the [OCIO configs addon](../addons/essentials/ocio/index.md): ACES 2.0 Studio (OCIO v2.4), ACES 1.3 Studio (OCIO v2.1 or v2), ACES 1.2 or Nuke default. The value is a path template of the form `{BUILTIN_OCIO_ROOT}/<folder>/<file>`; the addon sets `BUILTIN_OCIO_ROOT` to its configs folder. Without that addon in the bundle, the path cannot be solved and the launch fails. |
+| **AYON built-in OCIO config** | A config shipped by the [OCIO configs addon](../addons/ocio/index.md): ACES 2.0 Studio (OCIO v2.4), ACES 1.3 Studio (OCIO v2.1 or v2), ACES 1.2 or Nuke default. The value is a path template of the form `{BUILTIN_OCIO_ROOT}/<folder>/<file>`; the addon sets `BUILTIN_OCIO_ROOT` to its configs folder. Without that addon in the bundle, the path cannot be solved and the launch fails. |
 | **Path to OCIO config** | A path template. Anatomy roots (for example `{root[work]}`), the context keys (project, folder, task), `{platform}` and the environment variables of the launch can be used. The formatted path must exist. |
 | **Published product** | Looks for products of the launch folder whose name matches **Product name** (a regular expression; an exact match is preferred, otherwise the first product found), takes the latest version and its representation named `ocioconfig`, and uses its published path. If no matching product exists, the fallback (a built-in config or a custom path) is used. If the product has no version or no `ocioconfig` representation, there is no config and the launch fails. An empty **Product name** is an error. |
 | **Disable OCIO management** | The context runs without a config set by AYON. |
@@ -128,12 +128,12 @@ Besides the switch and the file rules, many host addons have settings that the i
 
 | What the host settings do | When they apply | Examples |
 |---|---|---|
-| Set the working or rendering space, display and view of the scene | New scene, opening a workfile, or a menu action that sets workfile attributes | [Maya](../addons/3d-applications/maya/settings.md#color-management), [Nuke](../addons/compositing-editorial-applications/nuke/settings.md#color-management-imageio), [Hiero](../addons/compositing-editorial-applications/hiero/settings.md#color-management-imageio), [Cinema 4D](../addons/3d-applications/cinema4d/settings.md#color-management-imageio), [3ds Max](../addons/3d-applications/3dsmax/settings.md#color-management-imageio) |
-| Set default displays and views, or a review colorspace | Launch, or creation of review instances | [Houdini](../addons/3d-applications/houdini/settings.md#color-management-imageio) |
-| Configure the project color policy of the application | Project creation at launch | [Flame](../addons/compositing-editorial-applications/flame/settings.md#color-management-imageio) |
-| Map the application's own colorspace names to OCIO names | Publishing and loading | [Photoshop](../addons/2d-drawing-applications/photoshop/pipeline.md#color-management), [Resolve](../addons/compositing-editorial-applications/resolve/settings.md#color-management-imageio), [Flame](../addons/compositing-editorial-applications/flame/settings.md#color-management-imageio) |
-| Nothing beyond the switch and file rules | Launch (`OCIO` for applications that read it); publishing and loading (file rules) | [Blender](../addons/3d-applications/blender/settings.md#color-management-imageio), [Fusion](../addons/compositing-editorial-applications/fusion/settings.md#color-management-imageio), [After Effects](../addons/compositing-editorial-applications/after-effects/settings.md#ocio-config), [Substance 3D Painter](../addons/3d-applications/substance-painter/settings.md#color-management-imageio), [Silhouette](../addons/compositing-editorial-applications/silhouette/settings.md#color-management-imageio), [OpenRV](../addons/review-and-media-players/open-rv/settings.md#color-management-imageio), [TVPaint](../addons/2d-drawing-applications/tvpaint/settings.md#color-management-imageio), [CelAction](../addons/2d-drawing-applications/celaction/settings.md#color-management-imageio), [Harmony](../addons/2d-drawing-applications/harmony/settings.md#ocio-config) |
-| No color management settings: no switch, no file rules, so no config and no colorspace data when publishing | Never | [Wrap](../addons/3d-applications/wrap/index.md), [ZBrush](../addons/3d-applications/zbrush/index.md), [MotionBuilder](../addons/3d-applications/motionbuilder/index.md), [Marvelous Designer](../addons/3d-applications/marvelous-designer/index.md), [SpeedTree](../addons/3d-applications/speedtree/index.md), [Mocha Pro](../addons/compositing-editorial-applications/mocha-pro/index.md) |
+| Set the working or rendering space, display and view of the scene | New scene, opening a workfile, or a menu action that sets workfile attributes | [Maya](../addons/maya/settings.md#color-management), [Nuke](../addons/nuke/settings.md#color-management-imageio), [Hiero](../addons/hiero/settings.md#color-management-imageio), [Cinema 4D](../addons/cinema4d/settings.md#color-management-imageio), [3ds Max](../addons/3dsmax/settings.md#color-management-imageio) |
+| Set default displays and views, or a review colorspace | Launch, or creation of review instances | [Houdini](../addons/houdini/settings.md#color-management-imageio) |
+| Configure the project color policy of the application | Project creation at launch | [Flame](../addons/flame/settings.md#color-management-imageio) |
+| Map the application's own colorspace names to OCIO names | Publishing and loading | [Photoshop](../addons/photoshop/pipeline.md#color-management), [Resolve](../addons/resolve/settings.md#color-management-imageio), [Flame](../addons/flame/settings.md#color-management-imageio) |
+| Nothing beyond the switch and file rules | Launch (`OCIO` for applications that read it); publishing and loading (file rules) | [Blender](../addons/blender/settings.md#color-management-imageio), [Fusion](../addons/fusion/settings.md#color-management-imageio), [After Effects](../addons/after-effects/settings.md#ocio-config), [Substance 3D Painter](../addons/substance-painter/settings.md#color-management-imageio), [Silhouette](../addons/silhouette/settings.md#color-management-imageio), [OpenRV](../addons/open-rv/settings.md#color-management-imageio), [TVPaint](../addons/tvpaint/settings.md#color-management-imageio), [CelAction](../addons/celaction/settings.md#color-management-imageio), [Harmony](../addons/harmony/settings.md#ocio-config) |
+| No color management settings: no switch, no file rules, so no config and no colorspace data when publishing | Never | [Wrap](../addons/wrap/index.md), [ZBrush](../addons/zbrush/index.md), [MotionBuilder](../addons/motionbuilder/index.md), [Marvelous Designer](../addons/marvelous-designer/index.md), [SpeedTree](../addons/speedtree/index.md), [Mocha Pro](../addons/mocha-pro/index.md) |
 
 <!-- screenshot: Maya addon project settings, Color Management (ImageIO) group expanded with Enable Color Management, File Rules and Workfile -->
 
@@ -165,8 +165,8 @@ Code-level details for host integrations are in [Host integration](../developer/
 ## Related
 
 - [Color management in publishing](color-management-in-publishing.md)
-- [Core addon settings](../addons/essentials/core/settings.md#color-management-imageio)
-- [OCIO configs addon](../addons/essentials/ocio/index.md)
-- [Applications addon](../addons/essentials/applications/index.md)
+- [Core addon settings](../addons/core/settings.md#color-management-imageio)
+- [OCIO configs addon](../addons/ocio/index.md)
+- [Applications addon](../addons/applications/index.md)
 - [AYON launcher](launcher.md)
 - [Publishing](publishing.md)

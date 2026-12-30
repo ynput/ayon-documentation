@@ -20,7 +20,7 @@ sources:
 
 Much of the work around a production is routine: reacting when a version is published, keeping watchers and statuses in step, rendering or converting media, preparing the same set of tasks for every new shot. AYON records every change on the server as an event, and exposes all of its data through APIs, so this routine work can be handed to automations. There are three routes:
 
-- **Workflows** built with the [Workflow addon](../addons/automation/workflow/index.md), assembled from nodes and run by the addon itself.
+- **Workflows** built with the [Workflow addon](../addons/workflow/index.md), assembled from nodes and run by the addon itself.
 - **Custom automations** written against the AYON APIs, as standalone scripts or as an addon.
 - **An [AI assistant](ai-assistants.md)** connected to AYON through MCP, for work done once or on request.
 
@@ -28,7 +28,7 @@ The first two react to the same events, with topics such as `entity.version.crea
 
 ## Workflows with the Workflow addon
 
-The [Workflow addon](../addons/automation/workflow/index.md) automates work with node graphs instead of code. Each node does one step, such as finding the task of a version, setting a status, rendering with Blender or Nuke, or publishing a version, and the graph is built in a browser editor. Once a workflow is registered on the AYON server, it starts by itself, and its first node decides when:
+The [Workflow addon](../addons/workflow/index.md) automates work with node graphs instead of code. Each node does one step, such as finding the task of a version, setting a status, rendering with Blender or Nuke, or publishing a version, and the graph is built in a browser editor. Once a workflow is registered on the AYON server, it starts by itself, and its first node decides when:
 
 | Trigger | Starts the workflow when |
 |---|---|
@@ -54,7 +54,7 @@ Workflows suit work that repeats in the same steps, for example:
 - **On a schedule:** nightly renders, conversions or reports.
 - **From an action:** let a user start a farm render and publish for the selected folders or versions.
 
-A workflow is also a file that a script or the `ayon addon workflow` command runs, so a [custom automation](#custom-automations) can hand its work to a workflow. When the built-in nodes miss a step, TDs add their own in Python, including triggers for other event topics. See [Workflow nodes](../addons/automation/workflow/nodes.md), [Scripting and custom nodes](../developer/addons/workflow-scripting.md) and [Event-triggered workflows](../developer/addons/workflow-events.md).
+A workflow is also a file that a script or the `ayon addon workflow` command runs, so a [custom automation](#custom-automations) can hand its work to a workflow. When the built-in nodes miss a step, TDs add their own in Python, including triggers for other event topics. See [Workflow nodes](../addons/workflow/nodes.md), [Scripting and custom nodes](../developer/addons/workflow-scripting.md) and [Event-triggered workflows](../developer/addons/workflow-events.md).
 
 <!-- screenshot: the Workflow editor with the demo workflow that adds task assignees as watchers of the parent folder (the help center image of this demo can be reused if it matches 0.4.6) -->
 
@@ -81,12 +81,12 @@ An automation the whole studio relies on is better packaged as an **addon**. The
 
 ## Automations through an AI assistant
 
-An AI assistant connected through the [AYON MCP server addon](../addons/production-tracking/mcp/index.md) automates on request rather than on events. A TD describes the change in plain language, such as setting the frame range of every shot of a sequence or fixing a misspelled tag on all assets, and the assistant prepares it, shows what it will change and runs it after the TD confirms, with the TD's permissions. The changes go through the AYON API, so they raise the usual events, which workflows and services can react to. The assistant also helps to write the other two routes: it reads the API of the actual server and drafts a script, a service, an addon or a custom Workflow node. See [AI assistants](ai-assistants.md#for-tds).
+An AI assistant connected through the [AYON MCP server addon](../addons/mcp/index.md) automates on request rather than on events. A TD describes the change in plain language, such as setting the frame range of every shot of a sequence or fixing a misspelled tag on all assets, and the assistant prepares it, shows what it will change and runs it after the TD confirms, with the TD's permissions. The changes go through the AYON API, so they raise the usual events, which workflows and services can react to. The assistant also helps to write the other two routes: it reads the API of the actual server and drafts a script, a service, an addon or a custom Workflow node. See [AI assistants](ai-assistants.md#for-tds).
 
 ## Related
 
-- [Workflow addon](../addons/automation/workflow/index.md)
-- [Workflow nodes](../addons/automation/workflow/nodes.md)
+- [Workflow addon](../addons/workflow/index.md)
+- [Workflow nodes](../addons/workflow/nodes.md)
 - [Event-triggered workflows](../developer/addons/workflow-events.md)
 - [Scripting and custom nodes](../developer/addons/workflow-scripting.md)
 - [Event system](../developer/server/event-system.md)

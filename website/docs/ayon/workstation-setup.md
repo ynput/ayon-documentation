@@ -65,7 +65,7 @@ When files must exist in more than one storage location, see [Remote artists](#r
 
 The application settings hold one list of executable paths per application and operating system, for the whole studio. There is no override per machine. A studio therefore keeps applications in their **default install location**, or in a **location agreed across the studio**, so that the same settings fit every machine. Several paths can be listed for one application. At launch, they are checked in the order of the list, and the application starts from the first path that exists on the machine.
 
-Read more: [Applications addon](../addons/essentials/applications/index.md).
+Read more: [Applications addon](../addons/applications/index.md).
 
 ## AYON launcher
 
@@ -131,7 +131,7 @@ Dedicated render nodes can be given the **same site ID** by setting the `AYON_SI
 An artist who works outside the studio network, without access to the studio storage, still needs a way to reach the project files. Two known ways are below, and the admin can pick either of them:
 
 - **Mounted storage:** the studio storage, or a cloud storage, is mounted on the artist's machine with a third-party storage client, usually as a drive or a mount point. When the mounted path differs from the anatomy roots, the root override is set for the artist's site ID on the [Roots](web-ui/project/roots.md) tab, as described in [Studio storage](#studio-storage).
-- **Local storage with Site Sync:** the artist works on their own disk. The project's roots are mapped to local folders for the artist's site, and the [Site Sync](../addons/pipeline-features/sitesync/index.md) addon downloads published files on demand and uploads what the artist publishes.
+- **Local storage with Site Sync:** the artist works on their own disk. The project's roots are mapped to local folders for the artist's site, and the [Site Sync](../addons/sitesync/index.md) addon downloads published files on demand and uploads what the artist publishes.
 
 ## Related
 
@@ -139,4 +139,4 @@ An artist who works outside the studio network, without access to the studio sto
 - [AYON launcher](../pipeline/launcher.md)
 - [Roots](web-ui/project/roots.md)
 - [Creating a project](how-ayon-works/creating-a-project.md)
-- [Site Sync addon](../addons/pipeline-features/sitesync/index.md)
+- [Site Sync addon](../addons/sitesync/index.md)

@@ -80,7 +80,7 @@ Files dropped on the header can be used as a new thumbnail (**Upload thumbnail**
 | Tab | Button | Shown for | Content |
 |---|---|---|---|
 | Activity feed | Speech bubble icon, tooltip **Activity Feed** | Folders, tasks, versions | Comments and activity, see [Activity feed](#activity-feed). |
-| Subtasks | Checklist icon, tooltip **Subtasks** | Tasks | The task's subtasks, see [Subtasks](../../addons/production-tracking/planner/subtasks.md). |
+| Subtasks | Checklist icon, tooltip **Subtasks** | Tasks | The task's subtasks, see [Subtasks](../../addons/planner/subtasks.md). |
 | Addon tabs | The addon's icon | Entity types the addon chooses | Content added by an addon. |
 | Version files | Playlist icon, tooltip **Version files** | Versions | **Reviewables** and **Representations** of the version, see [Version files tab](#version-files-tab). |
 | **Details** | Text button | All | Description and attributes, see [Details tab](#details-tab). |
@@ -314,7 +314,7 @@ Opening an entity from inside the panel, such as a published version in the feed
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### Comment categories
 
@@ -322,12 +322,12 @@ A comment category limits who can see a comment. The **Category** selector in th
 
 - The selector is shown to admins and to users who may write in at least one category. Guests never see it.
 - Each category gives an access level to everyone, guests, a user, an access group or a team: read to see its comments, update to also comment in it. Managers always have access, and guests also need guest access to the project.
-- Three categories ship by default: **Guest**, **Director** and **Private**. Categories and their access lists are set in the [Power Pack settings](../../addons/production-tracking/power-pack/settings.md#comment-categories). Without the Power Pack, the selector is shown disabled with the tooltip **Comment categories is a Powerpack feature**.
+- Three categories ship by default: **Guest**, **Director** and **Private**. Categories and their access lists are set in the [Power Pack settings](../../addons/power-pack/settings.md#comment-categories). Without the Power Pack, the selector is shown disabled with the tooltip **Comment categories is a Powerpack feature**.
 
 ## Related
 
 - [Web viewer](web-viewer.md)
 - [Upload version](dialogs/upload-version.md)
 - [Inbox](inbox/index.md)
-- [Subtasks](../../addons/production-tracking/planner/subtasks.md)
+- [Subtasks](../../addons/planner/subtasks.md)
 - [Links manager](links-manager.md)

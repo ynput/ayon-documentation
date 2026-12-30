@@ -20,7 +20,7 @@ import naming from "@site/src/data/templates/naming.json";
 In an AYON pipeline nobody types a file name or a path. Names are calculated from settings and from the context of the work, so every tool can find a file again from its context alone. Two groups of settings decide them, and both can differ per project:
 
 - **The [project anatomy](../ayon/web-ui/project/anatomy.md)** names things and holds the templates: how folders and tasks are named, the roots, and named path templates for workfiles, publishes, hero versions, deliveries and staging directories.
-- **The [Core addon settings](../addons/essentials/core/settings.md)** decide how products are named, and which anatomy template is used where.
+- **The [Core addon settings](../addons/core/settings.md)** decide how products are named, and which anatomy template is used where.
 
 The graph shows how they connect. Solid arrows show where a name or a value goes; dashed arrows show which template a setting picks.
 
@@ -111,7 +111,7 @@ A folder or task renamed during production gets the new name in new files. Files
 
 <SettingLocation uri="ayon+settings://core/tools/creator/product_name_profiles" scope="studio project" />
 
-A product is named when an artist creates it in the [Publisher](publisher.md): the creator fills a template with the variant the artist typed (`Main` by default) and the context. The template comes from **Product name profiles** in the Core addon settings, under [Tools > Creator](../addons/essentials/core/settings.md#creator). Each profile has filters (**Product base types**, **Product types**, **Host names**, **Task types**, **Task names**) and a **Template**; the profile that matches the most filters wins, and an empty filter matches anything. Without a matching profile the name is `{family}{Variant}`. The **product base type** is the generic kind a creator defines, such as `model` or `render`; the **product type** equals it unless the creator sets another, and profiles can filter on either.
+A product is named when an artist creates it in the [Publisher](publisher.md): the creator fills a template with the variant the artist typed (`Main` by default) and the context. The template comes from **Product name profiles** in the Core addon settings, under [Tools > Creator](../addons/core/settings.md#creator). Each profile has filters (**Product base types**, **Product types**, **Host names**, **Task types**, **Task names**) and a **Template**; the profile that matches the most filters wins, and an empty filter matches anything. Without a matching profile the name is `{family}{Variant}`. The **product base type** is the generic kind a creator defines, such as `model` or `render`; the **product type** equals it unless the creator sets another, and profiles can filter on either.
 
 | Token | Value | Example |
 |---|---|---|
@@ -143,7 +143,7 @@ Each section below pairs an anatomy group with the setting that picks from it. E
 | | |
 |---|---|
 | Template | [Work](../ayon/web-ui/project/anatomy.md#work) templates of the anatomy |
-| Setting | **Workfile template profiles** in [Tools > Workfiles](../addons/essentials/core/settings.md#workfiles), by task type and host<br/>`ayon+settings://core/tools/Workfiles/workfile_template_profiles` |
+| Setting | **Workfile template profiles** in [Tools > Workfiles](../addons/core/settings.md#workfiles), by task type and host<br/>`ayon+settings://core/tools/Workfiles/workfile_template_profiles` |
 | Default | `default` for every host, `unreal` for Unreal |
 
 <!-- screenshot: Core addon settings, Tools > Workfiles > Workfile template profiles -->
@@ -169,7 +169,7 @@ The default template gives `C:/projects/my_project/shots/sq01/sh010/work/lightin
 | | |
 |---|---|
 | Template | [Publish](../ayon/web-ui/project/anatomy.md#publish) templates of the anatomy |
-| Setting | **Template name profiles** in [Tools > Publish](../addons/essentials/core/settings.md#publish-tool), by product base type, host, task type and task<br/>`ayon+settings://core/tools/publish/template_name_profiles` |
+| Setting | **Template name profiles** in [Tools > Publish](../addons/core/settings.md#publish-tool), by product base type, host, task type and task<br/>`ayon+settings://core/tools/publish/template_name_profiles` |
 | Default | `default`; `render` for renders and reviews; `online` for the Tray Publisher's online files; a few application-specific ones, such as `maya2unreal` |
 
 <!-- screenshot: Core addon settings, Tools > Publish > Template name profiles -->
@@ -193,7 +193,7 @@ The default template gives `C:/projects/my_project/shots/sq01/sh010/publish/mode
 | | |
 |---|---|
 | Template | [Hero](../ayon/web-ui/project/anatomy.md#hero) templates of the anatomy |
-| Setting | **Hero template name profiles** in [Tools > Publish](../addons/essentials/core/settings.md#publish-tool)<br/>`ayon+settings://core/tools/publish/hero_template_name_profiles` |
+| Setting | **Hero template name profiles** in [Tools > Publish](../addons/core/settings.md#publish-tool)<br/>`ayon+settings://core/tools/publish/hero_template_name_profiles` |
 | Default | `default` |
 
 <!-- screenshot: Core addon settings, Tools > Publish > Hero template name profiles -->
@@ -225,7 +225,7 @@ Custom staging directories are not yet supported by every host integration addon
 | | |
 |---|---|
 | Template | [Staging directories](../ayon/web-ui/project/anatomy.md#staging-directories) templates of the anatomy |
-| Setting | **Custom Staging Dir Profiles** in [Tools > Publish](../addons/essentials/core/settings.md#publish-tool), by host, task and product, each optionally persistent<br/>`ayon+settings://core/tools/publish/custom_staging_dir_profiles` |
+| Setting | **Custom Staging Dir Profiles** in [Tools > Publish](../addons/core/settings.md#publish-tool), by host, task and product, each optionally persistent<br/>`ayon+settings://core/tools/publish/custom_staging_dir_profiles` |
 | Default | No profile: a temporary folder that is removed after the publish |
 
 <!-- screenshot: Core addon settings, Tools > Publish > Custom Staging Dir Profiles -->
@@ -310,7 +310,7 @@ The date and time tokens are filled at publish and delivery time and are case-se
 ## Related
 
 - [Anatomy](../ayon/web-ui/project/anatomy.md): entity naming, roots and the default templates of each group
-- [Core addon settings](../addons/essentials/core/settings.md): the Creator, Workfiles, Publish and Delivery tools
+- [Core addon settings](../addons/core/settings.md): the Creator, Workfiles, Publish and Delivery tools
 - [Workfiles](workfiles.md)
 - [Publishing](publishing.md)
 - [Product types](product-types.md)

@@ -233,7 +233,7 @@ The close button at the top right closes the dialog at any stage before the impo
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../../addons/power-pack/index.md) and a license.
 
 ### Mapping presets
 
@@ -260,4 +260,4 @@ With the Power Pack, a list import writes its values to the list items, so each 
 - [Users](../studio/users.md)
 - [Attributes](../studio/attributes.md)
 - [Views](../views.md)
-- [Power Pack](../../../addons/production-tracking/power-pack/index.md)
+- [Power Pack](../../../addons/power-pack/index.md)

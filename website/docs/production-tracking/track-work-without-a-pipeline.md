@@ -42,7 +42,7 @@ Uploaded versions hold review media only. Their files are stored on the AYON ser
 - They have no representations, so the delivery tools that copy published files do not apply to them; see [Prepare deliveries](deliveries.md).
 - Files are not converted on upload; they must be in a format the browser plays, see [Supported formats](../ayon/web-ui/web-viewer.md#supported-formats).
 
-When the files need to be part of the pipeline, for example plates from a vendor, they are published with the [Tray Publisher](../addons/essentials/traypublisher/index.md) instead, which puts them in the project storage.
+When the files need to be part of the pipeline, for example plates from a vendor, they are published with the [Tray Publisher](../addons/traypublisher/index.md) instead, which puts them in the project storage.
 
 ## Related
 

@@ -28,7 +28,7 @@ Access groups can be given in several projects in one step, for example to put a
 Teams are also used to reach people:
 
 - A comment can mention a whole team, and every member gets the message in their inbox.
-- With the [Power Pack](../addons/production-tracking/power-pack/index.md), access lists such as comment categories, shared views and list access can name a team instead of each person.
+- With the [Power Pack](../addons/power-pack/index.md), access lists such as comment categories, shared views and list access can name a team instead of each person.
 
 Roles and leaders describe people; they grant no permissions. Tasks are assigned to people, not to teams.
 

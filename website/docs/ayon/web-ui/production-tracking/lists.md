@@ -23,7 +23,7 @@ sources:
 
 ![The Lists page of wing_it: the lists table on the left with the Trailer list selected, its eleven shots in the items table with status, tags, priority and description, and the list details on the right; the Compare with button and the summary footer are Power features](../../assets/web-ui/lists/page.webp)
 
-A list collects folders, tasks or versions from anywhere in a project into one table, outside the folder hierarchy: shots for a trailer, versions for dailies, tasks to chase, or a personal to-do list. The lists table on the left chooses the list, the items table in the middle shows and edits its items, and the panel on the right shows the list details or the selected item in the [details panel](../details-panel.md). Items are added from other pages with **Add to list**, for example from [Task progress](task-progress.md), [Products](products.md) or the [Project overview](overview.md). Lists of the review session type are shown by the [Review addon](../../../addons/production-tracking/review/index.md) instead.
+A list collects folders, tasks or versions from anywhere in a project into one table, outside the folder hierarchy: shots for a trailer, versions for dailies, tasks to chase, or a personal to-do list. The lists table on the left chooses the list, the items table in the middle shows and edits its items, and the panel on the right shows the list details or the selected item in the [details panel](../details-panel.md). Items are added from other pages with **Add to list**, for example from [Task progress](task-progress.md), [Products](products.md) or the [Project overview](overview.md). Lists of the review session type are shown by the [Review addon](../../../addons/review/index.md) instead.
 
 ## Lists and items
 
@@ -109,7 +109,7 @@ An item, in the items table: **Copy** (`Ctrl`+`C`), **Paste** (`Ctrl`+`V`), **Sh
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../../addons/power-pack/index.md) and a license.
 
 ### List folders
 
@@ -157,10 +157,10 @@ Admins and managers always have full control. A list without access settings is 
 
 ## Related
 
-- [Review sessions](../../../addons/production-tracking/review/index.md)
+- [Review sessions](../../../addons/review/index.md)
 - [Project overview](overview.md)
 - [Products and versions](products.md)
 - [Import CSV](../dialogs/import-csv.md)
 - [Views](../views.md)
 - [Details panel](../details-panel.md)
-- [Power Pack](../../../addons/production-tracking/power-pack/index.md)
+- [Power Pack](../../../addons/power-pack/index.md)

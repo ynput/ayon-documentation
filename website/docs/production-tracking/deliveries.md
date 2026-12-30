@@ -26,7 +26,7 @@ A [list](../ayon/web-ui/production-tracking/lists.md) of versions is the natural
 </Column>
 </Columns>
 
-With the [Power Pack](../addons/production-tracking/power-pack/index.md), a list can have its own [attributes](../ayon/web-ui/production-tracking/lists.md#list-attributes-and-list-values), such as a delivery date, the vendor or an approval checkbox per item, and [access settings](../ayon/web-ui/production-tracking/lists.md#list-access) that limit who can change it.
+With the [Power Pack](../addons/power-pack/index.md), a list can have its own [attributes](../ayon/web-ui/production-tracking/lists.md#list-attributes-and-list-values), such as a delivery date, the vendor or an approval checkbox per item, and [access settings](../ayon/web-ui/production-tracking/lists.md#list-access) that limit who can change it.
 
 ## Pick the approved versions
 
@@ -49,7 +49,7 @@ The action copies files that were published through the pipeline. Versions uploa
 
 ## Re-process for the client's specification
 
-When the client needs another format, resolution or color space than the published files, the [Batch delivery addon](../addons/pipeline-features/batch-delivery/index.md) sends the selected versions to a Deadline render farm, where Nuke re-processes them by a delivery preset and publishes the result back to the project. It needs a Deadline farm and Nuke, and a subscription that includes the addon.
+When the client needs another format, resolution or color space than the published files, the [Batch delivery addon](../addons/batch-delivery/index.md) sends the selected versions to a Deadline render farm, where Nuke re-processes them by a delivery preset and publishes the result back to the project. It needs a Deadline farm and Nuke, and a subscription that includes the addon.
 
 ## Send a delivery sheet
 
@@ -60,6 +60,6 @@ With the Power Pack, a list or the Overview can be [exported](../ayon/web-ui/pro
 - [Lists](../ayon/web-ui/production-tracking/lists.md)
 - [Products](../ayon/web-ui/production-tracking/products.md)
 - [Loader: Delivery](../pipeline/loader.md#delivery)
-- [Core addon](../addons/essentials/core/index.md)
-- [Batch delivery addon](../addons/pipeline-features/batch-delivery/index.md)
+- [Core addon](../addons/core/index.md)
+- [Batch delivery addon](../addons/batch-delivery/index.md)
 - [Production workflow](../ayon/how-ayon-works/production-workflow.md#9-deliver)

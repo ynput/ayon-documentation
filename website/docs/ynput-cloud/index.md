@@ -26,7 +26,7 @@ A subscription can be used in two ways:
 | Organization | The studio. A person can create an organization or be invited to one. Members of an organization can invite teammates, change subscriptions and oversee billing. |
 | Instance | An AYON server under an organization, with its own domain `<name>.ayon.app` and its own subscription. An organization can have several. Ynput Cloud calls it an instance (the help center calls it a workspace); this site calls it an AYON server. |
 
-A Ynput Cloud account is not an account on the AYON server. Artists and managers use their AYON server account every day to track tasks, launch software and publish. The Ynput Cloud login can also be enabled as a login method for the AYON server, see the [Ynput Cloud addon](../addons/server-features/ynput-cloud/index.md).
+A Ynput Cloud account is not an account on the AYON server. Artists and managers use their AYON server account every day to track tasks, launch software and publish. The Ynput Cloud login can also be enabled as a login method for the AYON server, see the [Ynput Cloud addon](../addons/ynput-cloud/index.md).
 
 ## Log in
 
@@ -136,4 +136,4 @@ Ynput's security, compliance and data processing policies are on the [Trust Cent
 
 - [Cloud deployment](../ayon/deployment/cloud.md)
 - [On-premise deployment](../ayon/deployment/on-premise.md)
-- [Ynput Cloud addon](../addons/server-features/ynput-cloud/index.md)
+- [Ynput Cloud addon](../addons/ynput-cloud/index.md)

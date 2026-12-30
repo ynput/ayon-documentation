@@ -25,9 +25,9 @@ The steps are Pyblish plugins of the [publish](publishing.md) that run on the re
 4. **Extract Review** (`ExtractReview`) encodes the review outputs with FFmpeg, for example an H.264 `mp4`, as new representations.
 5. **Extract Burnin** (`ExtractBurnin`) overlays text such as the frame number, the shot name or the date onto the review movie with FFmpeg.
 
-Other addons can add steps. The [Slater](../addons/pipeline-features/slater/index.md) addon, for example, adds a slate frame before the review is encoded. The thumbnail of the version is made from the same media by **Extract Thumbnail**.
+Other addons can add steps. The [Slater](../addons/slater/index.md) addon, for example, adds a slate frame before the review is encoded. The thumbnail of the version is made from the same media by **Extract Thumbnail**.
 
-FFmpeg and OpenImageIO come from the [3rd party binaries](../addons/essentials/3rd-party-binaries/index.md) addon.
+FFmpeg and OpenImageIO come from the [3rd party binaries](../addons/3rd-party-binaries/index.md) addon.
 
 ## Color of the review
 
@@ -45,7 +45,7 @@ A version can also get a reviewable without the pipeline, by [uploading a file](
 
 ## Where it is set
 
-The outputs, tags, burnins and profiles are set in the [Core addon settings](../addons/essentials/core/settings.md#extract-review). A profile is matched by host name, product base type and task type, and each of its output definitions that passes its filters makes one review representation.
+The outputs, tags, burnins and profiles are set in the [Core addon settings](../addons/core/settings.md#extract-review). A profile is matched by host name, product base type and task type, and each of its output definitions that passes its filters makes one review representation.
 
 ## Related
 

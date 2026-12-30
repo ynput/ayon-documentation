@@ -16,7 +16,7 @@ import trace from "@site/src/data/flows/color-data-flow.json";
 
 # Color management in publishing
 
-Publishing carries color information with the images it produces. The colorspace of every image representation is recorded in a `colorspaceData` entry. Optional extraction plugins convert images with OpenImageIO (`oiiotool`) using the OCIO config of the context, and the review plugins turn the result into playable media (image or movie) with FFmpeg. This page describes how the colorspace is detected, which plugins read and write it, in which order the plugins run, and where the limits are. The OCIO config used here is the one resolved at launch, see [Color management on launch](color-management-on-launch.md). The settings of the plugins are listed in [Core addon settings](../addons/essentials/core/settings.md).
+Publishing carries color information with the images it produces. The colorspace of every image representation is recorded in a `colorspaceData` entry. Optional extraction plugins convert images with OpenImageIO (`oiiotool`) using the OCIO config of the context, and the review plugins turn the result into playable media (image or movie) with FFmpeg. This page describes how the colorspace is detected, which plugins read and write it, in which order the plugins run, and where the limits are. The OCIO config used here is the one resolved at launch, see [Color management on launch](color-management-on-launch.md). The settings of the plugins are listed in [Core addon settings](../addons/core/settings.md).
 
 ## Overview
 
@@ -131,7 +131,7 @@ Pick a case and select a step to see what happens to the color data there. The p
 
 ### When it runs
 
-The plugin picks the most specific matching profile of **Extract OIIO Transcode** in the [Core addon settings](../addons/essentials/core/settings.md#oiio-and-otio), by product base type, host, task and product name. Within that profile, a representation is converted when:
+The plugin picks the most specific matching profile of **Extract OIIO Transcode** in the [Core addon settings](../addons/core/settings.md#oiio-and-otio), by product base type, host, task and product name. Within that profile, a representation is converted when:
 
 - its name matches one of the profile's representation names (regular expressions; empty matches all);
 - its extension is `exr`, `jpg`, `jpeg`, `png`, `dpx`, `tif` or `tiff`, and it has files;
@@ -186,7 +186,7 @@ Review media is made by **Extract Review** from representations that have the ta
 | Aspect | Behavior |
 |---|---|
 | Input representations | Tag `review` present; not tagged `thumbnail` or `passing`; extension in `exr`, `jpg`, `jpeg`, `png`, `dpx`, `tga`, `tiff`, `tif`, `psd`, `mov`, `mp4`. |
-| Profile | Matched by host name, product base type and task type ([Core addon settings](../addons/essentials/core/settings.md#extract-review)). |
+| Profile | Matched by host name, product base type and task type ([Core addon settings](../addons/core/settings.md#extract-review)). |
 | Outputs | One new representation per output definition that passes its filters (families, product names, custom tags of the representation, single-frame or multi-frame input). |
 | Encoding | FFmpeg, driven by the output definition: filters, input and output arguments, size, overscan, letter box, background, missing-frame handling. |
 | Color | No OCIO transform. With the default definitions, the movie output uses the FFmpeg input argument `-apply_trc gamma22` and BT.709 flags (`-color_range tv`, `-colorspace bt709`, `-color_primaries bt709`, `-color_trc bt709`); the single-image output (`png`) does no color conversion. |
@@ -213,7 +213,7 @@ An image encoded without one of these routes shows the scene-referred values as 
 
 ## Thumbnails
 
-**Extract Thumbnail** creates a JPEG thumbnail from one image of the instance. Its profiles are in the [Core addon settings](../addons/essentials/core/settings.md#extract-thumbnail-and-thumbnail-from-source).
+**Extract Thumbnail** creates a JPEG thumbnail from one image of the instance. Its profiles are in the [Core addon settings](../addons/core/settings.md#extract-thumbnail-and-thumbnail-from-source).
 
 | Aspect | Behavior |
 |---|---|
@@ -262,6 +262,6 @@ An image encoded without one of these routes shows the scene-referred values as 
 - [Publishing](publishing.md)
 - [Publisher](publisher.md)
 - [Loader](loader.md)
-- [Core addon settings](../addons/essentials/core/settings.md): groups **Color management (ImageIO)**, **Extract Thumbnail and Thumbnail from source**, **OIIO and OTIO**, **Extract Review** and **Extract Burnin**
-- [OCIO configs addon](../addons/essentials/ocio/index.md)
-- [TrayPublisher addon](../addons/essentials/traypublisher/index.md)
+- [Core addon settings](../addons/core/settings.md): groups **Color management (ImageIO)**, **Extract Thumbnail and Thumbnail from source**, **OIIO and OTIO**, **Extract Review** and **Extract Burnin**
+- [OCIO configs addon](../addons/ocio/index.md)
+- [TrayPublisher addon](../addons/traypublisher/index.md)

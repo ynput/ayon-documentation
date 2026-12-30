@@ -47,14 +47,14 @@ The **Default projects access** of a user, set on the Users page, gives them gro
 
 ## Bring in external reviewers
 
-Clients and other external people do not need an account: with the [Review addon](../addons/production-tracking/review/index.md), they join a review session as guests and see only that session, never the rest of the project. What guests can do is described in [Bring clients into review](client-review.md).
+Clients and other external people do not need an account: with the [Review addon](../addons/review/index.md), they join a review session as guests and see only that session, never the rest of the project. What guests can do is described in [Bring clients into review](client-review.md).
 
 ## Keep some conversations and items private
 
 <Columns widths="45 55">
 <Column>
 
-With the [Power Pack](../addons/production-tracking/power-pack/index.md), access can be set on single items as well:
+With the [Power Pack](../addons/power-pack/index.md), access can be set on single items as well:
 
 - **Comment categories** limit who sees a comment, for example internal notes that clients in a review session must not read. See [Comment categories](../ayon/web-ui/details-panel.md#comment-categories).
 - **Lists** get their own access, so a list of shots for one vendor or one delivery can be shown only to the people who need it. See [List access](../ayon/web-ui/production-tracking/lists.md#list-access).
@@ -73,7 +73,7 @@ With the [Power Pack](../addons/production-tracking/power-pack/index.md), access
 <Columns widths="45 55">
 <Column>
 
-The plan of a studio holds information not everyone should see or change, such as who is booked on an unannounced project or what a person costs. In the [Planner](../addons/production-tracking/planner/index.md), **event access** decides who sees the details of bookings and who can edit them, for the studio and per project, and each custom attribute of bookings and resources, such as a day rate, has its own access. Editing task dates on the Schedule follows the access groups of the project instead. See [Access and permissions](../addons/production-tracking/planner/index.md#access-and-permissions).
+The plan of a studio holds information not everyone should see or change, such as who is booked on an unannounced project or what a person costs. In the [Planner](../addons/planner/index.md), **event access** decides who sees the details of bookings and who can edit them, for the studio and per project, and each custom attribute of bookings and resources, such as a day rate, has its own access. Editing task dates on the Schedule follows the access groups of the project instead. See [Access and permissions](../addons/planner/index.md#access-and-permissions).
 
 </Column>
 <Column>
@@ -91,7 +91,7 @@ Managers and admins are never limited by access groups, so their pages show the 
 
 - The [Overview](../ayon/web-ui/production-tracking/overview.md) and [Task progress](../ayon/web-ui/production-tracking/task-progress.md) list only the folders and tasks the user may read, and cells the user may not change are read-only in the Overview.
 - [Home tasks](../ayon/web-ui/home/tasks.md) shows the tasks of other users to admins and managers, and to other users only when none of the selected projects has read restrictions in their access group.
-- [Reports](../addons/production-tracking/reports/index.md) count only the entities of folders the user can access.
+- [Reports](../addons/reports/index.md) count only the entities of folders the user can access.
 - In the Planner, users who are not managers see the resource of another person only when they share a project with that person.
 
 ## Related
@@ -101,5 +101,5 @@ Managers and admins are never limited by access groups, so their pages show the 
 - [Permissions (studio settings)](../ayon/web-ui/studio/permissions.md)
 - [Project access](../ayon/web-ui/project/project-access.md)
 - [Project permissions](../ayon/web-ui/project/project-permissions.md)
-- [Review addon](../addons/production-tracking/review/review-tab.md#guest-access)
-- [Planner addon](../addons/production-tracking/planner/index.md#access-and-permissions)
+- [Review addon](../addons/review/review-tab.md#guest-access)
+- [Planner addon](../addons/planner/index.md#access-and-permissions)

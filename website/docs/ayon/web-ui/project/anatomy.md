@@ -112,7 +112,7 @@ Path on macOS.
 ## Templates
 
 :::tip Templates are chosen in the Core addon settings
-The anatomy only defines templates by name. Which template a tool uses is decided by profiles in the [Core addon settings](../../../addons/essentials/core/settings.md#workfiles): each profile matches a context, such as a task type or a host, and names a template of one group. A new template is used only once a profile names it, renaming or removing a template needs the profiles that name it changed too, and a profile that names a missing template makes the save or publish fail. See [How the anatomy and the Core settings work together](../../../pipeline/naming-conventions.md#how-the-anatomy-and-the-core-settings-work-together).
+The anatomy only defines templates by name. Which template a tool uses is decided by profiles in the [Core addon settings](../../../addons/core/settings.md#workfiles): each profile matches a context, such as a task type or a host, and names a template of one group. A new template is used only once a profile names it, renaming or removing a template needs the profiles that name it changed too, and a profile that names a missing template makes the save or publish fail. See [How the anatomy and the Core settings work together](../../../pipeline/naming-conventions.md#how-the-anatomy-and-the-core-settings-work-together).
 :::
 
 Path templates turn the context of a work file or a publish into a directory and a file name. Templates are kept in groups, and each entry has a name. The keys, syntax and padding formats used in templates are described in [Naming conventions](../../../pipeline/naming-conventions.md#template-syntax).
@@ -172,7 +172,7 @@ A single template string. **Others** entries only.
 
 ### Work
 
-The work area of a task, where the Workfiles tool saves and lists work files, and the work file name. Selected by **Workfile template profiles** in the [Core addon settings](../../../addons/essentials/core/settings.md#workfiles); the shipped profiles select `default`, and `unreal` for the Unreal host.
+The work area of a task, where the Workfiles tool saves and lists work files, and the work file name. Selected by **Workfile template profiles** in the [Core addon settings](../../../addons/core/settings.md#workfiles); the shipped profiles select `default`, and `unreal` for the Unreal host.
 
 | Name | Directory template | File name template |
 |---|---|---|
@@ -181,7 +181,7 @@ The work area of a task, where the Workfiles tool saves and lists work files, an
 
 ### Publish
 
-The directory and file names of published versions. Selected by **Template name profiles** in the [Core addon settings](../../../addons/essentials/core/settings.md#publish-tool), by product base type, host, task type and task name. In the table, "default directory" stands for `{root[work]}/{project[name]}/{hierarchy}/{folder[name]}/publish/{product[type]}/{product[name]}/{@version}`.
+The directory and file names of published versions. Selected by **Template name profiles** in the [Core addon settings](../../../addons/core/settings.md#publish-tool), by product base type, host, task type and task name. In the table, "default directory" stands for `{root[work]}/{project[name]}/{hierarchy}/{folder[name]}/publish/{product[type]}/{product[name]}/{@version}`.
 
 | Name | Directory template | File name template |
 |---|---|---|
@@ -198,7 +198,7 @@ Templates with `originalBasename` keep the names of the source files. A director
 
 ### Hero
 
-The path of the hero version, the unversioned copy of the latest version of a product. Selected by **Hero template name profiles** in the [Core addon settings](../../../addons/essentials/core/settings.md#publish-tool).
+The path of the hero version, the unversioned copy of the latest version of a product. Selected by **Hero template name profiles** in the [Core addon settings](../../../addons/core/settings.md#publish-tool).
 
 | Name | Directory template | File name template |
 |---|---|---|
@@ -210,7 +210,7 @@ Output paths of the **Deliver Versions** action of the [Browser](../../../pipeli
 
 ### Staging directories
 
-Directories for the temporary files written while publishing. Selected by **Custom Staging Dir Profiles** in the [Core addon settings](../../../addons/essentials/core/settings.md#publish-tool); without a matching profile a temporary directory is used. The group is empty by default, and not every host integration supports custom staging directories.
+Directories for the temporary files written while publishing. Selected by **Custom Staging Dir Profiles** in the [Core addon settings](../../../addons/core/settings.md#publish-tool); without a matching profile a temporary directory is used. The group is empty by default, and not every host integration supports custom staging directories.
 
 ### Others
 
@@ -550,4 +550,4 @@ A profile in the Core addon settings names a template that the project anatomy d
 - [Storage](../../how-ayon-works/storage.md)
 - [AYON entities](../../how-ayon-works/entities.md)
 - [Naming conventions](../../../pipeline/naming-conventions.md)
-- [Core addon settings](../../../addons/essentials/core/settings.md)
+- [Core addon settings](../../../addons/core/settings.md)

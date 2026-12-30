@@ -81,13 +81,13 @@ The common filters are:
 A setting adds other filters when it needs them, such as folder types, folder paths, product types, product names or representation names. An empty filter matches everything.
 
 :::tip Finding a host name
-Check the **Host name** of the application group in the [Applications addon](../../addons/essentials/applications/settings.md#applications-definitions) settings, or the `AYON_HOST_NAME` environment variable in an application launched from AYON.
+Check the **Host name** of the application group in the [Applications addon](../../addons/applications/settings.md#applications-definitions) settings, or the `AYON_HOST_NAME` environment variable in an application launched from AYON.
 
 Tools without an application have their own:
 
-- [Tray Publisher](../../addons/essentials/traypublisher/index.md): `traypublisher`
-- [Web Publisher](../../addons/pipeline-features/web-publisher/index.md): `webpublisher`
-- [Batch Ingest](../../addons/pipeline-features/batch-ingest/index.md): `batchingest`
+- [Tray Publisher](../../addons/traypublisher/index.md): `traypublisher`
+- [Web Publisher](../../addons/web-publisher/index.md): `webpublisher`
+- [Batch Ingest](../../addons/batch-ingest/index.md): `batchingest`
 :::
 
 ## Site IDs
@@ -208,6 +208,6 @@ Project bundles exist for the Production and Staging variants only, one per vari
 - [Studio settings](../web-ui/studio/studio-settings.md)
 - [App header](../web-ui/app-header.md)
 - [Permissions](permissions.md)
-- [Core addon settings](../../addons/essentials/core/settings.md)
+- [Core addon settings](../../addons/core/settings.md)
 - [Addons](../../addons/index.md)
 - [Self-hosting](../deployment/on-premise.md)

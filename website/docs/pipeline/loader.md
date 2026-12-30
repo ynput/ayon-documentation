@@ -194,7 +194,7 @@ A view stores the column set and order, sort, row height, grouping, filters, dis
 |---|---|
 | **Working view** | The current working state of the user, with a reset control (**Reset to default**). |
 | **My views** | Views of the signed in user. |
-| **Shared views** | Views shared with the user. Sharing is a Power feature of the [Power Pack](../addons/production-tracking/power-pack/index.md). |
+| **Shared views** | Views shared with the user. Sharing is a Power feature of the [Power Pack](../addons/power-pack/index.md). |
 | **Default view** | Control that saves the current view as the default view of the project, or removes it. |
 | **Create new view...** | Creates a view from the current state. |
 
@@ -262,7 +262,7 @@ The action deletes the files, the representation entities and the version entiti
 
 ## Site Sync
 
-With the [Site Sync addon](../addons/pipeline-features/sitesync/index.md) enabled for the project, files of a representation can exist on some sites and not on others, for example on the studio storage but not yet on a freelancer's local drive. The Loader then shows where each representation is available and can move it.
+With the [Site Sync addon](../addons/sitesync/index.md) enabled for the project, files of a representation can exist on some sites and not on others, for example on the studio storage but not yet on a freelancer's local drive. The Loader then shows where each representation is available and can move it.
 
 The **active site** is the site of this machine, the one the files are used from. The **remote site** is the other side of the synchronization, for example the studio server or a cloud storage.
 
@@ -282,7 +282,7 @@ Before the current interface, **Load...** opened an older window with three pane
 
 1. the AYON server is older than 1.15.0, which the current interface needs;
 2. the environment variable `AYON_USE_LEGACY_LOADER` is `1` (`0` forces the current interface);
-3. the core setting [Use legacy loader](../addons/essentials/core/settings.md#loader) is on (off by default).
+3. the core setting [Use legacy loader](../addons/core/settings.md#loader) is on (off by default).
 
 The loader plugins of the integrations, the containers and the actions work the same way in both interfaces. Only the legacy interface reads the core setting **Product type filtering**, which presets its product type filter per host and task type.
 
@@ -298,10 +298,10 @@ The current interface needs AYON server 1.15.0 or newer; older servers get the l
 
 ## Tool settings
 
-Tool settings are set in the studio settings and can be overridden per project. The Loader is set up in the Core addon settings under [Tools > Loader](../addons/essentials/core/settings.md#loader):
+Tool settings are set in the studio settings and can be overridden per project. The Loader is set up in the Core addon settings under [Tools > Loader](../addons/core/settings.md#loader):
 
 - **Use legacy loader** switches to the legacy interface.
-- **Actions** hides individual core actions (open file, copy file path, copy file, delete old and selected versions, calculate versions size, create hero version), see [Loader actions](../addons/essentials/core/pipeline.md#loader-actions).
+- **Actions** hides individual core actions (open file, copy file path, copy file, delete old and selected versions, calculate versions size, create hero version), see [Loader actions](../addons/core/pipeline.md#loader-actions).
 - **Product type filtering** applies to the legacy interface only.
 
 Other settings that change what the Loader offers:
@@ -315,7 +315,7 @@ Other settings that change what the Loader offers:
 - [Scene Inventory](scene-inventory.md): manages what was loaded.
 - [Workfiles](workfiles.md), [Publisher](publisher.md): other tools of the AYON menu.
 - [Product types](product-types.md): the kinds of products that are listed.
-- [Site Sync addon](../addons/pipeline-features/sitesync/index.md).
+- [Site Sync addon](../addons/sitesync/index.md).
 - [Tray and Launcher window](tray-and-launcher-window.md): the tray menu entry **Browser**.
 - [Pipeline tools](pipeline-tools.md): overview of all desktop tools.
 - [Products page](../ayon/web-ui/production-tracking/products.md) of the web app, which uses the same kind of table.

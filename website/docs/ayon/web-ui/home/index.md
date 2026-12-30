@@ -35,8 +35,8 @@ The web app has two Home pages of its own. The other tabs come from addons, so t
 |---|---|---|---|
 | **Tasks** | Built in | `/dashboard/tasks` | [Home tasks](tasks.md): the tasks assigned to the user, or to other users, as a board or a list. |
 | **Projects** | Built in | `/dashboard/projects` | [Home projects](projects.md): all projects in one table, with project folders and a details panel. |
-| **Plan** | Planner addon | `/dashboard/bookings` | A timeline of the resources, such as people, with their capacity and workload, and planning scenarios. The URI bar reads **Dashboard / Bookings**. See the [Planner addon](../../../addons/production-tracking/planner/index.md). |
-| **Resources** | Planner addon | `/dashboard/resources` | The table of resources that the plan uses, such as people, with their type and attributes. See the [Planner addon](../../../addons/production-tracking/planner/index.md). |
+| **Plan** | Planner addon | `/dashboard/bookings` | A timeline of the resources, such as people, with their capacity and workload, and planning scenarios. The URI bar reads **Dashboard / Bookings**. See the [Planner addon](../../../addons/planner/index.md). |
+| **Resources** | Planner addon | `/dashboard/resources` | The table of resources that the plan uses, such as people, with their type and attributes. See the [Planner addon](../../../addons/planner/index.md). |
 | **Planner** | Built in, without the Planner addon | `/dashboard/planner` | A preview of what the Planner addon provides, shown in place of **Plan** and **Resources** when the addon is not in the bundle. |
 | Other addon tabs | Addons | `/dashboard/<page>` or `/dashboard/addon/<addon name>` | Documented with each addon. An addon can limit its tab to admins or to managers. |
 
@@ -44,7 +44,7 @@ The help button at the right end of the tab row (**Get help for this page**) ope
 
 ## Opening Home
 
-The server root `/` and `/dashboard` both open `/dashboard/tasks`. The URI bar shows Home as **Dashboard**, for example **Dashboard / Tasks**, because its URL paths start with `/dashboard`. Home is not related to the dashboards of the [Reports addon](../../../addons/production-tracking/reports/index.md), which are a tab of each project.
+The server root `/` and `/dashboard` both open `/dashboard/tasks`. The URI bar shows Home as **Dashboard**, for example **Dashboard / Tasks**, because its URL paths start with `/dashboard`. Home is not related to the dashboards of the [Reports addon](../../../addons/reports/index.md), which are a tab of each project.
 
 Guests see "Sorry, you don't have access to this page" in place of every Home page.
 
@@ -56,6 +56,6 @@ When the server has no projects, **Tasks** and **Projects** show **No Projects**
 
 - [Home tasks](tasks.md)
 - [Home projects](projects.md)
-- [Planner addon](../../../addons/production-tracking/planner/index.md)
+- [Planner addon](../../../addons/planner/index.md)
 - [App header](../app-header.md)
 - [Keyboard shortcuts](../quick-navigation.md#keyboard-shortcuts)

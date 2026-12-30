@@ -10,7 +10,7 @@ verified: 2026-11-17
 <Columns widths="45 55">
 <Column>
 
-A task such as the compositing of a shot is often several smaller jobs: roto, cleanup, keying, grading. Making each of them a task of its own adds work files, statuses and review steps that nobody needs. Subtasks keep them inside the task as a checklist with assignees and dates, so the task stays one piece of work in the pipeline and in the schedule, while the steps inside it can be followed. Subtasks are provided by the [Planner addon](../addons/production-tracking/planner/index.md); their fields and controls are described in [Subtasks](../addons/production-tracking/planner/subtasks.md).
+A task such as the compositing of a shot is often several smaller jobs: roto, cleanup, keying, grading. Making each of them a task of its own adds work files, statuses and review steps that nobody needs. Subtasks keep them inside the task as a checklist with assignees and dates, so the task stays one piece of work in the pipeline and in the schedule, while the steps inside it can be followed. Subtasks are provided by the [Planner addon](../addons/planner/index.md); their fields and controls are described in [Subtasks](../addons/planner/subtasks.md).
 
 </Column>
 <Column>
@@ -49,7 +49,7 @@ The **Subtasks** column of the [Project overview](../ayon/web-ui/production-trac
 
 <!-- screenshot: Schedule of wing_it with a compositing task split into three dated subtask bars below its parent bar -->
 
-Subtasks with a start and an end date appear as bars in the project's **Schedule**, below the bar of their task. A long task can be split into dated subtasks right on the timeline, and the task bar can stretch to cover its subtasks, so the plan shows when each step happens and who does it. See [Planning](planning.md) and the [Schedule](../addons/production-tracking/planner/schedule-tab.md) of the Planner addon.
+Subtasks with a start and an end date appear as bars in the project's **Schedule**, below the bar of their task. A long task can be split into dated subtasks right on the timeline, and the task bar can stretch to cover its subtasks, so the plan shows when each step happens and who does it. See [Planning](planning.md) and the [Schedule](../addons/planner/schedule-tab.md) of the Planner addon.
 
 ## Reuse the same checklist
 
@@ -57,7 +57,7 @@ Subtasks are copied and pasted as tab-separated text, one subtask per line. A ch
 
 ## Related
 
-- [Subtasks](../addons/production-tracking/planner/subtasks.md) in the Planner addon
+- [Subtasks](../addons/planner/subtasks.md) in the Planner addon
 - [Planning](planning.md)
 - [See where every task stands](tracking-progress.md)
 - [Details panel](../ayon/web-ui/details-panel.md)

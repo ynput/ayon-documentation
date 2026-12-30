@@ -55,7 +55,7 @@ People also follow work without being mentioned. Assignees, authors of versions 
 
 A good note says exactly what to fix. The comment editor helps with that:
 
-- **Frame links and annotations:** in the [web viewer](../ayon/web-ui/web-viewer.md#comments-and-frames), a comment can point to a frame or a frame range, and with the [Power Pack](../addons/production-tracking/power-pack/index.md) carry a drawing on the frame.
+- **Frame links and annotations:** in the [web viewer](../ayon/web-ui/web-viewer.md#comments-and-frames), a comment can point to a frame or a frame range, and with the [Power Pack](../addons/power-pack/index.md) carry a drawing on the frame.
 - **Checklists:** a list of fixes inside a comment, which the artist ticks off. The feed shows the progress, for example `2/3`.
 - **Attachments:** reference images or files dropped into the comment.
 - **Reactions:** a thumbs up or another reaction acknowledges a note without another comment, and sends no notification.

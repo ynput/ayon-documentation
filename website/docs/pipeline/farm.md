@@ -111,23 +111,23 @@ The publish job builds its environment itself: the `publish` command asks the Ap
 
 Two settings shape the farm environment:
 
-- Environment values in the [Applications settings](../addons/essentials/applications/settings.md) can be split into groups instead of a single value. Render jobs on the farm request the group `farm`, while launches on workstations, and the publish job on the farm, use the group `standard`, so a variable can point to a different path on the farm, or exist only there. A variable that is split into groups and has no value for the requested group is left out.
-- **Filter farm environment** in the [Core settings](../addons/essentials/core/settings.md#filter-farm-environment) removes or rewrites variables for farm publish launches, per host, task type, task or folder.
+- Environment values in the [Applications settings](../addons/applications/settings.md) can be split into groups instead of a single value. Render jobs on the farm request the group `farm`, while launches on workstations, and the publish job on the farm, use the group `standard`, so a variable can point to a different path on the farm, or exist only there. A variable that is split into groups and has no value for the requested group is left out.
+- **Filter farm environment** in the [Core settings](../addons/core/settings.md#filter-farm-environment) removes or rewrites variables for farm publish launches, per host, task type, task or folder.
 
 ## What a studio needs on the farm
 
 - **The AYON launcher on every render node** that runs AYON: render nodes run the launcher for the publish jobs (and, with Deadline and Royal Render, for environment extraction) and download the bundle's addons like any workstation, see [Render nodes](../ayon/workstation-setup.md#render-nodes). Dedicated render nodes of one operating system can share one site ID to reduce the load on the server.
 - **A connection to the AYON server.** The farm needs the server URL and an API key, normally of a service user.
 - **The farm addon in the bundle**, configured with the farm manager's address or root paths, see [Bundles](../ayon/how-ayon-works/bundles.md), and the farm addon's own files or packages in the farm manager.
-- **The applications and storage on the render nodes.** The rendering software has to be installed, with its executables defined in the [Applications settings](../addons/essentials/applications/settings.md) for the render nodes' operating system, and the project roots have to be reachable from the nodes.
+- **The applications and storage on the render nodes.** The rendering software has to be installed, with its executables defined in the [Applications settings](../addons/applications/settings.md) for the render nodes' operating system, and the project roots have to be reachable from the nodes.
 
 ## Supported farm managers
 
 | Farm manager | Addon | Submits from |
 |---|---|---|
-| AWS Thinkbox Deadline | [Deadline](../addons/farm-managers/deadline/index.md) | After Effects, Blender, CelAction, Cinema 4D, Fusion, Harmony, Houdini, 3ds Max, Maya, Nuke, Unreal |
-| AWS Deadline Cloud | [AWS Deadline Cloud](../addons/farm-managers/deadline-cloud/index.md) (unreleased) | Maya, Houdini, Nuke, Blender |
-| Royal Render | [Royal Render](../addons/farm-managers/royal-render/index.md) | Render jobs from Maya and Nuke, cache jobs from Maya |
+| AWS Thinkbox Deadline | [Deadline](../addons/deadline/index.md) | After Effects, Blender, CelAction, Cinema 4D, Fusion, Harmony, Houdini, 3ds Max, Maya, Nuke, Unreal |
+| AWS Deadline Cloud | [AWS Deadline Cloud](../addons/deadline-cloud/index.md) (unreleased) | Maya, Houdini, Nuke, Blender |
+| Royal Render | [Royal Render](../addons/royal-render/index.md) | Render jobs from Maya and Nuke, cache jobs from Maya |
 
 When the instance is flagged for the farm, **Collect Farm Target** (Core) records which farm addon renders it: the first enabled one of Deadline and Royal Render, in that order. The publish fails when the instance is flagged for the farm and none of them is enabled. AWS Deadline Cloud does not use this flag: it has its own product type.
 
@@ -146,9 +146,9 @@ flowchart TB
 - **Sending to the farm:** render creators offer a render target, for example local or farm rendering.
 - **Jobs:** the submit plugin writes a metadata JSON file into the render output folder that lists the instances, the expected files, the context and the publish options. The publish job runs the launcher's `publish` command on it with the targets `farm` and `deadline` (see [Launcher command line](launcher-command-line.md#commands)); **Collect rendered frames** reads the metadata files named in `AYON_PUBLISH_DATA` and recreates the instances, and **Validate rendered files from Deadline** checks that all expected files were rendered.
 - **More job layouts:** Houdini can split a render into an export job that writes intermediate scene files (for example `.ass` or `.ifd`) and a render job that renders them with the renderer's own Deadline plugin, which saves Houdini licenses. Maya and Houdini can send the whole publish of a scene to the farm, for example to export caches there. Maya can render tiles, assembled after the render.
-- **Job parameters:** profiles in **Render Job Settings** hold the defaults per host, task and product base type; their **Exposed Overrides** decide which of them the artist can change in the Publisher, see [Job parameters in the Publisher](../addons/farm-managers/deadline/index.md#job-parameters-in-the-publisher). **Publish Job Settings** hold the publish job's parameters and the filters per application that select the AOVs to make reviews from.
+- **Job parameters:** profiles in **Render Job Settings** hold the defaults per host, task and product base type; their **Exposed Overrides** decide which of them the artist can change in the Publisher, see [Job parameters in the Publisher](../addons/deadline/index.md#job-parameters-in-the-publisher). **Publish Job Settings** hold the publish job's parameters and the filters per application that select the AOVs to make reviews from.
 - **Task environment:** `GlobalJobPreLoad.py`, part of the repository overlay of the addon, runs for every job marked as an AYON render job. It takes the launcher executable, the AYON server URL and the API key from the Deadline `AYON` plug-in configuration, runs the extraction and sets the result on the render process. When the render nodes share an `AYON_SITE_ID`, one worker extracts the environment per job and the others reuse it from a cache file next to the render output, which cuts the requests to the server when many workers start at once.
-- **On the farm:** the repository overlay of the addon (the `AYON` plug-in, with the server URL and API key, and `GlobalJobPreLoad.py`) and a Deadline web service reachable from the workstations. See [Deadline settings](../addons/farm-managers/deadline/settings.md).
+- **On the farm:** the repository overlay of the addon (the `AYON` plug-in, with the server URL and API key, and `GlobalJobPreLoad.py`) and a Deadline web service reachable from the workstations. See [Deadline settings](../addons/deadline/settings.md).
 
 #### Rendering only some frames
 
@@ -160,7 +160,7 @@ With Core 1.10.0 or newer and a Deadline addon newer than 0.7.4 in the bundle, r
 | Custom Frames Only | Only the frames or ranges typed in **Custom Frames**, in the Deadline frame list format (`1001,1004`, `1002-1006`, `1001-1100x5`). |
 | Reuse from Last Version | The frame range of the last published version, with the typed frames re-rendered and the other frames copied from that version. It cannot extend the range beyond the last version. |
 
-When the resulting sequence has gaps, the review follows the **Handle missing frames** option of [Extract Review](../addons/essentials/core/settings.md#extract-review).
+When the resulting sequence has gaps, the review follows the **Handle missing frames** option of [Extract Review](../addons/core/settings.md#extract-review).
 
 ### AWS Deadline Cloud
 
@@ -187,7 +187,7 @@ The storage profile of the workstation decides the path. Roots marked LOCAL go t
 - **Task environment:** the render steps do not run the environment extraction above. Their software comes from Conda packages that the queue installs for each job, which on AWS-managed workers come from the `deadline-cloud` channel of AWS; the addon detects the packages from the scene. The publishing step passes the bundle names of the submitting session.
 - **On the farm:** a Deadline Cloud farm and queue with storage profiles matching the project roots; render workers, which can be managed by AWS; a publishing worker of a customer-managed fleet with the AYON launcher, a connection to the AYON server and access to the project roots; the Deadline Cloud submitter and credentials on each workstation; and the addon in the production bundle.
 
-The steps, the worker roles, the queue environment change and the Conda packages are described in [Setting up](../addons/farm-managers/deadline-cloud/index.md#setting-up) and [Conda packages](../addons/farm-managers/deadline-cloud/pipeline.md#conda-packages) on the addon page.
+The steps, the worker roles, the queue environment change and the Conda packages are described in [Setting up](../addons/deadline-cloud/index.md#setting-up) and [Conda packages](../addons/deadline-cloud/pipeline.md#conda-packages) on the addon page.
 
 ### Royal Render
 
@@ -201,9 +201,9 @@ flowchart TB
 
 - **Sending to the farm:** for Maya render and cache instances and Nuke render instances flagged for the farm, the addon's publish plugins create the Royal Render jobs.
 - **Jobs:** like Deadline, a render job and a publish job with a metadata JSON file. The publish job runs `publish` headless with the targets `royalrender` and `farm`; each job waits for the previous one.
-- **Job parameters:** the Publisher offers priority, frames per task, concurrency, GPU use and a few more. Their defaults are fixed in the plugins; the settings only select the RR root paths of a project. See [Job attributes in the Publisher](../addons/farm-managers/royal-render/index.md#job-attributes-in-the-publisher).
+- **Job parameters:** the Publisher offers priority, frames per task, concurrency, GPU use and a few more. Their defaults are fixed in the plugins; the settings only select the RR root paths of a project. See [Job attributes in the Publisher](../addons/royal-render/index.md#job-attributes-in-the-publisher).
 - **Task environment:** the preprocessing script `ayon_inject_envvar.py` from the `RR_ROOT` overlay runs the extraction and writes the result as an `.rrEnv` file for the job, because the environment list of a Royal Render job is limited to 2000 characters.
-- **On the farm:** the addon's files in `RR_ROOT`, and `AYON_EXECUTABLE`, `AYON_SERVER_URL` and `AYON_API_KEY` in the render nodes' environment. See [Royal Render settings](../addons/farm-managers/royal-render/settings.md).
+- **On the farm:** the addon's files in `RR_ROOT`, and `AYON_EXECUTABLE`, `AYON_SERVER_URL` and `AYON_API_KEY` in the render nodes' environment. See [Royal Render settings](../addons/royal-render/settings.md).
 
 ## Related
 
@@ -211,6 +211,6 @@ flowchart TB
 - [Publisher](publisher.md): where artists set the render target and job options
 - [Launcher command line](launcher-command-line.md): the `publish` command and headless use of the launcher
 - [Artist workstation setup: render nodes](../ayon/workstation-setup.md#render-nodes)
-- [Deadline addon](../addons/farm-managers/deadline/index.md), [AWS Deadline Cloud addon](../addons/farm-managers/deadline-cloud/index.md), [Royal Render addon](../addons/farm-managers/royal-render/index.md)
-- [Applications addon](../addons/essentials/applications/index.md): the `extractenvironments` command
+- [Deadline addon](../addons/deadline/index.md), [AWS Deadline Cloud addon](../addons/deadline-cloud/index.md), [Royal Render addon](../addons/royal-render/index.md)
+- [Applications addon](../addons/applications/index.md): the `extractenvironments` command
 - [Deadline setup guide](https://community.ynput.io/t/ayon-openpype-deadline-setup/468) on the community forum

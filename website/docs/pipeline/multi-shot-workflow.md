@@ -31,8 +31,8 @@ Some host addons have features made for multi-shot work:
 
 | Host | Multi-shot support |
 |---|---|
-| [Maya](../addons/3d-applications/maya/pipeline.md#layout-and-set-dress) | The **Multi-shot Layout** creator makes a layout instance for each shot under a parent folder, ordered by their clip in and clip out, and sets up the shots in the Camera Sequencer. |
-| [Houdini](../addons/3d-applications/houdini/pipeline.md#loader-hdas) | Two possible ways: a USD render ROP for each shot, each publishing to its shot, or Houdini's context options holding the shot, so that the AYON Load Shot node loads the USD of the shot the option is set to and a USD ROP publishes its stage with the context options set on the ROP. See the [Solaris example](https://community.ynput.io/t/multi-shot-workflow-solaris/2670) on the community forum. |
+| [Maya](../addons/maya/pipeline.md#layout-and-set-dress) | The **Multi-shot Layout** creator makes a layout instance for each shot under a parent folder, ordered by their clip in and clip out, and sets up the shots in the Camera Sequencer. |
+| [Houdini](../addons/houdini/pipeline.md#loader-hdas) | Two possible ways: a USD render ROP for each shot, each publishing to its shot, or Houdini's context options holding the shot, so that the AYON Load Shot node loads the USD of the shot the option is set to and a USD ROP publishes its stage with the context options set on the ROP. See the [Solaris example](https://community.ynput.io/t/multi-shot-workflow-solaris/2670) on the community forum. |
 
 ## Related
 

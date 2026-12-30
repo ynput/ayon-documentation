@@ -237,7 +237,7 @@ How the department layers and target products refer to their sublayers and refer
 
 With the latest modes an asset or shot no longer pins the versions of its layers, so a new contribution shows up everywhere without republishing the asset. The department layer extractor can also force the default prim of older layers to the AYON standard (the folder name).
 
-The settings for all of this are in the Core addon: see [USD contributions in the Core addon settings](../addons/essentials/core/settings.md#usd-contributions).
+The settings for all of this are in the Core addon: see [USD contributions in the Core addon settings](../addons/core/settings.md#usd-contributions).
 
 ## Structure of the published files
 
@@ -278,7 +278,7 @@ usdShot.usd                     no default prim, frame rate
 - A shot is initialized as an empty layer without a default prim, and its department layers are sublayered into it directly; there is no payload.
 - Each reference also stores an `AYON_uri` custom data entry with the entity URI of the contribution, so the source of a variant can be traced even when file paths are written.
 
-The USD addon adds two optional publish plugins that change the written files: **Process USD files to use relative paths**, which anchors the asset paths of a published layer to its own location, and **Extract Skeleton Pinning JSON**, described under [Pinning](#pinning-on-the-farm). See the [USD addon](../addons/pipeline-features/usd/index.md#publish-plugins).
+The USD addon adds two optional publish plugins that change the written files: **Process USD files to use relative paths**, which anchors the asset paths of a published layer to its own location, and **Extract Skeleton Pinning JSON**, described under [Pinning](#pinning-on-the-farm). See the [USD addon](../addons/usd/index.md#publish-plugins).
 
 ## The AYON USD resolver
 
@@ -304,13 +304,13 @@ The scheme `ayon+entity://` is accepted as well. The version is a number (`4` or
 
 The resolver is off until a studio turns it on. It is compiled per application version, Python version and platform, so it is not part of the addon package: the USD addon downloads or finds the build that matches the launched application and adds it to the launch environment. To enable it:
 
-1. **Turn on Binary Distribution** in the [USD addon settings](../addons/pipeline-features/usd/settings.md#binary-distribution). Turning it off also turns off the resolver.
+1. **Turn on Binary Distribution** in the [USD addon settings](../addons/usd/settings.md#binary-distribution). Turning it off also turns off the resolver.
 2. **Choose the distribution type.** `lake_fs` downloads the builds from a lakeFS server, by default the Ynput one, whose access keys (**Access Key ID**, **Secret Access Key**) are provided on request. `local` uses builds already installed in a studio folder, set in **Resolver Paths**.
 3. **Map the builds to your applications.** Each entry of **Resolver Application Paths** maps a build to an application name such as `houdini/21-0`. Add the variant names of the Applications addon to its **Application Alias** list, for example `houdini/21-0-596` for a Houdini variant named `21-0-596`, so the build is used for it.
 
 The pre-configured lakeFS list has builds for Maya 2024 to 2026 and Houdini 19.5 to 22.0 on Windows and Linux, and Unreal 5.4 on Windows. The resolver reads the server URL, API key and project from the environment AYON sets for every launched application.
 
-Without the resolver, AYON USD files that use file paths still work; only entity URIs do not resolve. A studio that does not use entity URIs, for example to deliver self-contained USD to another studio, can keep it off; the settings for that are on the [USD addon settings](../addons/pipeline-features/usd/settings.md#publish-plugins) page.
+Without the resolver, AYON USD files that use file paths still work; only entity URIs do not resolve. A studio that does not use entity URIs, for example to deliver self-contained USD to another studio, can keep it off; the settings for that are on the [USD addon settings](../addons/usd/settings.md#publish-plugins) page.
 
 <!-- screenshot: USD addon settings, Binary Distribution enabled, lakeFS settings with one Resolver Application Paths entry and its Application Alias list -->
 
@@ -330,7 +330,7 @@ Automated pinning is supported only for USD renders submitted from Houdini.
 
 When hundreds of farm tasks open the same stage, live resolving sends thousands of requests to the server, and a new publish during the job could change what `latest` points to halfway through the render. **Pinning** solves both: the resolver reads a pinning file that maps every entity URI of the stage to a fixed path and does not contact the server at all.
 
-With **Generate USD Resolver Pinning file on publish** enabled in the [USD addon settings](../addons/pipeline-features/usd/settings.md), **Extract Skeleton Pinning JSON** writes the pinning file (`<name>_pin.json`, for example `__render___pin.json`) next to the exported USD file and adds `AYON_USD_RESOLVER_ENABLE_PINNING` and `AYON_USD_RESOLVER_PINNING_FILE` to the farm job environment. A farm launch hook then maps the roots in the file to the worker's platform. Because the pinning file records what `latest` was at submission, every task renders the same versions, and an admin can retarget a broken version for the whole job by editing the pinning file instead of the USD files. See the [Deadline addon](../addons/farm-managers/deadline/index.md) for the farm side.
+With **Generate USD Resolver Pinning file on publish** enabled in the [USD addon settings](../addons/usd/settings.md), **Extract Skeleton Pinning JSON** writes the pinning file (`<name>_pin.json`, for example `__render___pin.json`) next to the exported USD file and adds `AYON_USD_RESOLVER_ENABLE_PINNING` and `AYON_USD_RESOLVER_PINNING_FILE` to the farm job environment. A farm launch hook then maps the roots in the file to the worker's platform. Because the pinning file records what `latest` was at submission, every task renders the same versions, and an admin can retarget a broken version for the whole job by editing the pinning file instead of the USD files. See the [Deadline addon](../addons/deadline/index.md) for the farm side.
 
 A pinning file can also be written outside a publish, for example for a farm job submitted by a studio tool, with the function the extractor uses. It needs the AYON USD resolver loaded, which the USD addon sets up when Houdini, Maya or Unreal is started from AYON, so it runs in the Python shell of such an application, for example:
 
@@ -391,7 +391,7 @@ Houdini has the most complete support, since Solaris works natively with USD lay
 - **Typical flow.** Load the asset or shot, add a Layer Break so the loaded layers are not written out again, author the new work, and publish it to the right department layer. Assets loaded into an assembly or layout are written into the new layer with the version they were loaded at, unless the loader writes entity URIs.
 - **Scene Inventory.** Only the products loaded through AYON nodes are listed. Assets referenced inside a loaded assembly or shot are not.
 
-See the [Houdini addon](../addons/3d-applications/houdini/index.md) for the full list of plugins and the [Loader HDAs](../addons/3d-applications/houdini/pipeline.md#loader-hdas).
+See the [Houdini addon](../addons/houdini/index.md) for the full list of plugins and the [Loader HDAs](../addons/houdini/pipeline.md#loader-hdas).
 
 ### Maya
 
@@ -401,9 +401,9 @@ Maya publishes through the Autodesk Maya USD plugin. Maya 2023 or later with May
 - **Maya USD Export Layer** publishes one layer of a Maya USD proxy stage as it is. This is how looks, layouts, lighting and other edits made directly in USD are contributed: load the asset or shot into a proxy, add a new layer as its edit target, author the changes under the root prim (for assets), then publish that layer. It publishes the `usd` product type, so naming the variant after the department (`lookMain`) keeps products readable. Textures referenced by such a layer are not copied along.
 - **Model, pointcache and animation** publishes can also write a USD representation of their regular Maya data.
 - **Loaders.** **Load USD to Maya Proxy** is the main loader for continuing work on assets and shots. **Reference Maya USD** imports USD as native Maya nodes through a reference. **Load as Arnold standin** and **Import Redshift Proxy** load USD for rendering.
-- **Multiverse** has its own creators and loaders, off by default: see [Maya third-party plugins](../addons/3d-applications/maya/third-party-plugins.md#multiverse).
+- **Multiverse** has its own creators and loaders, off by default: see [Maya third-party plugins](../addons/maya/third-party-plugins.md#multiverse).
 
-See the [Maya addon](../addons/3d-applications/maya/index.md).
+See the [Maya addon](../addons/maya/index.md).
 
 ### Blender
 
@@ -413,27 +413,27 @@ Blender converts USD to Blender objects on import and back on export, and does n
 - The world environment light is exported too unless it is removed from the scene.
 - **Load Cache** imports a USD file as Blender objects, without variant selection.
 
-See the [Blender addon](../addons/3d-applications/blender/index.md).
+See the [Blender addon](../addons/blender/index.md).
 
 ### Other applications
 
-- **3ds Max** publishes models with an **Extract Geometry (USD)** representation and loads them with **Load Model (USD)**. See the [3ds Max addon](../addons/3d-applications/3dsmax/index.md).
-- **Nuke** loads USD geometry (**Load GeoImport**, **Load GeoReference**) and cameras (**Load USD Camera**). See the [Nuke addon](../addons/compositing-editorial-applications/nuke/index.md).
-- **Fusion** loads USD files with **Load USD**. See the [Fusion addon](../addons/compositing-editorial-applications/fusion/index.md).
+- **3ds Max** publishes models with an **Extract Geometry (USD)** representation and loads them with **Load Model (USD)**. See the [3ds Max addon](../addons/3dsmax/index.md).
+- **Nuke** loads USD geometry (**Load GeoImport**, **Load GeoReference**) and cameras (**Load USD Camera**). See the [Nuke addon](../addons/nuke/index.md).
+- **Fusion** loads USD files with **Load USD**. See the [Fusion addon](../addons/fusion/index.md).
 - **Unreal** gets resolver builds from the USD addon, but the Unreal addon has no USD creators or loaders.
 
 None of these take part in the contribution workflow, because they do not publish the `usd` product type.
 
 ## Related
 
-- [USD addon](../addons/pipeline-features/usd/index.md) and its [settings](../addons/pipeline-features/usd/settings.md)
-- [USD contributions in the Core addon settings](../addons/essentials/core/settings.md#usd-contributions)
+- [USD addon](../addons/usd/index.md) and its [settings](../addons/usd/settings.md)
+- [USD contributions in the Core addon settings](../addons/core/settings.md#usd-contributions)
 - [Publishing](publishing.md)
 - [Publisher](publisher.md)
 - [Product types](product-types.md)
 - [Loader](loader.md)
 - [Scene Inventory](scene-inventory.md)
-- [Houdini addon](../addons/3d-applications/houdini/index.md), [Maya addon](../addons/3d-applications/maya/index.md), [Blender addon](../addons/3d-applications/blender/index.md)
+- [Houdini addon](../addons/houdini/index.md), [Maya addon](../addons/maya/index.md), [Blender addon](../addons/blender/index.md)
 - [OpenAssetIO](openassetio.md): AYON URIs in the file fields of applications that support OpenAssetIO
 - [AYON USD resolver on GitHub](https://github.com/ynput/ayon-usd-resolver)
 - [USD discussions on the community forum](https://community.ynput.io/tag/usd)

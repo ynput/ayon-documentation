@@ -14,20 +14,20 @@ This group has developer guides for specific addons. They explain how to work wi
 
 ## Core
 
-The [core addon](../../addons/essentials/core/index.md) is the base of the pipeline, and also has the Qt widget library of the AYON desktop tools.
+The [core addon](../../addons/core/index.md) is the base of the pipeline, and also has the Qt widget library of the AYON desktop tools.
 
 - [UI library](core-ui.md): the AYON style, variants, the paginated table model and the components of `ayon_core.ui`.
 - [UI tests](core-ui-testing.md): the visual regression tests of the components, and writing one for a new component.
 
 ## ftrack
 
-The [ftrack addon](../../addons/third-party-trackers/ftrack/index.md) runs ftrack actions in the AYON tray and in its `processor` service.
+The [ftrack addon](../../addons/ftrack/index.md) runs ftrack actions in the AYON tray and in its `processor` service.
 
 - [Custom ftrack actions](ftrack-event-handlers.md): adding user and server actions from another addon.
 
 ## Workflow
 
-The [Workflow addon](../../addons/automation/workflow/index.md) runs node-based workflows, in an application, in the launcher or on a render farm.
+The [Workflow addon](../../addons/workflow/index.md) runs node-based workflows, in an application, in the launcher or on a render farm.
 
 - [Scripting and custom nodes](workflow-scripting.md): writing and running workflows in Python, sending them to a render farm, and writing custom nodes.
 - [Event-triggered workflows](workflow-events.md): starting workflows from server events and on a schedule, with the workflow event processor.

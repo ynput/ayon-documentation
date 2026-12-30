@@ -85,7 +85,7 @@ The output pane renders ANSI color codes as colors. Its placeholder reads "Doubl
 
 ## Tool settings
 
-Tool settings are set in the studio settings and can be overridden per project. The monitor itself has no settings; it shows the records of the current OS user's launcher folder. Whether an application's output reaches it is set per application variant with **Redirect output to Process Monitor** in the [Applications addon settings](../addons/essentials/applications/settings.md#variant) (on by default). With it off, the process is still listed, but without an output file ("No output file available").
+Tool settings are set in the studio settings and can be overridden per project. The monitor itself has no settings; it shows the records of the current OS user's launcher folder. Whether an application's output reaches it is set per application variant with **Redirect output to Process Monitor** in the [Applications addon settings](../addons/applications/settings.md#variant) (on by default). With it off, the process is still listed, but without an output file ("No output file available").
 
 ## FAQ
 
@@ -99,5 +99,5 @@ While the output of an application goes to the Process Monitor, it does not appe
 
 - [Tray and Launcher window](tray-and-launcher-window.md): starts the applications that appear here, and holds the Admin submenu.
 - [AYON launcher](launcher.md): the desktop application whose local folder holds the process records.
-- [Applications addon](../addons/essentials/applications/index.md) and its [settings](../addons/essentials/applications/settings.md): application variants and the redirect setting.
+- [Applications addon](../addons/applications/index.md) and its [settings](../addons/applications/settings.md): application variants and the redirect setting.
 - [Publisher](publisher.md): the Details tab and the tray's **Publish report viewer** show publish logs, a separate tool in the same Admin submenu.

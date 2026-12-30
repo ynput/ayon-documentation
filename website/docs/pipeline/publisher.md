@@ -26,7 +26,7 @@ This page describes the window. How a publish runs (the collect, validate, extra
 ## Where it appears
 
 - **In a host application:** the AYON menu of the integration. The Maya, Nuke and Blender integrations add **Create...** (opens the **Create** tab) and **Publish...** (opens the **Publish** tab); other integrations call the same window with the tab to show. The window title is `AYON Publisher`, followed by a context subtitle when the host provides one. There is one window per host session, created on first use and reused.
-- **Outside a host application:** the Tray Publisher addon opens the same window for files from disk, see [Tray Publisher](../addons/essentials/traypublisher/index.md).
+- **Outside a host application:** the Tray Publisher addon opens the same window for files from disk, see [Tray Publisher](../addons/traypublisher/index.md).
 
 Each time the window is shown it resets: the create context is rebuilt from the scene, the publish state is cleared and the plugins are discovered again. On the first reset after opening it shows the **Create** tab, unless the caller asked for a specific tab.
 
@@ -248,8 +248,8 @@ The Publisher has no permission gate of its own: it works for any user who can r
 
 The Publisher reads these Core addon settings:
 
-- [Tools > Creator](../addons/essentials/core/settings.md#creator): which creators are listed in **Choose publish type** (creator filter profiles), and the product name profiles behind the **Product** preview. How product names are built is described in [Naming conventions: product names](naming-conventions.md#product-naming).
-- [Tools > Publish](../addons/essentials/core/settings.md#publish-tool): the minimum comment length (Validate and Publish refuse to start while the comment is shorter, with the message "Please enter a comment of at least N characters"), and **Validate plugins discovery**, the strict mode described under [Details tab](#details-tab).
+- [Tools > Creator](../addons/core/settings.md#creator): which creators are listed in **Choose publish type** (creator filter profiles), and the product name profiles behind the **Product** preview. How product names are built is described in [Naming conventions: product names](naming-conventions.md#product-naming).
+- [Tools > Publish](../addons/core/settings.md#publish-tool): the minimum comment length (Validate and Publish refuse to start while the comment is shorter, with the message "Please enter a comment of at least N characters"), and **Validate plugins discovery**, the strict mode described under [Details tab](#details-tab).
 
 The defaults of **Creator attributes** and **Publish plugin attributes** come from the settings of the addon that owns the creator or plugin, usually the host addon.
 
@@ -261,5 +261,5 @@ The defaults of **Creator attributes** and **Publish plugin attributes** come fr
 - [Loader](loader.md) and [Scene Inventory](scene-inventory.md): the tools that consume published products.
 - [Experimental tools](experimental-tools.md): includes the Pyblish Debug Stepper, which pauses a publish plugin by plugin.
 - [Process Monitor](process-monitor.md): the console output of an application, useful when a publish crash is logged there.
-- [Tray Publisher](../addons/essentials/traypublisher/index.md): the same window outside a host application.
-- [Core addon settings](../addons/essentials/core/settings.md): the Creator and Publish tool settings.
+- [Tray Publisher](../addons/traypublisher/index.md): the same window outside a host application.
+- [Core addon settings](../addons/core/settings.md): the Creator and Publish tool settings.

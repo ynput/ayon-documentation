@@ -39,7 +39,7 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Guest** | An account that only sees what is shared with it, for example in a review. See [Permissions](../how-ayon-works/permissions.md#layer-1-access-level). |
 | **Hero version** | A version of a product that has the negative of its source version number and is shown as HERO. It is an unversioned copy of the latest publish, so references to it stay valid when a new version is published. See [Publishing](../../pipeline/publishing.md). |
 | **Host** | An addon that integrates a third-party application, usually a DCC such as Maya, Houdini or Nuke, into the pipeline. |
-| **Host name** | The name AYON identifies a host addon by, for example `max` for 3ds Max. Each application in the [Applications addon](../../addons/essentials/applications/settings.md#applications-definitions) settings has the host name of its host addon, and settings use it in [Context profile filters](../how-ayon-works/settings.md#context-profile-filters). |
+| **Host name** | The name AYON identifies a host addon by, for example `max` for 3ds Max. Each application in the [Applications addon](../../addons/applications/settings.md#applications-definitions) settings has the host name of its host addon, and settings use it in [Context profile filters](../how-ayon-works/settings.md#context-profile-filters). |
 | **Inbox** | The page that collects the activity concerning the current user across projects. See [Inbox and notifications](../web-ui/inbox/index.md). |
 | **Installer** | A launcher build for one platform, stored on the AYON server so users can download it and bundles can reference it. |
 | **Instance** | See Publish instance. |
@@ -56,7 +56,7 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Multi-shot workflow** | Working on several shots from one shot, often a hero shot, in one timeline, with a publish instance for each shot. See [Multi-shot workflow](../../pipeline/multi-shot-workflow.md). |
 | **Pipeline addon** | An addon of type `pipeline`. Its client code is loaded by the launcher. A server addon runs only on the AYON server. |
 | **Pipeline release** | A tested set of addons, launchers and dependency packages published by Ynput, installed as a new bundle. See [Install pipeline release](../web-ui/dialogs/install-pipeline-release.md). |
-| **Power features** | Licensed features of the web app and server delivered by the Power Pack, marked with a lightning symbol. See [Power features](../../addons/production-tracking/power-pack/index.md). |
+| **Power features** | Licensed features of the web app and server delivered by the Power Pack, marked with a lightning symbol. See [Power features](../../addons/power-pack/index.md). |
 | **Product** | A named, typed set of published versions that belongs to a folder, for example `modelMain`. Publishing creates products and their versions. See [Product types](../../pipeline/product-types.md). |
 | **Product alias** | A product type that a studio adds on top of a product base type, for example `modelProxy` on top of `model`, in a creator's **Product type items** setting. It has its own entry in the Publisher and is processed like its base type. See [Product types](../../pipeline/product-types.md). |
 | **Product base type** | The generic, technical type of a product, for example `model` or `render`. Creators, plugins and settings profiles work with it. |
@@ -69,7 +69,7 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Publish instance** | One entry that defines a publish output of a workfile. Instances are stored in the workfile, so later publishes produce consistent outputs. |
 | **Publisher** | The tool in which creators are used to define instances and in which a publish runs. See [Publisher](../../pipeline/publisher.md). |
 | **Representation** | One form of the data of a version, for example an `abc` or `obj` file of a model, or a movie of its turnaround. A version can have several. |
-| **Review session** | A list of the review session type, used for reviewing versions with the Review addon. See [Review](../../addons/production-tracking/review/index.md). |
+| **Review session** | A list of the review session type, used for reviewing versions with the Review addon. See [Review](../../addons/review/index.md). |
 | **Reviewable** | A video or image file of a version that is played in the web viewer. See [Reviewables](../web-ui/details-panel.md#version-files-tab). |
 | **Roots** | Named storage locations in the project anatomy, with one path per platform. Path templates start from a root. See [Naming conventions](../../pipeline/naming-conventions.md). |
 | **Secret** | A named value stored on the AYON server, such as an API key or a password, that addon settings refer to by name. See [Secrets](../web-ui/studio/secrets.md). |
@@ -77,12 +77,12 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Service** | A program of an addon, shipped as a Docker image, that runs next to the AYON server, for example a tracker synchronization. It is usually run by an ASH worker from the **Services** page, and can also be run as a container outside AYON. See [Addon services](../how-ayon-works/services.md). |
 | **Service user** | An account for scripts and services that connects with an API key instead of a password. See [Users](../web-ui/studio/users.md). |
 | **Settings scope** | The level a setting value is stored at: studio, project, studio site or project site. Each level overrides the one before it. See [Settings](../how-ayon-works/settings.md). |
-| **Site** | Two meanings: one workstation, identified by its [site ID](../how-ayon-works/site-ids.md), for which site settings are stored; and in the [Site Sync](../../addons/pipeline-features/sitesync/index.md) addon, a storage location that files are synchronized to and from. |
+| **Site** | Two meanings: one workstation, identified by its [site ID](../how-ayon-works/site-ids.md), for which site settings are stored; and in the [Site Sync](../../addons/sitesync/index.md) addon, a storage location that files are synchronized to and from. |
 | **Site ID** | The ID of one workstation, created by the launcher at its first start, that ties site settings to the machine. See [Site IDs](../how-ayon-works/site-ids.md). |
 | **Slicer** | The panel on the left of some project pages that filters the page by hierarchy and, with the Power Pack, by assignee, status, type or attribute. See [Slicer](../web-ui/slicer.md). |
 | **Staging** | Two unrelated meanings: the bundle state of the bundle used to test new addon versions and settings before production, and the staging directory to which a publish extracts files before they are copied to their final location. |
 | **Status** | The progress state of a folder, task, product, version, representation or workfile. Statuses are defined per project, each with a short name, a state, a color and the entity types it applies to. |
-| **Subtask** | A small work item stored inside a task, not an entity of its own. See [Subtasks](../../addons/production-tracking/planner/subtasks.md). |
+| **Subtask** | A small work item stored inside a task, not an entity of its own. See [Subtasks](../../addons/planner/subtasks.md). |
 | **Tag** | A label from the tag list of the project that is set on entities to group or filter them. |
 | **Task** | A unit of work of a folder in which an artist works, for example `modeling` or `rigging`. Every task has a task type. A host application is started in a task. See [Workfiles](../../pipeline/workfiles.md). |
 | **Task type** | The classification of a task, defined in the project anatomy, for example Modeling, Rigging or Compositing. |
@@ -97,7 +97,7 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Web action** | An action an addon adds to the web app for the selected entities, for example in the details panel. The addon runs it on the server, and can ask the AYON launcher on the workstation to do part of it. See [Web actions](../../developer/addon-development/server.md#web-actions). |
 | **Web viewer** | The player of the web app for the reviewables of versions, with annotations and frame comments. See [Web viewer](../web-ui/web-viewer.md). |
 | **Workfile** | A scene file an artist works in within a task. Workfiles are saved and opened with the Workfiles tool and belong to the task. See [Workfiles](../../pipeline/workfiles.md). |
-| **Workflow** | Two different things in AYON. A **pipeline workflow** is a way of working that runs through several pipeline tools, such as the templated workfile builder, editorial publishing or OpenUSD, see [Workflows](../../pipeline/index.md#workflows). A **workflow graph** is a graph of nodes of the [Workflow addon](../../addons/automation/workflow/index.md), edited in its browser editor and run on a workstation, on the farm or by an event. |
+| **Workflow** | Two different things in AYON. A **pipeline workflow** is a way of working that runs through several pipeline tools, such as the templated workfile builder, editorial publishing or OpenUSD, see [Workflows](../../pipeline/index.md#workflows). A **workflow graph** is a graph of nodes of the [Workflow addon](../../addons/workflow/index.md), edited in its browser editor and run on a workstation, on the farm or by an event. |
 
 ## Related
 

@@ -68,8 +68,8 @@ The folders and tasks of a project are created in one or more of these ways:
 |---|---|---|
 | In the web app | **Create** on the project's **Overview** page adds folders and tasks, one by one or several at once. | [Project overview](../web-ui/production-tracking/overview.md) |
 | From a spreadsheet | **Import** under **Import / Export** on the Overview reads a CSV or Excel file of folders and tasks. | [Import CSV](../web-ui/dialogs/import-csv.md) |
-| From a production tracker | The ftrack, Flow (ShotGrid), Kitsu and Airtable addons sync the hierarchy of a project in that tracker into AYON. | [ftrack](../../addons/third-party-trackers/ftrack/index.md), [Flow (ShotGrid)](../../addons/third-party-trackers/flow-shotgrid/index.md), [Kitsu](../../addons/third-party-trackers/kitsu/index.md), [Airtable](../../addons/third-party-trackers/airtable/index.md) |
-| From an edit | Editorial publishing creates the shots of an edit, with their plates, as it publishes: from an edit file with the Tray Publisher, or from a timeline in Hiero, Resolve or Flame. | [Tray Publisher](../../addons/essentials/traypublisher/index.md), [Hiero](../../addons/compositing-editorial-applications/hiero/index.md), [Resolve](../../addons/compositing-editorial-applications/resolve/index.md), [Flame](../../addons/compositing-editorial-applications/flame/index.md) |
+| From a production tracker | The ftrack, Flow (ShotGrid), Kitsu and Airtable addons sync the hierarchy of a project in that tracker into AYON. | [ftrack](../../addons/ftrack/index.md), [Flow (ShotGrid)](../../addons/flow-shotgrid/index.md), [Kitsu](../../addons/kitsu/index.md), [Airtable](../../addons/airtable/index.md) |
+| From an edit | Editorial publishing creates the shots of an edit, with their plates, as it publishes: from an edit file with the Tray Publisher, or from a timeline in Hiero, Resolve or Flame. | [Tray Publisher](../../addons/traypublisher/index.md), [Hiero](../../addons/hiero/index.md), [Resolve](../../addons/resolve/index.md), [Flame](../../addons/flame/index.md) |
 
 ### Actions on projects, folders and tasks
 
@@ -91,7 +91,7 @@ A new project works with the studio's Production bundle, and most projects stay 
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### Entity templates
 

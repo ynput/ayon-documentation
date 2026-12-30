@@ -212,7 +212,7 @@ The **+** button below the reviewable cards, or dropping files on a version with
 
 ## <Icon name="power-pack" /> Power features
 
-These features need the [Power Pack](../../addons/production-tracking/power-pack/index.md) and a license.
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
 ### Annotations
 
@@ -237,4 +237,4 @@ Without the Power Pack, the tools are shown disabled with a Power Pack button.
 - [Reviewables](details-panel.md#version-files-tab)
 - [Upload version](dialogs/upload-version.md)
 - [Keyboard shortcuts](quick-navigation.md#keyboard-shortcuts)
-- [Power Pack](../../addons/production-tracking/power-pack/index.md)
+- [Power Pack](../../addons/power-pack/index.md)

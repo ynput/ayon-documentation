@@ -24,7 +24,7 @@ The AYON web app has a handful of areas that people return to every day: their o
 |---|---|---|---|
 | **Home**, **Tasks** tab | The landing page after sign-in. The user's assigned tasks across projects, as a status board or a list. Statuses change by dragging cards between columns. See [Home tasks](home/tasks.md). | Artists, supervisors | **Home** button, `h+h` |
 | **Home**, **Projects** tab | The list of projects with their details, and **Create new project** for managers, administrators and users with the permission to create projects. | Producers, managers | **Home**, then the **Projects** tab |
-| **Home**, **Plan** and **Resources** tabs | Studio-level resource planning, when the [Planner addon](../../addons/production-tracking/planner/index.md) is installed. Without it a **Planner** tab shows an overview of the feature. | Producers, resource managers | **Home**, then the tab |
+| **Home**, **Plan** and **Resources** tabs | Studio-level resource planning, when the [Planner addon](../../addons/planner/index.md) is installed. Without it a **Planner** tab shows an overview of the feature. | Producers, resource managers | **Home**, then the tab |
 | Project pages | Everything about one project, in tabs: **Overview**, **Task progress**, **Products**, **Lists**, **Review**, **Schedule**, **Reports**, **Workfiles**, plus tabs added by addons. See the table below. | Everyone except guests | Project menu (`1`), or a double click on a project in **Projects** |
 | **Inbox** | Mentions, assignments, comments and publishes that concern the user, split into **Important**, **Other** and **Cleared**. See [Inbox and notifications](inbox/index.md). | Everyone | Inbox icon, `i+i` |
 | **Studio Settings** | Server-wide configuration: addons, bundles, studio settings of the addons, anatomy presets, attributes, users, permissions, secrets. Users without the manager role get **Site Settings** in its place. | Administrators, managers, pipeline TDs | **App** menu, `s+s` |
@@ -41,9 +41,9 @@ The AYON web app has a handful of areas that people return to every day: their o
 | **Task progress** | See how far each folder is, task type by task type. See [Task progress](production-tracking/task-progress.md). |
 | **Products** | Browse everything published in the project, version by version. See [Products and versions](production-tracking/products.md). |
 | **Lists** | Work with hand-picked sets of folders, tasks or versions. See [Lists](production-tracking/lists.md). |
-| **Review** | Review sessions, with the [Review addon](../../addons/production-tracking/review/index.md). |
-| **Schedule** | Task dates on a timeline, with the [Planner addon](../../addons/production-tracking/planner/index.md). |
-| **Reports** | Dashboards of counts and charts, with the [Reports addon](../../addons/production-tracking/reports/index.md). |
+| **Review** | Review sessions, with the [Review addon](../../addons/review/index.md). |
+| **Schedule** | Task dates on a timeline, with the [Planner addon](../../addons/planner/index.md). |
+| **Reports** | Dashboards of counts and charts, with the [Reports addon](../../addons/reports/index.md). |
 | **Workfiles** | The workfiles saved for the project's tasks. |
 
 **Review**, **Schedule** and **Reports** are always in the tab row. Without their addon in the production bundle, they show an overview of what the addon provides. A deprecated **Browser** tab appears only when the server enables it.
