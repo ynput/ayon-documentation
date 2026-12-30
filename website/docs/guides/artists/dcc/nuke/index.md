@@ -4,6 +4,7 @@ sidebar_label: "Nuke"
 description: "How to work with AYON in Nuke: load a plate, save, render and publish your first comp, and find the walkthroughs for rendering, templates and effects from Hiero."
 icon: nuke
 help_article: 4670584
+guide_for: nuke
 ---
 
 # Working with Nuke

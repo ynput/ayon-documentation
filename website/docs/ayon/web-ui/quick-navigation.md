@@ -345,5 +345,5 @@ Which projects and which folders a user sees follows the access groups assigned 
 - [Project overview](production-tracking/overview.md)
 - [Details panel](details-panel.md)
 - [Inbox and notifications](inbox/index.md)
-- [Artist workflow](../how-ayon-works/artist-workflow.md)
-- [Production workflow](../how-ayon-works/production-workflow.md)
+- [Artist workflow](../../guides/artists/a-task-from-start-to-finish.md)
+- [Production workflow](../../guides/production/index.md)

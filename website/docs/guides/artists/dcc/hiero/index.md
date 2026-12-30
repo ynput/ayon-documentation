@@ -4,6 +4,7 @@ sidebar_label: "Hiero and Nuke Studio"
 description: "How to work with AYON in Hiero and Nuke Studio: turn your first clip into a shot, and find the walkthroughs for whole timelines, effects and loading."
 icon: hiero
 help_article: 0417137
+guide_for: hiero
 ---
 
 # Working with Hiero and Nuke Studio

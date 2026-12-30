@@ -4,11 +4,12 @@ sidebar_label: "DaVinci Resolve"
 description: "How to work with AYON in DaVinci Resolve: turn your first clip into a shot, and find the walkthroughs for whole timelines, editorial packages and loading."
 icon: resolve
 help_article: 9472845
+guide_for: resolve
 ---
 
 # Working with DaVinci Resolve
 
-AYON turns the clips of your timeline into shots with plates, and brings published shots back into your edit. It works with the free and the Studio version.
+AYON turns the clips of your timeline into shots with plates, and brings published shots back into your edit. From Resolve 21 on, you need the Studio version.
 
 ## Quick Start
 

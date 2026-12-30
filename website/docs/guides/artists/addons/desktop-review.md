@@ -1,49 +1,46 @@
 ---
-title: "Reviewing on the desktop"
+title: "Review on the desktop"
 sidebar_label: "Desktop Review"
-description: "How to play and compare AYON review sessions in OpenRV with Desktop Review: what has to be installed, and opening a review from the Lists page."
+description: "How to open an AYON list or review session in OpenRV, and write notes that go straight back to AYON."
 icon: review
 help_article: 8506818
+guide_for: review-desktop
 ---
 
-# Reviewing on the desktop
+# Review on the desktop
 
-## Overview
+The browser is fine for most reviews. For the final look at a render, you want the real files, at full quality and in the right color. Desktop Review opens your playlist in OpenRV, and your notes still end up in AYON.
 
-The AYON Desktop Review addon integrates AYON’s review management with desktop playback applications. It is designed to work seamlessly with the **Review Sessions** addon, allowing users to create version lists on the server and launch them for high-performance desktop review.
+:::note
 
-#### Key Features
+Desktop Review needs a subscription that includes it, and OpenRV on your computer.
 
-- **OpenRV Integration:** Uses OpenRV as the primary engine for high-fidelity playback and comparison.
-- **Integrated Activity Panel:** Provides a native activity panel within OpenRV that mirrors the [details panel](../../../ayon/web-ui/details-panel.md) on AYON server. This allows users to view previous feedback and submit new comments/annotations without leaving the review environment.
+:::
 
-## Installation and Requirements
+## Open your playlist
 
-To use Desktop Review, add the addon to your **Production Bundle** and ensure the following dependencies are also included:
+In the web app, open **Lists** and select a list of versions. A review session works too. Open its actions and choose **Open session on a desktop app**.
 
-- **Applications Addon** (Recent version)
-- **Review Sessions Addon**
-- **OpenRV Addon**
-- **UI Qt Addon**
+![Opening a list on the desktop](assets/desktop-review/desktop-review-01.webp)
 
-#### Software Requirements
+AYON asks which files you want to see:
 
-- **OpenRV:** Must be installed on the user's local machine.
-- **Configuration:** The executable path for OpenRV must be correctly configured in the **Applications Addon** settings.
+- The **EXR** for the real picture.
+- The **review movie** if your network is slow.
 
-## Quick Start
+![Choosing the files](assets/desktop-review/desktop-review-02.webp)
 
-1. Navigate to the **Lists** page on the AYON server.
-2. Select an existing **Version List** (or create a new one).
-3. Open the **List Actions** menu and select **"Open session on a desktop app."**
-
-   ![Quick Start](assets/desktop-review/desktop-review-01.webp)
-4. In the resulting dialog, choose the preferred **Representation** (e.g., `review`) to be loaded for each version.
-
-   ![Quick Start](assets/desktop-review/desktop-review-02.webp)
-5. The addon will launch OpenRV and automatically load the selected media for review.
+OpenRV starts with everything loaded, in the order of your list.
 
 <video controls width="100%" src={require('./assets/desktop-review/video.mp4').default}></video>
+
+## Write your notes
+
+There's an AYON panel inside OpenRV. It shows the same conversation as the web app, for the version you're looking at. Write there, draw on the frame, and change the status. The artist gets it immediately, as with any other note.
+
+## If a clip is missing
+
+Your computer needs access to the project's storage, since OpenRV plays the published files themselves. From home, you may only be able to use the web review.
 
 ## Learn more
 

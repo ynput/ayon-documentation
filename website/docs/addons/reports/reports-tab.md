@@ -22,7 +22,7 @@ sources:
 
 ![The Reports tab of a project: the hierarchy slicer on the left, Add chart, the filter bar, Export and Customize at the top, and a dashboard of chart cards](assets/reports-dashboard.webp)
 
-The Reports addon adds this tab to every project, next to Overview and Task progress. How to read and build reports for a production is described in [Report on the production](../../production-tracking/reporting.md); this page lists what the tab offers.
+The Reports addon adds this tab to every project, next to Overview and Task progress. How to read and build reports for a production is described in [Report on the production](../../guides/production/report-on-the-production.md); this page lists what the tab offers.
 
 Until an administrator starts **Initialize history** for the project, see [Setting up](index.md#setting-up), other users see that Reports is not set up for the project.
 
@@ -163,5 +163,5 @@ A single chart can be copied as a table or an image from its card menu.
 ## Related
 
 - [Reports addon](index.md)
-- [Report on the production](../../production-tracking/reporting.md)
+- [Report on the production](../../guides/production/report-on-the-production.md)
 - [Views](../../ayon/web-ui/views.md)

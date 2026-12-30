@@ -1,0 +1,752 @@
+{
+ "ayon-equalizer": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/3dequalizer"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/3dequalizer"
+   }
+  ]
+ },
+ "ayon-3dsmax": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/3dsmax"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/3dsmax"
+   }
+  ]
+ },
+ "ayon-third-party": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/3rd-party-binaries"
+   }
+  ]
+ },
+ "ayon-aftereffects": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/after-effects"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/after-effects"
+   }
+  ]
+ },
+ "ayon-airtable": {
+  "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/trackers/airtable"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/airtable"
+   }
+  ]
+ },
+ "ayon-applications": {
+  "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications-and-tools"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/applications"
+   }
+  ]
+ },
+ "ayon-blender": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/blender"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/blender"
+   }
+  ]
+ },
+ "ayon-celaction": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/celaction"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/celaction"
+   }
+  ]
+ },
+ "ayon-cinema4d": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/cinema4d"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/cinema4d"
+   }
+  ]
+ },
+ "ayon-clockify": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/clockify"
+   }
+  ]
+ },
+ "ayon-comfyui": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/comfyui"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/comfyui"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/comfyui"
+   }
+  ]
+ },
+ "ayon-core": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/core"
+   }
+  ]
+ },
+ "ayon-deadline": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/addons/deadline"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/deadline"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/deadline"
+   }
+  ]
+ },
+ "ayon-deadline-cloud": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/deadline-cloud"
+   }
+  ]
+ },
+ "ayon-djv": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/djv"
+   }
+  ]
+ },
+ "ayon-flame": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/flame"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/flame"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/flame"
+   }
+  ]
+ },
+ "ayon-shotgrid": {
+  "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/trackers/flow"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/flow-shotgrid"
+   }
+  ]
+ },
+ "ayon-ftrack": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/addons/ftrack"
+   },
+   {
+    "label": "Manage it",
+    "icon": "view_timeline",
+    "url": "/docs/guides/production/ftrack-projects"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/trackers/ftrack"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/ftrack"
+   }
+  ]
+ },
+ "ayon-fusion": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/fusion"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/fusion"
+   }
+  ]
+ },
+ "ayon-harmony": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/harmony"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/harmony"
+   }
+  ]
+ },
+ "ayon-hibob": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/hibob"
+   }
+  ]
+ },
+ "ayon-hiero": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/hiero"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/hiero"
+   }
+  ]
+ },
+ "ayon-houdini": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/houdini"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/houdini"
+   }
+  ]
+ },
+ "ayon-jira": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/jira"
+   }
+  ]
+ },
+ "ayon-kitsu": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/addons/kitsu"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/trackers/kitsu"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/kitsu"
+   }
+  ]
+ },
+ "ayon-marvelous-designer": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/marvelous-designer"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/marvelous-designer"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/marvelous-designer"
+   }
+  ]
+ },
+ "ayon-maya": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/maya"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/maya"
+   }
+  ]
+ },
+ "ayon-mocha": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/mocha-pro"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/mocha-pro"
+   }
+  ]
+ },
+ "ayon-motionbuilder": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/motionbuilder"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/motionbuilder"
+   }
+  ]
+ },
+ "ayon-nuke": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/nuke"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/nuke"
+   }
+  ]
+ },
+ "ayon-ocio": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/ocio"
+   }
+  ]
+ },
+ "ayon-openrv": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/open-rv"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/open-rv"
+   }
+  ]
+ },
+ "ayon-perforce": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/addons/perforce"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/perforce"
+   }
+  ]
+ },
+ "ayon-photoshop": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/photoshop"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/photoshop"
+   }
+  ]
+ },
+ "ayon-premiere": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/premiere-pro"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/premiere-pro"
+   }
+  ]
+ },
+ "ayon-pureref": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/pureref"
+   }
+  ]
+ },
+ "ayon-resolve": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/resolve"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/resolve"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/resolve"
+   }
+  ]
+ },
+ "ayon-royalrender": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/royal-render"
+   }
+  ]
+ },
+ "ayon-silhouette": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/silhouette"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/silhouette"
+   }
+  ]
+ },
+ "ayon-sitesync": {
+  "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/site-sync"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/sitesync"
+   }
+  ]
+ },
+ "ayon-slack": {
+  "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/slack"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/slack"
+   }
+  ]
+ },
+ "ayon-speedtree": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/speedtree"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/speedtree"
+   }
+  ]
+ },
+ "ayon-substance-designer": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/substance-designer"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/substance-designer"
+   }
+  ]
+ },
+ "ayon-substance-painter": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/substance-painter"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/substance-painter"
+   }
+  ]
+ },
+ "ayon-syncsketch": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/syncsketch"
+   }
+  ]
+ },
+ "ayon-timers-manager": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/timers-manager"
+   }
+  ]
+ },
+ "ayon-traypublisher": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/addons/tray-publisher"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/traypublisher"
+   }
+  ]
+ },
+ "ayon-tvpaint": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/tvpaint"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/tvpaint"
+   }
+  ]
+ },
+ "ayon-unreal": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/unreal"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/unreal"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/unreal"
+   }
+  ]
+ },
+ "ayon-usd": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/openusd/contribution-workflow"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/usd-resolver"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/usd"
+   }
+  ]
+ },
+ "ayon-version-control": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/version-control"
+   }
+  ]
+ },
+ "ayon-workflow": {
+  "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/workflow"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/workflow"
+   }
+  ]
+ },
+ "ayon-wrap": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/wrap"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/wrap"
+   }
+  ]
+ },
+ "ayon-xstudio": {
+  "docs": [
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/xstudio"
+   }
+  ]
+ },
+ "ayon-zbrush": {
+  "docs": [
+   {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/dcc/zbrush"
+   },
+   {
+    "label": "Reference",
+    "icon": "menu_book",
+    "url": "/docs/addons/zbrush"
+   }
+  ]
+ }
+}

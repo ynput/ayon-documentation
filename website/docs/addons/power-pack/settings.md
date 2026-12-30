@@ -20,7 +20,7 @@ The settings of the [Power Pack addon](index.md) are in **Studio settings > Powe
 
 <SettingLocation uri="ayon+settings://powerpack/activity_categories" scope="studio project" />
 
-Categories for comments in the activity feed, each with a highlight color and an access rule; see [Comment categories](../../ayon/web-ui/details-panel.md#comment-categories). Guests can comment only in a category given to them, so the categories also decide what clients see in a review; see [Client review](../../production-tracking/client-review.md).
+Categories for comments in the activity feed, each with a highlight color and an access rule; see [Comment categories](../../ayon/web-ui/details-panel.md#comment-categories). Guests can comment only in a category given to them, so the categories also decide what clients see in a review; see [Client review](../../guides/production/review-with-clients.md).
 
 <!-- screenshot: settings editor, Activity Categories -->
 
@@ -318,5 +318,5 @@ Every personal API key expires within this many days, from 1 to 3650. The **Expi
 
 - [Power Pack addon](index.md)
 - [Calculated attributes](calculated-attributes.md)
-- [Client review](../../production-tracking/client-review.md)
+- [Client review](../../guides/production/review-with-clients.md)
 - [Settings and scopes](../../ayon/how-ayon-works/settings.md)

@@ -12,7 +12,7 @@ sources:
 
 # AI assistants
 
-An AI assistant such as Claude can work with AYON data when it is connected through the [AYON MCP server addon](../addons/mcp/index.md), which exposes the AYON server through the Model Context Protocol (MCP). Artists and TDs then ask in plain language instead of clicking through pages or writing a query: what is assigned to them, which version of a shot is approved, how a project's data is set up, or which shots are missing a frame range. The assistant finds the right AYON operations, reads the data with the permissions of the person asking, and changes data only when that person asks for it and confirms. Producers use the same connection for reports, see [Ask an AI assistant connected to AYON](../production-tracking/reporting.md#ask-an-ai-assistant-connected-to-ayon).
+An AI assistant such as Claude can work with AYON data when it is connected through the [AYON MCP server addon](../addons/mcp/index.md), which exposes the AYON server through the Model Context Protocol (MCP). Artists and TDs then ask in plain language instead of clicking through pages or writing a query: what is assigned to them, which version of a shot is approved, how a project's data is set up, or which shots are missing a frame range. The assistant finds the right AYON operations, reads the data with the permissions of the person asking, and changes data only when that person asks for it and confirms. Producers use the same connection for reports, see [Ask an AI assistant connected to AYON](../guides/production/report-on-the-production.md).
 
 The addon is experimental (alpha). Installing it, creating keys and configuring each assistant are described on the [addon page](../addons/mcp/index.md), which also lists its cautions.
 
@@ -68,7 +68,7 @@ Connecting by approving the assistant in AYON through OAuth instead of creating 
 ## Related
 
 - [AYON MCP server addon](../addons/mcp/index.md)
-- [Report on the production](../production-tracking/reporting.md#ask-an-ai-assistant-connected-to-ayon)
+- [Report on the production](../guides/production/report-on-the-production.md)
 - [Automations](automations.md)
 - [Permissions](../ayon/how-ayon-works/permissions.md)
 - [GraphQL Explorer](../ayon/web-ui/graphql-explorer.md)

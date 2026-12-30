@@ -96,4 +96,4 @@ The Schedule groups tasks by **None**, **Folder** or an attribute, and has a fil
 - [Planner addon](index.md)
 - [Plan tab](plan-tab.md)
 - [Subtasks](subtasks.md)
-- [Planning](../../production-tracking/planning.md)
+- [Planning](../../guides/production/plan-the-studio.md)

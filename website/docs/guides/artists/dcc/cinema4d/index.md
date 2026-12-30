@@ -4,6 +4,7 @@ sidebar_label: "Cinema 4D"
 description: "How to work with AYON in Cinema 4D: save, publish and load your first product, and publish and load caches and cameras."
 icon: cinema4d
 help_article: 7284251
+guide_for: cinema4d
 ---
 
 # Working with Cinema 4D

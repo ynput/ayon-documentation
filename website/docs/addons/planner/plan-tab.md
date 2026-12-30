@@ -22,7 +22,7 @@ sources:
 
 ![The Plan of the Planner addon: four artists over one week, with their capacity, their bookings on wing_it shots, a workload line per person and time off](assets/plan.webp)
 
-The **Plan** page of the [Planner addon](index.md) is a studio-level timeline of booking events, grouped by resource by default. How planning is used in a production is described in [Planning](../../production-tracking/planning.md). What each user sees and edits of an event is described in [Access and permissions](index.md#access-and-permissions).
+The **Plan** page of the [Planner addon](index.md) is a studio-level timeline of booking events, grouped by resource by default. How planning is used in a production is described in [Planning](../../guides/production/plan-the-studio.md). What each user sees and edits of an event is described in [Access and permissions](index.md#access-and-permissions).
 
 ## Timeline
 
@@ -195,5 +195,5 @@ The display settings of the Plan and [Schedule](schedule-tab.md) timelines; they
 - [Planner addon](index.md)
 - [Resources tab](resources-tab.md)
 - [Schedule tab](schedule-tab.md)
-- [Planning](../../production-tracking/planning.md)
+- [Planning](../../guides/production/plan-the-studio.md)
 - [Views](../../ayon/web-ui/views.md)

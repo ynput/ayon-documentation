@@ -4,6 +4,7 @@ sidebar_label: "3DEqualizer"
 description: "How to work with AYON in 3DEqualizer: load a plate, track it, and publish the camera and lens distortion for Maya and Nuke."
 icon: 3dequalizer
 help_article: 4884565
+guide_for: 3dequalizer
 ---
 
 # Working with 3DEqualizer

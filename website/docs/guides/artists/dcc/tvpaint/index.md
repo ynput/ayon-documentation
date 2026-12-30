@@ -4,6 +4,7 @@ sidebar_label: "TVPaint"
 description: "How to work with AYON in TVPaint: save your scene, mark layers with color groups, and publish render layers, passes and a review."
 icon: tvpaint
 help_article: 8337707
+guide_for: tvpaint
 ---
 
 # Working with TVPaint

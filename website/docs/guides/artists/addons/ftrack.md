@@ -1,127 +1,47 @@
 ---
 title: "Working with ftrack"
 sidebar_label: "ftrack"
-description: "How to use ftrack with AYON as an artist: log in from the AYON tray, launch applications from ftrack, change the user, find your API key, and fix login, browser and empty action menu problems."
+description: "How to work with AYON when your studio tracks in ftrack: sign in once, start applications from ftrack, and solve sign-in problems."
 icon: ftrack
 help_article: 6899451
+guide_for: ftrack
 ---
 
 # Working with ftrack
 
-## How to use ftrack in AYON
+Your tasks, statuses and notes stay in ftrack. AYON keeps the two in step, so what you publish shows up there without any extra work.
 
-### Login to ftrack in AYON launcher
+## Sign in once
 
-1. Launch AYON and go to tray AYON icon.
-2. *ftrack login* window pop up on start or press **login** in **ftrack menu** to pop up *ftrack login* window
+When AYON starts, it asks for your ftrack account. Click **ftrack login**. Your browser opens, and if you're already signed in to ftrack, that's it.
 
-   | ftrack menu | Login window | Web browser |
-   | --- | --- | --- |
-   | ![The ftrack menu in the tray with Credentials](assets/ftrack/tray-menu.webp) | ![The ftrack login window with the ftrack login button](assets/ftrack/login-window.webp) | ![The ftrack sign-in page in the web browser](assets/ftrack/browser-sign-in.webp) |
-   | Choose **Credentials**. | Press the `ftrack login` button. | The web browser opens and asks to sign in to ftrack if needed. |
+![The ftrack login window](assets/ftrack/login-window.webp)
 
+If you closed the window, click the AYON icon in the tray and choose **ftrack → Credentials**.
 
-3. Message is shown
+## Start from ftrack
 
-![ftrack-login-3](assets/ftrack/ftrack-01.webp)
+You don't need the Launcher. Find your task in ftrack, open its **actions**, and click your application.
 
-4. Close message and you're ready to use actions - continue with Application launch
+![Applications in the ftrack actions](assets/ftrack/ftrack-03.webp)
 
-### Launch applications via ftrack
+AYON has to be running on your computer, as it's the one that starts the application.
 
-> ftrack addon allows launching apps from ftrack directly.
+## Publish as usual
 
-1. Make sure AYON is running and you passed Login to ftrack guide
-2. Open Web browser and go to your studio ftrack web page *(e.g.* [*https://mystudio.ftrackapp.com/*](https://mystudio.ftrackapp.com/)*)*
-3. Locate the task to run the application on.
-4. Display actions for the task
+Your version, its preview and your comment appear on the ftrack task. Depending on your studio, the status changes too.
 
-   ![ftrack-login-3](assets/ftrack/ftrack-02.webp)
-5. Select application you want to launch
+## Someone else uses this computer
 
-   - application versions may be grouped to one action. In that case, press the action to reveal versions to choose from *(like Maya in the picture)*, only applications permitted on the particular project will appear.
+Sign out in the browser **and** in AYON, under **ftrack → Credentials**. Then sign in again. If the two accounts are different, the actions in ftrack stay empty.
 
-     ![ftrack-login-3](assets/ftrack/ftrack-03.webp)
-6. Start working ;)
+## When something doesn't work
 
-### Change ftrack user
+**There are no actions in ftrack.** Check these, in this order: Is AYON running? Are you signed in to ftrack in the tray? Is it the same account as in the browser? If all of that is fine, the project may have no applications yet, so ask your supervisor.
 
-1. Log out the previous user from ftrack Web app *(skip if new is already logged)*
+**There's no ftrack menu in the tray.** Restart AYON. If it's still missing, ask your admin.
 
-   ![ftrack-login-3](assets/ftrack/ftrack-04.webp)
-2. Log out the previous user from ftrack module in AYON tray
-
-![ftrack-login-3](assets/ftrack/ftrack-05.webp)
-
-![ftrack-login-3](assets/ftrack/ftrack-06.webp)
-
-3. Follow Login to ftrack guide
-
-### Where to find Third-Party ftrack API keys
-
-- Your ftrack API key can be found in ftrack. In the upper right corner of ftrack click on the avatar, choose System settings.
-- You shouldn't need to use your personal ftrack API key if previous steps went through correctly
-
-  ![ftrack-api](assets/ftrack/ftrack-07.webp)
-- Scroll down in left panel and select `API keys`. Then pick `Create` button.
-
-  ![ftrack-api](assets/ftrack/ftrack-08.webp)
-- New window will pop up. Choose the `API role` and press `Save`
-
-  ![ftrack-api](assets/ftrack/ftrack-09.webp)
-- Then your new API will be created.
-
-  ![ftrack-api](assets/ftrack/ftrack-10.webp)
-- Copy them and put it into the ftrack login window.
-
-  ![ftrack-api](assets/ftrack/ftrack-11.webp)
-
-## Troubleshooting
-
-### ftrack login window didn't pop up and ftrack menu is not in tray
-
-**1. possibility - AYON didn't load properly**
-
-- try to restart AYON
-
-**2. possibility - ftrack is not set in AYON**
-
-- inform your administrator or supervisor
-
-### Web browser did not open
-
-**1. possibility - button was not pressed**
-
-- Try to press again the `ftrack` button in *ftrack login* window
-
-**2. possibility - ftrack URL is not set correctly**
-
-- Check **ftrack URL** value in *ftrack login* window
-- Inform your administrator if URL is incorrect and launch AYON again when administrator fix it
-
-**3. possibility - ftrack Web app can't be reached the way AYON use it**
-
-- Enter your **Username** and ftrack API key in *ftrack login* window and press **Login** button
-
-  ![ftrack-api](assets/ftrack/ftrack-12.webp)
-
-### ftrack action menu is empty
-
-**1. possibility - AYON is not running**
-
-- launch AYON and check if it is running in systray
-
-**2. possibility - You didn't go through Login to ftrack guide**
-
-- please go through Login to ftrack guide
-
-**3. possibility - User logged to ftrack Web is not the same as user logged to ftrack module in tray**
-
-- Follow Change user guide
-
-**4. possibility - Project doesn't have applications set correctly**
-
-- ask your Project Manager to check if he set applications for the project
+**The browser doesn't open.** Check the address in the login window. If it's wrong, your admin has to change it. If it's right, sign in with an API key instead: create one in ftrack under **System settings → API keys**, click **Advanced** in the login window, and enter it with your username.
 
 ## Learn more
 

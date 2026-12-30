@@ -145,7 +145,7 @@ The settings cover the transcoding and delivery presets, the publish plugins, th
 
 ## Related
 
-- [Prepare deliveries](../../production-tracking/deliveries.md)
+- [Prepare deliveries](../../guides/production/deliver-the-work.md)
 - [Deadline addon](../deadline/index.md)
 - [Project anatomy](../../ayon/web-ui/project/anatomy.md)
 - [Farm](../../pipeline/farm.md)

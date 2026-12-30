@@ -1,55 +1,47 @@
 ---
-title: "Publishing files with Batch Ingest"
+title: "Publish a folder of files"
 sidebar_label: "Batch Ingest"
-description: "How to publish many files at once with Batch Ingest in the AYON Tray Publisher, such as a vendor delivery: drop the folder, check the products found, fix problems and publish."
+description: "How to publish a vendor delivery with Batch Ingest: drop a folder, check what AYON recognized, and fix what's marked."
 icon: ayon
 help_article: 8591610
+guide_for: batch-ingest
 ---
 
-# Publishing files with Batch Ingest
+# Publish a folder of files
 
-This guide publishes a folder of files, such as a vendor delivery, plates or one clip per shot, in one go.
-
-**Before starting:** an admin has added the Batch Ingest and Tray Publisher addons and set up a preset, which says how files become products, see the [settings](../../../addons/batch-ingest/settings.md#presets).
+A vendor sends a folder with three hundred files, and their names already say what they are. Batch Ingest reads those names and sorts them for you.
 
 :::note
 
-The Batch Ingest addon needs a subscription that includes it.
+Batch Ingest needs a subscription that includes it. An admin also has to set up a **preset** first, which explains your vendor's file names to AYON.
 
 :::
 
-## 1. Drop the files
+## Drop the folder
 
-1. Open the **Tray Publisher** from the AYON tray menu and choose the project.
-2. On the **Create** tab, choose **Batch Ingest**.
-3. Choose the **Preset**. **No presets configured** means that an admin has to set one up first.
-4. Drop folders or single files into **Media source folders or files**. One frame of an image sequence brings the whole sequence.
-5. Click **Create**. The Batch Ingest window opens with the products it found.
+Open the **Tray Publisher** from the AYON icon in the tray, choose your project, and pick **Batch Ingest**. Choose the preset for this vendor, drop the folder, and click **Create**.
 
-## 2. Check the products
+## Check what AYON made of it
 
-![The Batch Ingest window with the products found in a delivery folder: their product base type, folder, task, version and representations](../../../addons/batch-ingest/assets/batch-ingest-window.webp)
+You get a table with everything it recognized.
 
-1. Turn on the products to publish. They start turned off, unless the preset turns them on.
-2. Check the **Folder**, **Task** and **Version** of each product. Double-click a folder or task to change it.
-3. To change several rows at once, select them and edit one of them, or copy and paste cells.
-4. Look at the summary for files that no rule matched. Hover it to see the list.
+![The Batch Ingest window](../../../addons/batch-ingest/assets/batch-ingest-window.webp)
 
-## 3. Publish
+Take a minute for this step. Turn on what you want to publish, and look at the **Folder**, **Task** and **Version** columns. Double-click a cell to change it. If a whole block is wrong, select the rows and edit one of them, and the others follow.
 
-1. Click **Add to Publisher**. If folders or tasks will be created, they are listed first.
-2. In the Tray Publisher, click **Publish**.
+At the bottom, there's a number of files that **didn't fit** the preset. Hover over it to see which ones. It's often a typo in a file name.
 
-## If something is marked
+**The marks mean:**
 
-| Mark | Meaning | What to do |
-|---|---|---|
-| Red text and frame | The folder or task doesn't exist yet and is created on publish. | Check that the name is right. |
-| Red background | The folder or task doesn't exist, and the preset doesn't create it. | Double-click the cell and choose an existing one. |
-| Red icon | The product can't be added. | Hover the icon for the reason, and fix it. |
-| Yellow icon | A file that the preset requires is missing. | Check the delivery. The product can still be added. |
+- **Red text:** this shot or task doesn't exist yet and will be created. That's fine for a new shot, but not for `sh0100` instead of `sh010`.
+- **Red background:** it doesn't exist, and won't be created. Choose another one.
+- **Red icon:** this can't be published. Hover over it to see why.
+- **Yellow icon:** an expected file is missing. You can still publish the rest.
+
+## Publish
+
+Click **Add to Publisher**. If new shots will be created, you see them first. Then click **Publish** in the Tray Publisher.
 
 ## Learn more
 
-- [Batch Ingest addon](../../../addons/batch-ingest/index.md): how files become products, folders and tasks, and every part of the window.
-- [Publishing with the Tray Publisher](tray-publisher.md): publishing other files without an application.
+- [Batch Ingest addon](../../../addons/batch-ingest/index.md): how files become products, and every part of the window.

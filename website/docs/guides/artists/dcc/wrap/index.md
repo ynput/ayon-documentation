@@ -4,6 +4,7 @@ sidebar_label: "Wrap"
 description: "How to work with AYON in Wrap: start from a template that loads your products, name the write nodes to publish, and prepare templates with placeholders."
 icon: wrap
 help_article: 1462992
+guide_for: wrap
 ---
 
 # Working with Wrap

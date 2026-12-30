@@ -4,6 +4,7 @@ sidebar_label: "MotionBuilder"
 description: "How to work with AYON in MotionBuilder: load a character, publish your animation as FBX, and keep loaded work up to date."
 icon: motionbuilder
 help_article: 7411907
+guide_for: motionbuilder
 ---
 
 # Working with MotionBuilder

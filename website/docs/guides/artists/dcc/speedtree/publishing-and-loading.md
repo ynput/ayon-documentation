@@ -25,4 +25,4 @@ Open the Loader and load a published **workfile**. It replaces the tree you have
 
 ![Loading a workfile](../assets/speedtree/speedtree-05.webp)
 
-SpeedTree files are the only thing you can load here. To start from a tree that was made outside AYON, publish it first with the [Tray Publisher](../../addons/tray-publisher.md).
+SpeedTree files are the only thing you can load here. To start from a tree that was made outside AYON, publish it first with the [Tray Publisher](../../addons/tray-publisher/index.md).

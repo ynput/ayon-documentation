@@ -4,6 +4,7 @@ sidebar_label: "Premiere Pro"
 description: "How to work with AYON in Premiere Pro: load clips and audio, keep your edit up to date, and publish the project."
 icon: premiere-pro
 help_article: 3607676
+guide_for: premiere-pro
 ---
 
 # Working with Premiere Pro

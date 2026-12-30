@@ -42,9 +42,27 @@ function sorted(a, b) {
 // URLs stay clean: /docs/<group>/<topic>/...
 const sidebars = {
     // Guides: how to do something, step by step. One sidebar per tab of the Guides place.
-    GuidesStart: ["guides/index"],
+    GuidesStart: [
+        "guides/index",
+        "guides/start/try-ayon",
+        "guides/start/get-your-own-server",
+        "guides/start/set-up-your-studio",
+    ],
     GuidesArtists: [
         "guides/artists/index",
+        "guides/artists/a-task-from-start-to-finish",
+        {
+            type: "category",
+            label: "AYON tools",
+            collapsed: false,
+            items: [
+                "guides/artists/tools/install-and-start",
+                "guides/artists/tools/save-your-work",
+                "guides/artists/tools/publish-your-work",
+                "guides/artists/tools/load-and-update",
+                "guides/artists/tools/browse-published-work",
+            ],
+        },
         {
             type: "category",
             label: "Addons",
@@ -55,7 +73,16 @@ const sidebars = {
                 "guides/artists/addons/ftrack",
                 "guides/artists/addons/kitsu",
                 "guides/artists/addons/perforce",
-                "guides/artists/addons/tray-publisher",
+                {
+                    type: "category",
+                    label: "Tray Publisher",
+                    link: { type: "doc", id: "guides/artists/addons/tray-publisher/index" },
+                    items: [
+                        "guides/artists/addons/tray-publisher/publish-files",
+                        "guides/artists/addons/tray-publisher/shots-from-an-edit",
+                        "guides/artists/addons/tray-publisher/many-files-from-a-spreadsheet",
+                    ],
+                },
                 "guides/artists/addons/web-publisher",
             ],
         },
@@ -339,32 +366,135 @@ const sidebars = {
     ],
     GuidesProduction: [
         "guides/production/index",
-        "guides/production/import-shots-from-a-spreadsheet",
         {
             type: "category",
-            label: "Batch Delivery",
-            link: { type: "doc", id: "guides/production/batch-delivery/index" },
+            label: "Prepare",
+            collapsed: false,
             items: [
-                "guides/production/batch-delivery/user-guide",
-                "guides/production/batch-delivery/handbook",
+                "guides/production/set-up-a-project",
+                "guides/production/build-the-shots-and-assets",
+                "guides/production/import-shots-from-a-spreadsheet",
+                "guides/production/assign-people",
+                "guides/production/plan-the-studio",
+                "guides/production/schedule-the-tasks",
             ],
         },
-        "guides/production/ftrack-projects",
-    ],
-    GuidesAdmin: [
-        "guides/admin/index",
-        "guides/admin/add-a-user",
+        {
+            type: "category",
+            label: "Make",
+            collapsed: false,
+            items: [
+                "guides/production/follow-the-progress",
+                "guides/production/keep-the-conversation",
+                "guides/production/work-with-lists",
+                "guides/production/work-without-the-pipeline",
+            ],
+        },
+        {
+            type: "category",
+            label: "Show and deliver",
+            collapsed: false,
+            items: [
+                "guides/production/review-and-approve",
+                "guides/production/review-with-clients",
+                "guides/production/deliver-the-work",
+                "guides/production/report-on-the-production",
+            ],
+        },
         {
             type: "category",
             label: "Addons",
+            collapsed: false,
+            items: [
+                {
+                    type: "category",
+                    label: "Batch Delivery",
+                    link: { type: "doc", id: "guides/production/batch-delivery/index" },
+                    items: [
+                        "guides/production/batch-delivery/user-guide",
+                        "guides/production/batch-delivery/handbook",
+                    ],
+                },
+                "guides/production/ftrack-projects",
+            ],
+        },
+    ],
+    GuidesAdmin: [
+        "guides/admin/index",
+        {
+            type: "category",
+            label: "People",
+            collapsed: false,
+            items: [
+                "guides/admin/add-people",
+                "guides/admin/control-access",
+                "guides/admin/service-users-and-secrets",
+            ],
+        },
+        {
+            type: "category",
+            label: "Addons and settings",
+            collapsed: false,
+            items: [
+                "guides/admin/install-and-update-addons",
+                "guides/admin/change-the-settings",
+                "guides/admin/freeze-a-project",
+                "guides/admin/update-the-server",
+            ],
+        },
+        {
+            type: "category",
+            label: "Pipeline",
+            collapsed: false,
+            items: [
+                "guides/admin/applications-and-tools",
+                "guides/admin/manage-colors",
+                "guides/admin/work-file-templates",
+                "guides/admin/add-your-own-attributes",
+            ],
+        },
+        {
+            type: "category",
+            label: "Setting up applications",
+            items: [
+                "guides/admin/applications/comfyui",
+                "guides/admin/applications/resolve",
+                "guides/admin/applications/flame",
+                "guides/admin/applications/marvelous-designer",
+                "guides/admin/applications/unreal",
+            ],
+        },
+        {
+            type: "category",
+            label: "Trackers",
+            items: [
+                "guides/admin/trackers/flow",
+                "guides/admin/trackers/ftrack",
+                "guides/admin/trackers/kitsu",
+                "guides/admin/trackers/airtable",
+            ],
+        },
+        {
+            type: "category",
+            label: "Sign-in",
+            items: [
+                "guides/admin/sign-in/single-sign-on",
+                "guides/admin/sign-in/keycloak",
+            ],
+        },
+        {
+            type: "category",
+            label: "Setting up addons",
             items: [
                 "guides/admin/addons/archival-tool",
                 "guides/admin/addons/batch-delivery",
                 "guides/admin/addons/deadline",
                 "guides/admin/addons/premium-burnins",
                 "guides/admin/addons/site-sync",
+                "guides/admin/addons/slack",
                 "guides/admin/addons/slate-editor",
                 "guides/admin/addons/usd-resolver",
+                "guides/admin/addons/web-publisher",
                 "guides/admin/addons/workflow",
             ],
         },
@@ -396,8 +526,6 @@ const sidebars = {
                 "ayon/how-ayon-works/creating-a-project",
                 "ayon/how-ayon-works/storage",
                 "ayon/how-ayon-works/permissions",
-                "ayon/how-ayon-works/artist-workflow",
-                "ayon/how-ayon-works/production-workflow",
             ],
         },
         // Web UI mirrors the web app 1:1: one page per tab, grouped as the app groups them,
@@ -525,58 +653,9 @@ const sidebars = {
         "ayon/glossary/index",
         { type: "doc", id: "ayon/migrating-openpype-projects", className: "addon-archived" },
     ],
-    ProductionTracking: [
-        "production-tracking/index",
-        {
-            type: "category",
-            label: "Plan",
-            collapsed: false,
-            items: [
-                "production-tracking/setting-up-a-production",
-                "production-tracking/breaking-down-the-work",
-                "production-tracking/assigning-people",
-                "production-tracking/planning",
-            ],
-        },
-        {
-            type: "category",
-            label: "Create",
-            collapsed: false,
-            items: [
-                "production-tracking/tracking-progress",
-                "production-tracking/split-work-into-small-steps",
-                "production-tracking/track-work-without-a-pipeline",
-            ],
-        },
-        {
-            type: "category",
-            label: "Review",
-            collapsed: false,
-            items: [
-                "production-tracking/review-and-approve",
-                "production-tracking/client-review",
-                "production-tracking/conversations",
-            ],
-        },
-        {
-            type: "category",
-            label: "Deliver",
-            collapsed: false,
-            items: ["production-tracking/deliveries"],
-        },
-        {
-            type: "category",
-            label: "Report",
-            collapsed: false,
-            items: [
-                "production-tracking/reporting",
-            ],
-        },
-        "production-tracking/pipeline",
-        "production-tracking/access",
-    ],
     Pipeline: [
         "pipeline/index",
+        "pipeline/for-production",
         {
             type: "category",
             label: "AYON launcher",

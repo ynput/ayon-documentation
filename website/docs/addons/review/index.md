@@ -132,6 +132,6 @@ The settings turn guest links on or off for the studio, with project overrides; 
 ## Related
 
 - [Review Desktop addon](../review-desktop/index.md)
-- [Client review](../../production-tracking/client-review.md)
+- [Client review](../../guides/production/review-with-clients.md)
 - [Lists](../../ayon/web-ui/production-tracking/lists.md)
 - [Products and versions](../../ayon/web-ui/production-tracking/products.md)

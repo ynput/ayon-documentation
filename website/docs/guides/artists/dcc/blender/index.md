@@ -4,6 +4,7 @@ sidebar_label: "Blender"
 description: "How to work with AYON in Blender: save, publish and load your first product, and find the walkthroughs for models, rigs, scenes, rendering and USD."
 icon: blender
 help_article: 2501380
+guide_for: blender
 ---
 
 # Working with Blender

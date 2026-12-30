@@ -4,6 +4,7 @@ sidebar_label: "3ds Max"
 description: "How to work with AYON in 3ds Max: save, publish and load your first product, and find the walkthroughs for caches, cameras, renders, previews and tyFlow."
 icon: 3dsmax
 help_article: 6074628
+guide_for: 3dsmax
 ---
 
 # Working with 3ds Max

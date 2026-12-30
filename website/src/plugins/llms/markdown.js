@@ -7,6 +7,10 @@ const fs = require("fs");
 const path = require("path");
 const matter = require("gray-matter");
 
+// the guides of each addon, by its folder in docs/addons/ (scripts/build_addon_guides.py)
+const ADDON_GUIDES = require("../../data/addon-guides.json").addons;
+const GUIDE_LABELS = { use: "Use it", manage: "Manage it", setup: "Set it up" };
+
 // website/, where "@site/..." paths start
 const SITE_DIR = path.resolve(__dirname, "../../..");
 
@@ -308,7 +312,12 @@ function toMarkdown(file, ctx, seen = new Set()) {
         t = replaceTags(t, DROP, () => "");
         t = replaceTags(t, ["FlowTrace"], (_n, a) => (data[a.data] ? `\n${flowTrace(data[a.data])}\n` : ""));
         t = replaceTags(t, UNWRAP, (name, a, kind) => (name === "details" ? (kind === "open" ? "<details>" : "</details>") : ""));
-        t = replaceTags(t, ["AddonInfo"], () => addonInfo(fm));
+        t = replaceTags(t, ["AddonInfo"], () => {
+            const info = addonInfo(fm);
+            const guides = ADDON_GUIDES[(file.replace(/\\/g, "/").match(/\/docs\/addons\/([^/]+)\//) || [])[1]]?.guides || [];
+            if (!info || !guides.length) return info;
+            return `${info}\n- Guides: ${guides.map((g) => `[${GUIDE_LABELS[g.kind]}](${link(g.url)})`).join(", ")}`;
+        });
         t = replaceTags(t, ["PageInfo"], () => pageInfo(fm));
         t = replaceTags(t, ["SettingLocation"], (_n, a) => {
             const scope = a.scope ? ` (${words(a.scope).join(", ")})` : "";
@@ -337,7 +346,10 @@ function toMarkdown(file, ctx, seen = new Set()) {
             // used in the legend of the catalogue, where the meaning follows the chip
             return list.map((c) => `**${c}:**`).join(" ");
         });
-        t = replaceTags(t, ["GuideCard"], (_n, a) => `- [${a.name}](${link(a.to)}): ${a.text}.`);
+        t = replaceTags(t, ["GuideCard"], (_n, a) => {
+            const docs = (ADDON_GUIDES[a.addon]?.guides || []).map((g) => `[${GUIDE_LABELS[g.kind]}](${link(g.url)})`);
+            return `- ${a.name} (${a.text}): ${[...docs, `[Reference](${link(`/docs/addons/${a.addon}`)})`].join(", ")}`;
+        });
         t = replaceTags(t, ["AddonCard"], (_n, a) => {
             const adds = surfaceText(a.adds, a.scope).join(", ");
             // what the addon does, from its page: the card itself shows only the chips

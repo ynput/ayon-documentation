@@ -61,4 +61,4 @@ A row with the path of an existing folder or task updates it, so an updated shot
 ## Learn more
 
 - [Import CSV](../../ayon/web-ui/dialogs/import-csv.md): every option, the columns that can be imported, and importing lists and users.
-- [Breaking down the work](../../production-tracking/breaking-down-the-work.md): the other ways to fill a project.
+- [Breaking down the work](build-the-shots-and-assets.md): the other ways to fill a project.

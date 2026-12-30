@@ -89,7 +89,7 @@ Workflows here are ways of working that run through several pipeline tools. The 
 - [AI assistants](ai-assistants.md): what AI assistants connected to AYON are useful for to artists and TDs.
 
 :::tip For producers
-The pipeline also feeds production tracking: it can build the project from the edit, back every status with published work, generate review media and package deliveries. See [What the pipeline brings to production tracking](../production-tracking/pipeline.md).
+The pipeline also feeds production tracking: it can build the project from the edit, back every status with published work, generate review media and package deliveries. See [What the pipeline brings to production tracking](for-production.md).
 :::
 
 ## Related sections
@@ -100,5 +100,5 @@ The pipeline also feeds production tracking: it can build the project from the e
 | The settings that drive the pipeline | [Core addon settings](../addons/core/settings.md) |
 | Bundles, addons and dependency packages on the server | [Bundles](../ayon/how-ayon-works/bundles.md) |
 | Installing the launcher on workstations and render nodes | [Artist workstation setup](../ayon/workstation-setup.md) |
-| Tracking the production in the web app | [Production tracking](../production-tracking/index.md) |
+| Tracking the production in the web app | [Production tracking](../guides/production/index.md) |
 | Writing pipeline plugins, addons and integrations | [Developer](../developer/index.md) |

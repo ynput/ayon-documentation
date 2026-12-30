@@ -16,7 +16,7 @@ sources:
 
 <AddonInfo />
 
-A subtask is a small work item inside a task, such as "Roto" or "Cleanup" within a compositing task, with a done state, assignees and dates. Subtasks are stored in the task data (`subtasks`) and are not entities of their own: they have no status, versions or work files. The Planner addon provides the Subtasks manager to the AYON web app; without the addon, the subtasks views show a notice about the Planner addon. What subtasks are useful for in a production is shown in [Split work into small steps](../../production-tracking/split-work-into-small-steps.md).
+A subtask is a small work item inside a task, such as "Roto" or "Cleanup" within a compositing task, with a done state, assignees and dates. Subtasks are stored in the task data (`subtasks`) and are not entities of their own: they have no status, versions or work files. The Planner addon provides the Subtasks manager to the AYON web app; without the addon, the subtasks views show a notice about the Planner addon. What subtasks are useful for in a production is shown in [Split work into small steps](../../guides/production/schedule-the-tasks.md).
 
 ## Where it appears
 

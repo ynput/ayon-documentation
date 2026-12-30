@@ -1,90 +1,40 @@
 ---
-title: "Working with Perforce"
+title: "Working with Perforce in Unreal"
 sidebar_label: "Perforce"
-description: "How to use Perforce with AYON in Unreal: set your Perforce login and workspace, sync to a changelist when Unreal starts, and what is saved in Perforce and in AYON when you commit or publish."
+description: "How to use Perforce and AYON together in Unreal Engine: get the right state of the project, submit changes, and publish."
 icon: perforce
 help_article: 4584821
+guide_for: perforce
 ---
 
-# Working with Perforce
+# Working with Perforce in Unreal
 
-Currently, the addon implements basic Perforce support inside of Unreal.
+Perforce and AYON don't compete. **Perforce keeps the Unreal project**, with every change anyone makes. **AYON shares the results**, such as an asset or a render, with the rest of the studio.
 
-## Get Started
+## Once on each computer
 
-### User Setup
+You need a Perforce workspace, and a first sync with P4V. Then enter your username, your password and the path of your workspace in AYON's site settings.
 
-**Perforce Workspace**
+## Start Unreal
 
-It is expected that P4 workspaces would be setup and existed on artists machines.
+Start it from the AYON launcher. Before it opens, you see the list of changelists.
 
-Initial checkout from Perforce should be done by P4V tool.
+![Choosing a changelist](assets/perforce/perforce-02.webp)
 
-> Settings Location: `ayon+settings://version_control/local_setting?project={project_name}&site={site_id}`
+Pick the newest one to work with what everyone has, or an older one if the project is broken right now. Click **Sync to**, and wait until it's done.
 
-![User Setup](assets/perforce/perforce-01.webp)
+## Submit or publish?
 
-You'd need to setup your Perforce site settings: user name, password and path to existing configured Perforce workspace.
+You'll do both:
 
-### Launch Unreal with version control enabled
+- **Submit in Perforce** while you work, as often as you like. Only the people in the Unreal project see it.
+- **Publish in AYON** when something is ready for others.
 
-![Launch Unreal with version control enabled](assets/perforce/perforce-02.webp)
+When you publish, AYON **first submits everything you haven't submitted yet**. So before you click, make sure there's nothing half-finished in your project.
 
-When starting Unreal via AYON Launcher, a pop window will show up before Unreal launch allows you to sync to specific a change list.
+## Rendering on the farm
 
-Any line with changelist could be selected and synched by `Sync to` button. When synching process finishes, it will be highlighted under the list of changes.
-
-## How Perforce support works
-
-### Workflow
-
-Perforce doesn't replace regular AYON publishing. Because commit changes to perforce and publish to AYON are two separate actions. And, you can do both for the same asset!
-
-So for example, you can use AYON to publish assets and use perforce to setup and version control your scene.
-
-Also, AYON will create `changelist_metadata` product by default in your Unreal Scene. `changelist_metadata` product highlights the last existing `change list` id at the time of publishing This product must be enabled to trigger usage of Perforce on the Deadline. Without it Deadline will just render from current state of Unreal project file.
-
-![Unreal AYON Changelist Metadata](assets/perforce/perforce-03.webp)
-
-### Commit Strategy
-
-Any manual commits done in Unreal projects via `Unreal editor official Perforce tool` or via `P4V` won't be add to AYON published products. Unlike publishing to AYON via AYON publisher will commit to Perforce any uncommitted changes and then publish your work to AYON.
-
-| Inside Unreal | Visible in Perforce | Visible in AYON |
-| --- | --- | --- |
-| commit manually | ✅ |  |
-| commit manually | ✅ |  |
-| Publish to AYON | ✅ | ✅ |
-| commit manually | ✅ |  |
-| Publish to AYON | ✅ | ✅ |
-
-### `Publish to AYON` Process
-
-- Commit to Perforce any uncommitted changes.
-- Publish `changelist metadata` product as json file.
-- Publish your files to AYON.
-
-**info**
-
-If you are publishing the same asset that you are pushing to perforce, then AYON publish will be more like taking a snapshot of that asset at a particular `change list` and save it like any other published assets. which makes it available for other DCCs as well.
-
-### Deadline
-
-**info**
-
-Current Deadline implementation requires `P4` depots to be of type 'stream' and workspace to be assigned to a stream.
-
-Unreal Perforce Deadline Support requires our [custom](https://github.com/ynput/ayon-deadline/tree/develop/client/ayon_deadline/repository/custom/plugins/UnrealEngine5) `UnrealEngine5` [deadline plugin](https://github.com/ynput/ayon-deadline/tree/develop/client/ayon_deadline/repository/custom/plugins/UnrealEngine5) which implements `PreLoad` scripts that syncs your project to `change list` id within the `changelist_metadata` before rendering.
-
-Our custom `UnrealEngine5` deadline plugin expects the following environment variables for each Deadline workers:
-
-- `P4PORT`: Port number that perforce server uses `http://localhost:{Port}`.
-- `P4USER`: Perforce user.
-- `P4PASSWD`: Password of the given user.
-
-**Setting Environment Variables**
-
-Environment variables could be set locally on the worker or be set on studio or project wise by admin via [Applications](../../../addons/applications/settings.md).
+Your publish also contains a small product called `changelist_metadata`. It tells the farm which state of the project to render. Leave it on. Otherwise, the farm renders whatever happens to be on that machine.
 
 ## Learn more
 

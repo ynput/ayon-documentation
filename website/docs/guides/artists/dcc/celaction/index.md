@@ -3,6 +3,7 @@ title: "Working with CelAction"
 sidebar_label: "CelAction"
 description: "How to work with AYON in CelAction2D: open your scene from the launcher, and publish and render it from CelAction's own submit dialog."
 icon: celaction
+guide_for: celaction
 ---
 
 # Working with CelAction

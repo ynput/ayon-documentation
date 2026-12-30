@@ -4,6 +4,7 @@ sidebar_label: "ZBrush"
 description: "How to work with AYON in ZBrush: save, publish and load your first sculpt, choose the subdivision level, and keep AYON's data safe."
 icon: zbrush
 help_article: 2471745
+guide_for: zbrush
 ---
 
 # Working with ZBrush

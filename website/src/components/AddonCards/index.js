@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "@docusaurus/Link";
 import Icon from "@site/src/components/Icon";
+import clsx from "clsx";
+import { KINDS, addonDocs } from "@site/src/components/AddonDocs";
 import { AddonChips } from "@site/src/components/AddonInfo";
 import styles from "./styles.module.css";
 
@@ -70,21 +72,31 @@ export function AddonApiCard({ href, icon, name, repo }) {
 }
 
 /**
- * The applications of the Get started guides (docs/guides/index.md):
+ * An addon on the Guides page (docs/guides/index.md):
  *
- *   <GuideCard to="/docs/guides/artists/dcc/blender" icon="blender" name="Blender" text="Models, rigs, layouts" />
+ *   <GuideCard addon="deadline" icon="deadline" name="Deadline" text="Rendering on the farm" />
  *
- * The same tile as the catalogue, with a few words on what the guide covers instead of the chips.
- * A row for <TableFilter />, so the search finds the application and the words.
+ * The same tile as the catalogue, with a few words on what the guides cover, and below them
+ * one button for each kind of docs the addon has, the same as in the bar on its pages
+ * (<AddonDocs />). The audience is the tooltip. A row for <TableFilter />, so
+ * the search finds the name and the words.
  */
-export function GuideCard({ to, icon, name, text }) {
+export function GuideCard({ addon, icon, name, text }) {
     return (
-        <Link to={to} className={styles.card} data-filter-row="">
+        <div className={clsx(styles.card, styles.guideCard)} data-filter-row="">
             <span className={styles.icon}>
                 <Icon name={icon} />
             </span>
             <span className={styles.name}>{name}</span>
             <span className={styles.text}>{text}</span>
-        </Link>
+            <span className={styles.docs}>
+                {addonDocs(addon).map(({ kind, audience, url }) => (
+                    <Link key={kind} to={url} title={audience} aria-label={`${name}: ${KINDS[kind].label}`}>
+                        <span className="material-symbols-outlined" aria-hidden="true">{KINDS[kind].icon}</span>
+                        {KINDS[kind].label}
+                    </Link>
+                ))}
+            </span>
+        </div>
     );
 }

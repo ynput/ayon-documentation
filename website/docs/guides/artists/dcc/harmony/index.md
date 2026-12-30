@@ -4,6 +4,7 @@ sidebar_label: "Harmony"
 description: "How to work with AYON in Harmony: save your scene, publish renders, templates and palettes, and load images and templates."
 icon: harmony
 help_article: 3580393
+guide_for: harmony
 ---
 
 # Working with Harmony

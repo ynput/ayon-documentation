@@ -21,12 +21,6 @@ const links = [
         button: "Introduction",
     },
     {
-        title: "Production tracking",
-        bio: "How AYON helps plan, create, review, deliver and report on a production",
-        to: "docs/production-tracking",
-        button: "Introduction",
-    },
-    {
         title: "Pipeline",
         bio: "How the pipeline works from launch to publish, and how to configure it",
         to: "docs/pipeline",

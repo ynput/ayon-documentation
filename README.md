@@ -99,22 +99,22 @@ Then run it in one of two ways:
 
 For additional info, refer to the [Official Docusaurus Documentation](https://docusaurus.io/docs/installation#running-the-development-server).
 
-## App guides
+## Guides
 
-The guides for artists in `website/docs/guides/artists/dcc/`, one folder per application. A guide tells an artist how to work with AYON in their application. What every option does is in the addon pages, so the guides link there and don't repeat it. [Houdini](website/docs/guides/artists/dcc/houdini/index.md) is a good example to look at.
+Everything in `website/docs/guides/`: getting started, and the guides for artists, production and admins. A guide tells one person how to get something done. What every option does is in the reference, so the guides link there and don't repeat it. [Houdini](website/docs/guides/artists/dcc/houdini/index.md) is a good example of an app guide, and [Running a production](website/docs/guides/production/index.md) of an overview.
 
 ### The main page
 
-Every app has the same main page, `index.md`, with four parts:
+Every app, and the overviews of artists, production and admins, have the same main page, `index.md`, with four parts:
 
-1. **Intro**: one or two sentences on what AYON brings to the application.
-2. **Quick Start**: one full round in the application, in short paragraphs: start it, save, publish, load. It explains the *context* and the *product* on the way, since it may be the only page someone reads. It also has the tip **Does AYON need a specific way of doing things?**, at the start or the end.
+1. **Intro**: one or two sentences on what AYON brings to the application or the job.
+2. **Quick Start**: one full round, in short paragraphs. In an application, that's start, save, publish, load. It explains the *context* and the *product* on the way, since it may be the only page someone reads. It also has the tip **Does AYON need a specific way of doing things?**, at the start or the end.
 3. **Walkthroughs**: a card for each topic page. Keep this part even when there is only one topic, so the next writer has a place to add one.
-4. **Learn more**: links to the addon pages.
+4. **Learn more**: links to the reference.
 
 ### Topic pages
 
-Everything else is a topic page, and its shape is free. There is one topic, or one group of related topics, per page: something an artist sets out to do, such as **Rendering in Solaris**, not a list of features.
+Everything else is a topic page, and its shape is free. The guide of a small addon can be a single topic page. There is one topic, or one group of related topics, per page: something an artist sets out to do, such as **Rendering in Solaris**, not a list of features.
 
 - **Split** a page when a part is for someone else, or for another way of working.
 - **Merge** pages when one is too thin to be worth a click, or when both have to be open to finish one job.
@@ -122,11 +122,21 @@ Everything else is a topic page, and its shape is free. There is one topic, or o
 - **Use direct titles** that name what is in the section.
 - **Write to the reader** ("you"), in full sentences. Images and videos have to show something the text can't.
 
+### Guides about an addon
+
+A guide about one addon, an application included, names it in its front matter:
+
+- `guide_for: deadline`: the addon's folder in `website/docs/addons/`. Topic pages next to an `index.md` that has it don't need it.
+- `guide_kind: setup`: `use`, `manage` or `setup`. Only needed when it isn't the usual one: `setup` in the admin guides, `use` everywhere else.
+- `guide_main: false`: for a further guide of the same kind, which the addon's card doesn't list.
+
+Then run `python scripts/build_addon_guides.py` in `website/`. It feeds the addon cards of the Guides page, and the bar above the title of every page about the addon, guides and reference. A new addon also needs a `<GuideCard />` in `website/docs/guides/index.md`.
+
 ### Adding a topic
 
-1. Create `website/docs/guides/artists/dcc/<app>/<topic>.md`.
+1. Create the page next to the main page, for example `website/docs/guides/artists/dcc/<app>/<topic>.md`.
 2. Add its card to **Walkthroughs** on the main page.
-3. Add it to the app in `website/sidebars.js`.
+3. Add it in `website/sidebars.js`.
 
 ## Addon pages
 
@@ -233,7 +243,7 @@ Read them from the addon's settings models: a field's `scope=[...]`, where no `s
 
 ### Writing
 
-- Reference, not a walkthrough: what there is and what it does. Step-by-step help for end users belongs in the help center.
+- Reference, not a walkthrough: what there is and what it does. Step-by-step help belongs in the [guides](#guides).
 - Impersonal, for the whole docs: no "you" or "your" ("the link types to create", "the studio's workflow"); steps use the imperative ("Install the addon"). Interface text is quoted exactly, even when it says "you". Developer tutorials may address the reader.
 - Facts come from the code of the released tag. A help article is a source to absorb and verify, not to link.
 - Released features only, no PR links.
@@ -246,5 +256,5 @@ Read them from the addon's settings models: a field's `scope=[...]`, where no `s
 - Settings that appear in the project settings but are read only from the studio settings get a `:::note Project settings have no effect` (see SSO, Keycloak, 3rd party binaries). No "off by default" notes: the settings page shows the defaults.
 - A setting, page or term that is deprecated goes in a section of its own with a `:::danger` or `:::caution` (see Applications > Legacy application and tool attributes).
 - A feature that is in the released code but doesn't work stays documented, with a `:::warning` that says what fails and the workaround (see Clockify > ftrack actions), and gets an issue in the addon's repo.
-- One home per piece of content: the help center (help.ayon.app) is for end users (artists, producers, supervisors), this site for admins, pipeline TDs and developers. No links to single help center articles while the help center is restructured; name the screen or menu path in plain text instead.
+- One home per piece of content: the guides show how to get something done, the reference says what everything is and does. Link between them instead of repeating.
 - Unreleased addons: `addon_flags: [unreleased]` and a "Not released yet" note; versions without `-dev` or `+dev`. An addon counts as released once it is available in the AYON Market: a GitHub release alone does not count (PureRef 0.1.0 is on GitHub only, so it is `unreleased`; `sources:` can still point to its tag). When the addon is released, drop both and point `sources:` to the tag.

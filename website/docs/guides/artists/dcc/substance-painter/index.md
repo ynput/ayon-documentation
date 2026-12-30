@@ -4,6 +4,7 @@ sidebar_label: "Substance Painter"
 description: "How to work with AYON in Substance Painter: start from a published model, publish your textures, and switch to a new version of the mesh."
 icon: substance-painter
 help_article: 2948998
+guide_for: substance-painter
 ---
 
 # Working with Substance Painter

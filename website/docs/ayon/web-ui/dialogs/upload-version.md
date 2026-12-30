@@ -26,7 +26,7 @@ sources:
 
 ![The Create new version - Task dialog for the lighting task of shot 060_0030: the product name lightingCheck with the note recommending the render prefix, the product type render, version 1, the linked task, one image waiting for upload, and Create v001](../../assets/web-ui/upload-version/dialog-new.png)
 
-The **Create new version** dialog creates a version from media files uploaded in the browser, without the pipeline tools. It creates the product when needed, then the version, and uploads the files to the version as [reviewables](../details-panel.md#version-files-tab), which can then be played in the [web viewer](../web-viewer.md) and reviewed. It suits quick deliveries such as a reference, a client cut or a test render. How this fits into production work, and what it does not do, is explained in [Versions without a pipeline](../../../production-tracking/track-work-without-a-pipeline.md).
+The **Create new version** dialog creates a version from media files uploaded in the browser, without the pipeline tools. It creates the product when needed, then the version, and uploads the files to the version as [reviewables](../details-panel.md#version-files-tab), which can then be played in the [web viewer](../web-viewer.md) and reviewed. It suits quick deliveries such as a reference, a client cut or a test render. How this fits into production work, and what it does not do, is explained in [Versions without a pipeline](../../../guides/production/work-without-the-pipeline.md).
 
 ## Dialog
 
@@ -141,7 +141,7 @@ See [Users](../studio/users.md) and [Permissions](../studio/permissions.md).
 
 ## Related
 
-- [Versions without a pipeline](../../../production-tracking/track-work-without-a-pipeline.md)
+- [Versions without a pipeline](../../../guides/production/work-without-the-pipeline.md)
 - [Reviewables](../details-panel.md#version-files-tab)
 - [Details panel](../details-panel.md)
 - [Products and versions](../production-tracking/products.md)

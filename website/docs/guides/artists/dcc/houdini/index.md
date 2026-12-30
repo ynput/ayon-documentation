@@ -4,6 +4,7 @@ sidebar_label: "Houdini"
 description: "How to work with AYON in Houdini: save, publish and load your first product, and find the walkthroughs for publishing and loading, templates, loader nodes, Solaris and OpenUSD."
 icon: houdini
 help_article: 2777507
+guide_for: houdini
 ---
 
 # Working with Houdini

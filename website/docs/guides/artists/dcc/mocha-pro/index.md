@@ -4,6 +4,7 @@ sidebar_label: "Mocha Pro"
 description: "How to work with AYON in Mocha Pro: load a clip, track it, and publish tracking data and shapes for other applications."
 icon: mocha-pro
 help_article: 0309485
+guide_for: mocha-pro
 ---
 
 # Working with Mocha Pro

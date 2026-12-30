@@ -53,4 +53,4 @@ The outputs, tags, burnins and profiles are set in the [Core addon settings](../
 - [Color management in publishing](color-management-in-publishing.md)
 - [Editorial publishing](editorial-publishing.md): review media from an edit
 - [Farm](farm.md)
-- [Review and approve](../production-tracking/review-and-approve.md) (production tracking)
+- [Review and approve](../guides/production/review-and-approve.md) (production tracking)

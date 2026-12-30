@@ -1,45 +1,43 @@
 ---
 title: "Working with Kitsu"
 sidebar_label: "Kitsu"
-description: "How to use Kitsu with AYON as an artist: log in to Kitsu from the AYON tray, and how your publish comment and reviews are sent to Kitsu as notes and previews."
+description: "How to work with AYON when your studio tracks in Kitsu: sign in, and publish comments and previews to your Kitsu tasks."
 icon: kitsu
 help_article: 6394498
+guide_for: kitsu
 ---
 
 # Working with Kitsu
 
-## Login to Kitsu in AYON Tray
+Your tasks come from Kitsu, and what you publish in AYON goes back to them.
 
-1. Launch AYON, the `Kitsu Credentials` window will open automatically, if not, or if you want to log-in with another account, go to systray AYON icon and click on `Kitsu Connect`.
-2. Enter your credentials and press *Ok*:
+## Sign in once
 
-   ![kitsu-login](assets/kitsu/kitsu-01.webp)
+AYON asks for your Kitsu account when it starts. Enter your email and password, and you're done.
 
-:::note
+![The Kitsu login](assets/kitsu/kitsu-01.webp)
 
-In Kitsu, All the publish actions executed by `pyblish` will be attributed to the currently logged-in user.
+To change the account, click the AYON icon in the tray and choose **Kitsu Connect**.
 
-:::
+:::caution
 
-## Integrate Kitsu Note and Review
-
-If they are enabled in Kitsu addon settings.
-
-- Your publish comment will be used as Kitsu note.
-- When publishing a Review or Render, publisher can upload them to kitsu.
-
-:::note
-
-Notes:
-
-- Depending on the kitsu addon configuration, publisher also can update the task status.
-- Admins are able to configure `Custom Comment Template`, [learn More](../../../addons/kitsu/index.md).
+You need this even if you never look at Kitsu. If AYON can't sign you in, it won't start your application.
 
 :::
 
-| Publish Comment | Kitsu Note and Review |
-| --- | --- |
-| ![The AYON Publisher with a review product and a comment](assets/kitsu/publish-comment.webp) | ![The task in Kitsu with the published review and the comment](assets/kitsu/note-and-review.webp) |
+## Publish as usual
+
+Write a good comment in the Publisher, because it becomes the note on your Kitsu task. The preview goes along with it, and in many studios the status changes too.
+
+![A publish comment in AYON](assets/kitsu/publish-comment.webp)
+
+![The same comment and its preview in Kitsu](assets/kitsu/note-and-review.webp)
+
+It's posted in **your** name. So if two people share a computer, make sure the right one is signed in.
+
+## Find your task in Kitsu
+
+Select it in the AYON Launcher, and click **Show in Kitsu**. It opens in your browser.
 
 ## Learn more
 

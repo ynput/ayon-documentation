@@ -4,6 +4,7 @@ sidebar_label: "Silhouette"
 description: "How to work with AYON in Silhouette: load a plate, publish mattes, trackers and renders, and start from a template."
 icon: silhouette
 help_article: 9127304
+guide_for: silhouette
 ---
 
 # Working with Silhouette

@@ -8,7 +8,7 @@ import {track} from '@site/src/components/PageRating';
 
 const sections = [
   ['AYON', '/docs/ayon/introduction'],
-  ['Production tracking', '/docs/production-tracking'],
+  ['Running a production', '/docs/guides/production'],
   ['Pipeline', '/docs/pipeline'],
   ['Ynput Cloud', '/docs/ynput-cloud'],
   ['Addons', '/docs/addons'],

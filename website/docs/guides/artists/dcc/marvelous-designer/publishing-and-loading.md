@@ -50,7 +50,7 @@ Without **Selection**, AYON takes the first fabric in the list, which may not be
 
 ## Share the texture maps
 
-A garment is published without its textures. If you need the maps, for example a normal map that keeps the seams, save them from Marvelous Designer and publish them with the [Tray Publisher](../../addons/tray-publisher.md) as an image or a texture.
+A garment is published without its textures. If you need the maps, for example a normal map that keeps the seams, save them from Marvelous Designer and publish them with the [Tray Publisher](../../addons/tray-publisher/index.md) as an image or a texture.
 
 ## Load avatars and fabrics
 

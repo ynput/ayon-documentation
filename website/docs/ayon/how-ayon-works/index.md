@@ -33,8 +33,8 @@ This section explains what happens inside AYON when people use it: which parts t
 
 | Page | What it explains |
 |---|---|
-| [Artist workflow](artist-workflow.md) | From opening the AYON launcher to publishing a new version and receiving feedback. |
-| [Production workflow](production-workflow.md) | Setting up a project, planning and assigning work, tracking progress, reviewing and delivering. |
+| [Artist workflow](../../guides/artists/a-task-from-start-to-finish.md) | From opening the AYON launcher to publishing a new version and receiving feedback. |
+| [Production workflow](../../guides/production/index.md) | Setting up a project, planning and assigning work, tracking progress, reviewing and delivering. |
 
 ## When changes take effect
 

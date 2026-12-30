@@ -4,6 +4,7 @@ sidebar_label: "Marvelous Designer"
 description: "How to work with AYON in Marvelous Designer and CLO: load an avatar, publish garments and fabrics, and handle several garments and texture maps."
 icon: marvelous-designer
 help_article: 3284682
+guide_for: marvelous-designer
 ---
 
 # Working with Marvelous Designer

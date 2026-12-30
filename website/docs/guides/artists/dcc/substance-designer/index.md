@@ -4,6 +4,7 @@ sidebar_label: "Substance Designer"
 description: "How to work with AYON in Substance Designer: save your package, publish textures and SBSAR files, and load textures into a graph."
 icon: substance-designer
 help_article: 8280887
+guide_for: substance-designer
 ---
 
 # Working with Substance Designer

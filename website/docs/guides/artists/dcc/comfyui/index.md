@@ -3,6 +3,7 @@ title: "Working with ComfyUI"
 sidebar_label: "ComfyUI"
 description: "How to work with AYON in ComfyUI: load images into a graph, publish your first result, and publish images, videos and 3D models."
 icon: comfyui
+guide_for: comfyui
 ---
 
 # Working with ComfyUI

@@ -31,4 +31,4 @@ Click **Publish...**. The project is the only thing in the list, and there's not
 
 ![Publishing the project](../assets/premiere-pro/premiere-pro-02.webp)
 
-What gets published is the **project file**, so another editor can carry on with it. To share a video of the edit, export it from Premiere Pro and publish it with the [Tray Publisher](../../addons/tray-publisher.md).
+What gets published is the **project file**, so another editor can carry on with it. To share a video of the edit, export it from Premiere Pro and publish it with the [Tray Publisher](../../addons/tray-publisher/index.md).

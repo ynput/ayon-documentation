@@ -12,7 +12,7 @@ The rules for contributors are in [README.md](README.md); read the sections that
 | Icons: page icons (`icon:` front matter), `<Icon>`, files in `website/static/img/icons/`, `icons.js` | Contribute > Icons |
 | Shared text | Contribute > Shared snippets |
 | Anything in `website/docs/addons/` | Addon pages |
-| Anything in `website/docs/guides/artists/dcc/` | App guides |
+| Anything in `website/docs/guides/` | Guides |
 
 Don't restate these rules in other files; link to the README section.
 
@@ -25,6 +25,7 @@ Run from `website/`, before a PR and when reviewing one. Each prints its problem
 | `python scripts/check_icons.py` | icons, `icons.js`, `static/img/icons/` or a page's `icon:` changed |
 | `python scripts/check_addon_pages.py` | an addon page changed |
 | `python scripts/check_anchors.py` | headings or links changed |
+| `python scripts/build_addon_guides.py --check` | a guide about an addon was added, moved or removed; without `--check` it regenerates `src/data/addon-guides.json` |
 | `python scripts/check_sidebars.py` | a page was added (after `yarn build`) |
 | `python scripts/build_addons_index.py` | an addon's version, flags, surfaces or description changed (regenerates `docs/addons/index.md`) |
 | `yarn build` | redirects, `src/` components or theme files changed; the dev server doesn't apply redirects, and new theme files need a restart |

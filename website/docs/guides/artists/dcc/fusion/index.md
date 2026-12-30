@@ -3,6 +3,7 @@ title: "Working with Fusion"
 sidebar_label: "Fusion"
 description: "How to work with AYON in Fusion: load footage, render through a Saver, publish your first comp, and keep loaded work up to date."
 icon: fusion
+guide_for: fusion
 ---
 
 # Working with Fusion

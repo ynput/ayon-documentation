@@ -33,6 +33,6 @@ The tab row also holds tabs that come with addons: **Review** (the [Review addon
 
 ## Related
 
-- [Production tracking](../../../production-tracking/index.md)
+- [Production tracking](../../../guides/production/index.md)
 - [Details panel](../details-panel.md)
 - [Quick navigation and server layout](../quick-navigation.md)

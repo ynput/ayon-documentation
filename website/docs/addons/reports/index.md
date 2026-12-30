@@ -81,7 +81,7 @@ The settings are studio settings with project overrides, and are described on th
 
 ## Related
 
-- [Report on the production](../../production-tracking/reporting.md)
+- [Report on the production](../../guides/production/report-on-the-production.md)
 - [Views](../../ayon/web-ui/views.md)
 - [Task progress](../../ayon/web-ui/production-tracking/task-progress.md)
 - [AYON MCP server addon](../mcp/index.md)

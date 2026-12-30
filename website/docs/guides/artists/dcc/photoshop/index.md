@@ -4,6 +4,7 @@ sidebar_label: "Photoshop"
 description: "How to work with AYON in Photoshop: save, publish and load your first image, publish separate layers, and update loaded images."
 icon: photoshop
 help_article: 7712931
+guide_for: photoshop
 ---
 
 # Working with Photoshop

@@ -98,7 +98,52 @@
     color: var(--md-sys-color-primary);
 }
 
-/* the application guide cards (<GuideCard />): what the guide covers, under the name */
+/* the addon cards of the Guides page (<GuideCard />): what the guides cover under the name,
+   then one button per kind of docs. The card itself is no link. */
+.card.guideCard {
+    grid-template-areas:
+        "icon name"
+        "icon chips"
+        "docs docs";
+    grid-template-rows: auto auto 1fr;
+}
+
+.card.guideCard:hover {
+    border-color: var(--md-sys-color-outline-variant);
+}
+
+.docs {
+    grid-area: docs;
+    align-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+}
+
+.docs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+    border-radius: var(--ayon-radius);
+    background-color: var(--md-sys-color-surface-container-highest);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.35rem;
+    color: var(--md-sys-color-on-surface);
+}
+
+.docs a:hover {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    text-decoration: none;
+}
+
+.docs :global(.material-symbols-outlined) {
+    font-size: 1.05rem;
+}
+
 .text {
     grid-area: chips;
     align-self: start;

@@ -4,6 +4,7 @@ sidebar_label: "SpeedTree"
 description: "How to work with AYON in SpeedTree: save your trees with AYON, and publish them as models for other applications."
 icon: speedtree
 help_article: 1430359
+guide_for: speedtree
 ---
 
 # Working with SpeedTree

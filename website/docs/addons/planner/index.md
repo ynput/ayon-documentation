@@ -22,7 +22,7 @@ sources:
 
 ![The Plan of the Planner addon: four artists over one week, with their capacity, their bookings on wing_it shots, a workload line per person and time off](assets/plan.webp)
 
-The Planner addon adds resource planning and task scheduling to the AYON web app: a studio **Plan** of bookings, a **Resources** page, and a **Schedule** tab in each project. Producers and coordinators use it to book people and other resources on work and to schedule the tasks of a project. How planning is used in a production is described in [Planning](../../production-tracking/planning.md).
+The Planner addon adds resource planning and task scheduling to the AYON web app: a studio **Plan** of bookings, a **Resources** page, and a **Schedule** tab in each project. Producers and coordinators use it to book people and other resources on work and to schedule the tasks of a project. How planning is used in a production is described in [Planning](../../guides/production/plan-the-studio.md).
 
 ## Requirements
 
@@ -153,8 +153,8 @@ The settings cover event access, the default durations of new events, color pres
 
 ## Related
 
-- [Planning](../../production-tracking/planning.md)
-- [Split work into small steps](../../production-tracking/split-work-into-small-steps.md)
+- [Planning](../../guides/production/plan-the-studio.md)
+- [Split work into small steps](../../guides/production/schedule-the-tasks.md)
 - [Views](../../ayon/web-ui/views.md)
 - [Teams](../../ayon/web-ui/project/teams.md)
 - [Users](../../ayon/web-ui/studio/users.md)

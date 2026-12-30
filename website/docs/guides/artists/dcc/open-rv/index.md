@@ -4,6 +4,7 @@ sidebar_label: "OpenRV"
 description: "How to work with AYON in OpenRV: play published versions, build a review session, and save and publish it."
 icon: open-rv
 help_article: 5906891
+guide_for: open-rv
 ---
 
 # Working with OpenRV

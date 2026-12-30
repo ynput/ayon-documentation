@@ -1,7 +1,6 @@
 import React from "react";
 import { useDoc } from "@docusaurus/theme-common/internal";
 import styles from "./styles.module.css";
-import apiDocs from "@site/src/data/addon-api-docs.json";
 
 /**
  * Version and license badges of an addon page, like the AYON Market shows them.
@@ -9,7 +8,8 @@ import apiDocs from "@site/src/data/addon-api-docs.json";
  * under its title:
  *
  *   addon: blender              name of the addon in the Market
- *   addon_repo: ayon-blender    GitHub repository (github.com/ynput/<repo>)
+ *   addon_repo: ayon-blender    GitHub repository (github.com/ynput/<repo>), linked by the
+ *                               bar above the title with the API docs (<AddonDocs />)
  *   addon_version: 1.1.11       addon version this page was written and checked for
  *   addon_flags: []             flags the Market shows: licensed, studio-only,
  *                               power-feature, beta, cloud-only; unreleased
@@ -198,12 +198,9 @@ export default function AddonInfo() {
     const { frontMatter } = useDoc();
     const {
         addon_version: version,
-        addon_repo: repo,
         addon_flags: flags = [],
         verified,
-        addon_unverified: unverified,
         addon_scope: scope,
-        addon_private: isPrivate,
         addon_archived: archived,
         addon_last_push: lastPush,
         addon_surfaces: surfaces,
@@ -213,13 +210,6 @@ export default function AddonInfo() {
     if (!version) {
         return null;
     }
-    // A reference elsewhere (`other`) is shown even for a private repository, because it
-    // is a public site; the standard location only for public repositories.
-    const apiDocsUrl =
-        (apiDocs.other || {})[repo] ||
-        (repo && !isPrivate && apiDocs.repos.includes(repo)
-            ? `https://docs.ayon.dev/${repo}/latest/`
-            : null);
     // package.py marks an incompatible addon with "<0.0.0": no version matches it.
     const worksWith = {};
     const conflicts = {};
@@ -266,14 +256,6 @@ export default function AddonInfo() {
                     </dd>
                 </div>
             ) : null}
-            {repo && repo !== "-" && !unverified && !isPrivate ? (
-                <div>
-                    <dt>Source</dt>
-                    <dd>
-                        <a href={`https://github.com/ynput/${repo}`} target="_blank" rel="noopener noreferrer">ynput/{repo}</a>
-                    </dd>
-                </div>
-            ) : null}
             {archived ? (
                 <div className={styles.grow}>
                     <dt>Status</dt>
@@ -288,16 +270,6 @@ export default function AddonInfo() {
                 <div>
                     <dt>Checked</dt>
                     <dd>{formatDate(verified)}</dd>
-                </div>
-            ) : null}
-            {apiDocsUrl ? (
-                <div className={styles.row}>
-                    <dt>API docs</dt>
-                    <dd>
-                        <a href={apiDocsUrl} target="_blank" rel="noopener noreferrer">
-                            {apiDocsUrl.replace(/^https:\/\//, "").replace(/\/$/, "")}
-                        </a>
-                    </dd>
                 </div>
             ) : null}
             {scope && !surfaces ? (

@@ -51,7 +51,7 @@ Core expects these two addons in the bundle. It lists them only as compatible, s
 Core adds web actions to the [details panel](../../ayon/web-ui/details-panel.md#header) of the web app. Both run on the workstation of the user who starts them, through the AYON launcher (see [Web app actions run on the workstation](../../pipeline/launcher.md#web-app-actions-run-on-the-workstation)):
 
 - **Create Project Folder Structure** (on a project) creates the directories of the **Project folder structure** setting under the project root. See [Storage](../../ayon/how-ayon-works/storage.md#when-directories-and-files-are-written).
-- **Deliver versions (launcher action)** (on selected versions, or on a review session or generic list of versions) opens the Delivery tool for them. See [Prepare deliveries](../../production-tracking/deliveries.md#copy-the-files-to-the-delivery-location).
+- **Deliver versions (launcher action)** (on selected versions, or on a review session or generic list of versions) opens the Delivery tool for them. See [Prepare deliveries](../../guides/production/deliver-the-work.md).
 
 ## Pipeline
 

@@ -4,6 +4,7 @@ sidebar_label: "After Effects"
 description: "How to work with AYON in After Effects: load footage, publish a composition, and find the walkthroughs for rendering and templates."
 icon: after-effects
 help_article: 9429657
+guide_for: after-effects
 ---
 
 # Working with After Effects

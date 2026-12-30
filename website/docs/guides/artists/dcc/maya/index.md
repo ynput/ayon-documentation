@@ -4,6 +4,7 @@ sidebar_label: "Maya"
 description: "How to work with AYON in Maya: save, publish and load your first product, and find the walkthroughs for looks, rigs, animation, layouts, rendering, hair, proxies and USD."
 icon: maya
 help_article: 6811988
+guide_for: maya
 ---
 
 # Working with Maya

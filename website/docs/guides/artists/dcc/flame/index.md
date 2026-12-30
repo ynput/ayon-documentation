@@ -4,6 +4,7 @@ sidebar_label: "Flame"
 description: "How to work with AYON in Flame: turn your first segment into a shot, and find the walkthroughs for whole sequences, batch renders and versions."
 icon: flame
 help_article: 5381712
+guide_for: flame
 ---
 
 # Working with Flame
