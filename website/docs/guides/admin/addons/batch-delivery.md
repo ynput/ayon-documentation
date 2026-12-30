@@ -15,7 +15,7 @@ You need the Batch Delivery, the Deadline and the Nuke addon in your production 
 
 ## 1. Start the service
 
-Press `V` twice and create the **Deadline Submitter** service. It needs an [AYON Service Host](../../../reference/ayon/deployment/ash.md) that can reach your Deadline web service.
+Press `V` twice and create the **Deadline Submitter** service. It needs an [AYON Service Host](../set-up-ayon/service-host.md) that can reach your Deadline web service.
 
 The pool, the group and the priority of its jobs are in the addon's settings, under **Deadline submitter**.
 

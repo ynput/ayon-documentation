@@ -152,5 +152,5 @@ class ShotgridAddon(AYONAddon, ITraits):
 ## Related
 
 - [Host integration and plugins](host-integration.md): creators, publish plugins and loaders with classic representations
-- [Entities](../../reference/ayon/how-ayon-works/entities.md): the representation entity
+- [Entities](../../reference/server/entities.md): the representation entity
 - The [traits README](https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/traits/README.md) in ayon-core

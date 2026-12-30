@@ -10,7 +10,7 @@ You decide who gets in, which tools they have, and when anything changes. Most o
 
 ## Quick Start
 
-This is the shortest way from an empty server to an artist who can publish. If you haven't got a server yet, start with [Get your own server](../start/get-your-own-server.md).
+This is the shortest way from an empty server to an artist who can publish. If you haven't got a server yet, [Set up AYON](set-up-ayon/index.md) shows what you need.
 
 **Install the pipeline.** Open the menu in the top right corner, choose **Update Pipeline**, pick the applications you use and confirm. You get a new **bundle**: a tested set of addons with a matching launcher. Press `B` twice, select it and set it to **Production**.
 
@@ -28,6 +28,13 @@ One habit saves you trouble: **don't change the Production bundle while people a
 
 ## Walkthroughs
 
+### Set up AYON
+
+<Cards>
+<Card icon="account_tree" title="Set up AYON" href="/docs/guides/admin/set-up-ayon">The three parts of every setup, and the choices you have.</Card>
+<Card icon="dns" title="Update the server" href="/docs/guides/admin/update-the-server">For servers you host yourself: back up, update, roll back.</Card>
+</Cards>
+
 ### People
 
 <Cards>
@@ -42,7 +49,6 @@ One habit saves you trouble: **don't change the Production bundle while people a
 <Card icon="deployed_code_update" title="Install and update addons" href="/docs/guides/admin/install-and-update-addons">Test new versions before anyone notices, and go back if you need to.</Card>
 <Card icon="tune" title="Change the settings" href="/docs/guides/admin/change-the-settings">Studio and project overrides, and copying settings to a new version.</Card>
 <Card icon="ac_unit" title="Freeze a project" href="/docs/guides/admin/freeze-a-project">Keep a long production on the versions it started with.</Card>
-<Card icon="dns" title="Update the server" href="/docs/guides/admin/update-the-server">For servers you host yourself: back up, update, roll back.</Card>
 </Cards>
 
 ### Pipeline
@@ -61,4 +67,4 @@ The setup of single applications, trackers, sign-in and addons is in the list on
 ## Learn more
 
 - [Studio settings](../../reference/web-ui/studio/index.md): every page and option.
-- [How AYON works](../../reference/ayon/how-ayon-works/index.md): bundles, permissions and settings in depth.
+- [How AYON works](../../reference/server/index.md): bundles, permissions and settings in depth.

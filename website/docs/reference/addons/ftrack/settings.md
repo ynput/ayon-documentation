@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [ftrack addon](index.md) are in **Studio settings > ftrack**, and most of them can be overridden in **Project settings**; the server, the service credentials and the custom attributes are studio only. Pasting a location below into the URI bar of the web app opens that setting. The ftrack side is not configured here: the custom attributes AYON needs are created in ftrack by the **Create/Update Custom Attributes** action (see [Custom attributes](index.md#custom-attributes)), and the `leecher`, `processor` and `transmitter` services are deployed separately (see [Services](index.md#services)). How studio and project values combine is described in [Settings](../../ayon/how-ayon-works/settings.md).
+The settings of the [ftrack addon](index.md) are in **Studio settings > ftrack**, and most of them can be overridden in **Project settings**; the server, the service credentials and the custom attributes are studio only. Pasting a location below into the URI bar of the web app opens that setting. The ftrack side is not configured here: the custom attributes AYON needs are created in ftrack by the **Create/Update Custom Attributes** action (see [Custom attributes](index.md#custom-attributes)), and the `leecher`, `processor` and `transmitter` services are deployed separately (see [Services](index.md#services)). How studio and project values combine is described in [Settings](../../server/settings.md).
 
 Actions share a **Roles for action** list: the ftrack security roles that may see and run the action. Role names are compared without regard to case, so `Project manager` and `Project Manager` are the same role. An empty list lets every user run the action.
 
@@ -855,4 +855,4 @@ In the default items the attribute type is **Standard** and the hierarchical nam
 ## Related
 
 - [ftrack addon](index.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

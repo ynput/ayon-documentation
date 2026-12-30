@@ -20,7 +20,7 @@ Publishing takes a little time up front and saves much more later. Everything do
 
 ## What a publish produces
 
-Each publish of a product creates a new **version** of it, for example `v003` of `modelMain`, and the version holds one **representation** per file format, for example `abc` and `ma`. The entities are described in [Entities](../ayon/how-ayon-works/entities.md), the kinds of products in [Product types](product-types.md), and how names, version numbers and paths are built in [Naming conventions](naming-conventions.md).
+Each publish of a product creates a new **version** of it, for example `v003` of `modelMain`, and the version holds one **representation** per file format, for example `abc` and `ma`. The entities are described in [Entities](../server/entities.md), the kinds of products in [Product types](product-types.md), and how names, version numbers and paths are built in [Naming conventions](naming-conventions.md).
 
 ## Rules of a publish
 

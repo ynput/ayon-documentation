@@ -13,7 +13,7 @@ sources:
 
 ## OpenAssetIO and OpenUSD
 
-Both let an application work with [AYON URIs](../ayon/glossary/index.md) of published entities, such as `ayon+entity://<project>/<folder>?product=<product>&version=<version>&representation=<name>`, instead of file paths:
+Both let an application work with [AYON URIs](../server/glossary.md) of published entities, such as `ayon+entity://<project>/<folder>?product=<product>&version=<version>&representation=<name>`, instead of file paths:
 
 | | [AYON USD resolver](openusd.md#the-ayon-usd-resolver) | AYON manager plugin |
 |---|---|---|

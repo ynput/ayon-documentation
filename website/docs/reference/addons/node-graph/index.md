@@ -34,7 +34,7 @@ The Node Graph addon adds a **Node Graph** tab to every project of the AYON web 
 
 ## Setting up
 
-Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 
 ## Frontend
 

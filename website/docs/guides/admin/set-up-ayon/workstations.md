@@ -1,6 +1,6 @@
 ---
-title: Artist workstation setup
-sidebar_label: Artist workstation setup
+title: Artist workstations
+sidebar_label: "3. Workstations"
 description: "Setting up artist workstations and render nodes for AYON: site IDs, root paths per machine, DCC application paths, AYON launcher installs and folders, shared site IDs on render nodes, and remote artists."
 verified: 2026-11-03
 sources:
@@ -11,7 +11,7 @@ sources:
   - https://blogs.windows.com/windows-insider/2017/06/13/onedrive-files-demand-now-available-windows-insiders/
 ---
 
-# Artist workstation setup
+# Artist workstations
 
 Each workstation needs four things: the applications, the AYON launcher, access to the studio storage, and access to the AYON server. The server is how the launcher is downloaded and how every AYON tool reaches the studio's data, so remote workstations need it just like the ones in the studio. To go straight to what has to be done, see [Setup steps](#setup-steps).
 
@@ -43,7 +43,7 @@ The studio side has the AYON Server, which holds the project data such as projec
 1. **Reach the AYON Server.** The workstation needs network access to the studio's AYON Server, also when it works remotely: the launcher is downloaded from it, and every AYON tool reads and writes the studio's data through it.
 2. **Install the DCC applications** in their default install location, or in a location agreed across the studio, so that the studio-wide application settings find them. See [DCC applications](#dcc-applications).
 3. **Install the AYON launcher,** usually downloaded from the AYON Server, and log in. At its first start it creates the machine's site ID. See [AYON launcher](#ayon-launcher) and [Site ID](#site-id).
-4. **Reach the studio storage** at the paths set in the project anatomy roots. When the workstation reaches it at another path, for example under another drive letter, set a root override for the workstation's site ID on the [Roots](../web-ui/project/roots.md) tab. See [Studio storage](#studio-storage), and [Remote artists](#remote-artists) for workstations outside the studio network.
+4. **Reach the studio storage** at the paths set in the project anatomy roots. When the workstation reaches it at another path, for example under another drive letter, set a root override for the workstation's site ID on the [Roots](../../../reference/web-ui/project/roots.md) tab. See [Studio storage](#studio-storage), and [Remote artists](#remote-artists) for workstations outside the studio network.
 
 The rest of this page explains each step.
 
@@ -51,13 +51,13 @@ The rest of this page explains each step.
 
 Every machine that runs the AYON launcher, an artist workstation or a render node, gets a **site ID**: three random words such as `military-mouse-of-jest`, created at the first start. Its purpose is to match settings that differ per machine, the *site settings*, such as root paths, to the machine they belong to.
 
-The site ID is stored in the launcher's local folder, which belongs to the operating system user. Two operating system users on one machine therefore get two site IDs, while AYON users who log in under the same operating system user share one. The `AYON_SITE_ID` environment variable overrides the stored value. See [Site IDs](how-ayon-works/site-ids.md).
+The site ID is stored in the launcher's local folder, which belongs to the operating system user. Two operating system users on one machine therefore get two site IDs, while AYON users who log in under the same operating system user share one. The `AYON_SITE_ID` environment variable overrides the stored value. See [Site IDs](../../../reference/server/site-ids.md).
 
 ## Studio storage
 
-The project anatomy sets the root paths of the studio storage for each operating system. When a machine reaches the storage at another path, for example under another drive letter or mount point, the path is set for that machine on the [Roots](../web-ui/project/roots.md) tab of the Projects Manager: one panel per site ID, with one field per root. An empty field uses the path of the anatomy.
+The project anatomy sets the root paths of the studio storage for each operating system. When a machine reaches the storage at another path, for example under another drive letter or mount point, the path is set for that machine on the [Roots](../../../reference/web-ui/project/roots.md) tab of the Projects Manager: one panel per site ID, with one field per root. An empty field uses the path of the anatomy.
 
-![The Roots tab of the Projects Manager with a panel per site, each with its work and configs root paths](./assets/workstation-setup/roots.png)
+![The Roots tab of the Projects Manager with a panel per site, each with its work and configs root paths](./assets/workstations/roots.png)
 
 When files must exist in more than one storage location, see [Remote artists](#remote-artists).
 
@@ -65,7 +65,7 @@ When files must exist in more than one storage location, see [Remote artists](#r
 
 The application settings hold one list of executable paths per application and operating system, for the whole studio. There is no override per machine. A studio therefore keeps applications in their **default install location**, or in a **location agreed across the studio**, so that the same settings fit every machine. Several paths can be listed for one application. At launch, they are checked in the order of the list, and the application starts from the first path that exists on the machine.
 
-Read more: [Applications addon](../addons/applications/index.md).
+Read more: [Applications addon](../../../reference/addons/applications/index.md).
 
 ## AYON launcher
 
@@ -80,7 +80,7 @@ The launcher is downloaded from the studio's AYON Server and can be installed in
 The official AYON launcher releases are made for:
 
 - **Windows:** `win-setup.exe`
-- **macOS:** `.dmg`, for Apple silicon (M1 or newer) since launcher 1.5.0, with a dependency package built for `arm64` as well. A bundle has one launcher and one dependency package for macOS, so a studio with Intel Macs uses Intel builds on all its Macs, see [Intel and Apple silicon Macs](../../developer/launcher/index.md#intel-and-apple-silicon-macs).
+- **macOS:** `.dmg`, for Apple silicon (M1 or newer) since launcher 1.5.0, with a dependency package built for `arm64` as well. A bundle has one launcher and one dependency package for macOS, so a studio with Intel Macs uses Intel builds on all its Macs, see [Intel and Apple silicon Macs](../../../developer/launcher/index.md#intel-and-apple-silicon-macs).
 - **Linux:** `.tar.gz` for Ubuntu 20.04, Debian 11, Rocky Linux 8 and Rocky Linux 9. Rocky Linux is the choice for RHEL-compatible distributions.
 
 :::
@@ -110,9 +110,9 @@ AYON
 
 The **launcher storage** can be shared between machines of the same operating system. The **launcher local folder** is never shared: each user on each machine has their own.
 
-The launcher updates itself to the version the studio's bundle specifies every time it starts. The environment variables are described in the [launcher developer docs](../../developer/launcher/index.md#environment-variables).
+The launcher updates itself to the version the studio's bundle specifies every time it starts. The environment variables are described in the [launcher developer docs](../../../developer/launcher/index.md#environment-variables).
 
-Read more: [AYON launcher](../pipeline/launcher.md) and the community guide [Use a shared location for the launcher and addons](https://community.ynput.io/t/use-shared-location-for-ayon-launcher-and-addons/1175).
+Read more: [AYON launcher](../../../reference/pipeline/launcher.md) and the community guide [Use a shared location for the launcher and addons](https://community.ynput.io/t/use-shared-location-for-ayon-launcher-and-addons/1175).
 
 ## Render nodes
 
@@ -130,13 +130,13 @@ Dedicated render nodes can be given the **same site ID** by setting the `AYON_SI
 
 An artist who works outside the studio network, without access to the studio storage, still needs a way to reach the project files. Two known ways are below, and the admin can pick either of them:
 
-- **Mounted storage:** the studio storage, or a cloud storage, is mounted on the artist's machine with a third-party storage client, usually as a drive or a mount point. When the mounted path differs from the anatomy roots, the root override is set for the artist's site ID on the [Roots](../web-ui/project/roots.md) tab, as described in [Studio storage](#studio-storage).
-- **Local storage with Site Sync:** the artist works on their own disk. The project's roots are mapped to local folders for the artist's site, and the [Site Sync](../addons/sitesync/index.md) addon downloads published files on demand and uploads what the artist publishes.
+- **Mounted storage:** the studio storage, or a cloud storage, is mounted on the artist's machine with a third-party storage client, usually as a drive or a mount point. When the mounted path differs from the anatomy roots, the root override is set for the artist's site ID on the [Roots](../../../reference/web-ui/project/roots.md) tab, as described in [Studio storage](#studio-storage).
+- **Local storage with Site Sync:** the artist works on their own disk. The project's roots are mapped to local folders for the artist's site, and the [Site Sync](../../../reference/addons/sitesync/index.md) addon downloads published files on demand and uploads what the artist publishes.
 
 ## Related
 
-- [Studio setups](how-ayon-works/index.md#studio-setups)
-- [AYON launcher](../pipeline/launcher.md)
-- [Roots](../web-ui/project/roots.md)
-- [What a new project gets](how-ayon-works/creating-a-project.md)
-- [Site Sync addon](../addons/sitesync/index.md)
+- [Studio setups](../../../reference/server/index.md#studio-setups)
+- [AYON launcher](../../../reference/pipeline/launcher.md)
+- [Roots](../../../reference/web-ui/project/roots.md)
+- [What a new project gets](../../../reference/server/creating-a-project.md)
+- [Site Sync addon](../../../reference/addons/sitesync/index.md)

@@ -77,7 +77,7 @@ An automation the whole studio relies on is better packaged as an **addon**. The
 - **Commands** under `ayon addon <addon name>`, for TDs and farm jobs. See [Command line](../../developer/addon-development/client.md#command-line).
 - **Actions:** web actions for the selected entities in the web app and the [launcher window](tray-and-launcher-window.md#actions-pane), which can answer with a message, a form, a page to open or work for the launcher on the workstation, and launcher actions that run on the workstation. See [Web actions](../../developer/addon-development/server.md#web-actions) and [Plugin paths](../../developer/addon-development/client.md#plugin-paths).
 - **Event handlers** in its server code, which run inside the AYON server when an event of a subscribed topic is dispatched. They suit quick reactions that only touch AYON data. See [Events](../../developer/addon-development/server.md#events).
-- **Services**, long-running processes started from a Docker image on the Services page, which take events as jobs, like the tracker integrations and the Workflow event processor. See [Addon services](../ayon/how-ayon-works/services.md) and [Enroll: taking jobs](../../developer/server/event-system.md#enroll-taking-jobs).
+- **Services**, long-running processes started from a Docker image on the Services page, which take events as jobs, like the tracker integrations and the Workflow event processor. See [Addon services](../server/services.md) and [Enroll: taking jobs](../../developer/server/event-system.md#enroll-taking-jobs).
 
 ## Automations through an AI assistant
 
@@ -90,7 +90,7 @@ An AI assistant connected through the [MCP server addon](../addons/mcp/index.md)
 - [Event-triggered workflows](../../developer/addons/workflow-events.md)
 - [Scripting and custom nodes](../../developer/addons/workflow-scripting.md)
 - [Event system](../../developer/server/event-system.md)
-- [Addon services](../ayon/how-ayon-works/services.md)
+- [Addon services](../server/services.md)
 - [Addon overview and packaging](../../developer/addon-development/overview.md)
 - [Addon server side](../../developer/addon-development/server.md)
 - [Python API](../../developer/api/python.md)

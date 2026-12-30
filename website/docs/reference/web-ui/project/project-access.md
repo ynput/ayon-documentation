@@ -115,5 +115,5 @@ Selecting several projects in the **Projects** pane (`Ctrl`/`Cmd` + click or `Sh
 - [Users](../studio/users.md)
 - [Permissions](../studio/permissions.md)
 - [Project permissions](project-permissions.md)
-- [Permissions (how AYON works)](../../ayon/how-ayon-works/permissions.md)
+- [Permissions (how AYON works)](../../server/permissions.md)
 - [Project configuration](index.md)

@@ -24,7 +24,7 @@ sources:
 
 ![The Services page with the New service button and a table of one service, workfloweventprocessor of the workflow addon on the host worker, with the status Disabled](assets/services/page.webp)
 
-The **Services** page lists the addon services registered on the AYON server and manages them. An addon service is a program in a container that an addon runs next to the server, for example a processor that syncs with a production tracker. The page only records which services should run and how; an AYON Service Host (ASH) worker starts and stops the containers. How services work is described in [Addon services](../ayon/how-ayon-works/services.md), and how to run ASH in [AYON Service Host](../ayon/deployment/ash.md). The jobs that services process show up in the [Event Viewer](event-viewer.md). The page is shown to managers and admins, but the server lists services only to admins, so a manager sees an empty table, and only admins can create, start, stop, edit or delete services. An ASH worker connects with the API key of a service user.
+The **Services** page lists the addon services registered on the AYON server and manages them. An addon service is a program in a container that an addon runs next to the server, for example a processor that syncs with a production tracker. The page only records which services should run and how; an AYON Service Host (ASH) worker starts and stops the containers. How services work is described in [Addon services](../server/services.md), and how to run ASH in [AYON Service Host](../../guides/admin/set-up-ayon/service-host.md). The jobs that services process show up in the [Event Viewer](event-viewer.md). The page is shown to managers and admins, but the server lists services only to admins, so a manager sees an empty table, and only admins can create, start, stop, edit or delete services. An ASH worker connects with the API key of a service user.
 
 ## Services table
 
@@ -79,7 +79,7 @@ Right-clicking a row opens the menu. When the row is part of the selection, the 
 **New service** in the toolbar opens the **Spawn a new service** dialog. **Spawn** creates the service; it is enabled once the first five fields are set (and the user name and password while **Registry login** is on). `Enter` in a field does the same as **Spawn**, and `Escape` closes the dialog.
 
 :::caution Services follow one addon version
-A service is tied to the addon version it was created for, which should be the version in the bundle it works for. It does not follow the bundle: when the bundle is updated to a new version of the addon, stop the service and create a new one for the new version. See [Matching the bundle](../ayon/how-ayon-works/services.md#matching-the-bundle).
+A service is tied to the addon version it was created for, which should be the version in the bundle it works for. It does not follow the bundle: when the bundle is updated to a new version of the addon, stop the service and create a new one for the new version. See [Matching the bundle](../server/services.md#matching-the-bundle).
 :::
 
 <Columns widths="55 45">
@@ -120,8 +120,8 @@ A service is tied to the addon version it was created for, which should be the v
 
 ## Related
 
-- [AYON Service Host (ASH)](../ayon/deployment/ash.md)
-- [Addon services](../ayon/how-ayon-works/services.md)
+- [AYON Service Host (ASH)](../../guides/admin/set-up-ayon/service-host.md)
+- [Addon services](../server/services.md)
 - [Event Viewer](event-viewer.md)
 - [Bundles](studio/bundles.md)
 - [App header](app-header.md)

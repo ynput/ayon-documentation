@@ -27,7 +27,7 @@ Don't enter `localhost`. The AYON server and the service run in containers, wher
 
 ## 2. Start the service
 
-Press `V` twice, and create the **processor** with the addon version from your production bundle. You need an [AYON Service Host](../../../reference/ayon/deployment/ash.md) for it.
+Press `V` twice, and create the **processor** with the addon version from your production bundle. You need an [AYON Service Host](../set-up-ayon/service-host.md) for it.
 
 ## 3. Pair a project
 

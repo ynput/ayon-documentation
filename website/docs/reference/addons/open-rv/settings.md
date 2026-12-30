@@ -79,4 +79,4 @@ The settings module also defines **Override global OCIO config** and **Config pa
 
 - [Open RV addon](index.md)
 - [Color management on launch](../../pipeline/color-management-on-launch.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

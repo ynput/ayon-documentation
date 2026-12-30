@@ -88,7 +88,7 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 </AddonCards>
 </TableFilter>
 
-Almost every addon also has settings, so the cards leave the Settings chip out. An addon with a pipeline part adds its Python dependencies to the bundle's dependency package, so it needs more care when a bundle is put together. The licenses follow the AYON Market. Every addon page states the addon version it was written and checked for. How addons are installed, activated and configured is described in [how AYON works](../ayon/how-ayon-works/index.md).
+Almost every addon also has settings, so the cards leave the Settings chip out. An addon with a pipeline part adds its Python dependencies to the bundle's dependency package, so it needs more care when a bundle is put together. The licenses follow the AYON Market. Every addon page states the addon version it was written and checked for. How addons are installed, activated and configured is described in [how AYON works](../server/index.md).
 
 ## Community addons
 

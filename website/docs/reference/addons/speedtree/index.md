@@ -40,7 +40,7 @@ The current addon versions require the SpeedTree Pipeline SDK v10, which is no l
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the SpeedTree versions are listed in `ayon+settings://applications/applications/speedtree`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. Set the **Pipeline SDK directory** to the Python bindings folder of the SDK, and optionally a **Custom Template Path**, in the [General](settings.md#general) settings.
 

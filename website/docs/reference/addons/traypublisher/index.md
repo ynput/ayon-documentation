@@ -38,7 +38,7 @@ The TrayPublisher addon (`traypublisher`) adds the Tray Publisher, a standalone 
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
 2. Adjust the [simple creators](settings.md#simple-create-plugins) to the product types and file extensions of the studio.
 3. For editorial or CSV ingest, set the shot hierarchy and the product presets of the [editorial creators](settings.md#editorial-creators), or the column presets of [Ingest CSV](settings.md#ingest-csv).
 

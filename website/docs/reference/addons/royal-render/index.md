@@ -25,7 +25,7 @@ The Royal Render addon connects AYON to the Royal Render (RR) render farm manage
 ## Requirements
 
 - A Royal Render installation whose `RR_ROOT` contains the files of the addon's `rr_root` folder, see [Files for RR_ROOT](#files-for-rr_root).
-- The AYON launcher on the render nodes, with `AYON_EXECUTABLE`, `AYON_SERVER_URL` and `AYON_API_KEY` set in their environment, see [Render nodes](../../ayon/workstation-setup.md#render-nodes).
+- The AYON launcher on the render nodes, with `AYON_EXECUTABLE`, `AYON_SERVER_URL` and `AYON_API_KEY` set in their environment, see [Render nodes](../../../guides/admin/set-up-ayon/workstations.md#render-nodes).
 
 ## Features
 
@@ -35,7 +35,7 @@ The Royal Render addon connects AYON to the Royal Render (RR) render farm manage
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Turn the addon on in [Enable addon](settings.md#enable-addon); it ships disabled.
 3. Add the RR root folders per operating system to [Royal Render Root Paths](settings.md#royal-render-root-paths), and select the ones of each project in [Selected Royal Render Paths](settings.md#selected-royal-render-paths).
 4. Copy the folder `client/ayon_royalrender/rr_root` of the addon into `RR_ROOT`.

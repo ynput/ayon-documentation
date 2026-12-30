@@ -309,4 +309,4 @@ Optional list of product type and label pairs (**Product type**, **Label**). The
 ## Related
 
 - [ComfyUI addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

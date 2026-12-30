@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Houdini addon](index.md) are in **Studio settings > Houdini**, and can be overridden per project in **Project settings > Houdini**. The editor marks overridden values; see [Settings](../../ayon/how-ayon-works/settings.md). Pasting a location below into the URI bar of the web app opens that setting. The defaults are the values the addon ships with.
+The settings of the [Houdini addon](index.md) are in **Studio settings > Houdini**, and can be overridden per project in **Project settings > Houdini**. The editor marks overridden values; see [Settings](../../server/settings.md). Pasting a location below into the URI bar of the web app opens that setting. The defaults are the values the addon ships with.
 
 Some behavior that people look for here is set in other addons: the OCIO config and the global color management in the [core addon settings](../core/settings.md), together with the custom staging directory profiles that can override the ROP output directory.
 
@@ -665,7 +665,7 @@ Saves the first workfile version after the build.
 ## Related
 
 - [Houdini addon](index.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)
 - [Color management on launch](../../pipeline/color-management-on-launch.md)
 - [Template builder](../../pipeline/template-builder.md)
 - [OpenUSD](../../pipeline/openusd.md)

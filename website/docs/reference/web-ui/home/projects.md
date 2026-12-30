@@ -52,7 +52,7 @@ Columns can be sorted from their header, resized, reordered, and shown or hidden
 | **Code** | Yes | The project code. |
 | **Active** | Yes | Off for archived projects. |
 | **Library** | Yes | On for library projects. |
-| **State** | Yes | **Production**, or **Planning** for a planning project without a hierarchy. See [Planning projects](../../ayon/how-ayon-works/creating-a-project.md#types-of-projects). |
+| **State** | Yes | **Production**, or **Planning** for a planning project without a hierarchy. See [Planning projects](../../server/creating-a-project.md#types-of-projects). |
 | **Created at**, **Updated at** | **Created at** only | Dates of the project record. |
 | Project attributes | **End date** only | One column per attribute with the project scope, such as **Start date**, **End date** or **Priority**. |
 
@@ -82,7 +82,7 @@ Clicking a project opens its details panel on the right. With several projects s
 
 | Control | What it does | Shown to |
 |---|---|---|
-| **Create new project** | Opens the **Create a new project** dialog. The new project appears in the table; the page does not change. See [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md). | Admins, managers, and users whose **Default projects access** includes an access group with the **Create projects** studio permission, see [Permissions](../studio/permissions.md#studio-permissions) |
+| **Create new project** | Opens the **Create a new project** dialog. The new project appears in the table; the page does not change. See [What a new project gets](../../server/creating-a-project.md). | Admins, managers, and users whose **Default projects access** includes an access group with the **Create projects** studio permission, see [Permissions](../studio/permissions.md#studio-permissions) |
 | **Create folder** | Creates a project folder at the top level, see [Project folders](#project-folders). Without the Power Pack, it is marked with a lightning symbol and opens the Power Pack dialog. | Everyone |
 | **Search and filter** | Typed text matches the project name, label, code and description. Filters are described below. | Everyone |
 | **Group by** | Groups the rows by **Folder**, **Archived**, **Library**, **State**, or any project attribute that is a boolean or has a list of values. Several levels can be combined, ascending or descending. | Everyone |
@@ -167,7 +167,7 @@ Attribute filters can also match a value or no value, and exclude values. Filter
 
 - [Home](index.md)
 - [Home tasks](tasks.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../server/creating-a-project.md)
 - [Project list](../project-list.md)
 - [Teams](../project/teams.md)
 - [Views](../views.md)

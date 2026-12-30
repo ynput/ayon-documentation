@@ -32,7 +32,7 @@ sources:
 
 ![The Users tab filtered to demo users, with German Torres selected and the user details panel open on the right with the account fields, License control and Access sections](../assets/studio-users/page.webp)
 
-The **Users** tab lists all user accounts of the server and edits them. The **access level** of a user (user, manager, admin or service) sets what they can do on the server. For users with the **User** level, access groups then decide what they can see and change in each project: the groups are defined on the [Permissions](permissions.md) tab and assigned per project on the [Project access](../project/project-access.md) tab. How the two layers work together is explained in [Permissions in How AYON works](../../ayon/how-ayon-works/permissions.md). AYON permissions apply to AYON data only, not to file permissions on storage.
+The **Users** tab lists all user accounts of the server and edits them. The **access level** of a user (user, manager, admin or service) sets what they can do on the server. For users with the **User** level, access groups then decide what they can see and change in each project: the groups are defined on the [Permissions](permissions.md) tab and assigned per project on the [Project access](../project/project-access.md) tab. How the two layers work together is explained in [Permissions in How AYON works](../../server/permissions.md). AYON permissions apply to AYON data only, not to file permissions on storage.
 
 ## User table and details
 
@@ -170,4 +170,4 @@ These features need the [Power Pack](../../addons/power-pack/index.md) and a lic
 - [Project access](../project/project-access.md)
 - [Attributes](attributes.md)
 - [Import CSV](../dialogs/import-csv.md)
-- [Permissions in How AYON works](../../ayon/how-ayon-works/permissions.md)
+- [Permissions in How AYON works](../../server/permissions.md)

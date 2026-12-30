@@ -44,7 +44,7 @@ The Cinema4D addon connects Maxon Cinema 4D to AYON, for artists who animate, li
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Cinema 4D versions are listed in `ayon+settings://applications/applications/cinema4d`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. Make a Qt binding available to Cinema 4D's Python, see [Installing the Qt binding by hand](#installing-the-qt-binding-by-hand).
 4. For renders, set up the [Deadline addon](../deadline/index.md), version 0.7.0 or newer.

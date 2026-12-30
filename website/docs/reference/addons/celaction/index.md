@@ -37,7 +37,7 @@ The CelAction addon connects CelAction2D, a 2D animation application, to AYON, f
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the CelAction2D versions are listed in `ayon+settings://applications/applications/celaction`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. Set up the [Deadline addon](../deadline/index.md) for the farm render.
 

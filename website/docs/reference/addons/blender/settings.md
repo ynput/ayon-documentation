@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Blender addon](index.md) are in **Studio settings > Blender**, and can be overridden per project in **Project settings > Blender**. The editor marks overridden values; see [Settings](../../ayon/how-ayon-works/settings.md). Pasting a location below into the URI bar of the web app opens that setting. The defaults are the values the addon ships with.
+The settings of the [Blender addon](index.md) are in **Studio settings > Blender**, and can be overridden per project in **Project settings > Blender**. The editor marks overridden values; see [Settings](../../server/settings.md). Pasting a location below into the URI bar of the web app opens that setting. The defaults are the values the addon ships with.
 
 Some behavior that people look for here is set elsewhere: the OCIO config and the global color management in the [core addon settings](../core/settings.md), the frame range, handles, frame rate and resolution in the folder and task attributes, and the farm submission in the Deadline addon.
 
@@ -680,4 +680,4 @@ Save the first workfile version after the build.
 - [Blender addon](index.md)
 - [Color management on launch](../../pipeline/color-management-on-launch.md)
 - [Templated workfile builder](../../pipeline/template-builder.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

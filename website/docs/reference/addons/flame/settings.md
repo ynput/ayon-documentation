@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Flame addon](index.md) are in **Studio settings > Flame**, and can be overridden per project in **Project settings > Flame**. Pasting a location below into the URI bar of the web app opens that setting. How settings and their overrides work is described in [Settings](../../ayon/how-ayon-works/settings.md).
+The settings of the [Flame addon](index.md) are in **Studio settings > Flame**, and can be overridden per project in **Project settings > Flame**. Pasting a location below into the URI bar of the web app opens that setting. How settings and their overrides work is described in [Settings](../../server/settings.md).
 
 ## Flame project roots
 

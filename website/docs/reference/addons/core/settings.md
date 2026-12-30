@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [core addon](index.md) are in **Studio settings > Core**, and projects can override most of them in **Project settings > Core**. Pasting a location below into the URI bar of the web app opens that setting. How studio values and project overrides combine is described in [Settings](../../ayon/how-ayon-works/settings.md). The templates that the profiles below select by name (work, publish, hero and staging templates) are defined in the [project anatomy](../../web-ui/project/anatomy.md), not here, and the color management switch and file rules of each application are in the settings of its host addon.
+The settings of the [core addon](index.md) are in **Studio settings > Core**, and projects can override most of them in **Project settings > Core**. Pasting a location below into the URI bar of the web app opens that setting. How studio values and project overrides combine is described in [Settings](../../server/settings.md). The templates that the profiles below select by name (work, publish, hero and staging templates) are defined in the [project anatomy](../../web-ui/project/anatomy.md), not here, and the color management switch and file rules of each application are in the settings of its host addon.
 
 Most lists are **profile lists**: each profile has filters, such as **Host names**, **Task types**, **Task names**, **Product base types** or **Product names**, and values. An empty filter matches everything, and filter values can be regular expressions. The profile whose filters match the most values of the context is used; when several match equally, the earlier one in the list wins. A profile without filters acts as the default. When no profile matches, the feature uses its built-in behavior, which is given for each list.
 
@@ -1607,7 +1607,7 @@ In 1.10.7 the replacement does not work as described: the code swaps the argumen
 ## Related
 
 - [Core addon](index.md): the tools, plugins and hooks these settings shape.
-- [Settings](../../ayon/how-ayon-works/settings.md): scopes and overrides.
+- [Settings](../../server/settings.md): scopes and overrides.
 - [Project anatomy](../../web-ui/project/anatomy.md): the templates selected by the profiles.
 - [Naming conventions](../../pipeline/naming-conventions.md): product names, templates and their keys.
 - [Color management on launch](../../pipeline/color-management-on-launch.md) and [Color management in publishing](../../pipeline/color-management-in-publishing.md).

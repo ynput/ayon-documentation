@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Nuke addon](index.md) are in **Studio settings > Nuke**, and can be overridden per project in **Project settings > Nuke**. Pasting a location below into the URI bar of the web app opens that setting. How settings and their overrides work is described in [Settings](../../ayon/how-ayon-works/settings.md). Several settings hold lists of knobs with the same structure, described once in [Knob definitions](#knob-definitions).
+The settings of the [Nuke addon](index.md) are in **Studio settings > Nuke**, and can be overridden per project in **Project settings > Nuke**. Pasting a location below into the URI bar of the web app opens that setting. How settings and their overrides work is described in [Settings](../../server/settings.md). Several settings hold lists of knobs with the same structure, described once in [Knob definitions](#knob-definitions).
 
 ## General
 

@@ -25,7 +25,7 @@ The client code of an addon runs on workstations: in the launcher, in the tray, 
 ## How the client code is loaded
 
 1. The package holds the client code as `private/client.zip`. The server offers it for download only when this file exists.
-2. The launcher downloads the `client.zip` of each addon version in the [bundle](../../reference/ayon/how-ayon-works/bundles.md) and unpacks it into its local storage as `addons/<name>_<version>/`. `AYON_ADDONS_DIR` sets another folder.
+2. The launcher downloads the `client.zip` of each addon version in the [bundle](../../reference/server/bundles.md) and unpacks it into its local storage as `addons/<name>_<version>/`. `AYON_ADDONS_DIR` sets another folder.
 3. In a [dev bundle](../developer-mode.md#addon-client-code), an addon with its addon directory switched on is read from that path instead.
 4. Core adds the addon folder to `sys.path` and imports every Python package or module in it, so the folder named by `client_dir` is imported by its name, for example `import my_addon`. Files and folders with a dot in the name, `setup.py` and `start.py` are skipped.
 5. A module is kept when it has a subclass of `AYONAddon` among its attributes. The class must therefore be importable from the package's `__init__.py`. A folder with no such module logs `Addon <name> <version> has no content to import`.

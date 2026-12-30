@@ -9,7 +9,7 @@ help_article: 6619325
 
 Your studio works on its own AYON server. The quickest way to get one is Ynput Cloud, where Ynput runs it for you: updates, backups and security included.
 
-Would you rather run it on your own hardware? AYON is open source, and [On-premise deployment](../../reference/ayon/deployment/on-premise.md) shows how. Everything else in these guides works the same.
+Would you rather run it on your own hardware? AYON is open source, and [Your own server](../admin/set-up-ayon/on-premise.md) shows how. Everything else in these guides works the same.
 
 ## Start a trial
 

@@ -29,7 +29,7 @@ sources:
 
 ![The Project settings tab for wing_it: the project list, the Production and Staging buttons with the lock and copy buttons, the bundle 2026.06.0-2026-09-22, the addon list with Core selected, the Core settings panel with the wing_it and production badges, and the empty changes list on the right](../assets/project-settings/page.webp)
 
-The **Project settings** tab of the [Projects Manager](index.md) edits the addon settings of the selected project. Values set here are project overrides: they apply to this project only and are stored on top of the studio settings of the same addon version and variant. Fields without a project override keep following the [Studio settings](../studio/studio-settings.md), and [Site settings](site-settings.md) can override some fields again per workstation. Scopes, override layers and storage are explained in [Settings](../../ayon/how-ayon-works/settings.md).
+The **Project settings** tab of the [Projects Manager](index.md) edits the addon settings of the selected project. Values set here are project overrides: they apply to this project only and are stored on top of the studio settings of the same addon version and variant. Fields without a project override keep following the [Studio settings](../studio/studio-settings.md), and [Site settings](site-settings.md) can override some fields again per workstation. Scopes, override layers and storage are explained in [Settings](../../server/settings.md).
 
 ## Settings editor
 
@@ -50,7 +50,7 @@ The list has the columns **Addon** and **Version** and shows the addons of that 
 
 | Marker | Meaning |
 |---|---|
-| Coloured bar on the left of a row | The addon has overrides at the studio, project or site level, or unsaved changes. The colours follow the [override states](../../ayon/how-ayon-works/settings.md#override-states-in-the-editor). |
+| Coloured bar on the left of a row | The addon has overrides at the studio, project or site level, or unsaved changes. The colours follow the [override states](../../server/settings.md#override-states-in-the-editor). |
 | **(Inherited)** after the version | The project has a project bundle and the addon follows the studio bundle. |
 | **WARNING: No bundle set to &lt;variant&gt;** | No bundle has the selected variant. |
 
@@ -85,7 +85,7 @@ Without view rights for the selected project, the page shows **You don't have pe
 </Column>
 </Columns>
 
-Managers and admins can view and save the settings of every project. Users need **Read only** (view) or **Read & Write** (view and save) on **Project addon settings** in the project; without write rights **Save Changes** is disabled with the tooltip **You don't have edit permissions**. Who may change which scope is listed in [Settings](../../ayon/how-ayon-works/settings.md#the-four-scopes).
+Managers and admins can view and save the settings of every project. Users need **Read only** (view) or **Read & Write** (view and save) on **Project addon settings** in the project; without write rights **Save Changes** is disabled with the tooltip **You don't have edit permissions**. Who may change which scope is listed in [Settings](../../server/settings.md#the-four-scopes).
 
 ### Project bundles
 
@@ -110,10 +110,10 @@ Right-clicking an addon in the list offers **Copy settings from...**, which load
 
 ## Related
 
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)
 - [Studio settings](../studio/studio-settings.md)
 - [Site settings (project)](site-settings.md)
 - [Copy settings](../dialogs/copy-settings.md)
 - [Bundles](../studio/bundles.md)
 - [Project configuration](index.md)
-- [Artist workstation setup](../../ayon/workstation-setup.md)
+- [Artist workstations](../../../guides/admin/set-up-ayon/workstations.md)

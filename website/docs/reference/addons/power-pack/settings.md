@@ -319,4 +319,4 @@ Every personal API key expires within this many days, from 1 to 3650. The **Expi
 - [Power Pack addon](index.md)
 - [Calculated attributes](calculated-attributes.md)
 - [Client review](../../../guides/production/review-with-clients.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

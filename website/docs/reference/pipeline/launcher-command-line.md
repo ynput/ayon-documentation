@@ -180,5 +180,5 @@ ayon addon applications launch --project <project> --folder <folder path> --task
 - [AYON launcher](launcher.md)
 - [Tray and Launcher window](tray-and-launcher-window.md)
 - [AYON launcher development](../../developer/launcher/index.md)
-- [Artist workstation setup](../ayon/workstation-setup.md)
-- [Bundles](../ayon/how-ayon-works/bundles.md)
+- [Artist workstations](../../guides/admin/set-up-ayon/workstations.md)
+- [Bundles](../server/bundles.md)

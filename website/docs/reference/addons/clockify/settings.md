@@ -41,4 +41,4 @@ The Clockify API key is not stored in AYON settings. Each user enters their own 
 
 - [Clockify addon](index.md)
 - [Timers Manager addon settings](../timers-manager/settings.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

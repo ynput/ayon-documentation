@@ -20,7 +20,7 @@ sources:
 
 ![The Addons tab with the core addon selected in the Addons table, version 1.9.6 selected in the Versions table, and the two bundles that use it in the Bundles table](../assets/studio-addons/page.webp)
 
-An addon is a package of code and settings that extends the AYON server and the pipeline. The **Addons** tab shows which addon versions are installed on the server and which bundles use them. Installing an addon only places it on the server: a version is used once it is part of a bundle that has a state, which is set on the [Bundles](bundles.md) tab. How bundles put addons into use, and the steps to roll out a new addon version, are explained in [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+An addon is a package of code and settings that extends the AYON server and the pipeline. The **Addons** tab shows which addon versions are installed on the server and which bundles use them. Installing an addon only places it on the server: a version is used once it is part of a bundle that has a state, which is set on the [Bundles](bundles.md) tab. How bundles put addons into use, and the steps to roll out a new addon version, are explained in [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 
 ## Addons, versions and bundles
 
@@ -89,5 +89,5 @@ Right-clicking a row acts on the selected rows, or only on the clicked row when 
 - [Bundles](bundles.md)
 - [Market](../market.md)
 - [Services](../services.md)
-- [Bundles in How AYON works](../../ayon/how-ayon-works/bundles.md)
+- [Bundles in How AYON works](../../server/bundles.md)
 - [Addons catalogue](../../addons/index.md)

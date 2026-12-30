@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Unreal addon](index.md) are in **Studio settings > Unreal**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Unreal engine versions and their executables are not addon settings: they are variants of the Applications addon. How studio and project values combine is described in [Settings](../../ayon/how-ayon-works/settings.md).
+The settings of the [Unreal addon](index.md) are in **Studio settings > Unreal**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Unreal engine versions and their executables are not addon settings: they are variants of the Applications addon. How studio and project values combine is described in [Settings](../../server/settings.md).
 
 ## Color management (ImageIO)
 
@@ -326,5 +326,5 @@ The addon has no settings for its publish or load plugins.
 ## Related
 
 - [Unreal addon](index.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)
 - [Color management on launch](../../pipeline/color-management-on-launch.md)

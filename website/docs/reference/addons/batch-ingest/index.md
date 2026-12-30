@@ -35,7 +35,7 @@ The BatchIngest addon adds a **Batch Ingest** creator to the AYON [Tray Publishe
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). The [Tray Publisher addon](../traypublisher/index.md) must be in the bundle too.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). The [Tray Publisher addon](../traypublisher/index.md) must be in the bundle too.
 2. Set up the presets in the [settings](settings.md#presets): the product definitions and their representations, and, when wanted, the folder hierarchy and the attributes control.
 
 ## Pipeline

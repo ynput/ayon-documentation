@@ -35,7 +35,7 @@ The xStudio addon has not been released yet: it has no release tag and is not on
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Install xStudio on the workstations and list its executable path for each platform in the [xStudio paths](settings.md#xstudio-paths) setting.
 
 ## Pipeline

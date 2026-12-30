@@ -79,7 +79,7 @@ The server falls back to asking for a restart (**Restart Required** in the web a
 
 ## Settings
 
-Settings are [Pydantic](https://docs.pydantic.dev/) models built from `BaseSettingsModel` and `SettingsField`. The server builds the settings forms of the web app from them. What the scopes are and how overrides and variants work is described in [Settings](../../reference/ayon/how-ayon-works/settings.md).
+Settings are [Pydantic](https://docs.pydantic.dev/) models built from `BaseSettingsModel` and `SettingsField`. The server builds the settings forms of the web app from them. What the scopes are and how overrides and variants work is described in [Settings](../../reference/server/settings.md).
 
 ```python title="server/settings.py"
 from ayon_server.settings import BaseSettingsModel, SettingsField, task_types_enum
@@ -345,7 +345,7 @@ The older `on_settings_changed(old_settings, new_settings, ...)` hook is still c
 - [Frontend](frontend.md)
 - [Services](services.md)
 - [Files](files.md)
-- [Settings](../../reference/ayon/how-ayon-works/settings.md)
+- [Settings](../../reference/server/settings.md)
 - [Event system](../server/event-system.md)
 - [Developer mode](../developer-mode.md)
 - [Example addon](https://github.com/ynput/ayon-example-addon)

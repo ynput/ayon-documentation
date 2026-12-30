@@ -74,4 +74,4 @@ Shown when **Project Mapping** is **Select from list**. Adds a `< Custom project
 
 - [SyncSketch addon](index.md)
 - [Secrets](../../web-ui/studio/secrets.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

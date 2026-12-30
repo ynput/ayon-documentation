@@ -569,4 +569,4 @@ One of the server names defined in [System Deadline Webservice Info](#system-dea
 ## Related
 
 - [Deadline addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

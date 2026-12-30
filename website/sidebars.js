@@ -424,6 +424,26 @@ const sidebars = {
         "guides/admin/index",
         {
             type: "category",
+            label: "Set up AYON",
+            collapsed: false,
+            link: { type: "doc", id: "guides/admin/set-up-ayon/index" },
+            items: [
+                {
+                    type: "category",
+                    label: "1. Server",
+                    collapsed: false,
+                    items: [
+                        "guides/admin/set-up-ayon/cloud",
+                        "guides/admin/set-up-ayon/on-premise",
+                        "guides/admin/update-the-server",
+                    ],
+                },
+                "guides/admin/set-up-ayon/service-host",
+                "guides/admin/set-up-ayon/workstations",
+            ],
+        },
+        {
+            type: "category",
             label: "People",
             collapsed: false,
             items: [
@@ -440,7 +460,6 @@ const sidebars = {
                 "guides/admin/install-and-update-addons",
                 "guides/admin/change-the-settings",
                 "guides/admin/freeze-a-project",
-                "guides/admin/update-the-server",
             ],
         },
         {
@@ -499,37 +518,21 @@ const sidebars = {
                 "guides/admin/addons/workflow",
             ],
         },
+        { type: "doc", id: "guides/admin/migrate-from-openpype", className: "addon-archived" },
     ],
-    Ayon: [
-        {
-            type: "category",
-            label: "How AYON works",
-            collapsed: false,
-            link: { type: "doc", id: "reference/ayon/how-ayon-works/index" },
-            items: [
-                "reference/ayon/how-ayon-works/entities",
-                "reference/ayon/how-ayon-works/settings",
-                "reference/ayon/how-ayon-works/site-ids",
-                "reference/ayon/how-ayon-works/bundles",
-                "reference/ayon/how-ayon-works/services",
-                "reference/ayon/how-ayon-works/creating-a-project",
-                "reference/ayon/how-ayon-works/storage",
-                "reference/ayon/how-ayon-works/permissions",
-            ],
-        },
-        {
-            type: "category",
-            label: "Server deployment",
-            collapsed: false,
-            items: [
-                "reference/ayon/deployment/cloud",
-                "reference/ayon/deployment/on-premise",
-                "reference/ayon/deployment/ash",
-            ],
-        },
-        "reference/ayon/workstation-setup",
-        "reference/ayon/glossary/index",
-        { type: "doc", id: "reference/ayon/migrating-openpype-projects", className: "addon-archived" },
+    // What the server holds and decides; how to set one up is in the admin guides.
+    Server: [
+        "reference/server/index",
+        "reference/server/entities",
+        "reference/server/creating-a-project",
+        "reference/server/settings",
+        "reference/server/site-ids",
+        "reference/server/bundles",
+        "reference/server/permissions",
+        "reference/server/services",
+        "reference/server/storage",
+        "reference/server/configuration",
+        "reference/server/glossary",
     ],
     // Web UI mirrors the web app 1:1: one page per tab, grouped as the app groups them,
     // labels exactly as the app shows them.

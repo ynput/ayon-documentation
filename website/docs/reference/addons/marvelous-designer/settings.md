@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Marvelous Designer addon](index.md) are in **Studio settings > Marvelous Designer**, and can be overridden per project in **Project settings > Marvelous Designer**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../ayon/how-ayon-works/settings.md). The Marvelous Designer executables are defined in the Applications addon, not here.
+The settings of the [Marvelous Designer addon](index.md) are in **Studio settings > Marvelous Designer**, and can be overridden per project in **Project settings > Marvelous Designer**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../server/settings.md). The Marvelous Designer executables are defined in the Applications addon, not here.
 
 ## Prelaunch settings
 
@@ -133,4 +133,4 @@ Scale factor applied when loading Alembic, FBX and OBJ point caches, for example
 
 - [Marvelous Designer addon](index.md)
 - [Product types](../../pipeline/product-types.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

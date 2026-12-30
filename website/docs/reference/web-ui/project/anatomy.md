@@ -41,12 +41,12 @@ sources:
 
 ![The Anatomy tab for the project wing_it: the project list on the left, the Copy anatomy, Paste anatomy and Save changes buttons at the top, and the anatomy sections with Statuses expanded, listing Not ready, Ready to start, In progress, Pending review and the other statuses with their short name, state, icon, color and scope](../assets/anatomy/page.webp)
 
-The **Anatomy** tab of the [Projects Manager](index.md) edits the anatomy of the selected project: its roots, path templates, project attributes and the lists of types, statuses and tags its entities can use. This page is also the reference of every anatomy field; [anatomy presets](../studio/anatomy-presets.md) use the same fields. A project gets its anatomy as a copy of an anatomy preset when it is created, and the web app opens this tab for the new project. From then on the anatomy is the project's own: changes here do not reach the preset or other projects (see [Creating a project](../../ayon/how-ayon-works/creating-a-project.md#project-configuration)). Per-workstation root paths are set on the [Roots](roots.md) tab.
+The **Anatomy** tab of the [Projects Manager](index.md) edits the anatomy of the selected project: its roots, path templates, project attributes and the lists of types, statuses and tags its entities can use. This page is also the reference of every anatomy field; [anatomy presets](../studio/anatomy-presets.md) use the same fields. A project gets its anatomy as a copy of an anatomy preset when it is created, and the web app opens this tab for the new project. From then on the anatomy is the project's own: changes here do not reach the preset or other projects (see [Creating a project](../../server/creating-a-project.md#project-configuration)). Per-workstation root paths are set on the [Roots](roots.md) tab.
 
-The page shows the anatomy to the right of the [project list](../project-list.md), as collapsible sections with a short description on the right of each; the sections below, from Entity Naming to Product Types, follow the order of the page. How roots and templates decide file paths is explained in [Storage](../../ayon/how-ayon-works/storage.md); types, statuses, tags and links in [AYON entities](../../ayon/how-ayon-works/entities.md#statuses-types-and-tags).
+The page shows the anatomy to the right of the [project list](../project-list.md), as collapsible sections with a short description on the right of each; the sections below, from Entity Naming to Product Types, follow the order of the page. How roots and templates decide file paths is explained in [Storage](../../server/storage.md); types, statuses, tags and links in [AYON entities](../../server/entities.md#statuses-types-and-tags).
 
 :::caution Changing the anatomy during production
-Roots and templates decide where files are written and where the pipeline looks for them. Changing them during production applies to new work only: existing files are not moved or renamed, and tools may no longer find existing work files. Renaming or removing statuses and tags changes the entities that use them (see [Saving](#saving)), while addon settings that name a status or tag keep the old name. See [Creating a project](../../ayon/how-ayon-works/creating-a-project.md#project-configuration).
+Roots and templates decide where files are written and where the pipeline looks for them. Changing them during production applies to new work only: existing files are not moved or renamed, and tools may no longer find existing work files. Renaming or removing statuses and tags changes the entities that use them (see [Saving](#saving)), while addon settings that name a status or tag keep the old name. See [Creating a project](../../server/creating-a-project.md#project-configuration).
 :::
 
 :::note Studio and project scope
@@ -74,7 +74,7 @@ Character placed between the words: **None** (words are joined directly), **Unde
 
 ## Roots
 
-Named base paths of the project storage, with one path per platform. Templates start with a root, written `{root[work]}` for the root `work`, so the same template works on every platform. A workstation can replace the paths for itself on the [Roots](roots.md) tab; the order in which root paths are applied is in [Storage](../../ayon/how-ayon-works/storage.md#roots).
+Named base paths of the project storage, with one path per platform. Templates start with a root, written `{root[work]}` for the root `work`, so the same template works on every platform. A workstation can replace the paths for itself on the [Roots](roots.md) tab; the order in which root paths are applied is in [Storage](../../server/storage.md#roots).
 
 ![The Roots section with one root named work and its Windows, Linux and Darwin paths](../assets/anatomy/roots.png "Roots")
 
@@ -218,7 +218,7 @@ Extra templates for addons and custom tools that read them by name. The group is
 
 ## Attributes
 
-The project's own values of every attribute whose scope includes projects, such as frame rate and resolution. Folders and tasks inherit them unless they override them (see [Attributes and inheritance](../../ayon/how-ayon-works/entities.md#attributes-and-inheritance)). A new project starts with the default values of the attributes. The attributes themselves are defined on the [Attributes](../studio/attributes.md) page of the studio settings.
+The project's own values of every attribute whose scope includes projects, such as frame rate and resolution. Folders and tasks inherit them unless they override them (see [Attributes and inheritance](../../server/entities.md#attributes-and-inheritance)). A new project starts with the default values of the attributes. The attributes themselves are defined on the [Attributes](../studio/attributes.md) page of the studio settings.
 
 <!-- screenshot: Anatomy tab of wing_it, Attributes expanded -->
 
@@ -314,7 +314,7 @@ Default task types:
 
 ## Link types
 
-The kinds of links that can be made between entities of the project. A link type is identified by its name together with its input and output entity types, so the same name can exist for different pairs. Links themselves are described in [AYON entities](../../ayon/how-ayon-works/entities.md#links).
+The kinds of links that can be made between entities of the project. A link type is identified by its name together with its input and output entity types, so the same name can exist for different pairs. Links themselves are described in [AYON entities](../../server/entities.md#links).
 
 <!-- screenshot: Anatomy tab of wing_it, Link types expanded -->
 
@@ -546,8 +546,8 @@ A profile in the Core addon settings names a template that the project anatomy d
 - [Project configuration](index.md)
 - [Anatomy presets](../studio/anatomy-presets.md)
 - [Roots](roots.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
-- [Storage](../../ayon/how-ayon-works/storage.md)
-- [AYON entities](../../ayon/how-ayon-works/entities.md)
+- [What a new project gets](../../server/creating-a-project.md)
+- [Storage](../../server/storage.md)
+- [AYON entities](../../server/entities.md)
 - [Naming conventions](../../pipeline/naming-conventions.md)
 - [Core addon settings](../../addons/core/settings.md)

@@ -37,7 +37,7 @@ Public files suit icons and other files that external services or the web app lo
 
 Addon data is files that users upload to an addon, for example slate templates or workflows. Every version of the addon uses the same addon data. The addon's server code stores it and serves it through its own [endpoints](server.md#endpoints).
 
-The usual place is `/storage/addons/<addon name>/`, in the server's own [storage folder](../../reference/ayon/deployment/on-premise.md#storage-directory). The server does not enforce a location, but keeping to this one puts the files of all addons in one known place, which makes them easy to find when debugging or backing up the server. For example, the [Slater](../../reference/addons/slater/index.md) addon keeps its slate templates in `/storage/addons/slater/templates`, and the [Workflow](../../reference/addons/workflow/index.md) addon its registered workflows in `/storage/addons/workflow/registered_workflows`.
+The usual place is `/storage/addons/<addon name>/`, in the server's own [storage folder](../../reference/server/configuration.md#storage-directory). The server does not enforce a location, but keeping to this one puts the files of all addons in one known place, which makes them easy to find when debugging or backing up the server. For example, the [Slater](../../reference/addons/slater/index.md) addon keeps its slate templates in `/storage/addons/slater/templates`, and the [Workflow](../../reference/addons/workflow/index.md) addon its registered workflows in `/storage/addons/workflow/registered_workflows`.
 
 ## Related
 

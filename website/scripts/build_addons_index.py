@@ -133,7 +133,7 @@ def main() -> None:
         "together. The licenses follow the "
         "AYON Market. Every addon page states the addon version it was written and "
         "checked for. How addons are installed, activated and configured is described in "
-        "[how AYON works](../ayon/how-ayon-works/index.md).",
+        "[how AYON works](../server/index.md).",
         "",
         "## Community addons",
         "",

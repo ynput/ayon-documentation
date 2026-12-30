@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Hiero addon](index.md) are in **Studio settings > Hiero**, and can be overridden per project in **Project settings > Hiero**. Pasting a location below into the URI bar of the web app opens that setting. How settings and their overrides work is described in [Settings](../../ayon/how-ayon-works/settings.md).
+The settings of the [Hiero addon](index.md) are in **Studio settings > Hiero**, and can be overridden per project in **Project settings > Hiero**. Pasting a location below into the URI bar of the web app opens that setting. How settings and their overrides work is described in [Settings](../../server/settings.md).
 
 ## Path mappings
 

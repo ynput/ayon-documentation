@@ -38,7 +38,7 @@ The Fusion addon connects Blackmagic Fusion to AYON, for compositors who work on
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Fusion versions are listed in `ayon+settings://applications/applications/fusion`, and add missing ones as variants with their executables. The defaults list Fusion 17 to 20, each variant named after its version number, such as `19`: the addon reads the Fusion version from that number, not from the installed Fusion, so name added variants the same way. A variant name without a number counts as Fusion 18 or newer. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. Point the Python 3 home of each Fusion version to the Python 3 install, in the environment of the application or the variant. The launch reads a different variable by version:
    - Fusion 18 and newer: `FUSION_PYTHON3_HOME`. The application environment sets it by default to a Python 3.9 install, `{LOCALAPPDATA}/Programs/Python/Python39` on Windows, `~/Library/Python/3.9/bin` on macOS and `/opt/Python/3.9/bin` on Linux; change it when Python is installed elsewhere.

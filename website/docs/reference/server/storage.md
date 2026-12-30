@@ -19,7 +19,7 @@ The AYON server never holds the work files and published files. It holds the rec
 
 ## Studio storage
 
-The studio storage is the studio's own storage: a local disk, a network share or a synced location. Every path on it is computed on the workstation, at the moment a file is saved or published, from three pieces: the roots and templates of the project anatomy, the template profiles of the Core addon settings, and the context of the current task. The template keys and the default templates are listed in [Naming conventions](../../pipeline/naming-conventions.md).
+The studio storage is the studio's own storage: a local disk, a network share or a synced location. Every path on it is computed on the workstation, at the moment a file is saved or published, from three pieces: the roots and templates of the project anatomy, the template profiles of the Core addon settings, and the context of the current task. The template keys and the default templates are listed in [Naming conventions](../pipeline/naming-conventions.md).
 
 ### How a path is decided
 
@@ -73,7 +73,7 @@ The anatomy holds named templates in groups (**Work**, **Publish**, **Hero**, **
 
 Profiles are addon settings, so they follow the settings scopes: studio values, project overrides and the addon version of the active bundle (see [Settings](settings.md)). Templates are part of the project anatomy. A profile that names a template missing from the project anatomy makes the save or publish fail for that context. Because the studio settings are edited against the primary anatomy preset and project settings against the project anatomy, a template name has to exist in the anatomy of every project that uses the profile.
 
-The profiles are described in [Core addon settings](../../addons/core/settings.md); the default templates and every key in [Naming conventions](../../pipeline/naming-conventions.md).
+The profiles are described in [Core addon settings](../addons/core/settings.md); the default templates and every key in [Naming conventions](../pipeline/naming-conventions.md).
 
 ### When directories and files are written
 
@@ -99,13 +99,13 @@ Because the files are written by the machines that run the pipeline, these machi
 | Launcher installers and dependency packages | Server storage | Downloaded by workstations (see [Bundles](bundles.md)). |
 | Installed addons | Server addon directory | |
 
-The project file storage is a directory on the server (`/storage/server/projects` by default) or an S3 bucket. For a self-hosted server these locations are described in [On-premise deployment](../deployment/on-premise.md). Deleting a project removes its records and its server-side files; it does not delete anything on the studio storage.
+The project file storage is a directory on the server (`/storage/server/projects` by default) or an S3 bucket. For a self-hosted server these locations are described in [Your own server](../../guides/admin/set-up-ayon/on-premise.md). Deleting a project removes its records and its server-side files; it does not delete anything on the studio storage.
 
-Addons that let users upload files, such as slate templates or workflows, usually keep them in `/storage/addons/<addon name>/` on the server, see [Addon data](../../../developer/addon-development/files.md#addon-data).
+Addons that let users upload files, such as slate templates or workflows, usually keep them in `/storage/addons/<addon name>/` on the server, see [Addon data](../../developer/addon-development/files.md#addon-data).
 
 ## Site Sync
 
-Without the SiteSync addon, every workstation reads and writes the same storage through its root paths, and that location is the `studio` site. With the SiteSync addon enabled for a project, each workstation has an active site, which can be its own local disk or a remote storage provider. Publishes go to the active site, the server keeps the sync state of every representation per site, and the sync service copies the files between sites. The root paths of the active site come from the addon's site settings and replace the anatomy roots. Only published files are synchronized, not work files. See the [SiteSync addon](../../addons/sitesync/index.md).
+Without the SiteSync addon, every workstation reads and writes the same storage through its root paths, and that location is the `studio` site. With the SiteSync addon enabled for a project, each workstation has an active site, which can be its own local disk or a remote storage provider. Publishes go to the active site, the server keeps the sync state of every representation per site, and the sync service copies the files between sites. The root paths of the active site come from the addon's site settings and replace the anatomy roots. Only published files are synchronized, not work files. See the [SiteSync addon](../addons/sitesync/index.md).
 
 The Site Sync root overrides come first when a workstation resolves its roots, see [Roots](#roots).
 
@@ -120,12 +120,12 @@ The Site Sync root overrides come first when a workstation resolves its roots, s
 
 ## Related
 
-- [Naming conventions](../../pipeline/naming-conventions.md)
-- [Core addon settings](../../addons/core/settings.md)
-- [SiteSync addon](../../addons/sitesync/index.md)
-- [On-premise deployment](../deployment/on-premise.md)
+- [Naming conventions](../pipeline/naming-conventions.md)
+- [Core addon settings](../addons/core/settings.md)
+- [SiteSync addon](../addons/sitesync/index.md)
+- [Your own server](../../guides/admin/set-up-ayon/on-premise.md)
 - [What a new project gets](creating-a-project.md)
 - [Settings](settings.md)
 - [AYON entities](entities.md)
-- [Publishing](../../pipeline/publishing.md)
-- [Workfiles](../../pipeline/workfiles.md)
+- [Publishing](../pipeline/publishing.md)
+- [Workfiles](../pipeline/workfiles.md)

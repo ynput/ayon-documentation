@@ -152,7 +152,7 @@ ayon addon sitesync syncservice --active_site <site name>
 
 Before the first run, set the machine up as that site:
 
-1. Start the AYON launcher on the machine with the `AYON_SITE_ID` environment variable set to the site's name, for example `studio`. The launcher registers the site on the server, see [Site IDs](../../ayon/how-ayon-works/site-ids.md).
+1. Start the AYON launcher on the machine with the `AYON_SITE_ID` environment variable set to the site's name, for example `studio`. The launcher registers the site on the server, see [Site IDs](../../server/site-ids.md).
 2. In the [project site settings](../../web-ui/project/site-settings.md) of each project, select that site and set its active and remote site in [Local setting](settings.md#local-setting). Site settings belong to the signed-in user, so use the same user the command will run as.
 3. Quit the launcher, then run the command with `--active_site` set to the same name.
 
@@ -239,4 +239,4 @@ The settings enable SiteSync per project and cover the sync configuration and th
 - [SiteSync tab](sitesync-tab.md)
 - [Loader](../../pipeline/loader.md#site-sync)
 - [Site settings](../../web-ui/project/site-settings.md)
-- [Storage](../../ayon/how-ayon-works/storage.md)
+- [Storage](../../server/storage.md)

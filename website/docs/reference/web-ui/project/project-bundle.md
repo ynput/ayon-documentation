@@ -18,7 +18,7 @@ sources:
 
 ![The Freeze production bundle for wing_it dialog over the Project settings tab: Launcher Version 1.6.1, a dependency package for Windows and None for Linux and Darwin, a version dropdown for each addon, and the Freeze button](../assets/project-bundle/page.webp)
 
-A project bundle locks a bundle for one production. It sets the launcher version, the dependency packages and the addon versions that one project uses, so the project keeps working the same way while the studio's Production or Staging bundle moves on. A project bundle is frozen, not locked: single addon versions can still be changed later, after checking that they work with the project. It is created in the freeze dialog of [Project settings](project-settings.md). How bundles and project bundles are used by the server and the launcher is explained in [Bundles](../../ayon/how-ayon-works/bundles.md#project-bundles).
+A project bundle locks a bundle for one production. It sets the launcher version, the dependency packages and the addon versions that one project uses, so the project keeps working the same way while the studio's Production or Staging bundle moves on. A project bundle is frozen, not locked: single addon versions can still be changed later, after checking that they work with the project. It is created in the freeze dialog of [Project settings](project-settings.md). How bundles and project bundles are used by the server and the launcher is explained in [Bundles](../../server/bundles.md#project-bundles).
 
 ## Freeze dialog
 
@@ -104,7 +104,7 @@ What freezing and unfreezing change:
 | State | A project bundle cannot be set to Production, Staging or Dev. |
 | Compatibility check | Not run when a project bundle is created or updated. Inherited addons and addons that cannot override their version follow the studio bundle, so check their compatibility when the studio bundle changes. |
 
-A project keeps its own settings overrides whether it uses a studio bundle or a project bundle; the project bundle locks the code. See [Project bundles and settings](../../ayon/how-ayon-works/settings.md#project-bundles-and-settings).
+A project keeps its own settings overrides whether it uses a studio bundle or a project bundle; the project bundle locks the code. See [Project bundles and settings](../../server/settings.md#project-bundles-and-settings).
 
 ## Controls and interactions
 
@@ -129,7 +129,7 @@ The close button at the top right closes the dialog without changes. Errors from
 
 ## Related
 
-- [Bundles](../../ayon/how-ayon-works/bundles.md#project-bundles)
+- [Bundles](../../server/bundles.md#project-bundles)
 - [Project settings](project-settings.md)
 - [Bundles page](../studio/bundles.md)
-- [Settings](../../ayon/how-ayon-works/settings.md#project-bundles-and-settings)
+- [Settings](../../server/settings.md#project-bundles-and-settings)

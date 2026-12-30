@@ -18,14 +18,14 @@ The AYON launcher is the desktop application that connects a workstation, or a r
 
 ## One install, everything else from the server
 
-A workstation gets the launcher once, usually downloaded from the AYON server (see [Artist workstation setup](../ayon/workstation-setup.md#ayon-launcher) for installation and shared storage). From then on, the [bundle](../ayon/how-ayon-works/bundles.md) of the launcher's mode decides what runs on the machine:
+A workstation gets the launcher once, usually downloaded from the AYON server (see [Artist workstations](../../guides/admin/set-up-ayon/workstations.md#ayon-launcher) for installation and shared storage). From then on, the [bundle](../server/bundles.md) of the launcher's mode decides what runs on the machine:
 
 - the launcher version;
 - the addons and their versions;
 - the dependency package with the Python libraries the addons need;
 - third-party binaries such as FFmpeg and OpenImageIO, delivered by the [3rd party binaries addon](../addons/3rd-party-binaries/index.md).
 
-Changing a bundle on the server therefore changes every workstation that uses it, without anyone installing anything on the machines. Missing pieces are downloaded into the launcher storage when the launcher starts; versions already on the machine are reused. The details of how a bundle is picked and installed are in [How a workstation picks and installs its bundle](../ayon/how-ayon-works/bundles.md#how-a-workstation-picks-and-installs-its-bundle). Administrators upload the launcher installers to the server on the [Bundles](../web-ui/studio/bundles.md#launchers-and-dependency-package-uploads) page; the official builds are published on the [ayon-launcher releases](https://github.com/ynput/ayon-launcher/releases) page on GitHub.
+Changing a bundle on the server therefore changes every workstation that uses it, without anyone installing anything on the machines. Missing pieces are downloaded into the launcher storage when the launcher starts; versions already on the machine are reused. The details of how a bundle is picked and installed are in [How a workstation picks and installs its bundle](../server/bundles.md#how-a-workstation-picks-and-installs-its-bundle). Administrators upload the launcher installers to the server on the [Bundles](../web-ui/studio/bundles.md#launchers-and-dependency-package-uploads) page; the official builds are published on the [ayon-launcher releases](https://github.com/ynput/ayon-launcher/releases) page on GitHub.
 
 ### Start-up
 
@@ -80,7 +80,7 @@ The launcher runs in one of three modes. The mode decides which bundle it uses a
 | Staging | Testing a new bundle, for example new addon versions or settings, on a few machines before it becomes the production bundle. | `--use-staging` or `AYON_USE_STAGING=1` | <Icon name="ayon-staging" label="Staging tray icon" /> Orange triangle |
 | Development | Addon development: each developer runs their own dev bundle, which can load addon code from a local folder. | `--use-dev`, `AYON_USE_DEV=1`, or the name of a dev bundle | <Icon name="ayon-dev" label="Development tray icon" /> White triangle |
 
-Staging is never derived from a bundle name; it must be requested on each machine, for example with a separate desktop shortcut. The usual roll-out of a change through staging is described in [Adding an addon to production](../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production), the bundle that each mode uses in [Bundle modes](../ayon/how-ayon-works/bundles.md#bundle-modes), and dev bundles in [Developer mode](../../developer/developer-mode.md). The arguments are listed in [Launcher command line](launcher-command-line.md#arguments), the environment variables in [AYON launcher development](../../developer/launcher/index.md#environment-variables).
+Staging is never derived from a bundle name; it must be requested on each machine, for example with a separate desktop shortcut. The usual roll-out of a change through staging is described in [Adding an addon to production](../server/bundles.md#adding-an-addon-to-production), the bundle that each mode uses in [Bundle modes](../server/bundles.md#bundle-modes), and dev bundles in [Developer mode](../../developer/developer-mode.md). The arguments are listed in [Launcher command line](launcher-command-line.md#arguments), the environment variables in [AYON launcher development](../../developer/launcher/index.md#environment-variables).
 
 ## Web app actions run on the workstation
 
@@ -114,8 +114,8 @@ The commands, arguments and addon commands are listed in [Launcher command line]
 
 - [Tray and Launcher window](tray-and-launcher-window.md): the tray menu and the Launcher window.
 - [Launcher command line](launcher-command-line.md): the executables, arguments, commands and addon commands.
-- [Artist workstation setup](../ayon/workstation-setup.md): installing the launcher, its folders and shared storage.
-- [Bundles](../ayon/how-ayon-works/bundles.md) and [Site IDs](../ayon/how-ayon-works/site-ids.md).
+- [Artist workstations](../../guides/admin/set-up-ayon/workstations.md): installing the launcher, its folders and shared storage.
+- [Bundles](../server/bundles.md) and [Site IDs](../server/site-ids.md).
 - [Applications addon](../addons/applications/index.md).
 - [Farm](farm.md): how farm jobs run the launcher on render nodes.
 - [AYON launcher development](../../developer/launcher/index.md): building the launcher, the shim and the environment variables.

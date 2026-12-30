@@ -227,7 +227,7 @@ The server, the service credentials and the custom attributes are studio setting
 
 ## Related
 
-- [Addon services](../../ayon/how-ayon-works/services.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
+- [Addon services](../../server/services.md)
+- [What a new project gets](../../server/creating-a-project.md)
 - [Timers Manager addon](../timers-manager/index.md)
 - [Custom ftrack actions](../../../developer/addons/ftrack-event-handlers.md)

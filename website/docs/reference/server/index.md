@@ -1,6 +1,6 @@
 ---
 title: How AYON works
-sidebar_label: Overview
+sidebar_label: How AYON works
 description: "The parts of AYON (server, launcher, service host, addons) and the ways a studio can set them up, and how AYON works for administrators: entities, settings scopes, site IDs, bundles, addon services, where files are stored, how permissions are decided, and when changes on the server take effect and which need a server restart."
 verified: 2026-10-19
 sources:
@@ -14,13 +14,13 @@ sources:
 
 # How AYON works
 
-AYON is a server that holds the data of a studio, and a launcher on every workstation that connects the applications to it. This page shows the parts and how they fit together. The pages below it explain what happens inside AYON when people use it, for administrators and leads who need to understand the consequences of their choices.
+AYON is a server that holds the data of a studio, and a launcher on every workstation that connects the applications to it. This page shows the parts and how they fit together. The other pages of this tab explain what happens inside AYON when people use it, for administrators and leads who need to understand the consequences of their choices.
 
 ## The parts of AYON
 
 AYON has three main parts to set up, the AYON server, the AYON Service Host (ASH) and the AYON launcher, and addons extend all of them.
 
-The table and the diagram below are a simplified view of how these parts fit together. A real setup can have more pieces, such as a render farm or more than one storage location, which are described on the server deployment and [artist workstation setup](../workstation-setup.md) pages.
+The table and the diagram below are a simplified view of how these parts fit together. A real setup can have more pieces, such as a render farm or more than one storage location, which are described in [Set up AYON](../../guides/admin/set-up-ayon/index.md).
 
 | Component | Where it runs | What it does |
 |---|---|---|
@@ -62,7 +62,7 @@ The AYON server is the center of every setup: artists, tools and services reach 
 | **Where people work** | In one studio location, fully remote from home workstations, or distributed across several locations. |
 | **Where the files are** | **One local storage**; **several local storages**, for example one per location; **hybrid**, a local storage synced to a cloud storage; or **fully in the cloud**. |
 
-More detail is in the server deployment pages, [cloud](../deployment/cloud.md) and [on-premise](../deployment/on-premise.md), and in [artist workstation setup](../workstation-setup.md).
+[Set up AYON](../../guides/admin/set-up-ayon/index.md) goes through the choices and the setup of each part.
 
 ## Processes
 
@@ -75,26 +75,27 @@ More detail is in the server deployment pages, [cloud](../deployment/cloud.md) a
 | [Addon services](services.md) | How the Services page, the AYON server and the AYON Service Host (ASH) start addon services as containers, and what happens when they stop. |
 | [What a new project gets](creating-a-project.md) | What a new project receives from the anatomy preset, the access groups and the project attributes, and what to adjust afterwards. |
 | [Storage](storage.md) | Where AYON keeps files: the studio storage for work files and published files and how their paths are decided, the server storage for records, thumbnails, reviewables and addons, and Site Sync. |
+| [Server configuration](configuration.md) | The environment variables, commands and folders of a server the studio hosts itself. |
 | [Permissions](permissions.md) | The two layers of the permission system: the user level first, then the access groups of each project. |
 
 ## When changes take effect
 
-Most changes on the server apply at once, without a server restart. When one needs a restart, the **Restart Server** entry of the [App menu](../../web-ui/app-header.md) reads **Restart Required**.
+Most changes on the server apply at once, without a server restart. When one needs a restart, the **Restart Server** entry of the [App menu](../web-ui/app-header.md) reads **Restart Required**.
 
 | Change | Takes effect |
 |---|---|
-| Installing an addon version, from the [Market](../../web-ui/market.md) or by upload | After a server restart. From server 1.17.9, a new version loads at once on every server instance; a restart is still needed when a version is uploaded again, or when the addon cannot load without one. |
-| Deleting addon versions on the [Addons](../../web-ui/studio/addons.md) page | After a server restart. |
-| Changes an addon reads when the server starts, such as the providers of [SSO](../../addons/sso/index.md) or the connection of [Keycloak](../../addons/keycloak/index.md) | After a server restart. The addon pages say which settings these are. |
-| [Attributes](../../web-ui/studio/attributes.md) | At once, from server 1.17.0. How entities get their values is in [Attributes and inheritance](entities.md#attributes-and-inheritance). |
-| [Server configuration](../../web-ui/studio/global.md) | At once. |
+| Installing an addon version, from the [Market](../web-ui/market.md) or by upload | After a server restart. From server 1.17.9, a new version loads at once on every server instance; a restart is still needed when a version is uploaded again, or when the addon cannot load without one. |
+| Deleting addon versions on the [Addons](../web-ui/studio/addons.md) page | After a server restart. |
+| Changes an addon reads when the server starts, such as the providers of [SSO](../addons/sso/index.md) or the connection of [Keycloak](../addons/keycloak/index.md) | After a server restart. The addon pages say which settings these are. |
+| [Attributes](../web-ui/studio/attributes.md) | At once, from server 1.17.0. How entities get their values is in [Attributes and inheritance](entities.md#attributes-and-inheritance). |
+| [Server configuration](../web-ui/studio/global.md) | At once. |
 | Setting a bundle to Production | At once on the server, without a restart. Web app pages of addons follow the bundle of the user's mode after a page refresh, and running workstations are offered a restart. See [What changes when a bundle becomes Production](bundles.md#what-changes-when-a-bundle-becomes-production). |
 | Addon settings | At once on the server. On workstations, a running tool reads the new values the next time it asks for its settings (they are cached for 10 seconds), for example when the Publisher is refreshed. What is set up when a process starts, such as the tray or the environment of an application, changes at its next start. |
 | Project anatomy | At once, for new work files and publishes. Existing files keep their paths, see [What a new project gets](creating-a-project.md). |
 
 ## Related
 
-- [What is AYON?](../../../guides/start/what-is-ayon.md)
-- [Artist workstation setup](../workstation-setup.md)
-- [Quick navigation and server layout](../../web-ui/quick-navigation.md)
-- [Glossary](../glossary/index.md)
+- [What is AYON?](../../guides/start/what-is-ayon.md)
+- [Set up AYON](../../guides/admin/set-up-ayon/index.md)
+- [Quick navigation and server layout](../web-ui/quick-navigation.md)
+- [Glossary](glossary.md)

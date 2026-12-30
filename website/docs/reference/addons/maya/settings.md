@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Maya addon](index.md) are in **Studio settings > Maya**, and every group can be overridden per project in **Project settings > Maya**. Pasting a location below into the URI bar of the web app opens that setting. The defaults are the ones the addon ships with. How studio and project values combine is described in [Settings](../../ayon/how-ayon-works/settings.md). The Maya executables and their environment are set in the [Applications addon](../applications/index.md), and the publish settings shared by all hosts (such as review outputs and thumbnails) in the [core addon settings](../core/settings.md).
+The settings of the [Maya addon](index.md) are in **Studio settings > Maya**, and every group can be overridden per project in **Project settings > Maya**. Pasting a location below into the URI bar of the web app opens that setting. The defaults are the ones the addon ships with. How studio and project values combine is described in [Settings](../../server/settings.md). The Maya executables and their environment are set in the [Applications addon](../applications/index.md), and the publish settings shared by all hosts (such as review outputs and thumbnails) in the [core addon settings](../core/settings.md).
 
 ## General
 

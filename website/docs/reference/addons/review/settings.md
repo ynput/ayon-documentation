@@ -35,4 +35,4 @@ Lets users share a review session through an open link, which anyone who has it 
 ## Related
 
 - [Review addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

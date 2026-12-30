@@ -54,7 +54,7 @@ TDs use the assistant as a quick interface to the server while they build and ma
 
 The assistant can only do what its user can do, and changes need a confirmation:
 
-- **The user's own identity.** Each person connects with credentials of their own AYON user, normally a personal API key. The assistant acts as that user, so the AYON [permissions](../ayon/how-ayon-works/permissions.md) of that user decide what it can read and change. A user with read-only access gets an assistant that only reads.
+- **The user's own identity.** Each person connects with credentials of their own AYON user, normally a personal API key. The assistant acts as that user, so the AYON [permissions](../server/permissions.md) of that user decide what it can read and change. A user with read-only access gets an assistant that only reads.
 - **Confirmed changes.** In the default discovery mode, a tool that changes data runs only when the assistant marks the call as confirmed, and its instructions tell it to do so only after the user explicitly agreed. The flag is set by the assistant, so it is a safeguard, not an approval enforced by AYON: the user's permissions remain the real limit.
 - **Hidden admin operations.** Operations on secrets, API keys, users, access groups, services and the server itself are not offered to the assistant unless the service is configured for them.
 - **Server-wide limits.** An administrator can run the service read-only, which removes every tool that changes data, or in a strict mode that also blocks deletions.
@@ -70,7 +70,7 @@ Connecting by approving the assistant in AYON through OAuth instead of creating 
 - [MCP server addon](../addons/mcp/index.md)
 - [Report on the production](../../guides/production/report-on-the-production.md)
 - [Automations](automations.md)
-- [Permissions](../ayon/how-ayon-works/permissions.md)
+- [Permissions](../server/permissions.md)
 - [GraphQL Explorer](../web-ui/graphql-explorer.md)
 - [REST API](../web-ui/rest-api.md)
 - [Python API](../../developer/api/python.md)

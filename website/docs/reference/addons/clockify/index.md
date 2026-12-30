@@ -37,7 +37,7 @@ The Clockify addon connects AYON to [Clockify](https://clockify.me/), a time tra
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Set the Clockify [workspace name](settings.md#workspace). The addon does nothing while it is empty.
 3. Create the Clockify projects for the AYON projects, for example with the **Sync to Clockify** launcher action, see [Launcher actions](#launcher-actions).
 4. Each user enters their Clockify API key in the tray (**Clockify** > **Settings**), see [Tray menu](#tray-menu).

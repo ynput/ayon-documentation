@@ -182,5 +182,5 @@ The server URL and login secrets are studio settings; the publish and sync setti
 
 ## Related
 
-- [Addon services](../../ayon/how-ayon-works/services.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
+- [Addon services](../../server/services.md)
+- [What a new project gets](../../server/creating-a-project.md)

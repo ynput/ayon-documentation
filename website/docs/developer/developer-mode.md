@@ -106,6 +106,6 @@ After a server restart, the server code and the settings of the clone are live, 
 
 ## Related
 
-- [Bundles](../reference/ayon/how-ayon-works/bundles.md)
+- [Bundles](../reference/server/bundles.md)
 - [Launcher command line](../reference/pipeline/launcher-command-line.md)
 - [Addon development](addon-development/overview.md)

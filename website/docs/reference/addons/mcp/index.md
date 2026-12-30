@@ -47,7 +47,7 @@ The MCP server addon (addon name `mcp`) exposes an AYON server to AI assistants 
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle. Its version can be set directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle. Its version can be set directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. On the [Services](../../web-ui/services.md) page, add a service: the AYON Service Host, the **AYON MCP server** addon, its version and the service `mcp`. A service run by the Service Host uses [tunnel mode](#tunnel-mode).
 3. Each person who connects gets an API key, see [API keys](#api-keys).
 4. Each person adds the server address `https://<ayon-server>/api/mcp` and their key to their assistant, see [Assistant configuration](#assistant-configuration).

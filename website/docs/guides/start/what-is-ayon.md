@@ -103,4 +103,4 @@ AYON grew out of a line of open-source pipeline projects, each built on the one 
 ## What's next
 
 - [Try AYON](try-ayon.md): look around in a finished project, without installing anything.
-- [How AYON works](../../reference/ayon/how-ayon-works/index.md): the server, the launcher, addons and services, and the ways a studio can set them up.
+- [How AYON works](../../reference/server/index.md): the server, the launcher, addons and services, and the ways a studio can set them up.

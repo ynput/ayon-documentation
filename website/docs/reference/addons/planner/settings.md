@@ -16,7 +16,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Planner addon](index.md) are in **Studio settings > Planner**. Pasting a location below into the URI bar of the web app opens that setting. Resources, resource types, booking statuses and attributes are not addon settings: they are managed on the [Resources tab](resources-tab.md). Settings saved by older versions of the addon are converted when a new version is used; see [What changes when addon versions change](../../ayon/how-ayon-works/settings.md#what-changes-when-addon-versions-change).
+The settings of the [Planner addon](index.md) are in **Studio settings > Planner**. Pasting a location below into the URI bar of the web app opens that setting. Resources, resource types, booking statuses and attributes are not addon settings: they are managed on the [Resources tab](resources-tab.md). Settings saved by older versions of the addon are converted when a new version is used; see [What changes when addon versions change](../../server/settings.md#what-changes-when-addon-versions-change).
 
 ## Event access
 

@@ -34,7 +34,7 @@ The Timers Manager addon does nothing on its own: it is the shared timer service
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Add the [ftrack addon](../ftrack/index.md) or the [Clockify addon](../clockify/index.md) to the same bundle and set it up.
 3. Optionally, change the idle times or turn on **Disregard publishing** in the [settings](settings.md#timers).
 

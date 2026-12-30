@@ -26,7 +26,7 @@ The address of a page follows the site: the place in the left sidebar, then the 
 | Folder in `website/docs/` | Address | What it holds |
 |---|---|---|
 | `guides/<tab>/` | `/docs/guides/...` | How to do something |
-| `reference/<tab>/` | `/docs/reference/...` | What something is and does: `ayon`, `web-ui`, `pipeline`, `addons`, `ynput-cloud` |
+| `reference/<tab>/` | `/docs/reference/...` | What something is and does: `server`, `web-ui`, `pipeline`, `addons`, `ynput-cloud` |
 | `developer/` | `/docs/developer/...` | Developing for AYON |
 
 Nothing else goes directly in `website/docs/`, except the [shared snippets](#shared-snippets). When a published page moves, add a redirect in `docusaurus.config.js`.
@@ -80,7 +80,7 @@ icon: workflow
 When the same definition or explanation is needed on more than one page, write it once in `website/docs/_shared/` and show it on each page, instead of copying it or sending readers to another page for it. Files and folders starting with `_` don't become pages.
 
 - **Write** the snippet as plain Markdown, `docs/_shared/<topic>.md`, starting with a comment that says what it is and which pages use it: `<!-- Shared snippet: ... Used by: pipeline/publishing.md, ... -->`. Use HTML comments; this MDX version prints `{/* */}` comments as text.
-- **Links** in a snippet are relative to `docs/_shared/`, not to the page that shows it, for example `../reference/ayon/how-ayon-works/entities.md`.
+- **Links** in a snippet are relative to `docs/_shared/`, not to the page that shows it, for example `../reference/server/entities.md`.
 - **Show** it on a page by importing it under the front matter and using it where it belongs:
 
   ```md
@@ -198,8 +198,8 @@ sources:                         # the tag the facts come from; not help.ayon.ap
 3. **Features**: bullets that start with a bold label and end with a `see [...]` link to where the feature is described.
 4. **Setting up**: one of two forms. The setup of an addon is explained in one place: in its guide when it has one, here otherwise.
    **With a setup guide** (a page in `docs/guides/admin/` with `guide_for: <addon>`): one line that links the guide, `[Setting up Deadline](../../../guides/admin/addons/deadline.md) goes through it step by step. This is where each part is set:`, and a table `| Part | Where |` with a row for each thing to set, that links the setting, service or tab. No steps, and no explanation: a fact that is missing in the guide goes into the guide. An application addon names the `ayon+settings://applications/applications/<name>` URI in the table.
-   **Without a setup guide**: numbered steps. Step 1 is always `1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).`
-   For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page. When the install step is the only step, it is a sentence without the `1. `, so the section doesn't read as a list with missing steps.
+   **Without a setup guide**: numbered steps. Step 1 is always `1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).`
+   For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page. When the install step is the only step, it is a sentence without the `1. `, so the section doesn't read as a list with missing steps.
    Anything to install or set up outside AYON belongs here, as a step or as an H3 below the steps or the table: installing a Qt binding or Python dependencies by hand (Blender, Resolve), per-version environment variables (Fusion), a plugin built from the addon (Unreal). Commands come in `<Tabs groupId="os">` with a `windows` and a `unix` ("Linux & macOS") tab, `cd` into the folder first (no `cd /d`), and use placeholders instead of versions in paths (`<Blender folder>\<version>\python\bin`, `py3<N>_inst`).
 **Feature sections** (optional): a feature that needs more explanation than a Features bullet, and spans several surfaces, gets an H2 of its own here, named after the feature (SiteSync's `## Sync`), like the content H2s of a web UI page. Its Features bullet links to it. Files that go outside AYON, such as the plug-ins of a farm manager's repository, get an H2 of their own here too (Deadline's `## Deadline repository plug-ins`, Royal Render's `## Files for RR_ROOT`). A feature that belongs to one surface stays under that surface's H2, and a large one gets its own page instead (see Subpages).
 5. **Frontend**: a link to each tab page, then the smaller additions (menu entries, web actions) as bullets.

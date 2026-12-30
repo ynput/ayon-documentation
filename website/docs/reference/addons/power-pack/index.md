@@ -34,7 +34,7 @@ The Power Pack is the addon that unlocks the Power features of the web app on a 
 
 ## Setting up
 
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Turn on what the studio needs in the [settings](settings.md): the comment categories, formulas, hierarchy templates, status sync rules and pinned project settings.
 
 ## Frontend
@@ -91,7 +91,7 @@ Rules chain, so circular mappings must be avoided. Changes made by status sync i
 When a project is created, every listed setting (`ayon+settings://addon/path`) is saved in the new project as a project override, with the studio value of that moment. The project stops following the studio value for those settings, so a studio can change its studio settings without the change reaching projects that are already running. Only settings available at both studio and project level can be pinned.
 
 :::info Pinned settings and project bundles
-Both keep a project apart from studio changes, at different depths. Pinned settings keep the values of a few settings. A [project bundle](../../ayon/how-ayon-works/bundles.md#project-bundles) goes much deeper: it keeps the launcher version, the dependency packages and the addon versions of the project, and writes the project's settings as overrides when it is frozen.
+Both keep a project apart from studio changes, at different depths. Pinned settings keep the values of a few settings. A [project bundle](../../server/bundles.md#project-bundles) goes much deeper: it keeps the launcher version, the dependency packages and the addon versions of the project, and writes the project's settings as overrides when it is frozen.
 :::
 
 ### Table export
@@ -120,4 +120,4 @@ Most settings are studio settings with project overrides. **Pin project settings
 
 - [Power Pack settings](settings.md)
 - [Calculated attributes](calculated-attributes.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

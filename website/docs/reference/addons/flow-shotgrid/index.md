@@ -175,6 +175,6 @@ The Flow site, project code field, local storage and service settings are studio
 
 ## Related
 
-- [Addon services](../../ayon/how-ayon-works/services.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
+- [Addon services](../../server/services.md)
+- [What a new project gets](../../server/creating-a-project.md)
 - [Lists](../../web-ui/production-tracking/lists.md)

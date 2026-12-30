@@ -60,4 +60,4 @@ Candidate paths on macOS.
 ## Related
 
 - [DJV player addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

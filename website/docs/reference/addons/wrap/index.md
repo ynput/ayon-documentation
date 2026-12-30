@@ -40,7 +40,7 @@ The addon has not been released yet. This page describes the development version
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Wrap versions are listed in `ayon+settings://applications/applications/wrap`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. Prepare template `.wrap` files with load placeholders and `AYON_` write nodes, and set them in the [Workfile builder](settings.md#workfile-builder) or [Multiple templates per task](settings.md#multiple-templates-per-task) settings.
 

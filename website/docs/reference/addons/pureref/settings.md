@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [PureRef addon](index.md) are in **Studio settings > PureRef**, and can be overridden per project in **Project settings > PureRef**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../ayon/how-ayon-works/settings.md). The addon has one settings group, **Publish**. The creators and the other publish plugins have no settings.
+The settings of the [PureRef addon](index.md) are in **Studio settings > PureRef**, and can be overridden per project in **Project settings > PureRef**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../server/settings.md). The addon has one settings group, **Publish**. The creators and the other publish plugins have no settings.
 
 ## Publish: Extract Image
 
@@ -65,4 +65,4 @@ In version 0.1.0 the values of **Canvas background**, **Image borders** and **In
 ## Related
 
 - [PureRef addon](index.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

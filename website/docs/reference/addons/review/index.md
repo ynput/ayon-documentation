@@ -41,7 +41,7 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 
 ## Setting up
 
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. For guest comments, set up the [comment categories](../power-pack/settings.md#comment-categories) of the Power Pack that guests may use.
 3. Optionally, turn guest links off for the studio or a project with [Allow guest links](settings.md#allow-guest-links).
 

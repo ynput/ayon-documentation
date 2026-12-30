@@ -36,7 +36,7 @@ sources:
 
 ![The Workfiles tab of wing_it: the shot 010_0010 selected in the hierarchy, its anim task selected in the task list, two Blender workfiles in the workfile list and the path and attributes of the selected workfile on the right](../assets/workfiles/page.webp)
 
-The **Workfiles** tab lists the workfile records of a project's tasks. Folders are picked in a hierarchy, tasks in the task list next to it, and the workfiles of the selected tasks appear in a third column, with the selected workfile's thumbnail, path and attributes in a detail panel on the right. The records are written by the pipeline when artists save scene files with the [Workfiles tool](../../pipeline/workfiles.md); the tab only shows them and can delete them. It has no action that opens a workfile or starts an application: workfiles are opened from the Workfiles tool inside an application or from the [Launcher window](../../pipeline/tray-and-launcher-window.md#launcher-window). What a workfile is and how it relates to tasks is described in the [data model](../../ayon/how-ayon-works/entities.md#workfile).
+The **Workfiles** tab lists the workfile records of a project's tasks. Folders are picked in a hierarchy, tasks in the task list next to it, and the workfiles of the selected tasks appear in a third column, with the selected workfile's thumbnail, path and attributes in a detail panel on the right. The records are written by the pipeline when artists save scene files with the [Workfiles tool](../../pipeline/workfiles.md); the tab only shows them and can delete them. It has no action that opens a workfile or starts an application: workfiles are opened from the Workfiles tool inside an application or from the [Launcher window](../../pipeline/tray-and-launcher-window.md#launcher-window). What a workfile is and how it relates to tasks is described in the [data model](../../server/entities.md#workfile).
 
 ## Folders, tasks and workfiles
 
@@ -52,7 +52,7 @@ The folder tree of the project. Each folder shows its label (the name when there
 | **Folder types** | Multi-select of the project's folder types. With types chosen, only folders of those types and their parents remain. The chosen types are shown by their capital letters, for example `S` for `Shot` |
 | Expand arrow | Expands or collapses a folder. `Ctrl`/`Cmd` + click on the arrow of a selected folder expands or collapses all selected folders |
 
-Managers and admins see every folder, task and workfile. For other users, the **Restrict folder read** setting of their access groups limits the folders, and with them the tasks and workfiles. See [Permissions](../../ayon/how-ayon-works/permissions.md#permission-keys) and [Project access](../project/project-access.md).
+Managers and admins see every folder, task and workfile. For other users, the **Restrict folder read** setting of their access groups limits the folders, and with them the tasks and workfiles. See [Permissions](../../server/permissions.md#permission-keys) and [Project access](../project/project-access.md).
 
 ### Task list
 
@@ -141,7 +141,7 @@ Other shortcuts of the web app are listed in [Keyboard shortcuts](../quick-navig
 - [Workfiles tool](../../pipeline/workfiles.md)
 - [Tray and Launcher window](../../pipeline/tray-and-launcher-window.md)
 - [Upload version](../dialogs/upload-version.md)
-- [AYON entities](../../ayon/how-ayon-works/entities.md#workfile)
+- [AYON entities](../../server/entities.md#workfile)
 - [Roots](../project/roots.md)
 - [Attributes](../studio/attributes.md)
 - [Project production tracking](index.md)

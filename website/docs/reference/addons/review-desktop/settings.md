@@ -69,4 +69,4 @@ Regular expressions matched against representation names. For each version, the 
 
 - [Review Desktop addon](index.md)
 - [Open RV addon](../open-rv/index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

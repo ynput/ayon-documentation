@@ -52,4 +52,4 @@ When enabled, the publish plugins **Stop Timer** and **Start Timer** stop the ti
 
 - [Timers Manager addon](index.md)
 - [Clockify addon settings](../clockify/settings.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

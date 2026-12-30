@@ -131,4 +131,4 @@ An attribute can get its value from a formula instead of being typed in, for exa
 - [Users](users.md)
 - [Anatomy presets](anatomy-presets.md)
 - [Details panel](../details-panel.md)
-- [AYON entities](../../ayon/how-ayon-works/entities.md)
+- [AYON entities](../../server/entities.md)

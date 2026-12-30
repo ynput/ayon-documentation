@@ -19,24 +19,25 @@ Never skip this. An update can change the database, and then the old server can'
 
 :::
 
-[Back up the server](../../reference/ayon/deployment/on-premise.md#how-to-back-up-and-restore-projects-or-the-whole-server), and check that the file is really there.
+[Back up the server](set-up-ayon/on-premise.md#how-to-back-up-and-restore-projects-or-the-whole-server), and check that the file is really there.
 
 ## Update
 
 Choose a time when nobody's working. In the folder of your AYON Docker setup, run:
 
 ```bash
+git pull origin main
 docker compose pull
 docker compose up -d
 ```
 
 It takes a minute or two. Then sign in, open a project, and start an application from a workstation.
 
-[Updating](../../reference/ayon/deployment/on-premise.md#updating) explains how to choose a certain version instead of the latest.
+You get the latest version. To choose another one, set `AYON_STACK_SERVER_TAG` in the `.env` file, see [Server configuration](../../reference/server/configuration.md#environment-variables).
 
 ## Go back
 
-1. Set the **old version** of the server in your compose file.
+1. Set the **old version** of the server in `AYON_STACK_SERVER_TAG`.
 2. Run `docker compose up -d` again.
 3. **Restore the backup.** The old version alone isn't enough.
 

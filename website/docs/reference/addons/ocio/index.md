@@ -29,7 +29,7 @@ The OCIO configs addon (`ayon_ocio`, shown as **OCIO Distribution**) ships a set
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
 2. Choose the config of the studio or of a project in the [color management settings](../core/settings.md#color-management-imageio) of the core addon.
 
 ## Pipeline
@@ -45,7 +45,7 @@ The configs are part of the addon's client code, in a folder named `OpenColorIOC
 | `aces_1.3` | `studio-config-v1.0.0_aces-v1.3_ocio-v2.0.ocio` | ACES studio config 1.0.0 (ACES 1.3, OCIO 2.0) |
 | `aces_1.2`, `nuke-default` and others | `config.ocio` | `OpenColorIO-Configs-1.0.2.zip` |
 
-The addon version can be set per project, so a project can keep the configs of another version, see [Project bundles](../../ayon/how-ayon-works/bundles.md#project-bundles).
+The addon version can be set per project, so a project can keep the configs of another version, see [Project bundles](../../server/bundles.md#project-bundles).
 
 ### How the configs are used
 

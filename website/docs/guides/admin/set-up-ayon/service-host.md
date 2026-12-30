@@ -1,5 +1,6 @@
 ---
 title: AYON Service Host (ASH)
+sidebar_label: "2. Service host"
 description: "Running the AYON Service Host (ASH) on premise: what it needs, running it in a separate stack or in the same Docker stack as the AYON server, its configuration, and stopping orphaned service containers."
 verified: 2026-11-06
 sources:
@@ -14,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 # AYON Service Host (ASH)
 
-The AYON Service Host (ASH) is a worker that runs the services of AYON addons as Docker containers. Like a farm node, it does the work that the AYON server hands out: the server records which services should run, and ASH starts and stops them. How this works is described in [Addon services](../how-ayon-works/services.md); services are created and controlled on the [Services](../../web-ui/services.md) page of the web app.
+The AYON Service Host (ASH) is a worker that runs the services of AYON addons as Docker containers. Like a farm node, it does the work that the AYON server hands out: the server records which services should run, and ASH starts and stops them. How this works is described in [Addon services](../../../reference/server/services.md); services are created and controlled on the [Services](../../../reference/web-ui/services.md) page of the web app.
 
 This page is about running ASH on premise, next to a self-hosted server or as an additional worker for a server hosted on Ynput Cloud.
 
@@ -89,7 +90,7 @@ With `restart: unless-stopped`, the worker starts again whenever Docker starts, 
 docker compose up -d
 ```
 
-The worker then appears as a host when a service is created on the [Services](../../web-ui/services.md) page. If it does not, see [Troubleshooting](#troubleshooting).
+The worker then appears as a host when a service is created on the [Services](../../../reference/web-ui/services.md) page. If it does not, see [Troubleshooting](#troubleshooting).
 
 ## Configuration
 
@@ -134,7 +135,7 @@ The container is removed when it stops.
 
 ## Related
 
-- [Addon services](../how-ayon-works/services.md)
-- [Services](../../web-ui/services.md)
-- [On-premise deployment](on-premise.md)
+- [Addon services](../../../reference/server/services.md)
+- [Services](../../../reference/web-ui/services.md)
+- [Your own server](on-premise.md)
 - Discussions about ASH are tagged `ash` on the [Ynput forums](https://community.ynput.io/tag/ash).

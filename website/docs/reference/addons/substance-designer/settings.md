@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Substance Designer addon](index.md) are in **Studio settings > Substance Designer**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Substance Designer versions and their executables are not addon settings: they are variants of the Applications addon. How studio and project values combine is described in [Settings](../../ayon/how-ayon-works/settings.md).
+The settings of the [Substance Designer addon](index.md) are in **Studio settings > Substance Designer**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Substance Designer versions and their executables are not addon settings: they are variants of the Applications addon. How studio and project values combine is described in [Settings](../../server/settings.md).
 
 ## Color management (ImageIO)
 
@@ -197,5 +197,5 @@ Optional product types the creator can make, each with a **Product type** and a 
 ## Related
 
 - [Substance Designer addon](index.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)
 - [Color management on launch](../../pipeline/color-management-on-launch.md)

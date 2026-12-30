@@ -118,5 +118,5 @@ The settings are profiles for the published area and the work area: which produc
 ## Related
 
 - [ArchivalTool tab](archival-tool-tab.md)
-- [Storage](../../ayon/how-ayon-works/storage.md)
+- [Storage](../../server/storage.md)
 - [Launcher command line](../../pipeline/launcher-command-line.md)

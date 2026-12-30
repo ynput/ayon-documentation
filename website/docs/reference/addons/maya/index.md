@@ -43,7 +43,7 @@ The Maya addon connects [Autodesk Maya](https://www.autodesk.com/products/maya) 
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Maya versions are listed in `ayon+settings://applications/applications/maya`, and add missing ones as variants with their executables. The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. Set the render settings of the renderers the studio uses in the [Render settings](settings.md#render-settings).
 4. For farm rendering, set up a farm manager addon such as [Deadline](../deadline/index.md).

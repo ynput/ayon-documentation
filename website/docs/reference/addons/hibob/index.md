@@ -36,7 +36,7 @@ The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON, 
 
 ## Setting up
 
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Store the HiBob service user id and API token as [secrets](../../web-ui/studio/secrets.md), and select them in the [Service Credentials](settings.md#service-credentials) settings.
 3. Make sure the AYON users have the same email address as their HiBob employee, and that their Planner resources are linked to them.
 4. Start the `ayon_sync` service, see [Services](#services).
@@ -78,5 +78,5 @@ The HiBob settings name the secrets of the HiBob service user, list the policy t
 ## Related
 
 - [Planner addon](../planner/index.md)
-- [Addon services](../../ayon/how-ayon-works/services.md)
+- [Addon services](../../server/services.md)
 - [Secrets](../../web-ui/studio/secrets.md)

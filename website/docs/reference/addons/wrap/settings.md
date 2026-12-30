@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Wrap addon](index.md) are in **Studio settings > Wrap**, and can be overridden per project in **Project settings > Wrap**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../ayon/how-ayon-works/settings.md). The addon has not been released yet; this page describes the development version `0.0.3`.
+The settings of the [Wrap addon](index.md) are in **Studio settings > Wrap**, and can be overridden per project in **Project settings > Wrap**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../server/settings.md). The addon has not been released yet; this page describes the development version `0.0.3`.
 
 Both groups point to template `.wrap` files. The paths are read on the artist machine when Wrap is launched, so they must be reachable from every artist machine. Each path has a field for **Windows**, **Linux** and **MacOS**, and the one of the current operating system is used.
 
@@ -118,4 +118,4 @@ The optional parts in angle brackets keep the template usable for tasks without 
 
 - [Wrap addon](index.md)
 - [Core addon settings](../core/settings.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

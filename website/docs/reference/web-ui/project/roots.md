@@ -20,11 +20,11 @@ sources:
 
 ![The Roots tab for wing_it, signed in as a user with no registered workstation: the project list on the left and the message No sites were found](../assets/roots/page.webp)
 
-The **Roots** tab of the [Projects Manager](index.md) sets root paths for the selected project per site. A path saved here replaces the root path of the project anatomy for the signed-in user on that workstation, for example when the storage is mounted under another drive letter or mount point. The anatomy roots themselves are edited on the [Anatomy](anatomy.md) tab. The order in which root paths are resolved, including Site Sync, is described in [Storage](../../ayon/how-ayon-works/storage.md#roots).
+The **Roots** tab of the [Projects Manager](index.md) sets root paths for the selected project per site. A path saved here replaces the root path of the project anatomy for the signed-in user on that workstation, for example when the storage is mounted under another drive letter or mount point. The anatomy roots themselves are edited on the [Anatomy](anatomy.md) tab. The order in which root paths are resolved, including Site Sync, is described in [Storage](../../server/storage.md#roots).
 
 ## Site roots
 
-The page has the [project list](../project-list.md) on the left and one panel per site on the right. The panels list the sites registered to the signed-in user, that is, the workstations where the user has used the AYON launcher (see [Site IDs](../../ayon/how-ayon-works/site-ids.md)). **No sites were found** is shown when there is none, as in the screenshot above.
+The page has the [project list](../project-list.md) on the left and one panel per site on the right. The panels list the sites registered to the signed-in user, that is, the workstations where the user has used the AYON launcher (see [Site IDs](../../server/site-ids.md)). **No sites were found** is shown when there is none, as in the screenshot above.
 
 | Element | Content |
 |---|---|
@@ -50,8 +50,8 @@ Everyone can open the tab. Managers and admins can view and save the roots of ev
 
 ## Related
 
-- [Storage](../../ayon/how-ayon-works/storage.md)
+- [Storage](../../server/storage.md)
 - [Anatomy](anatomy.md)
 - [Site settings (project)](site-settings.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)
 - [Project configuration](index.md)

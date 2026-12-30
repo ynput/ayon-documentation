@@ -36,7 +36,7 @@ In AYON's settings, **ShotGrid Enabled Entities** says what's synced at all. Add
 
 The sync is done by three small programs that run all the time: the **leecher** listens to Flow, the **processor** does the work, and the **transmitter** sends AYON's changes to Flow.
 
-Press `V` twice, and create each of them with **New service**. You need an [AYON Service Host](../../../reference/ayon/deployment/ash.md) for that. Always use the addon version from your production bundle.
+Press `V` twice, and create each of them with **New service**. You need an [AYON Service Host](../set-up-ayon/service-host.md) for that. Always use the addon version from your production bundle.
 
 :::caution
 

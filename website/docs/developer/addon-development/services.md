@@ -13,7 +13,7 @@ sources:
 
 # Addon services
 
-A service is a program that runs outside the server, usually as a Docker container, for example to sync with another tracker. The addon lists the image of each service in the `services` key of [`package.py`](overview.md#packagepy). The [AYON Service Host (ASH)](../../reference/ayon/deployment/ash.md) pulls and runs the images; how a service is started, and the environment variables and mounts it gets, are described in [Addon services](../../reference/ayon/how-ayon-works/services.md).
+A service is a program that runs outside the server, usually as a Docker container, for example to sync with another tracker. The addon lists the image of each service in the `services` key of [`package.py`](overview.md#packagepy). The [AYON Service Host (ASH)](../../guides/admin/set-up-ayon/service-host.md) pulls and runs the images; how a service is started, and the environment variables and mounts it gets, are described in [Addon services](../../reference/server/services.md).
 
 In the service, `ayon_api.init_service()` connects to the server from `AYON_SERVER_URL` and `AYON_API_KEY`, and reads `AYON_ADDON_NAME`, `AYON_ADDON_VERSION` and `AYON_SERVICE_NAME`. `ayon_api.get_service_addon_settings()` then returns the addon's settings, in the settings variant named by `AYON_DEFAULT_SETTINGS_VARIANT`, or `production` when it is not set. ASH does not set this variable; it is added to the environment of the service definition for a service that should use staging or a dev bundle. Services usually take jobs with the [enroll endpoint](../server/event-system.md#enroll-taking-jobs).
 
@@ -32,7 +32,7 @@ Examples with public code:
 
 ## Shipping the image
 
-When ASH starts a service, it pulls the image named in `package.py` first, so an image changed under the same tag is updated. If the pull fails, ASH uses the image with that name that is already in the Docker engine it runs on. See also [Addon services](../../reference/ayon/how-ayon-works/services.md).
+When ASH starts a service, it pulls the image named in `package.py` first, so an image changed under the same tag is updated. If the pull fails, ASH uses the image with that name that is already in the Docker engine it runs on. See also [Addon services](../../reference/server/services.md).
 
 This gives three ways to ship a service image:
 
@@ -48,6 +48,6 @@ A local image has to exist on the machine that runs ASH, with the exact name and
 
 - [Server side](server.md)
 - [Overview and packaging](overview.md)
-- [Addon services](../../reference/ayon/how-ayon-works/services.md)
-- [AYON Service Host](../../reference/ayon/deployment/ash.md)
+- [Addon services](../../reference/server/services.md)
+- [AYON Service Host](../../guides/admin/set-up-ayon/service-host.md)
 - [Event system](../server/event-system.md)

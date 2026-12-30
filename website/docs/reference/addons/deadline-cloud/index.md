@@ -47,7 +47,7 @@ AWS Deadline Cloud and Thinkbox Deadline are different products. This addon does
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production), and set the farm, queue and roles in its [settings](settings.md).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production), and set the farm, queue and roles in its [settings](settings.md).
 2. Create a farm and a queue in AWS Deadline Cloud, see [Farm and queue](#farm-and-queue).
 3. Create the storage profiles of the workstations and the fleets, see [Storage profiles](#storage-profiles).
 4. Set up the fleets and a customer-managed publishing worker, see [Fleets and workers](#fleets-and-workers), and give the workers their roles, see [Worker roles](#worker-roles).

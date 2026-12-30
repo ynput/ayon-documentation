@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [Kitsu addon](index.md) are in **Studio settings > Kitsu**, and most of them can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Kitsu login email and password are stored as AYON [secrets](../../ayon/how-ayon-works/settings.md); the settings only name them. The `processor` service that synchronizes the data is described in the [addon overview](index.md).
+The settings of the [Kitsu addon](index.md) are in **Studio settings > Kitsu**, and most of them can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Kitsu login email and password are stored as AYON [secrets](../../server/settings.md); the settings only name them. The `processor` service that synchronizes the data is described in the [addon overview](index.md).
 
 ## General
 
@@ -349,4 +349,4 @@ The default statuses, as short name, state and icon:
 ## Related
 
 - [Kitsu addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

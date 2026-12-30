@@ -36,7 +36,7 @@ The Review Desktop addon opens a version list of the AYON server as a session in
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the OpenRV versions are listed in `ayon+settings://applications/applications/openrv`, and add missing ones as variants with their executables.
 3. Optionally, set the variant filter and the default representation of the action in the [settings](settings.md#actions).
 

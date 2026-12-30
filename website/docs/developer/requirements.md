@@ -26,7 +26,7 @@ sources:
 
 What a development environment needs depends on the part of AYON being worked on.
 
-- **An AYON server** to develop against: a local one, with the prerequisites in [On-premise deployment](../reference/ayon/deployment/on-premise.md#host-machine-specs-and-prerequisites), or a dev server next to a [cloud](../reference/ayon/deployment/cloud.md) production server.
+- **An AYON server** to develop against: a local one, with the prerequisites in [Your own server](../guides/admin/set-up-ayon/on-premise.md#host-machine-specs-and-prerequisites), or a dev server next to a [cloud](../guides/admin/set-up-ayon/cloud.md) production server.
 - **The frontend running live (`yarn dev`):** [Node.js](https://nodejs.org/en/download) 20.19 or newer, [Yarn](https://classic.yarnpkg.com/en/docs/install) 1, and a running AYON server.
 - **Pipeline (the AYON launcher and addons):** git, [Python](https://www.python.org/downloads/) `3.11.9` and [uv](https://docs.astral.sh/uv/getting-started/installation/), plus Bash on Linux and macOS or [PowerShell](https://learn.microsoft.com/powershell/scripting/overview) 7 or newer on Windows to run the scripts of the repositories.
 - **Building the AYON launcher:** the pipeline tools, plus [Rust](https://rust-lang.org/tools/install/). The build guide of each platform lists the rest: [Windows](https://docs.ayon.dev/ayon-launcher/latest/build_guides/windows.html), [macOS](https://docs.ayon.dev/ayon-launcher/latest/build_guides/macos.html), [Linux](https://docs.ayon.dev/ayon-launcher/latest/build_guides/linux.html).
@@ -92,7 +92,7 @@ An addon's `package.py` also sets the versions it works with: `ayon_server_versi
 
 :::tip Shipping AYON Addons Python Dependencies
 
-The client dependencies of a bundle's addons are resolved into one dependency package per platform, which the [bundle](../reference/ayon/how-ayon-works/bundles.md) uses. A custom package is built with the [AYON dependencies tool](https://github.com/ynput/ayon-dependencies-tool), see [Bundles](../reference/web-ui/studio/bundles.md).
+The client dependencies of a bundle's addons are resolved into one dependency package per platform, which the [bundle](../reference/server/bundles.md) uses. A custom package is built with the [AYON dependencies tool](https://github.com/ynput/ayon-dependencies-tool), see [Bundles](../reference/web-ui/studio/bundles.md).
 
 For more info and step by step guide see [What are dependency package and how to update them?](https://community.ynput.io/t/what-are-dependency-package-and-how-to-update-them/1991)  
 :::

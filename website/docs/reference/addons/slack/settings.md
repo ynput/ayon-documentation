@@ -138,4 +138,4 @@ Message template. It can use the template keys of the instance, `{review_filepat
 ## Related
 
 - [Slack addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

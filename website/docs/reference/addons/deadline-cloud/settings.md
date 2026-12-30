@@ -79,4 +79,4 @@ Values of the worker capability `attr.role` that may run the render steps. The t
 ## Related
 
 - [AWS Deadline Cloud addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

@@ -14,7 +14,7 @@ sources:
 # Migrating OpenPype projects
 
 :::note Legacy
-OpenPype is the predecessor of AYON, see [History](../../guides/start/what-is-ayon.md#history). The OpenPype Import addon is kept for studios that still have OpenPype 3 projects; the screenshots on this page show older versions of OpenPype and of the AYON web app.
+OpenPype is the predecessor of AYON, see [History](../start/what-is-ayon.md#history). The OpenPype Import addon is kept for studios that still have OpenPype 3 projects; the screenshots on this page show older versions of OpenPype and of the AYON web app.
 :::
 
 The OpenPype Import addon (`ayon-openpype-import`) imports OpenPype 3 projects into AYON. It is meant for finished projects, so that they stay accessible without running two pipelines side by side. It is not recommended for moving a project in the middle of production, and the imported project does not match the original exactly, see [OpenPype and AYON](#openpype-and-ayon).
@@ -52,7 +52,7 @@ From an OpenPype source checkout:
 
 The ZIP file contains the project files (unless `--dbonly` is used), `database.json` with the MongoDB documents of the project, and `metadata.json` with the project root definitions.
 
-![pack-project run in a terminal, writing the ZIP file of a project](assets/migrating-openpype/pack_op_project_from_terminal.png)
+![pack-project run in a terminal, writing the ZIP file of a project](assets/migrate-from-openpype/pack_op_project_from_terminal.png)
 
 :::tip Thumbnails
 Thumbnails are imported too, when the folder in which OpenPype stores the project's thumbnails is added to the ZIP file as a `thumbnails` folder.
@@ -77,7 +77,7 @@ dbonly = True
 pack_project(project, destination_dir, dbonly)
 ```
 
-![The pack_project function run in OpenPype's console](assets/migrating-openpype/pack_op_project_from_console.png)
+![The pack_project function run in OpenPype's console](assets/migrate-from-openpype/pack_op_project_from_console.png)
 
 ## Import the project into AYON
 
@@ -90,29 +90,29 @@ Download the addon package from the [releases of ayon-openpype-import](https://g
 <Columns widths="55 45">
 <Column>
 
-Upload the package with **Upload Addons** on the [Bundles](../web-ui/studio/bundles.md) or [Addons](../web-ui/studio/addons.md) tab of Studio settings, and restart the server. Then add the addon version to a bundle, and use that bundle as the Production bundle. How a new addon version is put into use is described in [Adding an addon to production](how-ayon-works/bundles.md#adding-an-addon-to-production).
+Upload the package with **Upload Addons** on the [Bundles](../../reference/web-ui/studio/bundles.md) or [Addons](../../reference/web-ui/studio/addons.md) tab of Studio settings, and restart the server. Then add the addon version to a bundle, and use that bundle as the Production bundle. How a new addon version is put into use is described in [Adding an addon to production](../../reference/server/bundles.md#adding-an-addon-to-production).
 
 </Column>
 <Column>
 
-![The upload dialog of an older version of the web app, titled Install Addons, with openpype-import-0.2.3.zip added](assets/migrating-openpype/ayon_install_addon_1.png "Upload the package")
+![The upload dialog of an older version of the web app, titled Install Addons, with openpype-import-0.2.3.zip added](assets/migrate-from-openpype/ayon_install_addon_1.png "Upload the package")
 
 </Column>
 </Columns>
 
-![The openpype_import addon in the bundle form, with version 0.2.3 chosen in its version dropdown](assets/migrating-openpype/set_op_import_addon_version.png "Add the version to a bundle")
+![The openpype_import addon in the bundle form, with version 0.2.3 chosen in its version dropdown](assets/migrate-from-openpype/set_op_import_addon_version.png "Add the version to a bundle")
 
 Once the bundle is in use, Studio settings has an **OpenPype Import** tab.
 
 ### 3. Run the import service
 
-The import runs in a service of the addon, `OpenpypeImport`, which an [AYON Service Host](deployment/ash.md) (ASH) runs. Create it on the [Services](../web-ui/services.md) page with **New service**: choose the host, the OpenPype Import addon and version, and the service, then **Spawn**. The tab can be opened without the service, but imports are only processed while it runs. How services work is described in [Addon services](how-ayon-works/services.md).
+The import runs in a service of the addon, `OpenpypeImport`, which an [AYON Service Host](set-up-ayon/service-host.md) (ASH) runs. Create it on the [Services](../../reference/web-ui/services.md) page with **New service**: choose the host, the OpenPype Import addon and version, and the service, then **Spawn**. The tab can be opened without the service, but imports are only processed while it runs. How services work is described in [Addon services](../../reference/server/services.md).
 
 <Gallery columns={2} rows={1}>
 
-![The App menu of an older version of the web app, with the Services entry pointed at](assets/migrating-openpype/services.png "Open Services")
+![The App menu of an older version of the web app, with the Services entry pointed at](assets/migrate-from-openpype/services.png "Open Services")
 
-![The New service dialog with the host worker-01, the addon OpenPype import 0.2.3, the service OpenpypeImport and the Spawn button](assets/migrating-openpype/install_service.png "New service")
+![The New service dialog with the host worker-01, the addon OpenPype import 0.2.3, the service OpenpypeImport and the Spawn button](assets/migrate-from-openpype/install_service.png "New service")
 
 </Gallery>
 
@@ -120,9 +120,9 @@ The import runs in a service of the addon, `OpenpypeImport`, which an [AYON Serv
 
 On the **OpenPype Import** tab, drop the ZIP file on the upload area, or choose it with **upload a file**, then select **Import**. The table on the right lists the imports with their status, project, user and time; **Restart** runs an import again.
 
-![The OpenPype Import tab in Studio settings, with the upload area on the left and one successful import in the table](assets/migrating-openpype/op_import_tab.png)
+![The OpenPype Import tab in Studio settings, with the upload area on the left and one successful import in the table](assets/migrate-from-openpype/op_import_tab.png)
 
-![Importing a packed project on the OpenPype Import tab](assets/migrating-openpype/import_project.gif "Importing a project")
+![Importing a packed project on the OpenPype Import tab](assets/migrate-from-openpype/import_project.gif "Importing a project")
 
 ## OpenPype and AYON
 
@@ -150,8 +150,8 @@ This makes it possible to write a tool that updates the IDs in workfiles, but no
 
 ## Related
 
-- [History](../../guides/start/what-is-ayon.md#history)
-- [Bundles](../web-ui/studio/bundles.md)
-- [Services](../web-ui/services.md)
-- [AYON Service Host](deployment/ash.md)
-- [Addon services](how-ayon-works/services.md)
+- [History](../start/what-is-ayon.md#history)
+- [Bundles](../../reference/web-ui/studio/bundles.md)
+- [Services](../../reference/web-ui/services.md)
+- [AYON Service Host](set-up-ayon/service-host.md)
+- [Addon services](../../reference/server/services.md)

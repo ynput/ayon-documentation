@@ -91,7 +91,7 @@ The same links, part by part:
 ## Folder and task names
 
 :::tip Entity naming
-The web app suggests each name from the label typed when a folder or task is created, following **Entity Naming** in the project anatomy: the capitalization and the separator between words. See [Entity Naming](../web-ui/project/anatomy.md#entity-naming) and the [rules every name follows](../ayon/how-ayon-works/entities.md#names-labels-and-paths).
+The web app suggests each name from the label typed when a folder or task is created, following **Entity Naming** in the project anatomy: the capitalization and the separator between words. See [Entity Naming](../web-ui/project/anatomy.md#entity-naming) and the [rules every name follows](../server/entities.md#names-labels-and-paths).
 :::
 
 The pipeline uses the names of folders and tasks, never their labels. Together with the folder path, they are tokens of product names and file paths:
@@ -314,4 +314,4 @@ The date and time tokens are filled at publish and delivery time and are case-se
 - [Workfiles](workfiles.md)
 - [Publishing](publishing.md)
 - [Product types](product-types.md)
-- [Storage](../ayon/how-ayon-works/storage.md)
+- [Storage](../server/storage.md)

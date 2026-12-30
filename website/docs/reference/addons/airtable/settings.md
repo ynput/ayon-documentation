@@ -100,4 +100,4 @@ Seconds the services wait between checks for new events.
 
 - [Airtable addon](index.md)
 - [Secrets](../../web-ui/studio/secrets.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

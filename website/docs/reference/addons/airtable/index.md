@@ -129,6 +129,6 @@ The attribute mapping can be overridden per project, and the project values are 
 
 ## Related
 
-- [Addon services](../../ayon/how-ayon-works/services.md)
+- [Addon services](../../server/services.md)
 - [Secrets](../../web-ui/studio/secrets.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../server/creating-a-project.md)

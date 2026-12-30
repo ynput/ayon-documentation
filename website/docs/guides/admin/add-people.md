@@ -33,7 +33,7 @@ For permanent staff, set **Default projects access** on the Users page. They get
 
 Select the user on the Users page and click **Invite**. They get an email with a link to choose their password. It's valid for seven days, and you can send it again.
 
-If you host the server yourself, [email has to be set up](../../reference/ayon/deployment/on-premise.md#email) for that. Without it, set a password for them.
+If you host the server yourself, [email has to be set up](set-up-ayon/on-premise.md#email) for that. Without it, set a password for them.
 
 ## Add many at once
 

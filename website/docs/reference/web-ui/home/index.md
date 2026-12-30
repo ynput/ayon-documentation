@@ -50,7 +50,7 @@ Guests see "Sorry, you don't have access to this page" in place of every Home pa
 
 ## A server without projects
 
-When the server has no projects, **Tasks** and **Projects** show **No Projects**. Admins and managers also see **Create first project** there, which opens the new project dialog and then the project's **Anatomy** page. Addon pages that do not need projects stay usable. See [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md).
+When the server has no projects, **Tasks** and **Projects** show **No Projects**. Admins and managers also see **Create first project** there, which opens the new project dialog and then the project's **Anatomy** page. Addon pages that do not need projects stay usable. See [What a new project gets](../../server/creating-a-project.md).
 
 ## Related
 

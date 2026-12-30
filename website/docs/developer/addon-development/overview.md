@@ -25,7 +25,7 @@ An addon has up to five parts. Only the server code is required.
 | Server code | `server/` | On the AYON server: settings, endpoints, actions, events | [Server side](server.md) |
 | Client code | `client/` | On workstations, in the launcher and in applications: tools, pipeline plugins, host integrations | [Client side](client.md), [Host integration](host-integration.md) |
 | Frontend | `frontend/` | In the web app, as a page of its own | [Frontend](frontend.md) |
-| Services | `services/`, by convention | In Docker, run by the [AYON Service Host](../../reference/ayon/deployment/ash.md), for background work such as syncing with another tracker | [Services](services.md) |
+| Services | `services/`, by convention | In Docker, run by the [AYON Service Host](../../guides/admin/set-up-ayon/service-host.md), for background work such as syncing with another tracker | [Services](services.md) |
 | Files | `private/`, `public/` | Served by the server: `private` to signed-in users, `public` to anyone | [Files](files.md) |
 
 How the parts reach the places they run:
@@ -40,7 +40,7 @@ flowchart LR
     server -->|"service image names"| ash["AYON Service Host"]
 ```
 
-The server only uses an addon version that a [bundle](../../reference/ayon/how-ayon-works/bundles.md) names. The launcher downloads the client code of the bundle's addon versions.
+The server only uses an addon version that a [bundle](../../reference/server/bundles.md) names. The launcher downloads the client code of the bundle's addon versions.
 
 ## Repository layout
 
@@ -87,7 +87,7 @@ ayon_compatible_addons = {}
 | `client_dir` | With client code | The folder inside `client/` with the client code. | `create_package.py` |
 | `services` | With services | The Docker image of each service, for example `{"processor": {"image": "ynput/my-addon-processor:1.0.0"}}`. | Server, AYON Service Host |
 | `app_host_name` | Host integrations | The host name of the application the addon integrates, for example `maya`, the same as `host_name` of its [host addon](host-integration.md#the-host-addon) in the client code. When an application is launched, the Applications addon finds its host addon by that `host_name`. | Server |
-| `project_can_override_addon_version` | No | `True` lets a [project bundle](../../reference/ayon/how-ayon-works/bundles.md) use another version of the addon. | Server |
+| `project_can_override_addon_version` | No | `True` lets a [project bundle](../../reference/server/bundles.md) use another version of the addon. | Server |
 | `ayon_server_version` | No | The server versions the addon works with, for example `">=1.0.7"`. | Bundle check |
 | `ayon_launcher_version` | No | The launcher versions the addon works with. | Bundle check |
 | `ayon_required_addons` | No | Addons that must be in the same bundle, with a version range. A range of `None` means the addon must not be in the bundle. | Bundle check |
@@ -148,5 +148,5 @@ The tools for developing an addon are listed in [Requirements](../requirements.m
 - [Files](files.md)
 - [Developer mode](../developer-mode.md)
 - [Requirements](../requirements.md)
-- [Bundles](../../reference/ayon/how-ayon-works/bundles.md)
+- [Bundles](../../reference/server/bundles.md)
 - [Addons catalogue](../../reference/addons/index.md)

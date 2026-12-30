@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [3DEqualizer addon](index.md) are in **Studio settings > 3DEqualizer**, and can be overridden per project in **Project settings > 3DEqualizer**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../ayon/how-ayon-works/settings.md).
+The settings of the [3DEqualizer addon](index.md) are in **Studio settings > 3DEqualizer**, and can be overridden per project in **Project settings > 3DEqualizer**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../server/settings.md).
 
 The addon has no publish plugin settings. The options of the Maya script extractor (hide reference frame, export UV textures, overscan and units) are set per instance in the Publisher and start with the built-in defaults.
 
@@ -99,4 +99,4 @@ Same fields as for **Create Match Move data**.
 
 - [3DEqualizer addon](index.md)
 - [Product types](../../pipeline/product-types.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

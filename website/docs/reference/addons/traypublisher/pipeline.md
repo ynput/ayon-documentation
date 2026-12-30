@@ -21,7 +21,7 @@ How the Tray Publisher of the [TrayPublisher addon](index.md) publishes files th
 
 <!-- screenshot: the Tray Publisher with a simple creator and files dropped into its file field -->
 
-- **Tray menu**: **Publisher** opens a **Choose project for Tray Publisher** window. After a project is chosen, the Tray Publisher starts for that project, with the addon versions of the project's bundle when the project has a [project bundle](../../ayon/how-ayon-works/bundles.md#project-bundles).
+- **Tray menu**: **Publisher** opens a **Choose project for Tray Publisher** window. After a project is chosen, the Tray Publisher starts for that project, with the addon versions of the project's bundle when the project has a [project bundle](../../server/bundles.md#project-bundles).
 - **Web app**: the **Tray Publisher** action, in the **Desktop tools** category on a project, folder or task, starts it in that context, see [Frontend](index.md#frontend).
 - **Command line**: `launch` starts it directly, and `ingestcsv` runs a [CSV ingest](#csv-ingest) without a UI, see [Command line](#command-line).
 

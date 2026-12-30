@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [TrayPublisher addon](index.md) are in **Studio settings > TrayPublisher**, with overrides in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. What the creators and publish plugins do is described on [TrayPublisher pipeline](pipeline.md); how editorial publishing fits in the pipeline is described in [Editorial publishing](../../pipeline/editorial-publishing.md). Product names are built from the product name profiles of the core addon; see [Naming conventions](../../pipeline/naming-conventions.md). Settings saved by older versions of the addon are converted when a new version is used; see [settings](../../ayon/how-ayon-works/settings.md).
+The settings of the [TrayPublisher addon](index.md) are in **Studio settings > TrayPublisher**, with overrides in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. What the creators and publish plugins do is described on [TrayPublisher pipeline](pipeline.md); how editorial publishing fits in the pipeline is described in [Editorial publishing](../../pipeline/editorial-publishing.md). Product names are built from the product name profiles of the core addon; see [Naming conventions](../../pipeline/naming-conventions.md). Settings saved by older versions of the addon are converted when a new version is used; see [settings](../../server/settings.md).
 
 ## Color management (ImageIO)
 
@@ -805,4 +805,4 @@ Arguments placed before the output file.
 - [TrayPublisher addon overview](index.md)
 - [Editorial publishing](../../pipeline/editorial-publishing.md)
 - [Core addon settings](../core/settings.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

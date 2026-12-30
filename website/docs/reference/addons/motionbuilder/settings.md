@@ -55,4 +55,4 @@ How the UI shows the product type.
 ## Related
 
 - [Motionbuilder addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

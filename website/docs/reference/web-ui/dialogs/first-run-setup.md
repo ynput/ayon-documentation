@@ -32,7 +32,7 @@ sources:
 
 <PageInfo />
 
-The first-run setup (also called onboarding or bootstrap setup) is the full-screen flow that a new AYON server shows before the regular web app. It creates the first admin account and can install a pipeline release from Ynput Cloud: addons, AYON launchers and dependency packages, plus a bundle that uses them. After it, the server opens on the normal web app. Setting up a server is described in [On-premise deployment](../../ayon/deployment/on-premise.md); installing a release later, on a running server, in [Install pipeline release](install-pipeline-release.md).
+The first-run setup (also called onboarding or bootstrap setup) is the full-screen flow that a new AYON server shows before the regular web app. It creates the first admin account and can install a pipeline release from Ynput Cloud: addons, AYON launchers and dependency packages, plus a bundle that uses them. After it, the server opens on the normal web app. Setting up a server is described in [Your own server](../../../guides/admin/set-up-ayon/on-premise.md); installing a release later, on a running server, in [Install pipeline release](install-pipeline-release.md).
 
 :::note No screenshots
 The setup only appears on a server without an admin account, or after **Launch Bootstrap Setup**, which changes the server state. This page is written from the code; it has no screenshots.
@@ -127,5 +127,5 @@ A server has no admin account when no user has the admin access level; a server 
 - [Bundles](../studio/bundles.md)
 - [Market](../market.md)
 - [App header](../app-header.md)
-- [On-premise deployment](../../ayon/deployment/on-premise.md)
+- [Your own server](../../../guides/admin/set-up-ayon/on-premise.md)
 - [Users](../studio/users.md)

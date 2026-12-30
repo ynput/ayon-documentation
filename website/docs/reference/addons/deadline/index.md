@@ -27,7 +27,7 @@ The Deadline addon connects AYON to the AWS Thinkbox Deadline render farm manage
 
 - A Deadline web service reachable from the artist workstations.
 - The Deadline repository plug-ins: the addon's repository overlay, with the AYON executable, the AYON server URL and an API key set in its `AYON` plug-in; the `HuskStandalone` plug-in for Houdini USD renders; and Deadline's own `UnrealEngine5` plug-in for Unreal. See [Deadline repository plug-ins](#deadline-repository-plug-ins).
-- The AYON launcher on every Deadline Worker, see [Render nodes](../../ayon/workstation-setup.md#render-nodes).
+- The AYON launcher on every Deadline Worker, see [Render nodes](../../../guides/admin/set-up-ayon/workstations.md#render-nodes).
 - Custom frame ranges need Core 1.10.0 or newer, see [Rendering only some frames](../../pipeline/farm.md#rendering-only-some-frames).
 
 ## Features
@@ -49,7 +49,7 @@ The Deadline addon connects AYON to the AWS Thinkbox Deadline render farm manage
 | User name and password of an artist | [Site settings](settings.md#site-settings) |
 | Default job parameters | [Render Job Settings](settings.md#render-job-settings) |
 | AYON executable, server URL and API key on the farm | The `AYON` plug-in in the Deadline Monitor, see [Deadline repository plug-ins](#deadline-repository-plug-ins) |
-| AYON launcher on the Workers | [Render nodes](../../ayon/workstation-setup.md#render-nodes) |
+| AYON launcher on the Workers | [Render nodes](../../../guides/admin/set-up-ayon/workstations.md#render-nodes) |
 
 ## Deadline repository plug-ins
 

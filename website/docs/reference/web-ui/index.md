@@ -22,8 +22,8 @@ The section covers the native features of the AYON server, the ones every server
 | Topic | Where it is described |
 |---|---|
 | Screens, tabs, buttons and controls of the native web app | This section |
-| How things work: bundles, projects, permissions, storage, daily work | [How AYON works](../ayon/how-ayon-works/index.md) |
-| Entities, attributes and settings scopes | [AYON entities](../ayon/how-ayon-works/entities.md) and [Settings](../ayon/how-ayon-works/settings.md) |
+| How things work: bundles, projects, permissions, storage, daily work | [How AYON works](../server/index.md) |
+| Entities, attributes and settings scopes | [AYON entities](../server/entities.md) and [Settings](../server/settings.md) |
 | Production tracking features explained, and the features added by addons, such as review sessions, the Planner and its **Schedule** tab, **Reports** and the Power features | [Production guides](../../guides/production/index.md) and [Addons](../addons/index.md) |
 
 Some screens show a control only when an addon is installed or the server has a plan that includes it. Those controls are named where they appear, and the feature itself is described with its addon or in the production guides.
@@ -53,5 +53,5 @@ The App header at the top of every page and its menus are described on the [App 
 - [Links manager](links-manager.md)
 - [Project list](project-list.md)
 - [Slicer](slicer.md)
-- [How AYON works](../ayon/how-ayon-works/index.md)
+- [How AYON works](../server/index.md)
 - [Production tracking](../../guides/production/index.md)

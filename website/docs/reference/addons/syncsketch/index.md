@@ -41,7 +41,7 @@ Release 0.4.0 replaced the earlier design of the SyncSketch addon (an ftrack syn
 
 ## Setting up
 
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Store the SyncSketch API username and API key as [secrets](../../web-ui/studio/secrets.md).
 3. In the studio settings, select the two secrets and, for a SyncSketch server other than `https://www.syncsketch.com`, set its URL (see [SyncSketch server config](settings.md#syncsketch-server-config)).
 4. Start the `processor` service, see [`processor`](#processor).
@@ -118,5 +118,5 @@ The SyncSketch settings hold the SyncSketch server and the secrets of the API us
 
 - [Lists](../../web-ui/production-tracking/lists.md)
 - [Secrets](../../web-ui/studio/secrets.md)
-- [Addon services](../../ayon/how-ayon-works/services.md)
+- [Addon services](../../server/services.md)
 - [Review addon](../review/index.md)

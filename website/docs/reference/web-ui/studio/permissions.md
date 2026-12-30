@@ -21,7 +21,7 @@ sources:
 
 ![The Permissions tab with the freelancer access group selected: Project permissions expanded with No access for all three, the folder restrictions turned on, and Restrict folder read expanded with an Assigned access list item](../assets/studio-permissions/page.webp)
 
-An access group is a named set of permission settings. The **Permissions** tab defines the access groups of the server. Groups are assigned to users per project on the [Project access](../project/project-access.md) tab, and a project can override a group's settings on the [Project permissions](../project/project-permissions.md) tab. Access groups apply only to users with the **User** level; managers and admins are never restricted (see [Access levels](users.md#access-levels)). How several groups combine and how a request is checked is explained in [Permissions in How AYON works](../../ayon/how-ayon-works/permissions.md).
+An access group is a named set of permission settings. The **Permissions** tab defines the access groups of the server. Groups are assigned to users per project on the [Project access](../project/project-access.md) tab, and a project can override a group's settings on the [Project permissions](../project/project-permissions.md) tab. Access groups apply only to users with the **User** level; managers and admins are never restricted (see [Access levels](users.md#access-levels)). How several groups combine and how a request is checked is explained in [Permissions in How AYON works](../../server/permissions.md).
 
 ## Access groups
 
@@ -112,4 +112,4 @@ Read access to a path includes its parent folders, so the tree stays navigable. 
 - [Project permissions](../project/project-permissions.md)
 - [Project access](../project/project-access.md)
 - [Attributes](attributes.md)
-- [Permissions in How AYON works](../../ayon/how-ayon-works/permissions.md)
+- [Permissions in How AYON works](../../server/permissions.md)

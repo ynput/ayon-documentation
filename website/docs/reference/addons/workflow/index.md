@@ -201,4 +201,4 @@ The Workflow settings hold the dispatch directory and the simple actions that ex
 
 - [Workflow nodes](nodes.md)
 - [Automations](../../pipeline/automations.md)
-- [Addon services](../../ayon/how-ayon-works/services.md)
+- [Addon services](../../server/services.md)

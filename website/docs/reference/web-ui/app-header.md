@@ -46,7 +46,7 @@ The URI bar in the middle of the App header shows the current location, for exam
 |---|---|---|
 | **Download launcher** | Downloads the launcher installer for the user's platform. Shown until it is downloaded in this browser, or closed. | Everyone, when the server has an installer |
 | **Setup pipeline** | Opens the pipeline release installer. Shown until the server has a launcher installer and a dependency package; the close button hides it for the browser session. | Admins |
-| Bundle mode | Chooses the bundle the user's session uses: **Production** (shown as **Set bundle mode**), **Staging** or **Developer**. A user with only one of the two sees a switch instead. See [Bundles](../ayon/how-ayon-works/bundles.md). | Users with developer or staging access |
+| Bundle mode | Chooses the bundle the user's session uses: **Production** (shown as **Set bundle mode**), **Staging** or **Developer**. A user with only one of the two sees a switch instead. See [Bundles](../server/bundles.md). | Users with developer or staging access |
 | Addon slots (puzzle icon) | Opens **Show slots** and the list of addons, to see where addons add to the web app. See [Web app slots](../../developer/addon-development/web-app-slots.md#finding-slots-in-the-web-app). | Users with developer mode on |
 | Addon items | Buttons that addons add to the App header, shown as icons. | Everyone except guests |
 | Chat | Opens the support chat once it has loaded. A dot shows unread messages. | Everyone except guests |
@@ -206,7 +206,7 @@ A URI of a product alone, or of another kind, is not supported and shows **Unsup
 
 - [Keyboard shortcuts](quick-navigation.md#keyboard-shortcuts)
 - [Details panel](details-panel.md)
-- [Bundles](../ayon/how-ayon-works/bundles.md)
+- [Bundles](../server/bundles.md)
 - [Market](market.md)
 - [Event Viewer](event-viewer.md)
 - [Services](services.md)

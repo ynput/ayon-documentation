@@ -28,7 +28,7 @@ The **Global** tab edits the server configuration: values that belong to the AYO
 
 ## Server configuration
 
-The form is one centered column. **Studio Name** and **Server URL** stand on their own; the other fields are grouped in collapsible panels. The server stores only the values that differ from the defaults, and those fields carry the green studio override marker (see [Override states in the editor](../../ayon/how-ayon-works/settings.md#override-states-in-the-editor)).
+The form is one centered column. **Studio Name** and **Server URL** stand on their own; the other fields are grouped in collapsible panels. The server stores only the values that differ from the defaults, and those fields carry the green studio override marker (see [Override states in the editor](../../server/settings.md#override-states-in-the-editor)).
 
 ### Studio name and server URL
 
@@ -65,7 +65,7 @@ When **Login Page Message**, **Login Background** or **Studio Logo** is empty, t
 
 | Field | Default | What it does |
 |---|---|---|
-| **Project Code Regex** | `^.{0,3}` | Regular expression that creates the suggested project code from the project name in the **Create a new project** dialog. The default takes the first three characters. Any signed-in user can read it. See [Creating a project](../../ayon/how-ayon-works/creating-a-project.md#names-and-code). |
+| **Project Code Regex** | `^.{0,3}` | Regular expression that creates the suggested project code from the project name in the **Create a new project** dialog. The default takes the first three characters. Any signed-in user can read it. See [Creating a project](../../server/creating-a-project.md#names-and-code). |
 
 ### Changelog settings
 
@@ -89,5 +89,5 @@ When **Login Page Message**, **Login Background** or **Studio Logo** is empty, t
 
 - [Studio configuration](index.md)
 - [Users](users.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [What a new project gets](../../server/creating-a-project.md)
+- [Settings](../../server/settings.md)

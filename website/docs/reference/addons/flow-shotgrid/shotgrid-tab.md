@@ -55,4 +55,4 @@ Each synchronization button emits a `shotgrid.event.project.sync` event and show
 
 - [Flow (ShotGrid) addon](index.md)
 - [Flow (ShotGrid) settings](settings.md)
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../server/creating-a-project.md)

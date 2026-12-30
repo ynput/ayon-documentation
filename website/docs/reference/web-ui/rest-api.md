@@ -55,7 +55,7 @@ This documentation site has a REST API reference at [/api](/api) as well. It is 
 
 ### Environment variables
 
-Two environment variables of the server decide who can load the reference and the specification (see [On-premise deployment](../ayon/deployment/on-premise.md#configuration) for how to set them):
+Two environment variables of the server decide who can load the reference and the specification (see [Server configuration](../server/configuration.md#environment-variables) for how to set them):
 
 | Variable | Default | Effect |
 |---|---|---|

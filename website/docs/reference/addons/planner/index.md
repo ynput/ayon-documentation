@@ -44,7 +44,7 @@ The Planner addon adds resource planning and task scheduling to the AYON web app
 
 ## Setting up
 
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Optionally, set the [Event access](settings.md#event-access) and the [Default durations](settings.md#default-durations) in the addon settings.
 3. On the [Resources tab](resources-tab.md), add the resources other than people, and the attributes, resource types and booking statuses the studio needs. Every AYON user already has a person resource.
 

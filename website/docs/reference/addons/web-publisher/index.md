@@ -27,7 +27,7 @@ The Web Publisher addon lets users publish files from the AYON web app, without 
 
 - AYON server 1.8.4 or newer.
 - A subscription that includes the addon, linked to the server on [Ynput Cloud](../../ynput-cloud/index.md). Without it, the Web Publisher tab can't list or create batches, and the server answers with "Webpublisher is unlicensed."
-- An [ASH worker hosted in the studio network](../../ayon/deployment/ash.md#in-a-separate-stack), with the studio storage mounted, to run the `Webpublisher` service, also when the AYON server is on Ynput Cloud. See [Services](#services).
+- An [ASH worker hosted in the studio network](../../../guides/admin/set-up-ayon/service-host.md#in-a-separate-stack), with the studio storage mounted, to run the `Webpublisher` service, also when the AYON server is on Ynput Cloud. See [Services](#services).
 - The TVPaint [publish plugins](#publish-plugins) require the [TVPaint addon](../tvpaint/index.md).
 
 ## Features
@@ -93,7 +93,7 @@ The addon adds the command group `addon webpublisher` to the [launcher command l
 ### `Webpublisher`
 
 :::caution Run it on an ASH worker in the studio
-The service publishes to the studio storage, so it needs an [ASH worker](../../ayon/deployment/ash.md) hosted in the studio network, with that storage mounted. A server on Ynput Cloud comes with an ASH worker in the cloud, but that worker can't reach the studio storage, so it can't run this service: select the studio's own worker as **Host**.
+The service publishes to the studio storage, so it needs an [ASH worker](../../../guides/admin/set-up-ayon/service-host.md) hosted in the studio network, with that storage mounted. A server on Ynput Cloud comes with an ASH worker in the cloud, but that worker can't reach the studio storage, so it can't run this service: select the studio's own worker as **Host**.
 :::
 
 <Columns widths="55 45">
@@ -149,5 +149,5 @@ The settings cover the upload directory, the copy of failed logs and the retenti
 ## Related
 
 - [Web Publisher tab](web-publisher-tab.md)
-- [Addon services](../../ayon/how-ayon-works/services.md)
+- [Addon services](../../server/services.md)
 - [Publishing](../../pipeline/publishing.md)

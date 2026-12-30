@@ -43,4 +43,4 @@ Right-click a setting to remove the override. It goes back to the value it had b
 
 ## Learn more
 
-- [Settings](../../reference/ayon/how-ayon-works/settings.md): overrides, variants and what's stored where.
+- [Settings](../../reference/server/settings.md): overrides, variants and what's stored where.

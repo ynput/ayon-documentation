@@ -23,7 +23,7 @@ sources:
 
 ![The Project permissions tab for wing_it: the project list, the access groups artist, Client_A, freelancer and supervisor with artist selected, and its settings with Project permissions expanded (Project anatomy, Project access and Project addon settings set to No access) and the Restrict switches below, with Clear project overrides and Save Changes at the top right](../assets/project-permissions/page.webp)
 
-The **Project permissions** tab of the [Projects Manager](index.md) overrides the settings of the studio [access groups](../studio/permissions.md) for the selected project. A project override replaces the whole definition of the group in that project; it is not merged with the studio definition. Groups without an override keep following the studio definition. Which users have which group in a project is set on the [Project access](project-access.md) tab. How overrides fit into permission checks is explained in [Permissions](../../ayon/how-ayon-works/permissions.md#studio-definition-and-project-overrides).
+The **Project permissions** tab of the [Projects Manager](index.md) overrides the settings of the studio [access groups](../studio/permissions.md) for the selected project. A project override replaces the whole definition of the group in that project; it is not merged with the studio definition. Groups without an override keep following the studio definition. Which users have which group in a project is set on the [Project access](project-access.md) tab. How overrides fit into permission checks is explained in [Permissions](../../server/permissions.md#studio-definition-and-project-overrides).
 
 The tab is shown to managers and admins only. Other users who open its URL are sent to the first tab they can open.
 
@@ -88,5 +88,5 @@ Right-clicking a field of the settings offers **Copy** and **Paste** of its valu
 
 - [Permissions](../studio/permissions.md)
 - [Project access](project-access.md)
-- [Permissions (how AYON works)](../../ayon/how-ayon-works/permissions.md)
+- [Permissions (how AYON works)](../../server/permissions.md)
 - [Project configuration](index.md)

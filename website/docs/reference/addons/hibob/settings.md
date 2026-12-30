@@ -88,4 +88,4 @@ ftrack roles of the users who can see and run the action.
 - [HiBob addon](index.md)
 - [Secrets](../../web-ui/studio/secrets.md)
 - [ftrack addon settings](../ftrack/settings.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

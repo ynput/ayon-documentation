@@ -19,7 +19,7 @@ sources:
 The settings of the [Ynput Cloud addon](index.md) are in **Studio settings > Ynput Cloud**. Pasting a location below into the URI bar of the web app opens that setting. The settings are visible to administrators only. The connection of the server to Ynput Cloud itself is not an addon setting.
 
 :::note Project settings have no effect
-The Ynput Cloud settings also appear in **Project settings > Ynput Cloud**, but values set there have no effect. Ynput Cloud is a system addon and reads only the studio settings. Its version can't be set in a [project bundle](../../ayon/how-ayon-works/bundles.md#project-bundles): every project uses the version of the studio bundle.
+The Ynput Cloud settings also appear in **Project settings > Ynput Cloud**, but values set there have no effect. Ynput Cloud is a system addon and reads only the studio settings. Its version can't be set in a [project bundle](../../server/bundles.md#project-bundles): every project uses the version of the studio bundle.
 :::
 
 ## Allow Ynput Cloud login
@@ -58,4 +58,4 @@ Lets Ynput support accounts log in with their Ynput Cloud accounts, without a de
 
 - [Ynput Cloud addon](index.md)
 - [SSO addon settings](../sso/settings.md)
-- [Settings in AYON](../../ayon/how-ayon-works/settings.md)
+- [Settings in AYON](../../server/settings.md)

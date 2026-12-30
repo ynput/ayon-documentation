@@ -15,8 +15,8 @@ sources:
 
 A subscription can be used in two ways:
 
-- **With a server hosted by Ynput:** Ynput Cloud creates the server and Ynput runs it. What this includes is on the [cloud deployment](../ayon/deployment/cloud.md) page.
-- **With a self-hosted server:** the studio runs the server on its own machines and connects it to the subscription to unlock its features. See [on-premise deployment](../ayon/deployment/on-premise.md).
+- **With a server hosted by Ynput:** Ynput Cloud creates the server and Ynput runs it. What this includes is on the [A server on Ynput Cloud](../../guides/admin/set-up-ayon/cloud.md) page.
+- **With a self-hosted server:** the studio runs the server on its own machines and connects it to the subscription to unlock its features. See [Your own server](../../guides/admin/set-up-ayon/on-premise.md).
 
 ## Accounts, organizations and instances
 
@@ -134,6 +134,6 @@ Ynput's security, compliance and data processing policies are on the [Trust Cent
 
 ## Related
 
-- [Cloud deployment](../ayon/deployment/cloud.md)
-- [On-premise deployment](../ayon/deployment/on-premise.md)
+- [A server on Ynput Cloud](../../guides/admin/set-up-ayon/cloud.md)
+- [Your own server](../../guides/admin/set-up-ayon/on-premise.md)
 - [Ynput Cloud addon](../addons/ynput-cloud/index.md)

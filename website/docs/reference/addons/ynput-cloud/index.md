@@ -34,7 +34,7 @@ The Ynput Cloud addon lets users sign in to an AYON server with their [Ynput Clo
 
 ## Setting up
 
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Optionally, turn on [Allow remote support](settings.md#allow-remote-support), or turn off [Allow Ynput Cloud login](settings.md#allow-ynput-cloud-login).
 
 ## Server
@@ -71,5 +71,5 @@ The settings turn the Ynput Cloud sign-in and the remote support access on or of
 ## Related
 
 - [Ynput Cloud](../../ynput-cloud/index.md)
-- [Cloud hosting](../../ayon/deployment/cloud.md)
+- [Cloud hosting](../../../guides/admin/set-up-ayon/cloud.md)
 - [SSO addon](../sso/index.md)

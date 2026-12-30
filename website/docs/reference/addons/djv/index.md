@@ -34,7 +34,7 @@ The DJV player addon opens published images, image sequences and videos in [DJV]
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Install DJV on the workstations and list its executable path for each platform in the [DJV paths](settings.md#djv-paths) setting.
 
 ## Pipeline

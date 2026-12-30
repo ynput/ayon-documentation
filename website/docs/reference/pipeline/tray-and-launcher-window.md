@@ -74,7 +74,7 @@ Opens the **Publish report viewer**, which displays exported publish reports the
 
 ### AYON info window
 
-The window shows the server URL, the active bundle, the signed in username, the executable and the core addon version. A collapsible **Workstation info** section lists system, local ID (the [site ID](../ayon/how-ayon-works/site-ids.md)), username, hostname and host IP. A collapsible **Environments** section lists the environment variables of the process. The window can copy the information to the clipboard or export it to a directory, which is useful in support requests.
+The window shows the server URL, the active bundle, the signed in username, the executable and the core addon version. A collapsible **Workstation info** section lists system, local ID (the [site ID](../server/site-ids.md)), username, hostname and host IP. A collapsible **Environments** section lists the environment variables of the process. The window can copy the information to the clipboard or export it to a directory, which is useful in support requests.
 
 ## Launcher window
 
@@ -181,9 +181,9 @@ How addons define web actions and their responses is described in [server code o
 
 ## Tool settings
 
-Tool settings are set in the studio settings and can be overridden per project. The tray and the Launcher window have no personal settings for artists. The only settings a user keeps for one machine are the [site settings](../ayon/how-ayon-works/site-ids.md), edited in the web app per site, for example local root paths or Site Sync sites. Besides those, the windows only remember their layout, such as the grouped hosts of the workfiles list.
+Tool settings are set in the studio settings and can be overridden per project. The tray and the Launcher window have no personal settings for artists. The only settings a user keeps for one machine are the [site settings](../server/site-ids.md), edited in the web app per site, for example local root paths or Site Sync sites. Besides those, the windows only remember their layout, such as the grouped hosts of the workfiles list.
 
-What the Launcher window lists depends on the signed-in user's access and on the active bundle, which sets the addons and therefore the actions (see [Bundles](../ayon/how-ayon-works/bundles.md)). The applications, tools and the task types that can launch them are set in the [Applications addon](../addons/applications/index.md). The [Core addon settings](../addons/core/settings.md) hold the launch behavior (**Open last workfile on launch** and **Open workfile tool on launch** under [Workfiles](../addons/core/settings.md#workfiles)), the task order (**Use task type sorting**) and the tray's **Update check interval (minutes)** under [General](../addons/core/settings.md#general).
+What the Launcher window lists depends on the signed-in user's access and on the active bundle, which sets the addons and therefore the actions (see [Bundles](../server/bundles.md)). The applications, tools and the task types that can launch them are set in the [Applications addon](../addons/applications/index.md). The [Core addon settings](../addons/core/settings.md) hold the launch behavior (**Open last workfile on launch** and **Open workfile tool on launch** under [Workfiles](../addons/core/settings.md#workfiles)), the task order (**Use task type sorting**) and the tray's **Update check interval (minutes)** under [General](../addons/core/settings.md#general).
 
 ## Related
 

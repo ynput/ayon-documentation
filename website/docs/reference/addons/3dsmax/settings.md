@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [3ds Max addon](index.md) are in **Studio settings > Max**, and can be overridden per project in **Project settings > Max**. The editor marks overridden values; see [Settings](../../ayon/how-ayon-works/settings.md). Pasting a location below into the URI bar of the web app opens that setting. The defaults are the values the addon ships with.
+The settings of the [3ds Max addon](index.md) are in **Studio settings > Max**, and can be overridden per project in **Project settings > Max**. The editor marks overridden values; see [Settings](../../server/settings.md). Pasting a location below into the URI bar of the web app opens that setting. The defaults are the values the addon ships with.
 
 Some behavior that people look for here is set in other addons: the OCIO config and the global color management in the [core addon settings](../core/settings.md), and the renderer, frame range and resolution that come from the folder and task attributes.
 
@@ -461,4 +461,4 @@ Stored under the key `ExtractModel`, while the plugin is `ExtractModelAlembic`, 
 - [3ds Max addon](index.md)
 - [Color management on launch](../../pipeline/color-management-on-launch.md)
 - [Templated workfile builder](../../pipeline/template-builder.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

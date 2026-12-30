@@ -30,7 +30,7 @@ The 3rd party binaries addon (`ayon_third_party`, shown as **3rd Party Distribut
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
 2. To use the studio's own builds, turn off **Download from server** and set the custom arguments or roots in the [settings](settings.md).
 
 ## Pipeline
@@ -44,7 +44,7 @@ The 3rd party binaries addon (`ayon_third_party`, shown as **3rd Party Distribut
 
 :::tip
 
-The FFmpeg and OpenImageIO builds are bundled with the addon. The addon version, and with it the builds, can be set per project in a [project bundle](../../ayon/how-ayon-works/bundles.md#project-bundles).
+The FFmpeg and OpenImageIO builds are bundled with the addon. The addon version, and with it the builds, can be set per project in a [project bundle](../../server/bundles.md#project-bundles).
 :::
 
 ### Download options
@@ -53,7 +53,7 @@ The **Download from server** setting of each tool set chooses where the tools co
 
 | Option | Where the tools come from |
 |---|---|
-| Download from server (default) | The builds stored in the addon on the AYON server. A workstation downloads them when the tray starts, or the first time a tool is needed, and keeps them in the `addons_resources/ayon_third_party` folder of the [launcher storage](../../ayon/workstation-setup.md#ayon-launcher). The `AYON_ADDONS_RESOURCES_DIR` environment variable moves that folder elsewhere. |
+| Download from server (default) | The builds stored in the addon on the AYON server. A workstation downloads them when the tray starts, or the first time a tool is needed, and keeps them in the `addons_resources/ayon_third_party` folder of the [launcher storage](../../../guides/admin/set-up-ayon/workstations.md#ayon-launcher). The `AYON_ADDONS_RESOURCES_DIR` environment variable moves that folder elsewhere. |
 | Studio builds (download off) | The studio's own installs: the **Custom arguments** are tried first, then the **Custom root** folders are searched for the tool. A root can use environment variables as `{VARIABLE}`. |
 
 ### Used by other addons

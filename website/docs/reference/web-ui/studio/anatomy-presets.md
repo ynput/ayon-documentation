@@ -22,7 +22,7 @@ sources:
 
 ![The Anatomy presets tab: the preset list with AYON default (read only), the primary preset My Default and SG, the toolbar, and the Statuses section of the anatomy expanded](../assets/studio-anatomy-presets/page.webp)
 
-An anatomy preset is a stored template of a project anatomy: roots, path templates, entity naming, project attributes, and the lists of folder types, task types, link types, statuses, tags and product type appearance. The **Anatomy presets** tab manages these templates. A new project copies a preset into its own anatomy; after that, the project and the preset are independent (see [Creating a project](../../ayon/how-ayon-works/creating-a-project.md#project-configuration)). Each project then edits its own copy on its [Anatomy](../project/anatomy.md) tab. The bare path `/settings` also opens this tab.
+An anatomy preset is a stored template of a project anatomy: roots, path templates, entity naming, project attributes, and the lists of folder types, task types, link types, statuses, tags and product type appearance. The **Anatomy presets** tab manages these templates. A new project copies a preset into its own anatomy; after that, the project and the preset are independent (see [Creating a project](../../server/creating-a-project.md#project-configuration)). Each project then edits its own copy on its [Anatomy](../project/anatomy.md) tab. The bare path `/settings` also opens this tab.
 
 ## Presets and anatomy
 
@@ -86,10 +86,10 @@ Right-clicking a field or a section offers **Copy** and **Paste** for that part 
 
 ## Related
 
-- [What a new project gets](../../ayon/how-ayon-works/creating-a-project.md)
+- [What a new project gets](../../server/creating-a-project.md)
 - [Project anatomy](../project/anatomy.md)
-- [Storage](../../ayon/how-ayon-works/storage.md)
+- [Storage](../../server/storage.md)
 - [Naming conventions](../../pipeline/naming-conventions.md)
-- [AYON entities](../../ayon/how-ayon-works/entities.md)
+- [AYON entities](../../server/entities.md)
 - [Attributes](attributes.md)
 - [Studio configuration](index.md)

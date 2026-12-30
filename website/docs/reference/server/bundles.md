@@ -8,7 +8,7 @@ sources:
 
 # Bundles
 
-A bundle is the release unit of an AYON setup. It names one version of each addon, one AYON launcher version and one dependency package per platform. Installing an addon only places it on the server; a bundle with a state (Production, Staging or Dev) is what puts addon versions into use. This page describes what the server and the workstations do with bundles. The **Bundles** and **Addons** pages are described in [Bundles](../../web-ui/studio/bundles.md).
+A bundle is the release unit of an AYON setup. It names one version of each addon, one AYON launcher version and one dependency package per platform. Installing an addon only places it on the server; a bundle with a state (Production, Staging or Dev) is what puts addon versions into use. This page describes what the server and the workstations do with bundles. The **Bundles** and **Addons** pages are described in [Bundles](../web-ui/studio/bundles.md).
 
 ## What a bundle holds
 
@@ -26,7 +26,7 @@ System addons that a bundle does not list are added at their latest installed ve
 
 There is one Production bundle, one Staging bundle (they can be the same bundle) and one Dev bundle per developer. A bundle without a state is stored but not used unless a workstation asks for it by name.
 
-The bundle mode decides which of them is used. In the web app, each user picks it with the bundle mode selector of the [App header](../../web-ui/app-header.md#right-region): Production is the default, **Staging** needs **Staging access** on the user account, and **Developer** needs developer mode. On a workstation, the launcher's mode is chosen when it starts. The two are separate: switching the mode in the web app does not change what a launcher runs.
+The bundle mode decides which of them is used. In the web app, each user picks it with the bundle mode selector of the [App header](../web-ui/app-header.md#right-region): Production is the default, **Staging** needs **Staging access** on the user account, and **Developer** needs developer mode. On a workstation, the launcher's mode is chosen when it starts. The two are separate: switching the mode in the web app does not change what a launcher runs.
 
 | Bundle | Used by the launcher when | Used by the web app when | Settings variant |
 |---|---|---|---|
@@ -36,7 +36,7 @@ The bundle mode decides which of them is used. In the web app, each user picks i
 | A named bundle | The launcher is started with `--bundle` and the bundle name (or `AYON_STUDIO_BUNDLE_NAME`) | | The variant of the bundle's state |
 | Project bundle | The launcher works for a project that has a project bundle for its mode | | `production` or `staging` |
 
-Staging is chosen explicitly on each machine; it is never derived from a bundle name. **Staging access** on the user account only controls the bundle mode selector in the web app; the launcher does not check it. Developers are described in [Developer mode](../../../developer/developer-mode.md).
+Staging is chosen explicitly on each machine; it is never derived from a bundle name. **Staging access** on the user account only controls the bundle mode selector in the web app; the launcher does not check it. Developers are described in [Developer mode](../../developer/developer-mode.md).
 
 ## How a workstation picks and installs its bundle
 
@@ -93,7 +93,7 @@ On a server connected to Ynput Cloud, addons that the subscription requires are 
 
 ## Adding an addon to production
 
-The steps are in [Install and update addons](../../../guides/admin/install-and-update-addons.md). This is what each one does.
+The steps are in [Install and update addons](../../guides/admin/install-and-update-addons.md). This is what each one does.
 
 Bundles keep their pipeline addon versions once created, so a new addon or a new version reaches production through a new bundle.
 
@@ -110,7 +110,7 @@ In detail:
 
 | Step | Action | Effect |
 |---|---|---|
-| 1 | Install the addon from the [Market](../../web-ui/market.md) or upload its package | The addon version is placed on the server and is loaded after a server restart. Nothing changes for users yet. |
+| 1 | Install the addon from the [Market](../web-ui/market.md) or upload its package | The addon version is placed on the server and is loaded after a server restart. Nothing changes for users yet. |
 | 2 | **Duplicate and edit** the Production bundle and select the new version, or create a bundle from a pipeline release | A new bundle without a state. The compatibility check runs. |
 | 3 | **Set Staging** on the new bundle, with **Copy all settings** from the Production bundle | The new addon versions receive the production values as their staging values. The Production bundle is unchanged. |
 | 4 | Configure the new addon in the staging variant of the studio settings and test with launchers started in staging mode, and in the web app with the **Staging** bundle mode | Only staging machines and users see the change. |
@@ -131,7 +131,7 @@ A project bundle locks a bundle for one production. It sets the launcher version
 | Settings | The project keeps its own overrides; freezing writes the project's settings as overrides of the pinned addon versions. See [Project bundles and settings](settings.md#project-bundles-and-settings). |
 | Compatibility | Not checked. Inherited addons follow the studio bundle, so check them when it changes. |
 
-The freeze dialog and how a frozen project looks in the web app are described in [Project bundle](../../web-ui/project/project-bundle.md).
+The freeze dialog and how a frozen project looks in the web app are described in [Project bundle](../web-ui/project/project-bundle.md).
 
 ## Where to look
 
@@ -145,11 +145,11 @@ The freeze dialog and how a frozen project looks in the web app are described in
 
 ## Related
 
-- [Bundles](../../web-ui/studio/bundles.md)
-- [Project bundle](../../web-ui/project/project-bundle.md)
+- [Bundles](../web-ui/studio/bundles.md)
+- [Project bundle](../web-ui/project/project-bundle.md)
 - [Settings](settings.md)
-- [Market](../../web-ui/market.md)
+- [Market](../web-ui/market.md)
 - [Addon services](services.md)
-- [Developer mode](../../../developer/developer-mode.md)
+- [Developer mode](../../developer/developer-mode.md)
 - [Storage](storage.md)
-- [AYON launcher](../../pipeline/launcher.md)
+- [AYON launcher](../pipeline/launcher.md)

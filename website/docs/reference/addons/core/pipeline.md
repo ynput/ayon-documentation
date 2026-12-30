@@ -76,7 +76,7 @@ Core chooses the OCIO config of each context from profiles, assigns colorspaces 
 
 ## Paths and naming
 
-Workfile, publish, hero, delivery and staging paths come from the project anatomy combined with Core settings. See [Naming conventions](../../pipeline/naming-conventions.md) and [Storage](../../ayon/how-ayon-works/storage.md). **Disk mapping** is applied when the launcher starts, see [Start-up](../../pipeline/launcher.md#start-up).
+Workfile, publish, hero, delivery and staging paths come from the project anatomy combined with Core settings. See [Naming conventions](../../pipeline/naming-conventions.md) and [Storage](../../server/storage.md). **Disk mapping** is applied when the launcher starts, see [Start-up](../../pipeline/launcher.md#start-up).
 
 ## Command line
 

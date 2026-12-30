@@ -22,7 +22,7 @@ This section shows what the pipeline features are useful for and how they work, 
 - **Addons** provide the pipeline, see [The addons of the pipeline](#the-addons-of-the-pipeline) below.
 - **Dependency packages** hold the Python libraries that the addons need on top of what the launcher ships, one package per platform. See [Dependency packages](../web-ui/studio/bundles.md#dependency-packages).
 
-A **bundle** on the server pins the three together: one launcher version, one version of each addon and one dependency package per platform. See [Bundles](../ayon/how-ayon-works/bundles.md).
+A **bundle** on the server pins the three together: one launcher version, one version of each addon and one dependency package per platform. See [Bundles](../server/bundles.md).
 
 ### The addons of the pipeline
 
@@ -98,7 +98,7 @@ The pipeline also feeds production tracking: it can build the project from the e
 |---|---|
 | The addons of the pipeline, one page per addon with its settings | [Addons](../addons/index.md) |
 | The settings that drive the pipeline | [Core addon settings](../addons/core/settings.md) |
-| Bundles, addons and dependency packages on the server | [Bundles](../ayon/how-ayon-works/bundles.md) |
-| Installing the launcher on workstations and render nodes | [Artist workstation setup](../ayon/workstation-setup.md) |
+| Bundles, addons and dependency packages on the server | [Bundles](../server/bundles.md) |
+| Installing the launcher on workstations and render nodes | [Artist workstations](../../guides/admin/set-up-ayon/workstations.md) |
 | Tracking the production in the web app | [Production tracking](../../guides/production/index.md) |
 | Writing pipeline plugins, addons and integrations | [Developer](../../developer/index.md) |

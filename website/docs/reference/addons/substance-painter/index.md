@@ -38,7 +38,7 @@ The Substance Painter addon connects [Substance 3D Painter](https://www.adobe.co
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Substance Painter versions are listed in `ayon+settings://applications/applications/substancepainter`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. Optionally, set the project templates of the [Load Mesh](settings.md#load-mesh) settings and the studio [Shelves](settings.md#shelves).
 

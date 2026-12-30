@@ -28,7 +28,7 @@ sources:
 
 ![The Bundles tab: the bundle list on the left with the Production and Staging badges, the addons of the selected Production bundle in the middle, and its details, dependency packages and description on the right](../assets/studio-bundles/page.webp)
 
-A bundle is a named set of addon versions, together with a launcher version and one dependency package per platform. The bundle with the Production state is what the server and the launchers use by default; the Staging and Dev bundles are used on request. The **Bundles** tab creates and manages bundles and uploads launcher installers and dependency packages. Which addon versions are installed is shown on the [Addons](addons.md) tab. What a bundle holds and which machines use which bundle is explained in [Bundles in How AYON works](../../ayon/how-ayon-works/bundles.md).
+A bundle is a named set of addon versions, together with a launcher version and one dependency package per platform. The bundle with the Production state is what the server and the launchers use by default; the Staging and Dev bundles are used on request. The **Bundles** tab creates and manages bundles and uploads launcher installers and dependency packages. Which addon versions are installed is shown on the [Addons](addons.md) tab. What a bundle holds and which machines use which bundle is explained in [Bundles in How AYON works](../../server/bundles.md).
 
 ## Bundle list and details
 
@@ -188,9 +188,9 @@ The query parameter `?bundle=<name>` selects a bundle when the page opens; `late
 ## Related
 
 - [Addons](addons.md)
-- [Bundles in How AYON works](../../ayon/how-ayon-works/bundles.md)
+- [Bundles in How AYON works](../../server/bundles.md)
 - [Project bundles](../project/project-bundle.md)
 - [Copy settings](../dialogs/copy-settings.md)
 - [Install pipeline release](../dialogs/install-pipeline-release.md)
 - [Market](../market.md)
-- [Artist workstation setup](../../ayon/workstation-setup.md)
+- [Artist workstations](../../../guides/admin/set-up-ayon/workstations.md)

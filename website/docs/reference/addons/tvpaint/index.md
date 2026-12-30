@@ -39,7 +39,7 @@ The TVPaint addon connects [TVPaint Animation](https://www.tvpaint.com/) to AYON
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the TVPaint Animation versions are listed in `ayon+settings://applications/applications/tvpaint`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. On macOS, start TVPaint once on each workstation without AYON, so that its user profile exists.
 

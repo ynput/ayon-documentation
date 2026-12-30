@@ -40,7 +40,7 @@ The 3ds Max addon (addon name `max`) connects Autodesk 3ds Max to AYON, for arti
 
 ## Setting up
 
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).
+1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
 2. Set the 3ds Max variants and their executables in the [Applications addon](../applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 3. For farm rendering, set up a farm manager addon such as [Deadline](../deadline/index.md).
 

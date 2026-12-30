@@ -34,7 +34,7 @@ sources:
 
 ![The Install pipeline release dialog: the Release card with Ynput - 2026.09.0 - 2 months ago, Addons with 21 selected out of 36 available, AYON launchers with Windows, the note that a new bundle is created for testing, and Cancel and Confirm](../assets/install-pipeline-release/overview.png)
 
-A pipeline release is an official set of tested addons, AYON launchers and dependency packages, published by Ynput on Ynput Cloud. The **Install pipeline release** dialog downloads one release to the server and creates a new [bundle](../studio/bundles.md) from it, without changing the bundles in use. The release catalog itself is browsed in the [Market](../market.md); how bundles are used once they exist is explained in [Bundles](../../ayon/how-ayon-works/bundles.md). The first-run setup of a new server installs a release with its own steps; see [First-run setup](first-run-setup.md). Installing needs a server connected to Ynput Cloud and not in offline mode. The latest release is available to every connected server; earlier releases are offered on the Market and need an active subscription.
+A pipeline release is an official set of tested addons, AYON launchers and dependency packages, published by Ynput on Ynput Cloud. The **Install pipeline release** dialog downloads one release to the server and creates a new [bundle](../studio/bundles.md) from it, without changing the bundles in use. The release catalog itself is browsed in the [Market](../market.md); how bundles are used once they exist is explained in [Bundles](../../server/bundles.md). The first-run setup of a new server installs a release with its own steps; see [First-run setup](first-run-setup.md). Installing needs a server connected to Ynput Cloud and not in offline mode. The latest release is available to every connected server; earlier releases are offered on the Market and need an active subscription.
 
 ## Dialog
 
@@ -170,5 +170,5 @@ The open dialog is remembered by the browser and opens again after a page reload
 - [Market](../market.md)
 - [First-run setup](first-run-setup.md)
 - [Copy settings](copy-settings.md)
-- [Bundles in How AYON works](../../ayon/how-ayon-works/bundles.md)
+- [Bundles in How AYON works](../../server/bundles.md)
 - [App header](../app-header.md)

@@ -22,7 +22,7 @@ The 3rd party binaries settings also appear in the project settings, but values 
 :::
 
 :::caution Custom paths in project bundles
-A [project bundle](../../ayon/how-ayon-works/bundles.md#project-bundles) can set another version of the addon for a project, which gives the project the builds shipped with that version. Custom arguments and custom roots still come from the studio settings.
+A [project bundle](../../server/bundles.md#project-bundles) can set another version of the addon for a project, which gives the project the builds shipped with that version. Custom arguments and custom roots still come from the studio settings.
 :::
 
 ## FFmpeg
@@ -103,4 +103,4 @@ Command lines used to launch each tool, tried in order before the custom roots. 
 ## Related
 
 - [3rd party binaries addon overview](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

@@ -15,7 +15,7 @@ sources:
 
 <AddonInfo />
 
-The settings of the [SpeedTree addon](index.md) are in **Studio settings > SpeedTree**, and can be overridden per project in **Project settings > SpeedTree**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../ayon/how-ayon-works/settings.md). The SpeedTree executables are defined in the Applications addon, not here.
+The settings of the [SpeedTree addon](index.md) are in **Studio settings > SpeedTree**, and can be overridden per project in **Project settings > SpeedTree**. Pasting a location below into the URI bar of the web app opens that setting. How studio values, project overrides and addon versions combine is described in [Settings](../../server/settings.md). The SpeedTree executables are defined in the Applications addon, not here.
 
 ## General
 
@@ -81,4 +81,4 @@ How the Publisher shows the product type.
 
 - [SpeedTree addon](index.md)
 - [Product types](../../pipeline/product-types.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../server/settings.md)

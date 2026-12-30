@@ -63,5 +63,5 @@ If something's wrong, set the **old** bundle to Production again. That takes sec
 
 ## Learn more
 
-- [Bundles](../../reference/ayon/how-ayon-works/bundles.md): how a workstation picks its bundle, and what changes when you switch.
+- [Bundles](../../reference/server/bundles.md): how a workstation picks its bundle, and what changes when you switch.
 - [Market](../../reference/web-ui/market.md): every button and filter.

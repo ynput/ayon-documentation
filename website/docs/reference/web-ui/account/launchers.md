@@ -43,4 +43,4 @@ When the production bundle has no launcher version, or no installer exists for t
 - [Account](index.md)
 - [Bundles](../studio/bundles.md)
 - [AYON launcher](../../pipeline/launcher.md)
-- [Bundles and how a workstation picks one](../../ayon/how-ayon-works/bundles.md)
+- [Bundles and how a workstation picks one](../../server/bundles.md)

@@ -101,4 +101,4 @@ Adds the review family to the collected sequences, so reviews are generated from
 ## Related
 
 - [Royal Render addon](index.md)
-- [Settings and scopes](../../ayon/how-ayon-works/settings.md)
+- [Settings and scopes](../../server/settings.md)

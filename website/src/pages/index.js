@@ -15,9 +15,9 @@ const links = [
         button: "All guides",
     },
     {
-        title: "AYON",
-        bio: "How AYON works, and how to deploy the server and set up workstations",
-        to: "docs/reference/ayon/how-ayon-works",
+        title: "Server",
+        bio: "How AYON works: projects, settings, bundles, permissions and services",
+        to: "docs/reference/server",
         button: "How AYON works",
     },
     {
