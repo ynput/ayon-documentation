@@ -1,13 +1,13 @@
-"""Regenerate docs/addons/index.md, the catalogue of all addon pages.
+"""Regenerate docs/reference/addons/index.md, the catalogue of all addon pages.
 
     python scripts/build_addons_index.py
 
-Reads the front matter of every docs/addons/<addon>/index.md, and the
+Reads the front matter of every docs/reference/addons/<addon>/index.md, and the
 labels of the addons from the Addons sidebar in sidebars.js (the single place
 where they are written), so the catalogue follows
 the sidebar: a new addon shows up after it is added to sidebars.js and this script
 runs. Needs Node.js to read sidebars.js. The page is written completely; do not
-edit docs/addons/index.md by hand.
+edit docs/reference/addons/index.md by hand.
 
 Also writes src/data/addon-api-catalogue.json, the addons with API docs (from
 src/data/addon-api-docs.json), for the Addons tab of the API (src/pages/api/addons.js).
@@ -20,7 +20,7 @@ import subprocess
 from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent.parent
-ADDONS = WEBSITE / "docs" / "addons"
+ADDONS = WEBSITE / "docs" / "reference" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
 API_CATALOGUE = WEBSITE / "src" / "data" / "addon-api-catalogue.json"
 ADDON_DOC = re.compile(r"^addons/([^/]+)/index$")
@@ -122,7 +122,7 @@ def main() -> None:
             adds = f'scope="{fm.get("addon_scope", "pipeline")}"'
         flags = " ".join(v.strip() for v in fm.get("addon_flags", "").strip("[]").split(",") if v.strip())
         archived = " archived" if fm.get("addon_archived", "").lower() == "true" else ""
-        out.append(f'<AddonCard to="/docs/addons/{slug}" {icon}name="{addon_label}" '
+        out.append(f'<AddonCard to="/docs/reference/addons/{slug}" {icon}name="{addon_label}" '
                    f'{adds} flags="{flags}"{archived} />')
     out += [
         "</AddonCards>",
@@ -139,7 +139,7 @@ def main() -> None:
         "",
         "The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not "
         "described here. They are downloaded from their repositories, packaged as described in their README, and "
-        "installed with **Upload Addons** on the [Bundles](../ayon/web-ui/studio/bundles.md#toolbar) page. Their "
+        "installed with **Upload Addons** on the [Bundles](../web-ui/studio/bundles.md#toolbar) page. Their "
         "authors support them.",
         "",
         "For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its "
@@ -151,7 +151,7 @@ def main() -> None:
         "",
     ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
-    print(f"{len(rows)} addons -> docs/addons/index.md")
+    print(f"{len(rows)} addons -> docs/reference/addons/index.md")
     build_api_catalogue(addon_labels)
 
 
@@ -174,7 +174,7 @@ def build_api_catalogue(addon_labels: dict) -> None:
             "repo": repo,
             "icon": fm.get("icon", ""),
             "category": fm.get("addon_category", ""),
-            "page": f"/docs/addons/{slug}",
+            "page": f"/docs/reference/addons/{slug}",
             "url": urls[repo],
         })
     missing = set(urls) - repos

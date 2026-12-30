@@ -63,4 +63,4 @@ Clients don't need any of this. They [join a review as guests](../production/rev
 
 ## Learn more
 
-- [Permissions](../../ayon/how-ayon-works/permissions.md): how the layers are evaluated, and every key.
+- [Permissions](../../reference/ayon/how-ayon-works/permissions.md): how the layers are evaluated, and every key.

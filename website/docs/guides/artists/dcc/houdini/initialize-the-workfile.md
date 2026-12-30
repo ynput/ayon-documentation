@@ -84,4 +84,4 @@ When more products have been published, choose **Update Workfile from template**
 
 ## Learn more
 
-- [Templated workfile builder](../../../../pipeline/template-builder.md): every option, and the settings for admins
+- [Templated workfile builder](../../../../reference/pipeline/template-builder.md): every option, and the settings for admins

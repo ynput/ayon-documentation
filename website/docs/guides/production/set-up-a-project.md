@@ -13,7 +13,7 @@ Creating a project takes a minute. What's worth thinking about is the list of de
 
 Go to **Home → Projects** and click **Create new project**.
 
-![The dialog for a new project](../../ayon/assets/web-ui/project/new-project.png)
+![The dialog for a new project](../../reference/web-ui/assets/project/new-project.png)
 
 The **code** is short and ends up in file names, so choose it well. The **anatomy preset** decides what the project starts with. If your studio has its own, it's already selected.
 
@@ -57,7 +57,7 @@ After a few years, there are many projects:
 - **Group them in folders**, for example by client. It's part of the Power Pack, and only changes the list, not the projects.
 - **Archive** what's finished. Right-click the project and choose **Archive**. Nobody can work in it anymore, but everything is still there.
 
-![Projects grouped by folder](../../ayon/assets/web-ui/home-projects/group-by-folder.webp)
+![Projects grouped by folder](../../reference/web-ui/assets/home-projects/group-by-folder.webp)
 
 :::danger Deleting is forever
 

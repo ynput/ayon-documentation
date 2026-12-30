@@ -27,7 +27,7 @@ Install **Python 3.9 or 3.10** on the workstation. Then add the two libraries AY
 python.exe -m pip install PySide6 OpenTimelineIO
 ```
 
-On macOS and Linux, use `./python3` instead of `python.exe`. The [addon page](../../../addons/resolve/index.md#installing-the-python-dependencies) has the versions that go with Resolve 18 and 19.
+On macOS and Linux, use `./python3` instead of `python.exe`. The [addon page](../../../reference/addons/resolve/index.md#installing-the-python-dependencies) has the versions that go with Resolve 18 and 19.
 
 ## Tell AYON where it is
 
@@ -48,4 +48,4 @@ Open the console in Resolve's Fusion page and click **Py3**.
 
 ## Learn more
 
-- [Resolve addon](../../../addons/resolve/index.md): the requirements, and the setup for older versions.
+- [Resolve addon](../../../reference/addons/resolve/index.md): the requirements, and the setup for older versions.

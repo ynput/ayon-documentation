@@ -44,5 +44,5 @@ It needs a moment after you save. You work on a **local copy** of the scene, and
 
 ## Learn more
 
-- [Harmony addon](../../../../addons/harmony/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/harmony/pipeline.md): every product, loader and publish check.
+- [Harmony addon](../../../../reference/addons/harmony/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/harmony/pipeline.md): every product, loader and publish check.

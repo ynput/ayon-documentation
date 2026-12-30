@@ -49,4 +49,4 @@ Close Flame, and start it from the AYON launcher on an editorial task. It should
 
 ## Learn more
 
-- [Flame addon](../../../addons/flame/index.md) and its [settings](../../../addons/flame/settings.md)
+- [Flame addon](../../../reference/addons/flame/index.md) and its [settings](../../../reference/addons/flame/settings.md)

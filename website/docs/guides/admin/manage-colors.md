@@ -48,5 +48,5 @@ Publish a render from one application, and load it in Nuke. The color space of t
 
 ## Learn more
 
-- [Color management on launch](../../pipeline/color-management-on-launch.md): the config profiles, the file rules and the groups of applications.
-- [Color management in publishing](../../pipeline/color-management-in-publishing.md): what's stored with a published file.
+- [Color management on launch](../../reference/pipeline/color-management-on-launch.md): the config profiles, the file rules and the groups of applications.
+- [Color management in publishing](../../reference/pipeline/color-management-in-publishing.md): what's stored with a published file.

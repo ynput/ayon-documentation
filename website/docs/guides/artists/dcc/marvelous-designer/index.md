@@ -46,5 +46,5 @@ Yes, one thing: **one garment per file.** Marvelous Designer always exports all 
 
 ## Learn more
 
-- [Marvelous Designer addon](../../../../addons/marvelous-designer/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/marvelous-designer/pipeline.md): every product, loader and publish check.
+- [Marvelous Designer addon](../../../../reference/addons/marvelous-designer/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/marvelous-designer/pipeline.md): every product, loader and publish check.

@@ -79,7 +79,7 @@ The server falls back to asking for a restart (**Restart Required** in the web a
 
 ## Settings
 
-Settings are [Pydantic](https://docs.pydantic.dev/) models built from `BaseSettingsModel` and `SettingsField`. The server builds the settings forms of the web app from them. What the scopes are and how overrides and variants work is described in [Settings](../../ayon/how-ayon-works/settings.md).
+Settings are [Pydantic](https://docs.pydantic.dev/) models built from `BaseSettingsModel` and `SettingsField`. The server builds the settings forms of the web app from them. What the scopes are and how overrides and variants work is described in [Settings](../../reference/ayon/how-ayon-works/settings.md).
 
 ```python title="server/settings.py"
 from ayon_server.settings import BaseSettingsModel, SettingsField, task_types_enum
@@ -251,7 +251,7 @@ Clients call these endpoints with the [Python API](../api/python.md), for exampl
 
 ## Web actions
 
-Web actions are the actions shown for selected entities in the web app, for example in the [details panel](../../ayon/web-ui/details-panel.md). The server collects them from the addons of the user's bundle: the production bundle, or the user's dev bundle in [developer mode](../developer-mode.md) (the web actions icon turns purple there).
+Web actions are the actions shown for selected entities in the web app, for example in the [details panel](../../reference/web-ui/details-panel.md). The server collects them from the addons of the user's bundle: the production bundle, or the user's dev bundle in [developer mode](../developer-mode.md) (the web actions icon turns purple there).
 
 An addon lists **simple actions** in `get_simple_actions(project_name, variant)` and runs them in `execute_action(executor)`:
 
@@ -345,7 +345,7 @@ The older `on_settings_changed(old_settings, new_settings, ...)` hook is still c
 - [Frontend](frontend.md)
 - [Services](services.md)
 - [Files](files.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../reference/ayon/how-ayon-works/settings.md)
 - [Event system](../server/event-system.md)
 - [Developer mode](../developer-mode.md)
 - [Example addon](https://github.com/ynput/ayon-example-addon)

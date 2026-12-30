@@ -14,7 +14,7 @@ You need the Web Publisher addon in your production bundle, see [Install and upd
 
 ## 1. Start the service where your storage is
 
-The service writes to your project folders, so it has to run **inside your network**, on an [AYON Service Host](../../../ayon/deployment/ash.md) that can reach the storage. This is also true if your AYON server is in the cloud.
+The service writes to your project folders, so it has to run **inside your network**, on an [AYON Service Host](../../../reference/ayon/deployment/ash.md) that can reach the storage. This is also true if your AYON server is in the cloud.
 
 Press `V` twice and create the service of the Web Publisher. In its advanced settings, add your storage under **storages**, first as the host sees it, and then as the service should:
 
@@ -57,4 +57,4 @@ When the service starts again, it installs AYON inside itself first. The first p
 
 ## Learn more
 
-- [Web Publisher addon](../../../addons/web-publisher/index.md) and its [settings](../../../addons/web-publisher/settings.md)
+- [Web Publisher addon](../../../reference/addons/web-publisher/index.md) and its [settings](../../../reference/addons/web-publisher/settings.md)

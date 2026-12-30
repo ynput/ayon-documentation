@@ -37,7 +37,7 @@ You need this when clients are in your reviews, see [Review with clients](review
 
 Your **Inbox** collects what concerns you, from all projects. Press `I` twice to open it.
 
-![The inbox](../../ayon/assets/web-ui/inbox/page.webp)
+![The inbox](../../reference/web-ui/assets/inbox/page.webp)
 
 **Important** has your mentions, and news about the work you follow. **Other** has the rest. Press `C` to clear a message when you've dealt with it, and your inbox becomes your to-do list.
 

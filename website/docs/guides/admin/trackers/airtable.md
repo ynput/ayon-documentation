@@ -27,7 +27,7 @@ In the settings of the Airtable addon, enter the names of the base and the table
 
 ## 3. Start the services
 
-Press `V` twice and create the **leecher**, the **processor** and the **transmitter**. Use the addon version from your production bundle. They need an [AYON Service Host](../../../ayon/deployment/ash.md) with access to the internet.
+Press `V` twice and create the **leecher**, the **processor** and the **transmitter**. Use the addon version from your production bundle. They need an [AYON Service Host](../../../reference/ayon/deployment/ash.md) with access to the internet.
 
 If you only want to send versions to Airtable, and nothing back, the transmitter is enough.
 
@@ -41,4 +41,4 @@ Airtable only lets AYON write to user fields with an Enterprise plan.
 
 ## Learn more
 
-- [Airtable addon](../../../addons/airtable/index.md) and its [settings](../../../addons/airtable/settings.md)
+- [Airtable addon](../../../reference/addons/airtable/index.md) and its [settings](../../../reference/addons/airtable/settings.md)

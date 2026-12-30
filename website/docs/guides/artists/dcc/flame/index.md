@@ -39,5 +39,5 @@ Only when you publish shots: the **names of your segments and tracks** become th
 
 ## Learn more
 
-- [Flame addon](../../../../addons/flame/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/flame/pipeline.md): every product, loader and publish check.
+- [Flame addon](../../../../reference/addons/flame/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/flame/pipeline.md): every product, loader and publish check.

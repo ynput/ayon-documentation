@@ -44,4 +44,4 @@ It works with **images**: renders and plates. Don't send it models or caches. Fo
 
 ## Learn more
 
-- [Batch Delivery addon](../../../addons/batch-delivery/index.md): what the addon adds and how it is set up.
+- [Batch Delivery addon](../../../reference/addons/batch-delivery/index.md): what the addon adds and how it is set up.

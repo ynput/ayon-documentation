@@ -33,9 +33,9 @@ The whole schema in one file, for tools and AI assistants.
   in a frame. An embed would need a guest mode on the playground.
 -->
 
-The [GraphQL Explorer of the AYON playground](https://playground.ayon.app/explorer) runs queries against a demo server. Log in to the playground to try it. Every AYON server has the same explorer, under **GraphQL Explorer** in the Help menu of the web app; its controls are described in [GraphQL Explorer](../../ayon/web-ui/graphql-explorer.md).
+The [GraphQL Explorer of the AYON playground](https://playground.ayon.app/explorer) runs queries against a demo server. Log in to the playground to try it. Every AYON server has the same explorer, under **GraphQL Explorer** in the Help menu of the web app; its controls are described in [GraphQL Explorer](../../reference/web-ui/graphql-explorer.md).
 
-The explorer's **Docs** panel is the schema reference with search, and its **Explorer** panel builds a query from ticked fields; see [Panes](../../ayon/web-ui/graphql-explorer.md#panes) and [Build a query by ticking fields](../../ayon/web-ui/graphql-explorer.md#build-a-query-by-ticking-fields).
+The explorer's **Docs** panel is the schema reference with search, and its **Explorer** panel builds a query from ticked fields; see [Panes](../../reference/web-ui/graphql-explorer.md#panes) and [Build a query by ticking fields](../../reference/web-ui/graphql-explorer.md#build-a-query-by-ticking-fields).
 
 ## Your first query
 

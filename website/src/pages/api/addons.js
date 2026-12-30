@@ -50,7 +50,7 @@ function Catalogue() {
             <h1>Addon API</h1>
             <p className={styles.intro}>
                 The API reference of each addon, generated from its code. What each addon does and how to set it up is
-                in the <Link to="/docs/addons">addon reference</Link>.
+                in the <Link to="/docs/reference/addons">addon reference</Link>.
             </p>
             <div className={styles.filters}>
                 <input

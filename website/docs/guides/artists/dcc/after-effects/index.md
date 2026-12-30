@@ -53,5 +53,5 @@ The extension is usually installed for you. If it isn't in **Window → Extensio
 
 ## Learn more
 
-- [After Effects addon](../../../../addons/after-effects/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/after-effects/pipeline.md): every product, loader and publish check.
+- [After Effects addon](../../../../reference/addons/after-effects/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/after-effects/pipeline.md): every product, loader and publish check.

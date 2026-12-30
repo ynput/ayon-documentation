@@ -9,7 +9,7 @@ help_article: 6619325
 
 Your studio works on its own AYON server. The quickest way to get one is Ynput Cloud, where Ynput runs it for you: updates, backups and security included.
 
-Would you rather run it on your own hardware? AYON is open source, and [On-premise deployment](../../ayon/deployment/on-premise.md) shows how. Everything else in these guides works the same.
+Would you rather run it on your own hardware? AYON is open source, and [On-premise deployment](../../reference/ayon/deployment/on-premise.md) shows how. Everything else in these guides works the same.
 
 ## Start a trial
 
@@ -19,7 +19,7 @@ Would you rather run it on your own hardware? AYON is open source, and [On-premi
 
 **Click Start Free Trial** and choose a **domain name**. Take your time with it, as it becomes the address your team will use: `your-studio.ayon.app`.
 
-![The form for a free trial](../../ynput-cloud/assets/start-free-trial.png)
+![The form for a free trial](../../reference/ynput-cloud/assets/start-free-trial.png)
 
 After a few minutes, your server is ready. Open its address and click **Login with ynput.cloud**.
 

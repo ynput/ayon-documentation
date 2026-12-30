@@ -7,7 +7,7 @@ description: "Developing the AYON launcher: its command line with arguments, com
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-This page is about developing the AYON launcher itself: its command line, running it from sources, building it and uploading the installer to the server, the shim and the environment variables. Using the launcher is described in [AYON launcher](../../pipeline/launcher.md).
+This page is about developing the AYON launcher itself: its command line, running it from sources, building it and uploading the installer to the server, the shim and the environment variables. Using the launcher is described in [AYON launcher](../../reference/pipeline/launcher.md).
 
 ## Command line
 
@@ -40,11 +40,11 @@ ayon [arguments] addon <addon name> <command> [options]
 </TabItem>
 </Tabs>
 
-- [**Arguments**](../../pipeline/launcher-command-line.md#arguments), such as `--use-dev` or `--bundle`, are read by the launcher in `start.py` and removed before the rest is passed on.
-- [**Commands**](../../pipeline/launcher-command-line.md#commands), such as `tray` or `publish`, come from the command line of the Core addon, which the launcher starts after the bootstrap.
-- [**Addon commands**](../../pipeline/launcher-command-line.md#addon-commands) are reached with `addon <addon name> <command>`. An addon adds them in its `cli()` method, see [Command line](../addon-development/client.md#command-line).
+- [**Arguments**](../../reference/pipeline/launcher-command-line.md#arguments), such as `--use-dev` or `--bundle`, are read by the launcher in `start.py` and removed before the rest is passed on.
+- [**Commands**](../../reference/pipeline/launcher-command-line.md#commands), such as `tray` or `publish`, come from the command line of the Core addon, which the launcher starts after the bootstrap.
+- [**Addon commands**](../../reference/pipeline/launcher-command-line.md#addon-commands) are reached with `addon <addon name> <command>`. An addon adds them in its `cli()` method, see [Command line](../addon-development/client.md#command-line).
 
-`--help` lists the commands, `<command> --help` the options of a command, and `addon <addon name> --help` the commands of an addon. The full lists are in [Launcher command line](../../pipeline/launcher-command-line.md).
+`--help` lists the commands, `<command> --help` the options of a command, and `addon <addon name> --help` the commands of an addon. The full lists are in [Launcher command line](../../reference/pipeline/launcher-command-line.md).
 
 :::caution Addon commands
 

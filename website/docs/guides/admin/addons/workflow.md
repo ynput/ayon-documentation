@@ -75,7 +75,7 @@ A workflow can also start on an event, such as a new version, or at a fixed time
 - **As a service on the server**, for small steps. It can't render or publish.
 - **On a workstation with AYON**, for everything, including the farm.
 
-[WorkflowEventProcessor](../../../addons/workflow/index.md#workfloweventprocessor) says how to start each of them. To let people start a workflow from the web app, add it under **Simple actions** in the settings.
+[WorkflowEventProcessor](../../../reference/addons/workflow/index.md#workfloweventprocessor) says how to start each of them. To let people start a workflow from the web app, add it under **Simple actions** in the settings.
 
 ## Good to know
 
@@ -85,4 +85,4 @@ A workflow can also start on an event, such as a new version, or at a fixed time
 
 ## Learn more
 
-- [Workflow addon](../../../addons/workflow/index.md): all the nodes, and how it is set up.
+- [Workflow addon](../../../reference/addons/workflow/index.md): all the nodes, and how it is set up.

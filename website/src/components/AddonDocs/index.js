@@ -13,14 +13,14 @@ export const KINDS = {
     reference: { label: "Reference", icon: "menu_book" },
 };
 
-/** The docs of an addon, by its folder in docs/addons/: its guides, then its reference. */
+/** The docs of an addon, by its folder in docs/reference/addons/: its guides, then its reference. */
 export function addonDocs(addon) {
     const entry = data.addons[addon];
-    return entry ? [...entry.guides, { kind: "reference", audience: "Every option", url: `/docs/addons/${addon}` }] : [];
+    return entry ? [...entry.guides, { kind: "reference", audience: "Every option", url: `/docs/reference/addons/${addon}` }] : [];
 }
 
 function currentPage(pathname) {
-    const reference = pathname.match(/^\/docs\/addons\/([^/]+)/);
+    const reference = pathname.match(/^\/docs\/reference\/addons\/([^/]+)/);
     return reference ? { addon: reference[1], kind: "reference" } : data.pages[pathname.replace(/\/$/, "")];
 }
 

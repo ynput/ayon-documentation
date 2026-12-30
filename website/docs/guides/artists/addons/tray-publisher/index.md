@@ -40,5 +40,5 @@ No, and that's also the risk. The Tray Publisher **doesn't look inside your file
 
 ## Learn more
 
-- [Tray Publisher addon](../../../../addons/traypublisher/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/traypublisher/pipeline.md): every creator and publish check.
+- [Tray Publisher addon](../../../../reference/addons/traypublisher/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/traypublisher/pipeline.md): every creator and publish check.

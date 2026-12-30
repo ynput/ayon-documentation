@@ -52,4 +52,4 @@ The loader nodes also work inside your own HDAs. Promote the parameters you want
 
 ## Learn more
 
-- [Loading in the pipeline reference](../../../../addons/houdini/pipeline.md#loading): every loader, with the USD loaders **Load Asset** and **Load Shot**
+- [Loading in the pipeline reference](../../../../reference/addons/houdini/pipeline.md#loading): every loader, with the USD loaders **Load Asset** and **Load Shot**

@@ -49,5 +49,5 @@ Only for the output: use the Write node that AYON makes, and leave its path alon
 
 ## Learn more
 
-- [Nuke addon](../../../../addons/nuke/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/nuke/pipeline.md): every product, loader and publish check.
+- [Nuke addon](../../../../reference/addons/nuke/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/nuke/pipeline.md): every product, loader and publish check.

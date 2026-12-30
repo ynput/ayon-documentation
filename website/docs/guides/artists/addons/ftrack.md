@@ -45,4 +45,4 @@ Sign out in the browser **and** in AYON, under **ftrack → Credentials**. Then 
 
 ## Learn more
 
-- [ftrack addon](../../../addons/ftrack/index.md): what the addon adds and how it is set up.
+- [ftrack addon](../../../reference/addons/ftrack/index.md): what the addon adds and how it is set up.

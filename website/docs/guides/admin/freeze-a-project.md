@@ -13,7 +13,7 @@ Six weeks before the delivery of a feature film, the studio wants to update Maya
 
 Open the project settings, choose the project, and click the **lock** at the top of the addon list.
 
-![The button to freeze a project](../../ayon/assets/web-ui/project-bundle/lock-button.png)
+![The button to freeze a project](../../reference/web-ui/assets/project-bundle/lock-button.png)
 
 You see the versions that production uses today. For a normal freeze, keep them and click **Freeze**.
 

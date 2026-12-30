@@ -27,13 +27,13 @@ Don't enter `localhost`. The AYON server and the service run in containers, wher
 
 ## 2. Start the service
 
-Press `V` twice, and create the **processor** with the addon version from your production bundle. You need an [AYON Service Host](../../../ayon/deployment/ash.md) for it.
+Press `V` twice, and create the **processor** with the addon version from your production bundle. You need an [AYON Service Host](../../../reference/ayon/deployment/ash.md) for it.
 
 ## 3. Pair a project
 
 Restart the server, and open the **Kitsu** page in the studio settings. It lists your Kitsu productions.
 
-![The Kitsu page](../../../addons/kitsu/assets/kitsu-tab.webp)
+![The Kitsu page](../../../reference/addons/kitsu/assets/kitsu-tab.webp)
 
 Click **Pair project**, check the name and the code, and confirm. AYON creates the project and fills it. **Sync now** repeats the full sync whenever you need it.
 
@@ -51,4 +51,4 @@ Renaming in Kitsu is safe, because AYON knows the shot by its ID. Files that wer
 
 ## Learn more
 
-- [Kitsu addon](../../../addons/kitsu/index.md): what's synced, and publishing to Kitsu.
+- [Kitsu addon](../../../reference/addons/kitsu/index.md): what's synced, and publishing to Kitsu.

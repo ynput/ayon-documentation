@@ -4,7 +4,7 @@
 
 Reads the front matter of the pages in docs/guides/:
 
-    guide_for: deadline     the addon folder in docs/addons/ the guide is about
+    guide_for: deadline     the addon folder in docs/reference/addons/ the guide is about
     guide_kind: setup       use, manage or setup; only when it isn't the usual one of
                             the section (setup in admin/, use everywhere else)
     guide_main: false       a further guide of the same kind, which the card doesn't list
@@ -30,7 +30,7 @@ from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent.parent
 GUIDES = WEBSITE / "docs" / "guides"
-ADDONS = WEBSITE / "docs" / "addons"
+ADDONS = WEBSITE / "docs" / "reference" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
 DATA = WEBSITE / "src" / "data" / "addon-guides.json"
 PUBLIC = WEBSITE / "static" / "addon-docs.json"
@@ -71,7 +71,7 @@ def api_site_bars(addons: dict) -> dict:
     for addon, entry in sorted(addons.items()):
         if not entry["api"]:
             continue
-        docs = [(g["kind"], g["url"]) for g in entry["guides"]] + [("reference", f"/docs/addons/{addon}")]
+        docs = [(g["kind"], g["url"]) for g in entry["guides"]] + [("reference", f"/docs/reference/addons/{addon}")]
         site = front_matter(ADDONS / addon / "index.md")["addon_repo"]
         bars[site] = {"docs": [{"label": BAR[k][0], "icon": BAR[k][1], "url": u} for k, u in docs]}
     return bars
@@ -95,7 +95,7 @@ def main() -> int:
             problems.append(f"{name}: guide_kind {kind} is not one of {', '.join(KINDS)}")
             continue
         if not (ADDONS / addon / "index.md").exists():
-            problems.append(f"{name}: no addon docs/addons/{addon}")
+            problems.append(f"{name}: no addon docs/reference/addons/{addon}")
             continue
         pages[url(path)] = {"addon": addon, "kind": kind}
         if not own or fm.get("guide_main") == "false":

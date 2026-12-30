@@ -32,5 +32,5 @@ Yes: always start from the launcher. That's when AYON prepares the submit comman
 
 ## Learn more
 
-- [CelAction addon](../../../../addons/celaction/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/celaction/pipeline.md): every product, loader and publish check.
+- [CelAction addon](../../../../reference/addons/celaction/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/celaction/pipeline.md): every product, loader and publish check.

@@ -75,4 +75,4 @@ You can remove it from the sign-in page, in the **Global** settings. First make 
 
 ## Learn more
 
-- [SSO addon](../../../addons/sso/index.md): what each provider supports, and every setting.
+- [SSO addon](../../../reference/addons/sso/index.md): what each provider supports, and every setting.

@@ -41,4 +41,4 @@ Select it in the AYON Launcher, and click **Show in Kitsu**. It opens in your br
 
 ## Learn more
 
-- [Kitsu addon](../../../addons/kitsu/index.md): what the addon adds and how it is set up.
+- [Kitsu addon](../../../reference/addons/kitsu/index.md): what the addon adds and how it is set up.

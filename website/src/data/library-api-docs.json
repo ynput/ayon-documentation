@@ -8,7 +8,7 @@
             "icon": "movie",
             "description": "Python library that builds oiiotool and FFmpeg commands for VFX intermediates: color transforms, repositioning and OCIO configs from AYON effect data.",
             "used_by": [
-                {"label": "Batch Delivery", "page": "../addons/batch-delivery/index.md"}
+                {"label": "Batch Delivery", "page": "../reference/addons/batch-delivery/index.md"}
             ]
         }
     ]

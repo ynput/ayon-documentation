@@ -44,4 +44,4 @@ Your computer needs access to the project's storage, since OpenRV plays the publ
 
 ## Learn more
 
-- [Desktop Review addon](../../../addons/review-desktop/index.md): what the addon adds and how it is set up.
+- [Desktop Review addon](../../../reference/addons/review-desktop/index.md): what the addon adds and how it is set up.

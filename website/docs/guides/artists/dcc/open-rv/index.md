@@ -35,5 +35,5 @@ Only that you save the session with Workfiles before you publish it.
 
 ## Learn more
 
-- [OpenRV addon](../../../../addons/open-rv/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/open-rv/pipeline.md): every product, loader and publish check.
+- [OpenRV addon](../../../../reference/addons/open-rv/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/open-rv/pipeline.md): every product, loader and publish check.

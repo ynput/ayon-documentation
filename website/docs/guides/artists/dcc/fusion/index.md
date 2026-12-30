@@ -32,5 +32,5 @@ Only for the output: publish through the Saver that AYON makes, and leave its pa
 
 ## Learn more
 
-- [Fusion addon](../../../../addons/fusion/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/fusion/pipeline.md): every product, loader and publish check.
+- [Fusion addon](../../../../reference/addons/fusion/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/fusion/pipeline.md): every product, loader and publish check.

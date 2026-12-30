@@ -13,7 +13,7 @@ A new artist needs three things: an account, access to a project, and an invitat
 
 Press `U` twice to open the **Users** page, and click **Add New User**.
 
-![The dialog for a new user](../../ayon/assets/web-ui/studio-users/new-user.png)
+![The dialog for a new user](../../reference/web-ui/assets/studio-users/new-user.png)
 
 Enter a username, the full name and the email. Think about the username, because it can end up in file names and shouldn't change later.
 
@@ -25,7 +25,7 @@ A new user signs in and sees nothing, until you give them a project.
 
 Press `P` twice and go to **Project access**. Select the project and the user, click **Add access**, and choose `artist`.
 
-![Choosing an access group](../../ayon/assets/web-ui/project-access/add-dialog.png)
+![Choosing an access group](../../reference/web-ui/assets/project-access/add-dialog.png)
 
 For permanent staff, set **Default projects access** on the Users page. They get that group in every **new** project automatically. It doesn't change the projects you already have.
 
@@ -33,7 +33,7 @@ For permanent staff, set **Default projects access** on the Users page. They get
 
 Select the user on the Users page and click **Invite**. They get an email with a link to choose their password. It's valid for seven days, and you can send it again.
 
-If you host the server yourself, [email has to be set up](../../ayon/deployment/on-premise.md#email) for that. Without it, set a password for them.
+If you host the server yourself, [email has to be set up](../../reference/ayon/deployment/on-premise.md#email) for that. Without it, set a password for them.
 
 ## Add many at once
 
@@ -61,5 +61,5 @@ The **Licenses** button on the Users page shows how many you have. To get more, 
 
 ## Learn more
 
-- [Users](../../ayon/web-ui/studio/users.md): every field and action.
+- [Users](../../reference/web-ui/studio/users.md): every field and action.
 - Trackers: [ftrack](trackers/ftrack.md), [Flow](trackers/flow.md) and [Kitsu](trackers/kitsu.md)

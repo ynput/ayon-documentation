@@ -67,4 +67,4 @@ Publish one shot, and look at the first frame.
 
 ## Learn more
 
-- [Slater addon](../../../addons/slater/index.md) and its [settings](../../../addons/slater/settings.md)
+- [Slater addon](../../../reference/addons/slater/index.md) and its [settings](../../../reference/addons/slater/settings.md)

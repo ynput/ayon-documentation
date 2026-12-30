@@ -65,4 +65,4 @@ AYON can upload the review movie too. But the publish waits until the upload is 
 
 ## Learn more
 
-- [Slack addon](../../../addons/slack/index.md): all template keys, and how a profile is chosen.
+- [Slack addon](../../../reference/addons/slack/index.md): all template keys, and how a profile is chosen.

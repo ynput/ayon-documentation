@@ -38,4 +38,4 @@ Your publish also contains a small product called `changelist_metadata`. It tell
 
 ## Learn more
 
-- [Perforce addon](../../../addons/perforce/index.md): what the addon adds and how it is set up.
+- [Perforce addon](../../../reference/addons/perforce/index.md): what the addon adds and how it is set up.

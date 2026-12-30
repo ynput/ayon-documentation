@@ -53,8 +53,8 @@ Look at what it would remove, and how much space you'd get. If it's too much, or
 
 Click **Run**. When it's done, the report says `delete_finished`.
 
-It doesn't run by itself. Put it in your calendar, for example after each delivery. If you'd rather use a script, the [commands](../../../addons/archival-tool/index.md) do the same two steps.
+It doesn't run by itself. Put it in your calendar, for example after each delivery. If you'd rather use a script, the [commands](../../../reference/addons/archival-tool/index.md) do the same two steps.
 
 ## Learn more
 
-- [ArchivalTool settings](../../../addons/archival-tool/settings.md): every option of the profiles.
+- [ArchivalTool settings](../../../reference/addons/archival-tool/settings.md): every option of the profiles.

@@ -39,5 +39,5 @@ Hardly. It adds a collection called `AYON INSTANCES` to the Outliner, and keeps 
 
 ## Learn more
 
-- [Blender addon](../../../../addons/blender/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/blender/pipeline.md): every product, loader and publish check.
+- [Blender addon](../../../../reference/addons/blender/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/blender/pipeline.md): every product, loader and publish check.

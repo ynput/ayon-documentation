@@ -39,5 +39,5 @@ Only when you publish shots, and then two things matter: the **clip color** says
 
 ## Learn more
 
-- [DaVinci Resolve addon](../../../../addons/resolve/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/resolve/pipeline.md): every product, loader and publish check.
+- [DaVinci Resolve addon](../../../../reference/addons/resolve/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/resolve/pipeline.md): every product, loader and publish check.

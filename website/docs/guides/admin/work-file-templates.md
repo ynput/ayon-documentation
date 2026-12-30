@@ -46,4 +46,4 @@ Test it with a shot that has links **and** with one that has none.
 
 ## Learn more
 
-- [Template builder](../../pipeline/template-builder.md): every placeholder option.
+- [Template builder](../../reference/pipeline/template-builder.md): every placeholder option.

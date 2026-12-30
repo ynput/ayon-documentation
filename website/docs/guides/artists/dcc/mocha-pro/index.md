@@ -33,5 +33,5 @@ Only that you leave the **project notes** alone. AYON keeps its data there, so w
 
 ## Learn more
 
-- [Mocha Pro addon](../../../../addons/mocha-pro/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/mocha-pro/pipeline.md): every product, loader and publish check.
+- [Mocha Pro addon](../../../../reference/addons/mocha-pro/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/mocha-pro/pipeline.md): every product, loader and publish check.

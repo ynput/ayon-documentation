@@ -15,7 +15,7 @@ It's made for vendors, for freelancers at home, and for studios that have their 
 
 Open the task or the shot, and drop the file on the panel on the right.
 
-![Uploading a version](../../ayon/assets/web-ui/upload-version/dialog-new.png)
+![Uploading a version](../../reference/web-ui/assets/upload-version/dialog-new.png)
 
 Give the product a name the first time, for example `animation`. The next time, AYON recognizes it and counts up. If the file is called `..._v003`, it starts at 3.
 
@@ -25,7 +25,7 @@ Then set the task to **Pending review**, and whoever follows it knows there's so
 
 :::tip The movie doesn't play?
 
-AYON shows your file as it is, and doesn't convert it. So it has to be in a format that browsers can play. An MP4 with H.264 always works. See the [supported formats](../../ayon/web-ui/web-viewer.md).
+AYON shows your file as it is, and doesn't convert it. So it has to be in a format that browsers can play. An MP4 with H.264 always works. See the [supported formats](../../reference/web-ui/web-viewer.md).
 
 :::
 
@@ -42,7 +42,7 @@ An uploaded movie is there **to be watched**. It's stored on the AYON server, an
 
 If the file itself matters, for example a plate from a client, publish it with the [Tray Publisher](../artists/addons/tray-publisher/index.md), or the [Web Publisher](../artists/addons/web-publisher.md) for people outside the studio.
 
-What else changes when you add the pipeline is in [What the pipeline brings to a production](../../pipeline/for-production.md).
+What else changes when you add the pipeline is in [What the pipeline brings to a production](../../reference/pipeline/for-production.md).
 
 ## Remove an upload
 

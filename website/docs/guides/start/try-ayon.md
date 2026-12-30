@@ -13,13 +13,13 @@ It takes about fifteen minutes to see the main parts, and nothing you do there c
 
 ## Sign in
 
-You need a free [Ynput Cloud](../../ynput-cloud/index.md) account. Then open [playground.ayon.app](https://playground.ayon.app/) and click **Login with ynput.cloud**.
+You need a free [Ynput Cloud](../../reference/ynput-cloud/index.md) account. Then open [playground.ayon.app](https://playground.ayon.app/) and click **Login with ynput.cloud**.
 
 ## Look at your tasks
 
 You land on **Tasks**, a board with the work that's assigned to you. Drag a card from one column to the next, and its status changes for everyone.
 
-![The Tasks board](../../ayon/assets/web-ui/home-tasks/board.webp)
+![The Tasks board](../../reference/web-ui/assets/home-tasks/board.webp)
 
 Double-click a card to see what's behind it: the comments, the versions, the checklists. Click the thumbnail to play the latest version.
 
@@ -33,7 +33,7 @@ Open a project from the list on the left. The pages at the top look at the same 
 - **Task progress** shows how far each shot is, department by department.
 - **Products** has everything that's been published, with all its versions.
 
-![Task progress of a sequence](../../ayon/assets/web-ui/task-progress/page.webp)
+![Task progress of a sequence](../../reference/web-ui/assets/task-progress/page.webp)
 
 Select a sequence on the left, and each page shows only that part.
 

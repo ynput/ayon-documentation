@@ -15,7 +15,7 @@ An **addon** is one feature, such as the Maya integration. A **bundle** says whi
 
 So installing something doesn't change anything yet. It just lies on the server until a bundle uses it.
 
-![The Bundles page](../../ayon/assets/web-ui/studio-bundles/page.webp)
+![The Bundles page](../../reference/web-ui/assets/studio-bundles/page.webp)
 
 ## Update everything
 
@@ -23,7 +23,7 @@ This is what you'll do most of the time. Ynput publishes **releases**, in which 
 
 Open the menu in the top right corner and choose **Update Pipeline**. Your current applications are already selected. Click **Confirm**, and wait for the download.
 
-![Installing a pipeline release](../../ayon/assets/web-ui/install-pipeline-release/overview.png)
+![Installing a pipeline release](../../reference/web-ui/assets/install-pipeline-release/overview.png)
 
 You now have a new bundle, and production hasn't changed.
 
@@ -63,5 +63,5 @@ If something's wrong, set the **old** bundle to Production again. That takes sec
 
 ## Learn more
 
-- [Bundles](../../ayon/how-ayon-works/bundles.md): how a workstation picks its bundle, and what changes when you switch.
-- [Market](../../ayon/web-ui/market.md): every button and filter.
+- [Bundles](../../reference/ayon/how-ayon-works/bundles.md): how a workstation picks its bundle, and what changes when you switch.
+- [Market](../../reference/web-ui/market.md): every button and filter.

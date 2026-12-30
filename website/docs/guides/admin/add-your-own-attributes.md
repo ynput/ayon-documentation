@@ -13,7 +13,7 @@ AYON knows about frame ranges and priorities. It doesn't know that you also need
 
 Open the studio settings, go to **Attributes** and click **Add Attribute**.
 
-![Editing an attribute](../../ayon/assets/web-ui/studio-attributes/editor.png)
+![Editing an attribute](../../reference/web-ui/assets/studio-attributes/editor.png)
 
 Let's make a *Vendor* field for shots:
 
@@ -47,7 +47,7 @@ It also works with statuses, tags, folder types and task types. Click **Debug** 
 
 - **Only for one delivery or one meeting?** Use a [list with its own columns](../production/work-with-lists.md#add-what-you-need-to-know).
 - **Just a mark?** Use a tag.
-- **It can be worked out from others?** Use a [calculated attribute](../../addons/power-pack/calculated-attributes.md).
+- **It can be worked out from others?** Use a [calculated attribute](../../reference/addons/power-pack/calculated-attributes.md).
 
 An attribute is for the whole studio, and every project has it.
 

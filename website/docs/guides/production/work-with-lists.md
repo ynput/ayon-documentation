@@ -13,7 +13,7 @@ The shots for tomorrow's dailies come from five sequences. The hierarchy can't s
 
 Select what you need on any project page, right-click it, and choose **Add to list → New list**. Then keep adding to it from wherever you are. The items stay where they belong in the project, and the list only points to them.
 
-![A list](../../ayon/assets/web-ui/lists/page.webp)
+![A list](../../reference/web-ui/assets/lists/page.webp)
 
 A list holds folders, tasks **or** versions, and you choose when you create it. That choice matters:
 

@@ -46,5 +46,5 @@ Yes: always open and save with **Workfiles**, not with ZBrush's File menu. AYON 
 
 ## Learn more
 
-- [ZBrush addon](../../../../addons/zbrush/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/zbrush/pipeline.md): every product, loader and publish check.
+- [ZBrush addon](../../../../reference/addons/zbrush/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/zbrush/pipeline.md): every product, loader and publish check.

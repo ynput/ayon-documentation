@@ -13,7 +13,7 @@ What you load with AYON stays connected to its source. That's the difference bet
 
 Open **AYON → Load...**. Find the shot or asset on the left, and the product in the middle. Right-click it to see the ways it can come in.
 
-![The Loader window](../../../pipeline/assets/loader/browser-table.webp)
+![The Loader window](../../../reference/pipeline/assets/loader/browser-table.webp)
 
 You normally get the latest version. For another one, double-click the version number and choose it before you load.
 

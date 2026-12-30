@@ -36,5 +36,5 @@ Now go back to AYON and open the Publisher. Choose your asset and task, drop you
 
 ## Learn more
 
-- [Wrap addon](../../../../addons/wrap/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/wrap/pipeline.md): every product, loader and publish check.
+- [Wrap addon](../../../../reference/addons/wrap/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/wrap/pipeline.md): every product, loader and publish check.

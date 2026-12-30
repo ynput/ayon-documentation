@@ -14,7 +14,7 @@ sources:
 
 # Custom ftrack actions
 
-Custom ftrack actions are shipped in an addon of their own, which the ftrack addon picks up. The [HiBob addon](../../addons/hibob/index.md) adds its server action this way. There are two kinds of [ftrack actions](../../addons/ftrack/index.md#ftrack-actions), and for both, changing the ftrack addon itself does not work as well:
+Custom ftrack actions are shipped in an addon of their own, which the ftrack addon picks up. The [HiBob addon](../../reference/addons/hibob/index.md) adds its server action this way. There are two kinds of [ftrack actions](../../reference/addons/ftrack/index.md#ftrack-actions), and for both, changing the ftrack addon itself does not work as well:
 
 - **User actions** are run by the AYON tray of the user who clicks them. The tray loads them from the client code of the ftrack addon, so a changed package would work, but it is a fork to merge again with every ftrack release.
 - **Server actions** are run by the `processor` service, from its Docker image, which holds its own handlers. A changed ftrack package uploaded to the server does not change them; that would need a custom image of the service.
@@ -90,6 +90,6 @@ The addon's `create_package.py` builds the archive into the `private` folder, se
 
 ## Related
 
-- [ftrack addon](../../addons/ftrack/index.md)
+- [ftrack addon](../../reference/addons/ftrack/index.md)
 - [Client code](../addon-development/client.md)
 - [Server code](../addon-development/server.md)

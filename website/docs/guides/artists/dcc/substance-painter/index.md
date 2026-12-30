@@ -35,5 +35,5 @@ Only that you load the mesh through AYON. Then it can tell you when the model ha
 
 ## Learn more
 
-- [Substance Painter addon](../../../../addons/substance-painter/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/substance-painter/pipeline.md): every product, loader and publish check.
+- [Substance Painter addon](../../../../reference/addons/substance-painter/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/substance-painter/pipeline.md): every product, loader and publish check.

@@ -40,7 +40,7 @@ cd "<Unreal folder>\Engine\Binaries\ThirdParty\Python3\Win64"
 python.exe -m pip install --ignore-installed PySide6 --target Lib
 ```
 
-For engines older than 5.4, use `PySide2`. The commands for the other systems are in the [addon page](../../../addons/unreal/index.md#installing-the-qt-binding-by-hand).
+For engines older than 5.4, use `PySide2`. The commands for the other systems are in the [addon page](../../../reference/addons/unreal/index.md#installing-the-qt-binding-by-hand).
 
 ## Let UAssets keep their names
 

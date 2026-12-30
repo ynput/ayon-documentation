@@ -46,4 +46,4 @@ You can also just [drop a movie on a task](../../production/work-without-the-pip
 
 ## Learn more
 
-- [Web Publisher addon](../../../addons/web-publisher/index.md): what the addon adds and how it is set up.
+- [Web Publisher addon](../../../reference/addons/web-publisher/index.md): what the addon adds and how it is set up.

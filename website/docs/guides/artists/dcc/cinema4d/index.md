@@ -46,5 +46,5 @@ No. Work the way you like, and AYON exports what you tell it to.
 
 ## Learn more
 
-- [Cinema 4D addon](../../../../addons/cinema4d/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/cinema4d/pipeline.md): every product, loader and publish check.
+- [Cinema 4D addon](../../../../reference/addons/cinema4d/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/cinema4d/pipeline.md): every product, loader and publish check.

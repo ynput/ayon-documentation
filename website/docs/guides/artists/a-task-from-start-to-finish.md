@@ -12,13 +12,13 @@ Ida is a modeler. This morning, the coordinator assigned a new task to them: mod
 
 The task shows up on Ida's **Tasks** page, in the column **Ready to start**, with a note about the reference. Ida drags it to **In progress**, so everyone can see that someone's on it.
 
-![A task moved to In progress](../../ayon/assets/web-ui/home-tasks/drag-single.webp)
+![A task moved to In progress](../../reference/web-ui/assets/home-tasks/drag-single.webp)
 
 ## The scene opens in the right place
 
 Ida clicks the AYON icon in the tray, picks the chair and its modeling task, and starts Blender.
 
-![The Launcher window](../../pipeline/assets/tray-and-launcher-window/launcher-window.webp)
+![The Launcher window](../../reference/pipeline/assets/tray-and-launcher-window/launcher-window.webp)
 
 Blender now knows what Ida is working on. That's the **context**, and everything after this depends on it: where files are saved, what they're called, and where the finished model will show up. Ida never types a file name.
 
@@ -40,7 +40,7 @@ Ida sets the task to **Pending review**.
 
 The supervisor gets a message in their inbox, opens the version in the browser, and writes on frame 12: *the legs are too thin*.
 
-![A comment linked to a frame](../../ayon/assets/web-ui/web-viewer/frame-comment.png)
+![A comment linked to a frame](../../reference/web-ui/assets/web-viewer/frame-comment.png)
 
 The note appears in Ida's inbox, right next to the work it's about.
 

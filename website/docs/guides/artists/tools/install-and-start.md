@@ -15,7 +15,7 @@ You need this when you work from home, or on a new machine.
 
 **Download it from your studio's AYON server**, and not from anywhere else, so that you get the version your studio uses. Sign in to the web app, open your user menu in the top right corner and choose **Download Launcher**.
 
-![The Launchers page](../../../ayon/assets/web-ui/account/launchers.webp)
+![The Launchers page](../../../reference/web-ui/assets/account/launchers.webp)
 
 - **Windows:** run the installer. You need admin rights.
 - **macOS:** open the `.dmg` and drag AYON to your applications.
@@ -37,7 +37,7 @@ On Windows, it may be hidden behind the small arrow. Drag it out to keep it visi
 
 Double-click the AYON icon to open the **Launcher**.
 
-![The Launcher window](../../../pipeline/assets/tray-and-launcher-window/launcher-window.webp)
+![The Launcher window](../../../reference/pipeline/assets/tray-and-launcher-window/launcher-window.webp)
 
 Choose the project, the shot or asset, and your task. The applications for that task appear at the bottom. Click one to start it.
 

@@ -11,7 +11,7 @@ The rules for contributors are in [README.md](README.md); read the sections that
 | Screenshots, diagrams, any image | Contribute > Images |
 | Icons: page icons (`icon:` front matter), `<Icon>`, files in `website/static/img/icons/`, `icons.js` | Contribute > Icons |
 | Shared text | Contribute > Shared snippets |
-| Anything in `website/docs/addons/` | Addon pages |
+| Anything in `website/docs/reference/addons/` | Addon pages |
 | Anything in `website/docs/guides/` | Guides |
 
 Don't restate these rules in other files; link to the README section.
@@ -27,7 +27,7 @@ Run from `website/`, before a PR and when reviewing one. Each prints its problem
 | `python scripts/check_anchors.py` | headings or links changed |
 | `python scripts/build_addon_guides.py --check` | a guide about an addon was added, moved or removed; without `--check` it regenerates `src/data/addon-guides.json` |
 | `python scripts/check_sidebars.py` | a page was added (after `yarn build`) |
-| `python scripts/build_addons_index.py` | an addon's version, flags, surfaces or description changed (regenerates `docs/addons/index.md`) |
+| `python scripts/build_addons_index.py` | an addon's version, flags, surfaces or description changed (regenerates `docs/reference/addons/index.md`) |
 | `yarn build` | redirects, `src/` components or theme files changed; the dev server doesn't apply redirects, and new theme files need a restart |
 
 ## Files for AI agents
@@ -46,7 +46,7 @@ The addon pages describe one released version, `addon_version` in the front matt
 2. **Update the front matter of every page in the folder**: `addon_version`, `verified` (today), the tag in each `sources:` URL, and `addon_requires` / `addon_compatible` copied as is from `package.py`. Drop `unreleased` from `addon_flags` when the addon is first available in the AYON Market; a GitHub release alone keeps it `unreleased`.
 3. **Update the text** that the changes touch: settings in `settings.md` (README > Addon pages > Scope for the chips), behavior in `index.md`, `pipeline.md` and the tab pages. Follow README > Addon pages > Writing.
 4. **New pages** (a new web app tab, a new tool) go in `website/sidebars.js`, in the addon's category. The Addons sidebar is one list of addons in alphabetical order, with no groups.
-5. **Regenerate the catalogue** with `python scripts/build_addons_index.py` from `website/` (it rewrites `docs/addons/index.md`; don't edit that file by hand), then run the checks below.
+5. **Regenerate the catalogue** with `python scripts/build_addons_index.py` from `website/` (it rewrites `docs/reference/addons/index.md`; don't edit that file by hand), then run the checks below.
 
 A release with no change to the documented behavior still gets steps 1, 2 and 5, so the page shows the current version.
 

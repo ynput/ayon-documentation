@@ -31,7 +31,7 @@ Settings belong to a **version** of an addon. When you move to a new version, it
 
 When you [switch a bundle](install-and-update-addons.md#go-live), AYON offers to copy the settings. If you forgot, use **Copy settings from another bundle** next to the name of the bundle.
 
-![Comparing and copying settings](../../ayon/assets/web-ui/copy-settings/settings-copy.webp)
+![Comparing and copying settings](../../reference/web-ui/assets/copy-settings/settings-copy.webp)
 
 You see every difference, with the old and the new value, and choose what to take over. Nothing is changed until you save.
 
@@ -43,4 +43,4 @@ Right-click a setting to remove the override. It goes back to the value it had b
 
 ## Learn more
 
-- [Settings](../../ayon/how-ayon-works/settings.md): overrides, variants and what's stored where.
+- [Settings](../../reference/ayon/how-ayon-works/settings.md): overrides, variants and what's stored where.

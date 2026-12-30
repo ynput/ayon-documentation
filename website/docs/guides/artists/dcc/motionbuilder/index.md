@@ -44,5 +44,5 @@ No, but keep the **namespaces** of the characters you load. AYON uses them to up
 
 ## Learn more
 
-- [MotionBuilder addon](../../../../addons/motionbuilder/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/motionbuilder/pipeline.md): every product, loader and publish check.
+- [MotionBuilder addon](../../../../reference/addons/motionbuilder/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/motionbuilder/pipeline.md): every product, loader and publish check.

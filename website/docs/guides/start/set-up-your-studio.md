@@ -32,7 +32,7 @@ On **Home → Projects**, click **Create new project**. Enter a name and leave t
 
 Open the project. On its **Overview** page, click **Create** and make a folder called `assets`, and in it an asset called `robot`. Then select the robot and add a **Modeling** task.
 
-![The Create menu on the Overview page](../../ayon/assets/web-ui/overview/create-menu.png)
+![The Create menu on the Overview page](../../reference/web-ui/assets/overview/create-menu.png)
 
 A real project has hundreds of these, and you don't make them by hand. [Build the shots and assets](../production/build-the-shots-and-assets.md) shows the faster ways.
 

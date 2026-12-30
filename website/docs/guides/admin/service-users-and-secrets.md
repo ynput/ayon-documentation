@@ -31,7 +31,7 @@ Addons need passwords and tokens, for example for ftrack or Slack. If you typed 
 
 Go to **Secrets** in the studio settings, add a name and a value, and click **Add**.
 
-![The Secrets page](../../ayon/assets/web-ui/studio-secrets/page.webp)
+![The Secrets page](../../reference/web-ui/assets/studio-secrets/page.webp)
 
 In the addon's settings, you then choose the secret by its **name**. Managers can do that without ever seeing the value.
 

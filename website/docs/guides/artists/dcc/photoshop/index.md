@@ -52,5 +52,5 @@ The extension is usually installed for you. If it isn't in **Window → Extensio
 
 ## Learn more
 
-- [Photoshop addon](../../../../addons/photoshop/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/photoshop/pipeline.md): every product, loader and publish check.
+- [Photoshop addon](../../../../reference/addons/photoshop/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/photoshop/pipeline.md): every product, loader and publish check.

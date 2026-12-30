@@ -53,4 +53,4 @@ Restart the server, and test the new button.
 
 ## Learn more
 
-- [Keycloak addon](../../../addons/keycloak/index.md) and its [settings](../../../addons/keycloak/settings.md)
+- [Keycloak addon](../../../reference/addons/keycloak/index.md) and its [settings](../../../reference/addons/keycloak/settings.md)

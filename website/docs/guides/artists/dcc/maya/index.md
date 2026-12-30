@@ -54,5 +54,5 @@ Not while you work. When you publish, the part you share has to be tidy: one top
 
 ## Learn more
 
-- [Maya addon](../../../../addons/maya/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/maya/pipeline.md): every product, loader and publish check.
+- [Maya addon](../../../../reference/addons/maya/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/maya/pipeline.md): every product, loader and publish check.

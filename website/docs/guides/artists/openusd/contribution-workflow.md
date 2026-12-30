@@ -76,4 +76,4 @@ If something has to disappear completely, for example a broken variant, it can b
 
 ## Learn more
 
-- [OpenUSD in the pipeline](../../../pipeline/openusd.md): the layers, the order, and the files on disk.
+- [OpenUSD in the pipeline](../../../reference/pipeline/openusd.md): the layers, the order, and the files on disk.

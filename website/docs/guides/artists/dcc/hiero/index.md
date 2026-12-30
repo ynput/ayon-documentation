@@ -35,5 +35,5 @@ Only when you publish shots: **name your tracks** after what's on them, because 
 
 ## Learn more
 
-- [Hiero and Nuke Studio addon](../../../../addons/hiero/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/hiero/pipeline.md): every product, loader and publish check.
+- [Hiero and Nuke Studio addon](../../../../reference/addons/hiero/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/hiero/pipeline.md): every product, loader and publish check.

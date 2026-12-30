@@ -13,7 +13,7 @@ You never have to think of a file name again. AYON knows your task, and from tha
 
 The first time, open **AYON → Work Files...** and click **Save As**. The version is already set to the next free one, so just click **Save**.
 
-![The Workfiles window](../../../pipeline/assets/workfiles/workfiles-window.webp)
+![The Workfiles window](../../../reference/pipeline/assets/workfiles/workfiles-window.webp)
 
 After that, Ctrl+S is fine for quick saves. Use **Save As** again when you want a new version, for example before you try something risky.
 

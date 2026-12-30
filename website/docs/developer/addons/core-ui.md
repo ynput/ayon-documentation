@@ -12,7 +12,7 @@ sources:
 
 # Core UI library
 
-`ayon_core.ui` is the Qt widget library of the [core addon](../../addons/core/index.md): AYON-styled widgets, data models and helpers for building desktop tools that look like the AYON web app. It brings its own Qt style, so the tools keep their look inside host applications that set stylesheets of their own.
+`ayon_core.ui` is the Qt widget library of the [core addon](../../reference/addons/core/index.md): AYON-styled widgets, data models and helpers for building desktop tools that look like the AYON web app. It brings its own Qt style, so the tools keep their look inside host applications that set stylesheets of their own.
 
 It contains:
 
@@ -149,6 +149,6 @@ The visual tests of the components are described in [Core UI tests](core-ui-test
 
 ## Related
 
-- [Core addon](../../addons/core/index.md)
+- [Core addon](../../reference/addons/core/index.md)
 - [Core UI tests](core-ui-testing.md)
 - [Host integration and pipeline plugins](../addon-development/host-integration.md)

@@ -29,7 +29,7 @@ Open the settings of the Marvelous Designer addon and set the **Qt Binding Direc
 C:\Users\Public\Documents\MarvelousDesigner\Configuration\python311\Lib\site-packages
 ```
 
-The first launch needs internet access, and the right to write to that folder. If a machine has neither, copy the library there yourself. The [addon page](../../../addons/marvelous-designer/index.md#installing-the-qt-binding-by-hand) has the commands.
+The first launch needs internet access, and the right to write to that folder. If a machine has neither, copy the library there yourself. The [addon page](../../../reference/addons/marvelous-designer/index.md#installing-the-qt-binding-by-hand) has the commands.
 
 Check the **Plugins Directory** below it, too. It's the folder with the file `pluginSettings.json`, where AYON adds its plugin.
 

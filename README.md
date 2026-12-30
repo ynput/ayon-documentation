@@ -19,10 +19,22 @@ If you spot something incorrect or think a page could be better, help us out! Re
 1. Make the changes to the relevant markdown file.
 2. Make a PR documenting the changes.
 
+### Where a page goes
+
+The address of a page follows the site: the place in the left sidebar, then the tab, then the page.
+
+| Folder in `website/docs/` | Address | What it holds |
+|---|---|---|
+| `guides/<tab>/` | `/docs/guides/...` | How to do something |
+| `reference/<tab>/` | `/docs/reference/...` | What something is and does: `ayon`, `web-ui`, `pipeline`, `addons`, `ynput-cloud` |
+| `developer/` | `/docs/developer/...` | Developing for AYON |
+
+Nothing else goes directly in `website/docs/`, except the [shared snippets](#shared-snippets). When a published page moves, add a redirect in `docusaurus.config.js`.
+
 ### Images
 
 - **Page images**: screenshots, diagrams and anything else used by one page or one section live in the section's `assets/<page>/` folder, next to the page, and are referenced with Markdown: `![Alt text](assets/<page>/name.png)`.
-- **Images on several pages**: a screenshot stays with the page that explains what it shows (for example `addons/planner/assets/`), and the other pages link to it with a relative path: `![Alt text](../planner/assets/name.webp)`. Don't copy it.
+- **Images on several pages**: a screenshot stays with the page that explains what it shows (for example `reference/addons/planner/assets/`), and the other pages link to it with a relative path: `![Alt text](../planner/assets/name.webp)`. Don't copy it.
 - **Icons**: anything shown as an icon next to text, including the AYON tray icons and addon logos, goes through the icon registry, see [Icons](#icons), never as a Markdown image.
 - **Brand images**: the AYON, Ynput and AYON Docs logos of the site and the favicon live in `website/static/img/`.
 - **Size the file, not the tag**: Markdown can't set a width, so save an image at the size it should show.
@@ -68,7 +80,7 @@ icon: workflow
 When the same definition or explanation is needed on more than one page, write it once in `website/docs/_shared/` and show it on each page, instead of copying it or sending readers to another page for it. Files and folders starting with `_` don't become pages.
 
 - **Write** the snippet as plain Markdown, `docs/_shared/<topic>.md`, starting with a comment that says what it is and which pages use it: `<!-- Shared snippet: ... Used by: pipeline/publishing.md, ... -->`. Use HTML comments; this MDX version prints `{/* */}` comments as text.
-- **Links** in a snippet are relative to `docs/_shared/`, not to the page that shows it, for example `../ayon/how-ayon-works/entities.md`.
+- **Links** in a snippet are relative to `docs/_shared/`, not to the page that shows it, for example `../reference/ayon/how-ayon-works/entities.md`.
 - **Show** it on a page by importing it under the front matter and using it where it belongs:
 
   ```md
@@ -126,7 +138,7 @@ Everything else is a topic page, and its shape is free. The guide of a small add
 
 A guide about one addon, an application included, names it in its front matter:
 
-- `guide_for: deadline`: the addon's folder in `website/docs/addons/`. Topic pages next to an `index.md` that has it don't need it.
+- `guide_for: deadline`: the addon's folder in `website/docs/reference/addons/`. Topic pages next to an `index.md` that has it don't need it.
 - `guide_kind: setup`: `use`, `manage` or `setup`. Only needed when it isn't the usual one: `setup` in the admin guides, `use` everywhere else.
 - `guide_main: false`: for a further guide of the same kind, which the addon's card doesn't list.
 
@@ -140,7 +152,7 @@ Then run `python scripts/build_addon_guides.py` in `website/`. It feeds the addo
 
 ## Addon pages
 
-Every addon has a folder `website/docs/addons/<addon>/`, side by side with no groups. The pages describe the latest released version, by what the addon adds to AYON. `scripts/check_addon_pages.py` checks the rules below; run it, and `scripts/check_anchors.py`, before a PR.
+Every addon has a folder `website/docs/reference/addons/<addon>/`, side by side with no groups. The pages describe the latest released version, by what the addon adds to AYON. `scripts/check_addon_pages.py` checks the rules below; run it, and `scripts/check_anchors.py`, before a PR.
 
 ### Front matter
 
@@ -182,12 +194,12 @@ sources:                         # the tag the facts come from; not help.ayon.ap
    - The [Power Pack](../power-pack/index.md) in the production bundle.
    - On AYON Pro, <Addon> is bought as a paid addon, see [Plans](../../../ayon/plans.md).
 
-   An application addon lists its application first, with its icon: `` - The <Icon name="maya" /> Maya versions and executables in the [Applications addon](../../essentials/applications/index.md), see [Setting up](#setting-up). `` (an addon used by several applications, such as Nuke, NukeX and Nuke Assist, names them all, with the URI of each in Setting up). The page icon stays the one of the main application. Without a setup guide, its Setting up step says where: `` 2. In the [Applications addon](../../essentials/applications/settings.md#applications-definitions) settings, check that the Maya versions are listed in `ayon+settings://applications/applications/maya`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../../essentials/applications/settings.md#applications-filters). `` When the application definition comes with environment variables (Maya, Blender, Flame, Fusion, Resolve), the step adds: "The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup."
+   An application addon lists its application first, with its icon: `` - The <Icon name="maya" /> Maya versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). `` (an addon used by several applications, such as Nuke, NukeX and Nuke Assist, names them all, with the URI of each in Setting up). The page icon stays the one of the main application. Without a setup guide, its Setting up step says where: `` 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Maya versions are listed in `ayon+settings://applications/applications/maya`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters). `` When the application definition comes with environment variables (Maya, Blender, Flame, Fusion, Resolve), the step adds: "The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup."
 3. **Features**: bullets that start with a bold label and end with a `see [...]` link to where the feature is described.
 4. **Setting up**: one of two forms. The setup of an addon is explained in one place: in its guide when it has one, here otherwise.
-   **With a setup guide** (a page in `docs/guides/admin/` with `guide_for: <addon>`): one line that links the guide, `[Setting up Deadline](../../guides/admin/addons/deadline.md) goes through it step by step. This is where each part is set:`, and a table `| Part | Where |` with a row for each thing to set, that links the setting, service or tab. No steps, and no explanation: a fact that is missing in the guide goes into the guide. An application addon names the `ayon+settings://applications/applications/<name>` URI in the table.
-   **Without a setup guide**: numbered steps. Step 1 is always `1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).`
-   For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../../ayon/web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page. When the install step is the only step, it is a sentence without the `1. `, so the section doesn't read as a list with missing steps.
+   **With a setup guide** (a page in `docs/guides/admin/` with `guide_for: <addon>`): one line that links the guide, `[Setting up Deadline](../../../guides/admin/addons/deadline.md) goes through it step by step. This is where each part is set:`, and a table `| Part | Where |` with a row for each thing to set, that links the setting, service or tab. No steps, and no explanation: a fact that is missing in the guide goes into the guide. An application addon names the `ayon+settings://applications/applications/<name>` URI in the table.
+   **Without a setup guide**: numbered steps. Step 1 is always `1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).`
+   For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../ayon/how-ayon-works/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page. When the install step is the only step, it is a sentence without the `1. `, so the section doesn't read as a list with missing steps.
    Anything to install or set up outside AYON belongs here, as a step or as an H3 below the steps or the table: installing a Qt binding or Python dependencies by hand (Blender, Resolve), per-version environment variables (Fusion), a plugin built from the addon (Unreal). Commands come in `<Tabs groupId="os">` with a `windows` and a `unix` ("Linux & macOS") tab, `cd` into the folder first (no `cd /d`), and use placeholders instead of versions in paths (`<Blender folder>\<version>\python\bin`, `py3<N>_inst`).
 **Feature sections** (optional): a feature that needs more explanation than a Features bullet, and spans several surfaces, gets an H2 of its own here, named after the feature (SiteSync's `## Sync`), like the content H2s of a web UI page. Its Features bullet links to it. Files that go outside AYON, such as the plug-ins of a farm manager's repository, get an H2 of their own here too (Deadline's `## Deadline repository plug-ins`, Royal Render's `## Files for RR_ROOT`). A feature that belongs to one surface stays under that surface's H2, and a large one gets its own page instead (see Subpages).
 5. **Frontend**: a link to each tab page, then the smaller additions (menu entries, web actions) as bullets.
@@ -204,14 +216,14 @@ sources:                         # the tag the facts come from; not help.ayon.ap
 Next to `index.md`, only these:
 
 - `settings.md`: when the addon has settings (see the Settings pages in this repo for the `<Setting>` layout, and [Scope](#scope)).
-- One page per tab the addon adds to the web app, named after the tab (`kitsu-tab.md`, `reports-tab.md`). It uses `<PageInfo />` instead of `<AddonInfo />`, with `ui_purpose`, `ui_location`, `ui_access` and, when known, `ui_url` in the front matter. It follows the layout of the web UI pages (such as `ayon/web-ui/production-tracking/overview.md`):
+- One page per tab the addon adds to the web app, named after the tab (`kitsu-tab.md`, `reports-tab.md`). It uses `<PageInfo />` instead of `<AddonInfo />`, with `ui_purpose`, `ui_location`, `ui_access` and, when known, `ui_url` in the front matter. It follows the layout of the web UI pages (such as `reference/web-ui/production-tracking/overview.md`):
   1. The screenshot of the tab, then an intro paragraph: what the tab shows and does, and the related pages.
   2. What the tab shows: one or more H2s named after the parts of the tab (`## Graph`, `## Pairing list`), with H3s for their parts.
   3. `## Controls and interactions`: H3s for the toolbars, menus, dialogs, keyboard shortcuts and other actions.
   4. `## <Icon name="power-pack" /> Power features`, only for additions that need the Power Pack.
   5. `## Related`.
 - `pipeline.md` for application integrations, and for other addons whose pipeline part is too large for the index (Deadline Cloud), with the title `<App> pipeline` and the sidebar label `Pipeline`. Nuke's page is the model:
-  - `## Menus` > `### AYON menu`: prose that links the [AYON menu](website/docs/pipeline/ayon-menu.md) page and says only what differs for the application; no list of the tools.
+  - `## Menus` > `### AYON menu`: prose that links the [AYON menu](website/docs/reference/pipeline/ayon-menu.md) page and says only what differs for the application; no list of the tools.
   - `## Products`: a table `| Product base type | Creator | What is published |`.
   - `## Creating products`: the creators' options as bullets.
   - `## Publishing` > `### What a publish does`: Collect, Validate, Extract and Integrate as bold-label bullets; then `### Validators`, one bullet per validator saying when it fails.
@@ -249,12 +261,12 @@ Read them from the addon's settings models: a field's `scope=[...]`, where no `s
 - Impersonal, for the whole docs: no "you" or "your" ("the link types to create", "the studio's workflow"); steps use the imperative ("Install the addon"). Interface text is quoted exactly, even when it says "you". Developer tutorials may address the reader.
 - Facts come from the code of the released tag. A help article is a source to absorb and verify, not to link.
 - Released features only, no PR links.
-- Shared content is written once and linked: the [AYON menu](website/docs/pipeline/ayon-menu.md), the [shared validators](website/docs/addons/core/pipeline.md) of Core, the user guides.
+- Shared content is written once and linked: the [AYON menu](website/docs/reference/pipeline/ayon-menu.md), the [shared validators](website/docs/reference/addons/core/pipeline.md) of Core, the user guides.
 - Screenshots: webp in the page's `assets/` folder. A small screenshot next to the point it shows goes in `<Columns widths="60 40">`, saved at the size it should show. Screenshots not taken yet are an HTML comment: `<!-- screenshot: what it shows -->`.
 - Notes that matter go in admonitions (`:::tip`, `:::note`, `:::caution`, `:::info`), not in plain text.
 - Written for admins and artists, not developers: no class names, internal ids (action identifiers, creator identifiers, families, numeric access levels), storage or transport details (Redis, WebSockets, temp folders), or URL formats. Name a plugin by the label users see, such as **Extract burnins (Premium)**.
 - Requirements list only what the reader has to provide, one short line each, without "tested with" versions; an optional addon says "optional:" and what it is needed for: another addon and what it is for ("The 3rd party binaries addon, for FFmpeg"), an application, credentials. Python libraries come with the bundle's dependency package: say so and ask for a recent one, since users can't check its contents. A requirement of another addon on this one belongs on that other page.
-- Publish plugins are bold-label bullets of what happens (Collect, Validate, Extract…), like Core's [Publishing](website/docs/addons/core/pipeline.md#publishing), not plugin tables. Launcher commands are a `| Command | What it does |` table.
+- Publish plugins are bold-label bullets of what happens (Collect, Validate, Extract…), like Core's [Publishing](website/docs/reference/addons/core/pipeline.md#publishing), not plugin tables. Launcher commands are a `| Command | What it does |` table.
 - Settings that appear in the project settings but are read only from the studio settings get a `:::note Project settings have no effect` (see SSO, Keycloak, 3rd party binaries). No "off by default" notes: the settings page shows the defaults.
 - A setting, page or term that is deprecated goes in a section of its own with a `:::danger` or `:::caution` (see Applications > Legacy application and tool attributes).
 - A feature that is in the released code but doesn't work stays documented, with a `:::warning` that says what fails and the workaround (see Clockify > ftrack actions), and gets an issue in the addon's repo.

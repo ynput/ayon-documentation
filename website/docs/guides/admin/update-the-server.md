@@ -19,7 +19,7 @@ Never skip this. An update can change the database, and then the old server can'
 
 :::
 
-[Back up the server](../../ayon/deployment/on-premise.md#how-to-back-up-and-restore-projects-or-the-whole-server), and check that the file is really there.
+[Back up the server](../../reference/ayon/deployment/on-premise.md#how-to-back-up-and-restore-projects-or-the-whole-server), and check that the file is really there.
 
 ## Update
 
@@ -32,7 +32,7 @@ docker compose up -d
 
 It takes a minute or two. Then sign in, open a project, and start an application from a workstation.
 
-[Updating](../../ayon/deployment/on-premise.md#updating) explains how to choose a certain version instead of the latest.
+[Updating](../../reference/ayon/deployment/on-premise.md#updating) explains how to choose a certain version instead of the latest.
 
 ## Go back
 

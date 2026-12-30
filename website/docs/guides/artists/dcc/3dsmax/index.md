@@ -48,5 +48,5 @@ No. Build your scene the way you like. You select what you want to share, and th
 
 ## Learn more
 
-- [3ds Max addon](../../../../addons/3dsmax/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/3dsmax/pipeline.md): every product, loader and publish check.
+- [3ds Max addon](../../../../reference/addons/3dsmax/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/3dsmax/pipeline.md): every product, loader and publish check.

@@ -13,7 +13,7 @@ You don't have to start Maya to find out if the rig is published. The **Browser*
 
 Click the AYON icon in the tray and choose **Browser**. Pick a project and a folder, and you see its products, their versions and thumbnails.
 
-![Products as cards](../../../pipeline/assets/loader/browser-cards.webp)
+![Products as cards](../../../reference/pipeline/assets/loader/browser-cards.webp)
 
 Right-click a product for things you can do without a scene: open its folder, copy the path or the file, or play it if your studio has a player set up.
 

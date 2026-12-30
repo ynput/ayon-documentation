@@ -35,7 +35,7 @@ Start Houdini from AYON and load an asset by its URI. If it appears, you're done
 
 :::caution Maya 2026.2
 
-It comes with two versions of USD, and the resolver only works with the newer one. [OpenUSD in Maya](../../../pipeline/openusd.md#maya) says what to set.
+It comes with two versions of USD, and the resolver only works with the newer one. [OpenUSD in Maya](../../../reference/pipeline/openusd.md#maya) says what to set.
 
 :::
 
@@ -84,5 +84,5 @@ For more detail in the log, set the **Resolver log level** to *Info*, and `TF_DE
 
 ## Learn more
 
-- [OpenUSD in the pipeline](../../../pipeline/openusd.md): entity URIs, pinning and mapping in full.
-- [OpenUSD settings](../../../addons/usd/settings.md)
+- [OpenUSD in the pipeline](../../../reference/pipeline/openusd.md): entity URIs, pinning and mapping in full.
+- [OpenUSD settings](../../../reference/addons/usd/settings.md)

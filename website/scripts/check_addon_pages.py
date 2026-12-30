@@ -2,7 +2,7 @@
 
     python scripts/check_addon_pages.py [--status path/to/prepare_status.json]
 
-Checks, for every docs/addons/<addon>/ folder:
+Checks, for every docs/reference/addons/<addon>/ folder:
   - index.md exists (settings.md only for addons that have settings)
   - front matter keys: title, description, addon, addon_repo, addon_version, verified,
     addon_category (index.md)
@@ -40,7 +40,7 @@ import sys
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ADDONS = DOCS / "addons"
+ADDONS = DOCS / "reference" / "addons"
 GUIDES = DOCS.parent / "src" / "data" / "addon-guides.json"
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 REQUIRED = ("title", "description", "addon", "addon_repo", "addon_version", "verified")
@@ -134,7 +134,7 @@ def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
         steps = re.findall(r"^\d+\. ", setup, re.M)
         guide = setup_guide(addon.name)
         if guide:
-            if not re.match(rf"\[[^\]]+\]\(\.\./\.\./{re.escape(guide)}(?:/index)?\.md\)", first):
+            if not re.match(rf"\[[^\]]+\]\(\.\./\.\./\.\./{re.escape(guide)}(?:/index)?\.md\)", first):
                 out.append(f"{name}: Setting up must start with a link to the setup guide, {guide}.md")
             if GUIDE_HEAD not in setup:
                 out.append(f"{name}: Setting up of an addon with a setup guide needs a table with the header `{GUIDE_HEAD}`")

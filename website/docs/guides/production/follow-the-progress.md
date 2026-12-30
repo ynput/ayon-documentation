@@ -38,6 +38,6 @@ Too many tasks in progress usually means that somebody is being interrupted. It'
 
 ## Let AYON do the counting
 
-With the Power Pack, the Overview adds up its columns: how many tasks are open, how many frames a sequence has. And attributes can be [calculated](../../addons/power-pack/calculated-attributes.md), for example the length of a shot from its first and last frame.
+With the Power Pack, the Overview adds up its columns: how many tasks are open, how many frames a sequence has. And attributes can be [calculated](../../reference/addons/power-pack/calculated-attributes.md), for example the length of a shot from its first and last frame.
 
 For charts and trends, see [Report on the production](report-on-the-production.md).

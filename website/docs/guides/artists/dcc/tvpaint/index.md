@@ -52,5 +52,5 @@ Windows asks if it may copy a few files into TVPaint. Choose **Replace the file 
 
 ## Learn more
 
-- [TVPaint addon](../../../../addons/tvpaint/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/tvpaint/pipeline.md): every product, loader and publish check.
+- [TVPaint addon](../../../../reference/addons/tvpaint/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/tvpaint/pipeline.md): every product, loader and publish check.

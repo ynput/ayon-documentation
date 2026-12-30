@@ -55,4 +55,4 @@ One profile can also have several outputs, such as one for your team and one for
 
 ## Learn more
 
-- [Premium burnins settings](../../../addons/premium-burnins/settings.md): every option.
+- [Premium burnins settings](../../../reference/addons/premium-burnins/settings.md): every option.

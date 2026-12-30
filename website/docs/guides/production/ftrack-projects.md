@@ -39,4 +39,4 @@ If it has to change, omit the old shot and create a new one. When you're not sur
 
 ## Learn more
 
-- [ftrack addon](../../addons/ftrack/index.md): every action, and what's synced.
+- [ftrack addon](../../reference/addons/ftrack/index.md): every action, and what's synced.

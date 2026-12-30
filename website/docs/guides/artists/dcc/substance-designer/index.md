@@ -35,5 +35,5 @@ Not in your graphs. Just leave the **AYON metadata** of the package alone, becau
 
 ## Learn more
 
-- [Substance Designer addon](../../../../addons/substance-designer/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/substance-designer/pipeline.md): every product, loader and publish check.
+- [Substance Designer addon](../../../../reference/addons/substance-designer/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/substance-designer/pipeline.md): every product, loader and publish check.

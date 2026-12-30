@@ -132,4 +132,4 @@ uv run python tests/client/ayon_core/ui/visual_utils.py --show-refs
 
 - [Core UI library](core-ui.md)
 - [Pipeline testing](../pipeline-testing.md)
-- [Core addon](../../addons/core/index.md)
+- [Core addon](../../reference/addons/core/index.md)

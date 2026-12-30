@@ -83,4 +83,4 @@ Remove sites and roots you no longer use. AYON keeps looking for them, and that 
 
 ## Learn more
 
-- [Site Sync settings](../../../addons/sitesync/settings.md): every option of the providers.
+- [Site Sync settings](../../../reference/addons/sitesync/settings.md): every option of the providers.

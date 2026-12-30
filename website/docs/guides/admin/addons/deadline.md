@@ -40,7 +40,7 @@ In the Deadline Monitor, turn on **Super User Mode**, open **Configure Plugins**
 
 ## 3. Tell AYON about Deadline
 
-In the addon's settings, enter the address of the web service under **Deadline URLs**. If it asks for a password, turn on **Require authentication** and enter it here, or let each artist enter their own in the [site settings](../../../addons/deadline/settings.md#site-settings).
+In the addon's settings, enter the address of the web service under **Deadline URLs**. If it asks for a password, turn on **Require authentication** and enter it here, or let each artist enter their own in the [site settings](../../../reference/addons/deadline/settings.md#site-settings).
 
 Do you have more than one Deadline? Add each with its own name, and choose the one a project uses under **Selected Deadline server name** in the project's settings.
 
@@ -78,5 +78,5 @@ Every node that starts registers with AYON. With hundreds of them, set `AYON_SIT
 
 ## Learn more
 
-- [Deadline settings](../../../addons/deadline/settings.md): every option, for each application.
+- [Deadline settings](../../../reference/addons/deadline/settings.md): every option, for each application.
 - [Rendering on the farm](../../artists/addons/deadline.md): what artists see.

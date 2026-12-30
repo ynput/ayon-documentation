@@ -33,5 +33,5 @@ Only one thing: AYON keeps its data in the **Project Notes**. You can write your
 
 ## Learn more
 
-- [3DEqualizer addon](../../../../addons/3dequalizer/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/3dequalizer/pipeline.md): every product, loader and publish check.
+- [3DEqualizer addon](../../../../reference/addons/3dequalizer/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/3dequalizer/pipeline.md): every product, loader and publish check.

@@ -46,4 +46,4 @@ Checkpoints are huge, so don't keep them on every machine. In the profile, add a
 
 ## Learn more
 
-- [ComfyUI pipeline](../../../addons/comfyui/pipeline.md): the connection, the ports and reverse proxies.
+- [ComfyUI pipeline](../../../reference/addons/comfyui/pipeline.md): the connection, the ports and reverse proxies.

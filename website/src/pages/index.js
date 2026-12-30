@@ -17,31 +17,31 @@ const links = [
     {
         title: "AYON",
         bio: "How AYON works, and how to deploy the server and set up workstations",
-        to: "docs/ayon/how-ayon-works",
+        to: "docs/reference/ayon/how-ayon-works",
         button: "How AYON works",
     },
     {
         title: "Web UI",
         bio: "Every page, button and setting of the web app, in the order of the app",
-        to: "docs/ayon/web-ui",
+        to: "docs/reference/web-ui",
         button: "Overview",
     },
     {
         title: "Pipeline",
         bio: "How the pipeline works from launch to publish, and how to configure it",
-        to: "docs/pipeline",
+        to: "docs/reference/pipeline",
         button: "Introduction",
     },
     {
         title: "Ynput Cloud",
         bio: "AYON subscriptions and servers hosted by Ynput",
-        to: "docs/ynput-cloud",
+        to: "docs/reference/ynput-cloud",
         button: "Ynput Cloud",
     },
     {
         title: "Addons",
         bio: "Every addon: what it adds to AYON, how to set it up, and its settings",
-        to: "docs/addons",
+        to: "docs/reference/addons",
         button: "All addons",
     },
     {

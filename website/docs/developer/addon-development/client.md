@@ -25,7 +25,7 @@ The client code of an addon runs on workstations: in the launcher, in the tray, 
 ## How the client code is loaded
 
 1. The package holds the client code as `private/client.zip`. The server offers it for download only when this file exists.
-2. The launcher downloads the `client.zip` of each addon version in the [bundle](../../ayon/how-ayon-works/bundles.md) and unpacks it into its local storage as `addons/<name>_<version>/`. `AYON_ADDONS_DIR` sets another folder.
+2. The launcher downloads the `client.zip` of each addon version in the [bundle](../../reference/ayon/how-ayon-works/bundles.md) and unpacks it into its local storage as `addons/<name>_<version>/`. `AYON_ADDONS_DIR` sets another folder.
 3. In a [dev bundle](../developer-mode.md#addon-client-code), an addon with its addon directory switched on is read from that path instead.
 4. Core adds the addon folder to `sys.path` and imports every Python package or module in it, so the folder named by `client_dir` is imported by its name, for example `import my_addon`. Files and folders with a dot in the name, `setup.py` and `start.py` are skipped.
 5. A module is kept when it has a subclass of `AYONAddon` among its attributes. The class must therefore be importable from the package's `__init__.py`. A folder with no such module logs `Addon <name> <version> has no content to import`.
@@ -129,7 +129,7 @@ def get_launch_hook_paths(self, app):
 
 ## Command line
 
-The `cli` method adds commands under the launcher's `addon` command. It gets a click group and adds the addon's own group to it. Usage of addon commands is described in [Addon commands](../../pipeline/launcher-command-line.md#addon-commands).
+The `cli` method adds commands under the launcher's `addon` command. It gets a click group and adds the addon's own group to it. Usage of addon commands is described in [Addon commands](../../reference/pipeline/launcher-command-line.md#addon-commands).
 
 `ayon_core.addon.click_wrap` defines the commands with the same API as `click`, without importing `click` in the addon: the `click` version of AYON is not compatible with the one in some applications. `to_click_obj()` turns the group into a click object.
 
@@ -202,7 +202,7 @@ async def _get_status(self, request):
 
 ## Python dependencies
 
-The client code runs on the Python modules of the launcher and of the bundle's dependency package. Modules the addon needs on top of these go into `client/pyproject.toml`, from which the AYON dependencies tool builds the [dependency package](../../ayon/web-ui/studio/bundles.md#dependency-packages). The sections of that file are described in [Addons and pipeline](../requirements.md#addons-and-pipeline).
+The client code runs on the Python modules of the launcher and of the bundle's dependency package. Modules the addon needs on top of these go into `client/pyproject.toml`, from which the AYON dependencies tool builds the [dependency package](../../reference/web-ui/studio/bundles.md#dependency-packages). The sections of that file are described in [Addons and pipeline](../requirements.md#addons-and-pipeline).
 
 ## Talking to the server
 
@@ -265,4 +265,4 @@ The tray then shows **My Tool** in its menu. More complete examples are the clie
 - [Server side](server.md)
 - [Host integration](host-integration.md)
 - [Developer mode](../developer-mode.md)
-- [Launcher command line](../../pipeline/launcher-command-line.md)
+- [Launcher command line](../../reference/pipeline/launcher-command-line.md)

@@ -51,4 +51,4 @@ Some work happens outside of them:
 
 ## Learn more
 
-- [Pipeline tools](../../pipeline/pipeline-tools.md): every window and option of the AYON menu.
+- [Pipeline tools](../../reference/pipeline/pipeline-tools.md): every window and option of the AYON menu.

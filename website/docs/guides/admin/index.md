@@ -60,5 +60,5 @@ The setup of single applications, trackers, sign-in and addons is in the list on
 
 ## Learn more
 
-- [Studio settings](../../ayon/web-ui/studio/index.md): every page and option.
-- [How AYON works](../../ayon/how-ayon-works/index.md): bundles, permissions and settings in depth.
+- [Studio settings](../../reference/web-ui/studio/index.md): every page and option.
+- [How AYON works](../../reference/ayon/how-ayon-works/index.md): bundles, permissions and settings in depth.

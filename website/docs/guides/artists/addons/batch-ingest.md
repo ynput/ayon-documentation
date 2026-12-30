@@ -25,7 +25,7 @@ Open the **Tray Publisher** from the AYON icon in the tray, choose your project,
 
 You get a table with everything it recognized.
 
-![The Batch Ingest window](../../../addons/batch-ingest/assets/batch-ingest-window.webp)
+![The Batch Ingest window](../../../reference/addons/batch-ingest/assets/batch-ingest-window.webp)
 
 Take a minute for this step. Turn on what you want to publish, and look at the **Folder**, **Task** and **Version** columns. Double-click a cell to change it. If a whole block is wrong, select the rows and edit one of them, and the others follow.
 
@@ -44,4 +44,4 @@ Click **Add to Publisher**. If new shots will be created, you see them first. Th
 
 ## Learn more
 
-- [Batch Ingest addon](../../../addons/batch-ingest/index.md): how files become products, and every part of the window.
+- [Batch Ingest addon](../../../reference/addons/batch-ingest/index.md): how files become products, and every part of the window.

@@ -34,5 +34,5 @@ Yes, two things. Publish through the **AYON** save nodes, because ComfyUI's own 
 
 ## Learn more
 
-- [ComfyUI addon](../../../../addons/comfyui/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/comfyui/pipeline.md): every product, loader and publish check.
+- [ComfyUI addon](../../../../reference/addons/comfyui/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/comfyui/pipeline.md): every product, loader and publish check.

@@ -44,5 +44,5 @@ Only that you save with AYON's Workfiles. The file SpeedTree starts with is thro
 
 ## Learn more
 
-- [SpeedTree addon](../../../../addons/speedtree/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/speedtree/pipeline.md): every product, loader and publish check.
+- [SpeedTree addon](../../../../reference/addons/speedtree/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/speedtree/pipeline.md): every product, loader and publish check.

@@ -61,5 +61,5 @@ It needs your **statuses** to be honest. Progress, reports and deliveries are al
 
 ## Learn more
 
-- [Project pages](../../ayon/web-ui/production-tracking/index.md): every column, filter and button of the web app.
-- [What the pipeline brings to a production](../../pipeline/for-production.md): what you gain when artists publish through AYON.
+- [Project pages](../../reference/web-ui/production-tracking/index.md): every column, filter and button of the web app.
+- [What the pipeline brings to a production](../../reference/pipeline/for-production.md): what you gain when artists publish through AYON.

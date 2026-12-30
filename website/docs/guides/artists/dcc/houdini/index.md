@@ -27,7 +27,7 @@ To see what the others see, open **Load...**, find your model, and right-click i
 </Column>
 <Column>
 
-![The AYON menu in Houdini, with the context on top](../../../../addons/houdini/assets/ayon-menu.webp)
+![The AYON menu in Houdini, with the context on top](../../../../reference/addons/houdini/assets/ayon-menu.webp)
 
 </Column>
 </Columns>
@@ -50,5 +50,5 @@ Mostly not. Build your networks the way you like. The rules of your studio are c
 
 ## Learn more
 
-- [Houdini addon](../../../../addons/houdini/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/houdini/pipeline.md): every product, loader and publish check.
+- [Houdini addon](../../../../reference/addons/houdini/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/houdini/pipeline.md): every product, loader and publish check.

@@ -41,5 +41,5 @@ The extension is usually installed for you. If it isn't in **Window → Extensio
 
 ## Learn more
 
-- [Premiere Pro addon](../../../../addons/premiere-pro/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/premiere-pro/pipeline.md): every product, loader and publish check.
+- [Premiere Pro addon](../../../../reference/addons/premiere-pro/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/premiere-pro/pipeline.md): every product, loader and publish check.

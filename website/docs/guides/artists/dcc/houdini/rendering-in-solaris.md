@@ -108,5 +108,5 @@ The AOV is part of the product name through `<_{Aov}>` in the studio's naming se
 
 ## Learn more
 
-- [Render products and AOV names](../../../../addons/houdini/pipeline.md#render-products-and-aov-names): how the names are built, for every renderer
+- [Render products and AOV names](../../../../reference/addons/houdini/pipeline.md#render-products-and-aov-names): how the names are built, for every renderer
 - [OpenUSD in Houdini](openusd.md): publishing the assets and shots you render

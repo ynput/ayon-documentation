@@ -23,7 +23,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ADDONS = Path(__file__).resolve().parent.parent / "docs" / "addons"
+ADDONS = Path(__file__).resolve().parent.parent / "docs" / "reference" / "addons"
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 URL = re.compile(r"https?://[^\s)>\]\"'`]+")
 

@@ -85,4 +85,4 @@ Do you want to start your own viewer from AYON? Add it under **Additional applic
 
 ## Learn more
 
-- [Applications settings](../../addons/applications/settings.md): every field, and the full syntax of the environments.
+- [Applications settings](../../reference/addons/applications/settings.md): every field, and the full syntax of the environments.

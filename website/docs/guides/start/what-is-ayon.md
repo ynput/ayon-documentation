@@ -65,7 +65,7 @@ AYON suits studios of any size. The difference is felt most in studios that have
 | **Deliver** | Hand off versions to clients and vendors. |
 | **Report** | Progress across departments, and a Reports dashboard with key metrics. |
 
-Some features come with addons that need a subscription, marked in the [addons catalogue](../../addons/index.md).
+Some features come with addons that need a subscription, marked in the [addons catalogue](../../reference/addons/index.md).
 
 ## Use it your way
 
@@ -103,4 +103,4 @@ AYON grew out of a line of open-source pipeline projects, each built on the one 
 ## What's next
 
 - [Try AYON](try-ayon.md): look around in a finished project, without installing anything.
-- [How AYON works](../../ayon/how-ayon-works/index.md): the server, the launcher, addons and services, and the ways a studio can set them up.
+- [How AYON works](../../reference/ayon/how-ayon-works/index.md): the server, the launcher, addons and services, and the ways a studio can set them up.

@@ -23,7 +23,7 @@ This guide creates the folders and tasks of a project from a spreadsheet, such a
 
 **Download template** gives a file with the expected columns to start from.
 
-![The Upload file stage of the import dialog](../../ayon/assets/web-ui/import-csv/upload.webp)
+![The Upload file stage of the import dialog](../../reference/web-ui/assets/import-csv/upload.webp)
 
 ## 2. Map the columns
 
@@ -34,7 +34,7 @@ Columns with a name that AYON knows are matched already. For each one marked in 
 
 **Path** and **Entity type** are required. Click **Continue** when all columns are resolved.
 
-![The Map columns stage, with Shot mapped to Path and Vendor ID skipped](../../ayon/assets/web-ui/import-csv/map-columns.webp)
+![The Map columns stage, with Shot mapped to Path and Vendor ID skipped](../../reference/web-ui/assets/import-csv/map-columns.webp)
 
 ## 3. Review the values
 
@@ -44,7 +44,7 @@ Check the values of each column in the **Columns** list. For a value that AYON d
 - **Create** it, for example a new status, or
 - **Skip** it.
 
-![The Review values stage, with priorities being mapped](../../ayon/assets/web-ui/import-csv/review-values.webp)
+![The Review values stage, with priorities being mapped](../../reference/web-ui/assets/import-csv/review-values.webp)
 
 ## 4. Preview and import
 
@@ -52,7 +52,7 @@ Check the values of each column in the **Columns** list. For a value that AYON d
 2. If something is wrong, go **Back** and change the mapping.
 3. Click **Import data**.
 
-![The Preview result stage with its counters](../../ayon/assets/web-ui/import-csv/preview.png)
+![The Preview result stage with its counters](../../reference/web-ui/assets/import-csv/preview.png)
 
 ## Import the same sheet again
 
@@ -60,5 +60,5 @@ A row with the path of an existing folder or task updates it, so an updated shot
 
 ## Learn more
 
-- [Import CSV](../../ayon/web-ui/dialogs/import-csv.md): every option, the columns that can be imported, and importing lists and users.
+- [Import CSV](../../reference/web-ui/dialogs/import-csv.md): every option, the columns that can be imported, and importing lists and users.
 - [Breaking down the work](build-the-shots-and-assets.md): the other ways to fill a project.

@@ -47,7 +47,7 @@ Each scope takes these keys:
 | Show the page only to managers and admins | `"manager": True` |
 | Show the page to all users | Skip setting `admin` or `manager` (the default) |
 
-`admin` and `manager` apply to addon pages in the `project` and `dashboard` scopes; the `settings` scope is for managers and admins anyway. The access levels are described in [Permissions](../../ayon/how-ayon-works/permissions.md).
+`admin` and `manager` apply to addon pages in the `project` and `dashboard` scopes; the `settings` scope is for managers and admins anyway. The access levels are described in [Permissions](../../reference/ayon/how-ayon-works/permissions.md).
 
 ## Types of frontend
 

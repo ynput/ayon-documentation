@@ -45,7 +45,7 @@ AI-written wiki of ayon-frontend.
 <Columns widths="65 35">
 <Column>
 
-Ynput publishes the images for deploying AYON on Docker Hub: the AYON server (`ynput/ayon`), the [AYON Service Host](../ayon/deployment/ash.md) (`ynput/ayon-ash`) and the services of the addons, such as `ynput/ayon-ftrack-processor`, which the AYON Service Host pulls and starts.
+Ynput publishes the images for deploying AYON on Docker Hub: the AYON server (`ynput/ayon`), the [AYON Service Host](../reference/ayon/deployment/ash.md) (`ynput/ayon-ash`) and the services of the addons, such as `ynput/ayon-ftrack-processor`, which the AYON Service Host pulls and starts.
 
 </Column>
 <Column>
@@ -61,7 +61,7 @@ All images published by Ynput.
 
 ## Addons API
 
-The API reference of each addon, generated from its code, is under **API** > [Addons](/api/addons). What each addon does and how to set it up is in the [Addons](../addons/index.md) catalogue.
+The API reference of each addon, generated from its code, is under **API** > [Addons](/api/addons). What each addon does and how to set it up is in the [Addons](../reference/addons/index.md) catalogue.
 
 ## Libraries
 

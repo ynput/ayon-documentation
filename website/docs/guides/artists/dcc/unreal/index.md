@@ -48,5 +48,5 @@ It needs its folder. Leave the structure in `/Content/AYON` as it is, and don't 
 
 ## Learn more
 
-- [Unreal Engine addon](../../../../addons/unreal/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/unreal/pipeline.md): every product, loader and publish check.
+- [Unreal Engine addon](../../../../reference/addons/unreal/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/unreal/pipeline.md): every product, loader and publish check.

@@ -45,5 +45,5 @@ No. Set up your nodes the way you like. In Silhouette, one node can even hold se
 
 ## Learn more
 
-- [Silhouette addon](../../../../addons/silhouette/index.md): what the addon adds and how it is set up.
-- [Pipeline reference](../../../../addons/silhouette/pipeline.md): every product, loader and publish check.
+- [Silhouette addon](../../../../reference/addons/silhouette/index.md): what the addon adds and how it is set up.
+- [Pipeline reference](../../../../reference/addons/silhouette/pipeline.md): every product, loader and publish check.

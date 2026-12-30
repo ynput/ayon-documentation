@@ -25,7 +25,7 @@ Store the username and the API key as two [secrets](../service-users-and-secrets
 
 ## 3. Start the services
 
-Press `V` twice and create the **leecher**, the **processor** and the **transmitter**, with the addon version from your production bundle. They need an [AYON Service Host](../../../ayon/deployment/ash.md) that can reach both servers.
+Press `V` twice and create the **leecher**, the **processor** and the **transmitter**, with the addon version from your production bundle. They need an [AYON Service Host](../../../reference/ayon/deployment/ash.md) that can reach both servers.
 
 Keep them running. What happens in ftrack while the leecher is off is lost to the automatic sync.
 
@@ -60,4 +60,4 @@ Turn them on one at a time, and watch what happens for a week. Two rules that pu
 
 ## Learn more
 
-- [ftrack addon](../../../addons/ftrack/index.md): all actions, automations and what's synced.
+- [ftrack addon](../../../reference/addons/ftrack/index.md): all actions, automations and what's synced.
