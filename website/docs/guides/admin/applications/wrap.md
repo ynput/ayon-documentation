@@ -65,7 +65,7 @@ To add a version, for example Wrap 2024:
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Wrap variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Wrap. Wrap isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the Wrap variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Wrap. Wrap isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Add the Tray Publisher addon to the production bundle for Wrap
 

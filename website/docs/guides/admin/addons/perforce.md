@@ -1,55 +1,68 @@
 ---
 title: "Set up Perforce"
 sidebar_label: "Perforce"
-description: "How to set up Perforce for Unreal projects in AYON: the p4 client, the server, workspace and stream names, the work template, and the render nodes."
+description: "How to set up Perforce for Unreal projects in AYON: the Perforce addon, the p4 client, the Perforce server, the names of depots, workspaces and streams, the work template of Unreal, the sign-in of the artists, and the render nodes."
 icon: perforce
 guide_for: perforce
 ---
 
 # Set up Perforce
 
-If your Unreal projects are in Perforce, AYON prepares the workspace of each artist and gets the files before Unreal opens.
+With the addon, AYON creates the Perforce workspace of the artist and syncs the Unreal project before Unreal opens. To set it up:
 
-You need the Perforce addon in your production bundle, see [Install and update addons](../install-and-update-addons.md). You also need [Unreal Engine](../applications/unreal.md), version 5.4 or newer.
+1. [Add the Perforce addon to the production bundle](#add-the-perforce-addon-to-the-production-bundle).
+2. [Install the p4 client for AYON](#install-the-p4-client-for-ayon) on the workstations and render nodes.
+3. [Turn on Perforce and set the server](#turn-on-perforce-and-set-the-server).
+4. [Set the names of the Perforce workspaces and depots](#set-the-names-of-the-perforce-workspaces-and-depots).
+5. [Set the Perforce stream of each task type](#set-the-perforce-stream-of-each-task-type), if you use streams.
+6. [Set where the Perforce workspace is on disk](#set-where-the-perforce-workspace-is-on-disk).
+7. [Let artists sign in to Perforce from the tray](#let-artists-sign-in-to-perforce-from-the-tray).
+8. [Prepare the render nodes for Perforce](#prepare-the-render-nodes-for-perforce), if Unreal renders on the farm.
 
-**In short**
+## Add the Perforce addon to the production bundle
 
-1. [Install `p4`](#1-install-p4) on workstations and render nodes.
-2. [Turn Perforce on](#2-turn-it-on) for the project, and enter your server.
-3. [Decide on the names](#3-decide-on-the-names) of workspaces and streams.
-4. [Say where the workspace goes](#4-say-where-it-goes) on disk.
-5. [Let artists sign in](#5-tell-your-artists) from the tray.
+Install the **Perforce** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). It works with [Unreal Engine](../applications/unreal.md) 5.4 and newer.
 
-## 1. Install p4
+## Install the p4 client for AYON
 
-AYON uses the Perforce command line client. Install `p4` on each machine, and make sure that it's on the `PATH`.
+AYON runs the Perforce command line client. Install `p4` on every workstation and render node, and add it to the `PATH`.
 
-## 2. Turn it on
+## Turn on Perforce and set the server
 
-In the project settings of the Perforce addon, enable it, and enter the host and the port of your Perforce server.
+<SettingLocation uri="ayon+settings://perforce" scope="studio project" />
 
-To see the Perforce menu in the tray, it also has to be on in the studio settings.
+Turn on **Enabled**, and set **Host name** and **Port** of the Perforce server. Do it in the project settings when only some projects use Perforce. The **Perforce** menu in the tray is shown only when it's also on in the studio settings.
 
-## 3. Decide on the names
+## Set the names of the Perforce workspaces and depots
 
-- **Depot:** normally the code of the project.
-- **Workspace:** normally the computer, the user and the project, so nobody shares one.
-- **Streams:** turn them on if you use them, and add a profile that says which task types work in which stream. A task type without a profile can't start Unreal.
+<SettingLocation uri="ayon+settings://perforce/workspace" scope="studio project" />
 
-## 4. Say where it goes
+- **Depot Name Template**: `{project[code]}` by default.
+- **Workspace Name Template**: the computer, the user and the project by default, so that nobody shares one.
 
-The workspace is created in the folder of the **Unreal work template**. Open the project's **Anatomy**, and check that it points to a folder on the artist's own disk, where a whole Unreal project fits.
+Keep `allwrite` and `clobber` in **Workspace Options**, since Unreal has to write to the files.
 
-In the settings of the Unreal addon, turn off **Allow project creation**, because the project comes from Perforce.
+## Set the Perforce stream of each task type
 
-## 5. Tell your artists
+<SettingLocation uri="ayon+settings://perforce/stream" scope="studio project" />
 
-They sign in once: click the AYON icon in the tray, and open the login under **Perforce**. [Working with Perforce in Unreal](../../artists/addons/perforce.md) is the page to send them.
+Streams are off by default, and the workspace is a classic one. With streams, turn on **Enabled**, and add a profile for every task type that uses Unreal, with its **Stream Name Template**. Unreal doesn't launch for a task type without a profile.
 
-## Rendering on the farm
+## Set where the Perforce workspace is on disk
 
-You need [Deadline](deadline.md). Each render node also needs a workspace with the name from your template, on the right stream. AYON doesn't create it there.
+The workspace is created in the work folder of the Unreal template in the **Anatomy** of the project. Set it to a folder on the disk of the workstation, with enough space for the whole Unreal project.
+
+In the settings of the Unreal addon, turn off **Allow project creation**, since the project comes from Perforce, see [Choose how Unreal projects are created](../applications/unreal.md#choose-how-unreal-projects-are-created). The workspace has to hold exactly one `.uproject` file.
+
+## Let artists sign in to Perforce from the tray
+
+Each artist signs in once, with **Perforce** in the tray menu of the AYON launcher. The guide for them is [Working with Perforce in Unreal](../../artists/addons/perforce.md).
+
+## Prepare the render nodes for Perforce
+
+Unreal renders on [Deadline](deadline.md). On each render node, create a workspace with the name of the **Workspace Name Template**, on the stream of the job. AYON doesn't create or switch it there, it only syncs it to the changelist of the submission.
 
 ## Learn more
 
-- [Perforce addon](../../../reference/addons/perforce/index.md) and its [settings](../../../reference/addons/perforce/settings.md)
+- [Perforce addon](../../../reference/addons/perforce/index.md)
+- [Perforce addon settings](../../../reference/addons/perforce/settings.md)

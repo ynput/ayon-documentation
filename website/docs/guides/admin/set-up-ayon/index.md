@@ -6,7 +6,13 @@ description: "The three parts of an AYON setup, the server, the service host and
 
 # Set up AYON
 
-However big your studio is, setting up AYON comes down to three parts: a **server**, a **service host** and the **workstations**.
+An AYON setup has three parts: a **server**, a **service host** and the **workstations**. To set it up:
+
+1. [Set up the AYON server](#set-up-the-ayon-server), on Ynput Cloud or on your own machine. This is enough to plan, track and review in the browser.
+2. [Set up the AYON Service Host](#set-up-the-ayon-service-host), for addons that work in the background, such as the trackers.
+3. [Set up the workstations for AYON](#set-up-the-workstations-for-ayon), to open applications and publish from AYON.
+
+The service host and the workstations can be added later.
 
 ```mermaid
 flowchart LR
@@ -17,37 +23,29 @@ flowchart LR
   S --> O["On your own machine"]
 ```
 
-**In short**
+## Set up the AYON server
 
-- You always need a **server**. To plan, track and review in the browser, that's enough.
-- To open applications and publish from AYON, you also need the **workstations**.
-- To connect a tracker, or for other addons that work in the background, you need a **service host**.
-
-You can start with the server and add the rest later.
-
-## 1. The server
-
-It holds your projects, people and settings, and it's what everyone opens in the browser. You need one, and you choose where it runs. AYON is the same on both.
+The server holds the projects, users and settings, and serves the web app. A studio has one. AYON is the same in both places.
 
 <Cards>
-<Card icon="cloud" title="On Ynput Cloud" href="/docs/guides/admin/set-up-ayon/cloud">Ynput runs it for you, with updates and backups. There's nothing to install.</Card>
-<Card icon="dns" title="Your own server" href="/docs/guides/admin/set-up-ayon/on-premise">You run it with Docker, on your own hardware or a virtual machine.</Card>
+<Card icon="cloud" title="On Ynput Cloud" href="/docs/guides/admin/set-up-ayon/cloud">Ynput runs the server, with updates and backups. There is nothing to install.</Card>
+<Card icon="dns" title="Your own server" href="/docs/guides/admin/set-up-ayon/on-premise">The studio runs the server with Docker, on its own hardware or a virtual machine.</Card>
 </Cards>
 
-## 2. The service host
+## Set up the AYON Service Host
 
-Some addons have a small program that has to run all the time, for example to keep AYON in step with ftrack, Flow or Kitsu. The service host is the machine that runs them. A server on Ynput Cloud already comes with one.
+Some addons have services: programs that run all the time, for example to sync AYON with ftrack, Flow or Kitsu. The service host runs them. A server on Ynput Cloud already has one, but it can't reach the storage of the studio.
 
 <Cards>
-<Card icon="lan" title="Service host" href="/docs/guides/admin/set-up-ayon/service-host">Run it next to your server, or on another machine.</Card>
+<Card icon="lan" title="Service host" href="/docs/guides/admin/set-up-ayon/service-host">Run it next to the server, or on another machine.</Card>
 </Cards>
 
-## 3. The workstations
+## Set up the workstations for AYON
 
-Every artist needs the AYON launcher, their applications, and access to your storage. So does every render node.
+Every workstation needs the AYON launcher, the applications, and access to the AYON server and the studio storage. So does every render node.
 
 <Cards>
-<Card icon="computer" title="Workstations" href="/docs/guides/admin/set-up-ayon/workstations">Install the launcher, reach the files, and set up render nodes and people at home.</Card>
+<Card icon="computer" title="Workstations" href="/docs/guides/admin/set-up-ayon/workstations">Install the launcher, reach the storage, and set up render nodes and remote artists.</Card>
 </Cards>
 
 ## Learn more

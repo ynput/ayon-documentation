@@ -80,7 +80,7 @@ Keep `--python-use-system-env` for every version: the AYON integration needs it 
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Blender variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Blender. Blender isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the Blender variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Blender. Blender isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Check PySide in Blender's Python
 
@@ -126,7 +126,7 @@ When the command fails with `No module named pip`, run the same Python with `-m 
 AYON submits Blender renders to Deadline's own Blender plug-in. No AYON plug-in is needed for Blender itself:
 
 1. In the Deadline Monitor, open **Tools > Configure Plugins > Blender** and set the Blender executables of the render nodes.
-2. Check that the AYON plug-in is installed and configured in the Deadline repository. It publishes the rendered frames and is the same for all applications, see [Setting up Deadline](../addons/deadline.md).
+2. Check that the AYON plug-in is installed and configured in the Deadline repository. It publishes the rendered frames and is the same for all applications, see [Set up Deadline](../addons/deadline.md).
 
 ## Learn more
 

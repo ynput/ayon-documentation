@@ -1,5 +1,5 @@
 ---
-title: AYON Service Host (ASH)
+title: Set up the AYON Service Host
 sidebar_label: "2. Service host"
 description: "Running the AYON Service Host (ASH) on premise: what it needs, running it in a separate stack or in the same Docker stack as the AYON server, its configuration, and stopping orphaned service containers."
 verified: 2026-11-06
@@ -13,28 +13,28 @@ sources:
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# AYON Service Host (ASH)
+# Set up the AYON Service Host
 
-The AYON Service Host (ASH) is a worker that runs the services of AYON addons as Docker containers. Like a farm node, it does the work that the AYON server hands out: the server records which services should run, and ASH starts and stops them. How this works is described in [Addon services](../../../reference/server/services.md); services are created and controlled on the [Services](../../../reference/web-ui/services.md) page of the web app.
+The AYON Service Host (ASH) runs the services of addons as Docker containers. The AYON server decides which services should run, and ASH starts and stops them. To set it up:
 
-This page is about running ASH on premise, next to a self-hosted server or as an additional worker for a server hosted on Ynput Cloud.
+1. [Check what the AYON Service Host needs](#check-what-the-ayon-service-host-needs): Docker, and the API key of a service user.
+2. Run the AYON Service Host, [in the same stack as the server](#run-the-ayon-service-host-in-the-same-stack-as-the-server) or [in a separate stack](#run-the-ayon-service-host-in-a-separate-stack), also on another machine.
+3. [Create the services in AYON](#create-the-services-in-ayon).
 
-:::note
-A server hosted on Ynput Cloud already has one ASH running in the cloud next to it.
-:::
+A server on Ynput Cloud already has one ASH in the cloud. Run one in the studio too when a service has to reach the studio storage or the farm, for example the Web Publisher.
 
-## Requirements
+How it works is described in [Addon services](../../../reference/server/services.md).
+
+## Check what the AYON Service Host needs
 
 - An **API key of a service user**. ASH only accepts service accounts. A service user is created on the Users page of the web app, or with `settings/template.json` of `ayon-docker`. ASH passes the key on to the services it starts.
 - The Docker socket, `/var/run/docker.sock`, mounted into the ASH container, so that ASH can start and stop containers.
 - A URL to the AYON server that is reachable from the worker.
 - Access to the Docker images of the services. In an air-gapped studio, the images have to be in the worker's local Docker image cache beforehand, for example with `docker load`, or available from a local registry mirror. When ASH cannot pull an image, it uses the one in the local cache.
 
-## Running ASH
+ASH is the Docker image [`ynput/ayon-ash`](https://hub.docker.com/r/ynput/ayon-ash/tags). The API keys and server addresses in the examples below have to be replaced with your own.
 
-ASH is distributed as the Docker image [`ynput/ayon-ash`](https://hub.docker.com/r/ynput/ayon-ash/tags). It can run in the same Docker stack as a self-hosted server, or separately from the server, on the server machine or on another one. The API keys and server URLs in the examples below are examples, to be replaced with the studio's own.
-
-### In the same stack as the server
+## Run the AYON Service Host in the same stack as the server
 
 The `ayon-docker` repository comes with an ASH worker, `docker-compose.worker.yml`, that runs in the same stack as the server. It is added to the stack in the `.env` file of the `ayon-docker` folder:
 
@@ -63,7 +63,7 @@ AYON_API_KEY=veryinsecurapikey
 docker compose up -d
 ```
 
-### In a separate stack
+## Run the AYON Service Host in a separate stack
 
 On the machine chosen for ASH, a folder such as `ayon-ash` holds a `docker-compose.yml`:
 
@@ -90,9 +90,11 @@ With `restart: unless-stopped`, the worker starts again whenever Docker starts, 
 docker compose up -d
 ```
 
-The worker then appears as a host when a service is created on the [Services](../../../reference/web-ui/services.md) page. If it does not, see [Troubleshooting](#troubleshooting).
+## Create the services in AYON
 
-## Configuration
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service**. The worker is offered as **Host**. If it isn't, see [When the AYON Service Host doesn't appear](#when-the-ayon-service-host-doesnt-appear). Which services an addon has is in its [setup guide](../addons/index.md).
+
+## Configure the AYON Service Host
 
 ASH has further optional settings, set as environment variables with the `AYON_` prefix. Each is added as a line in the `environment` section of the `worker` service, for example `- "AYON_LOG_LEVEL=INFO"`:
 
@@ -104,9 +106,7 @@ ASH has further optional settings, set as environment variables with the `AYON_`
 | `AYON_LOG_MODE` | `text` | Log format, `text` or `json`. |
 | `AYON_LOG_CONTEXT` | `False` | Print the log context along with the message. |
 
-## Troubleshooting
-
-### The worker does not appear on the Services page
+## When the AYON Service Host doesn't appear
 
 The worker's log gives the cause. It is shown from the folder of the worker's compose file:
 
@@ -118,11 +118,11 @@ In both setups on this page, `worker` is the name of the ASH service in the comp
 
 Example error messages:
 
-- `Unable to connect to the server... Retrying`: `AYON_SERVER_URL` is not reachable from inside the container, see [In a separate stack](#in-a-separate-stack).
+- `Unable to connect to the server... Retrying`: `AYON_SERVER_URL` is not reachable from inside the container, see [Run the AYON Service Host in a separate stack](#run-the-ayon-service-host-in-a-separate-stack).
 - `Unable to login. Error: 401`: `AYON_API_KEY` is wrong. Another error code means that `AYON_SERVER_URL` points to something other than the AYON server.
 - `Heartbeat: No response`, repeated: `AYON_API_KEY` belongs to a regular user. It has to be the API key of a service user.
 
-### Orphaned service containers
+## Stop orphaned containers of the AYON Service Host
 
 ASH runs each service as a container named `aysvc_<service name>` and stops it when the service should no longer run. If a container fails to stop, for example because its ASH worker is no longer running, it keeps running and is stopped by hand on the worker's machine:
 
@@ -133,7 +133,7 @@ docker stop <container_id>
 
 The container is removed when it stops.
 
-## Related
+## Learn more
 
 - [Addon services](../../../reference/server/services.md)
 - [Services](../../../reference/web-ui/services.md)

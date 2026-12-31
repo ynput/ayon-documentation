@@ -1,5 +1,5 @@
 ---
-title: Your own server
+title: Set up your own AYON server
 sidebar_label: Your own server
 description: "Running the AYON server on the studio's own machines with Docker: the host machine and prerequisites, the default deployment, HTTPS, email, and an FAQ on backups, migration, logs, monitoring and database access."
 verified: 2026-11-05
@@ -13,18 +13,20 @@ sources:
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Your own server
+# Set up your own AYON server
 
-An on-premise deployment, also called self hosting, runs the AYON server on infrastructure the studio manages: its own hardware or a virtual machine, in the studio or at a cloud provider. The official [ayon-docker](https://github.com/ynput/ayon-docker) repository provides a simple and direct way to deploy AYON. This setup can be run as it is or used as a reference for a customised setup. The studio updates, backs up and monitors the server.
+To run the AYON server on a machine of the studio, or on a virtual machine at a cloud provider:
 
-A self-hosted server can be connected to an AYON subscription on [Ynput Cloud](../../../reference/ynput-cloud/index.md).
+1. [Check the host machine of the AYON server](#check-the-host-machine-of-the-ayon-server): Docker, Git and enough resources.
+2. [Deploy the AYON server with Docker](#deploy-the-ayon-server-with-docker), and change the default password.
+3. [Serve AYON over HTTPS](#serve-ayon-over-https). Some features, such as the Review addon, need it.
+4. [Set up email for the AYON server](#set-up-email-for-the-ayon-server), for password resets and guest invitations.
+5. [Back up the AYON server](#back-up-the-ayon-server) regularly. The studio updates, backs up and monitors it.
+6. [Set up the AYON Service Host](service-host.md), if you use addons with services. It isn't part of the default deployment.
 
-:::tip AYON Service Host Deployment
+The deployment uses the official repository [ayon-docker](https://github.com/ynput/ayon-docker), as it is or as a reference for a setup of your own. A self-hosted server can be connected to a subscription on [Ynput Cloud](../../../reference/ynput-cloud/index.md).
 
-An [AYON Service Host](service-host.md) is needed for running addon services. It is not part of the default Compose file in the `ayon-docker` repository; its deployment options are on its own page.
-:::
-
-## Host machine specs and prerequisites
+## Check the host machine of the AYON server
 
 | Use | vCPU | RAM | Storage |
 |---|---|---|---|
@@ -47,7 +49,7 @@ When deploying the AYON server on:
 - macOS: Port 5000 is often taken by the AirPlay Receiver. Either set `AYON_STACK_SERVER_PORT=5001` or turn the AirPlay Receiver off in the system settings.
 :::
 
-## Default deployment
+## Deploy the AYON server with Docker
 
 The `docker compose` command starts the `server` container along with the `postgres` and `redis` containers. The optional `setup` command then creates the admin `admin` with the password `admin`, and the service user `service` with the API key `veryinsecurapikey`. See [Helper commands](../../../reference/server/configuration.md#helper-commands).
 
@@ -76,37 +78,35 @@ make setup
 
 The server answers on `http://localhost:5000/`. Without the `setup` command, the first visit asks to create an admin user. After the first sign-in, the [first-run setup](../../../reference/web-ui/dialogs/first-run-setup.md) offers to install the latest pipeline release.
 
-:::tip Skipping AYON server first run setup
+:::caution Change the default accounts
 
-A studio that uses AYON only as a production tracker can skip the first-run setup.
+The password of `admin` and the API key of `service` are the same in every deployment. Change both before others can reach the server.
+
 :::
 
-:::info
+A studio that uses AYON only as a production tracker can skip the first-run setup.
 
-### HTTPS with a reverse proxy
+## Serve AYON over HTTPS
 
 AYON can be served over HTTPS by placing a reverse proxy such as [Caddy](https://caddyserver.com/), [NGINX](https://nginx.org/) or [Traefik](https://traefik.io/traefik) in front of the `server` container.
 
 Running AYON server over HTTPS unlocks features that are restricted by web browsers when serving over plain HTTP, such as clipboard copy and paste and features used by addons like AYON Review.
 
 The `ayon-docker` repository does not provide an official HTTPS setup, as each studio can set it up in its own way. An example setup with Caddy is on the community forum: [Running a self-hosted AYON server with HTTPS](https://community.ynput.io/t/running-a-self-hosted-ayon-server-with-https/3289).
-:::
 
-## Configuration
+## Configure the AYON server
 
 The port, the version of the server, the password rules, sessions and logs are set with environment variables. The main ones, and where to write them, are in [Server configuration](../../../reference/server/configuration.md#environment-variables).
 
-### Email
+## Set up email for the AYON server
 
 To send emails, such as the ones for a forgotten password, the server needs an SMTP server, unless it's connected to an active Ynput Cloud subscription. The variables are in [Email](../../../reference/server/configuration.md#email).
 
-## Updating
+## Update the AYON server
 
 [Update the server](../update-the-server.md) goes through it: back up, update, check, and go back if something is wrong.
 
-## FAQ
-
-### How to back up and restore projects or the whole server?
+## Back up the AYON server
 
 A server is backed up with a database dump and a copy of the files it holds. A project is backed up the same way, for the project only.
 
@@ -117,15 +117,15 @@ A server is backed up with a database dump and a copy of the files it holds. A p
 
 A project dump contains the project's settings overrides. The published files and workfiles of a project are on the studio storage and are backed up with it.
 
-### How to back up the settings?
+### Back up the AYON settings
 
 There is no dedicated tool for backing up settings. They can be read through the REST API: the list of addons and versions ([`get all settings`](/api#tag/Addons/operation/get_all_settings)), the studio overrides of each addon ([`get_raw_addon_studio_overrides`](/api#tag/Addons/operation/get_raw_addon_studio_overrides)) and the project overrides of each addon and project ([`get_raw_addon_project_overrides`](/api#tag/Addons/operation/get_raw_addon_project_overrides)), or the equivalent functions of the AYON Python API. Saving and versioning the result is up to the studio.
 
-### How to move projects between servers?
+### Move projects between AYON servers
 
 A project moves to another AYON server by restoring a project backup or a full server backup there. For a server hosted on Ynput Cloud, the migration is done by AYON support.
 
-### How to view the server logs?
+## View the logs of the AYON server
 
 In the web app, on the [Event Viewer](../../../reference/web-ui/event-viewer.md) page.
 
@@ -137,11 +137,11 @@ docker compose logs -t -n 1000 server
 
 The levels shown in each are set by `AYON_LOG_LEVEL_DB` (Event Viewer) and `AYON_LOG_LEVEL` (Docker log), see [Configuration](../../../reference/server/configuration.md#environment-variables).
 
-### How to monitor the resources the server uses?
+## Monitor the resources of the AYON server
 
 `docker stats` shows the CPU, memory, network and disk use of the three containers. It is the way to see how much a running server uses and whether the machine needs to change.
 
-### How to see the release information of the server?
+## See the release information of the AYON server
 
 The release information of a running server is in the `RELEASE` file of the server image:
 
@@ -149,7 +149,7 @@ The release information of a running server is in the `RELEASE` file of the serv
 docker compose exec server cat RELEASE
 ```
 
-### How to connect to the database directly?
+## Connect to the AYON database
 
 :::caution
 
@@ -158,7 +158,7 @@ Direct access gives full control over the AYON database: data can be read, added
 
 The `dbshell` target opens a Postgres shell. A graphical client such as pgAdmin needs the Postgres port published: the `postgres` service in `docker-compose.yml` gets `ports: - 5432:5432`, and the containers are rebuilt. The user name, password and database are the ones in `AYON_POSTGRES_URL`. A step-by-step guide for pgAdmin is on the community forum: [How to connect to AYON database via pgAdmin](https://community.ynput.io/t/how-to-connect-to-ayon-database-via-pgadmin/3288).
 
-## Related
+## Learn more
 
 - [Server configuration](../../../reference/server/configuration.md): variables, commands and folders
 - [AYON Service Host](service-host.md)

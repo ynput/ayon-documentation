@@ -22,11 +22,11 @@ Install the **Review** addon from the Market. It runs on the server only, so its
 
 ## Serve AYON over HTTPS for Review
 
-Review decodes the media in the browser, and browsers allow that only over HTTPS or on `localhost`. Over plain HTTP, a session shows **Review needs a secure connection**. On Ynput Cloud, HTTPS is already there. For a server of your own, see [HTTPS with a reverse proxy](../set-up-ayon/on-premise.md#https-with-a-reverse-proxy).
+Review decodes the media in the browser, and browsers allow that only over HTTPS or on `localhost`. Over plain HTTP, a session shows **Review needs a secure connection**. On Ynput Cloud, HTTPS is already there. For a server of your own, see [HTTPS with a reverse proxy](../set-up-ayon/on-premise.md#serve-ayon-over-https).
 
 ## Set up email for Review guests
 
-Guests get their invitation by email, so the AYON server has to be able to send emails, see [Email](../set-up-ayon/on-premise.md#email).
+Guests get their invitation by email, so the AYON server has to be able to send emails, see [Email](../set-up-ayon/on-premise.md#set-up-email-for-the-ayon-server).
 
 ## Choose where Review guests can comment
 

@@ -19,7 +19,7 @@ Never skip this. An update can change the database, and then the old server can'
 
 :::
 
-[Back up the server](set-up-ayon/on-premise.md#how-to-back-up-and-restore-projects-or-the-whole-server), and check that the file is really there.
+[Back up the server](set-up-ayon/on-premise.md#back-up-the-ayon-server), and check that the file is really there.
 
 ## Update
 
@@ -43,5 +43,5 @@ You get the latest version. To choose another one, set `AYON_STACK_SERVER_TAG` i
 
 ## What else may need an update
 
-- **Render farm plugins:** the Deadline and Royal Render plugins are installed on the farm by hand, so they don't update with the addon. See [Setting up Deadline](addons/deadline.md).
+- **Render farm plugins:** the Deadline and Royal Render plugins are installed on the farm by hand, so they don't update with the addon. See [Set up Deadline](addons/deadline.md).
 - **Services:** create them again when their addon has a new version.

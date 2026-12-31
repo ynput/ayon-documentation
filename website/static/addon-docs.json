@@ -861,6 +861,11 @@
  "ayon-workflow": {
   "docs": [
    {
+    "label": "Use it",
+    "icon": "play_arrow",
+    "url": "/docs/guides/artists/addons/workflow"
+   },
+   {
     "label": "Set it up",
     "icon": "settings",
     "url": "/docs/guides/admin/addons/workflow"

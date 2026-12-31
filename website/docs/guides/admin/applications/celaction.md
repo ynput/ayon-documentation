@@ -29,7 +29,7 @@ The [CelAction entry](../../../reference/addons/applications/settings.md#celacti
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the CelAction variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use CelAction. CelAction isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the CelAction variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use CelAction. CelAction isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Render CelAction on Deadline
 

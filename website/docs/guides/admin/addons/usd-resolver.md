@@ -1,65 +1,80 @@
 ---
-title: "Setting up the USD resolver"
+title: "Set up the USD resolver"
 sidebar_label: "USD resolver"
-description: "How to set up the AYON USD resolver, let assets follow the latest or hero version, pin versions for the farm, redirect a broken one, and debug it."
+description: "How to set up the AYON USD resolver: the USD addon, the binary distribution with the LakeFS keys, the aliases of your application versions, pinning files for the farm, redirecting an entity URI in a scene, and testing a URI with usdresolve."
 icon: openusd
 help_article: 4862376
 guide_for: usd
 ---
 
-# Setting up the USD resolver
+# Set up the USD resolver
 
-Normally, a USD file points to other files by their path, and always to that one version. With the resolver, it can point to *the latest chair*, and AYON finds out what that is when the file is opened.
+With the resolver, USD files refer to products by AYON entity URIs, which can follow the latest version, instead of file paths. To set it up:
 
-You need the OpenUSD addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the USD addon to the production bundle](#add-the-usd-addon-to-the-production-bundle).
+2. [Turn on the distribution of the USD resolver](#turn-on-the-distribution-of-the-usd-resolver). It's off by default, and needs keys from Ynput.
+3. [Add your application versions to the USD resolver](#add-your-application-versions-to-the-usd-resolver) as aliases.
+4. [Check the pinning file of the USD resolver for the farm](#check-the-pinning-file-of-the-usd-resolver-for-the-farm). It's on by default.
+5. [Test an entity URI with the USD resolver](#test-an-entity-uri-with-the-usd-resolver).
 
-Such a reference looks like this:
+## Add the USD addon to the production bundle
 
+Install the **USD** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
+
+## Turn on the distribution of the USD resolver
+
+<SettingLocation uri="ayon+settings://usd/distribution" scope="studio project" />
+
+1. Turn on **Enabled**.
+2. Ask Ynput support for the keys, and set **Access Key ID** and **Secret Access Key** under **LakeFS Distribution Settings**. Keep the server and the repository as they are.
+
+The workstations then download the resolver that fits the application at launch. To use a resolver in a folder of your own, set **Distribution type** to **Configure via local path**, see [Local Distribution Settings](../../../reference/addons/usd/settings.md#local-distribution-settings).
+
+## Add your application versions to the USD resolver
+
+<SettingLocation uri="ayon+settings://usd/distribution/lake_fs" scope="studio project" />
+
+**Resolver Application Paths** has an entry for each supported application, such as Houdini 21.0 or Maya 2026. When the variant of the studio has another name, add it to **Application Alias** of the entry, as `<application>/<variant>`:
+
+```text
+houdini/21-0-596
 ```
-ayon://my_project/assets/chair?product=usdAsset&version=latest&representation=usd
-```
-
-Instead of `latest`, it can be `hero` or a fixed number.
-
-**In short**
-
-1. [Turn on the distribution](#turn-it-on) and enter the LakeFS credentials.
-2. Add your Houdini, Maya and other versions as aliases, in the same place.
-3. [Keep the pinning file on](#on-the-farm-pin-the-versions), so a render doesn't change halfway.
-
-## Turn it on
-
-In the settings of the OpenUSD addon:
-
-1. Turn on **Binary distribution**, so workstations get the resolver by themselves.
-2. Enter the **LakeFS credentials**. You get them from Ynput support. If you'd rather keep the resolver in a folder of your own, set the **Distribution type** to *Configure via local path* instead.
-3. Under **Resolver application paths**, add your versions as aliases. If your Houdini variant is called `21-0-596`, that's `houdini/21-0-596`.
 
 ![The application aliases](assets/usd-resolver/usd-resolver-04.webp)
 
-Start Houdini from AYON and load an asset by its URI. If it appears, you're done.
-
 :::caution Maya 2026.2
 
-It comes with two versions of USD, and the resolver only works with the newer one. [OpenUSD in Maya](../../../reference/pipeline/openusd.md#maya) says what to set.
+It comes with two versions of USD, and the resolver works with the newer one only. What to set is in [OpenUSD](../../../reference/pipeline/openusd.md#maya).
 
 :::
 
-## On the farm: pin the versions
+## Check the pinning file of the USD resolver for the farm
 
-*Latest* is dangerous during a render. If someone publishes a new chair after half of the frames, the second half has a different chair.
+With `version=latest`, a render could change while it runs, when someone publishes a new version of an asset. So publishing a USD render from Houdini writes a pinning file, `<name>_pin.json`, next to the USD file. It holds the path of every entity URI, and the render nodes use it instead of asking the server.
 
-That's why Houdini writes a **pinning file** when you publish a render. It holds what every reference meant at that moment, and all the render nodes use it. They also don't have to ask the server, which matters when there are hundreds of them.
+Keep **Generate USD Resolver Pinning file on publish** on, see [Publish plugins](../../../reference/addons/usd/settings.md#publish-plugins).
 
-Check that **Generate USD Resolver pinning file on publish** is on. You find the file next to the render as `__render___pin.json`.
+When an asset turns out to be broken while the job runs, change its path in the pinning file to another version, and requeue the failed frames.
 
-**Emergency:** version 5 of an asset is broken, and the job is already running. Open the pinning file, change the path to version 4, and start the failed frames again.
+## Test an entity URI with the USD resolver
 
-## In a scene: redirect something
+In the Launcher, select a task and start **Terminal** with your Houdini version. Then ask for the path of a URI:
 
-To try your own file in place of a published one, without touching the shot, write a small mapping:
+```bash
+usdresolve "ayon://my_project/assets/chair?product=usdAsset&version=latest&representation=usd"
+```
 
-```json
+`version` can be `latest`, `hero` or a number. `usdview` with the same URI opens the file.
+
+On Windows, the USD tools of Houdini fail when its path has spaces. Set `HFS` to the short form of the path, for example `C:/PROGRA~1/SIDEEF~1/HOUDIN~1.596`.
+
+For more details in the log, set **Resolver Log Level** to **Info** in the [USD settings](../../../reference/addons/usd/settings.md).
+
+## Redirect an entity URI in a scene
+
+To use another file for a URI without changing the shot, write a mapping file:
+
+```json title="mapping.json"
 {
   "mappingPairs": {
     "ayon://my_project/assets/chair?product=usdAsset&version=latest&representation=usd":
@@ -68,27 +83,12 @@ To try your own file in place of a published one, without touching the shot, wri
 }
 ```
 
-In Solaris, add a **Configure Stage** node, and set **Resolver Context Asset** to this file. The Scene Graph Layers panel shows which version you're getting.
+In Solaris, add a **Configure Stage** node, and set **Resolver Context Asset** to this file. The target can also be a path on the disk. The Scene Graph Layers panel shows the version that is used.
 
 ![The redirected version](assets/usd-resolver/usd-resolver-10.webp)
 
-The target can also be a normal file on your disk.
-
-## Find out what's wrong
-
-You don't need to start Houdini to test a reference. Select a task in the Launcher, open **Terminal** with your Houdini version, and ask:
-
-```
-usdresolve "ayon://my_project/assets/chair?product=usdAsset&version=latest&representation=usd"
-```
-
-You get the path, or an error. `usdview` with the same address opens it.
-
-On Windows, the USD tools that come with Houdini fail if there are spaces in its path. Set `HFS` to the short form, such as `C:/PROGRA~1/SIDEEF~1/HOUDIN~1.596`.
-
-For more detail in the log, set the **Resolver log level** to *Info*, and `TF_DEBUG` to `AYONUSDRESOLVER_*` in the addon's settings.
-
 ## Learn more
 
-- [OpenUSD in the pipeline](../../../reference/pipeline/openusd.md): entity URIs, pinning and mapping in full.
-- [OpenUSD settings](../../../reference/addons/usd/settings.md)
+- [OpenUSD in the pipeline](../../../reference/pipeline/openusd.md): entity URIs, pinning and mapping.
+- [USD addon](../../../reference/addons/usd/index.md)
+- [USD addon settings](../../../reference/addons/usd/settings.md)

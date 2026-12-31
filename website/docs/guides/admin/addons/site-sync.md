@@ -1,93 +1,96 @@
 ---
-title: "Setting up Site Sync"
+title: "Set up Site Sync"
 sidebar_label: "Site Sync"
-description: "How to set up Site Sync in AYON so people outside the studio get the published files they need: sites, SFTP or Google Drive, and running it as a service."
+description: "How to set up AYON Site Sync for remote artists: the SiteSync addon and its switch, a remote site on SFTP, Google Drive, Dropbox, Rclone or a local drive, the default sites of a project, the site settings of a remote artist, and the sync host in the studio."
 icon: ayon
 help_article: 3882937
 guide_for: sitesync
 ---
 
-# Setting up Site Sync
+# Set up Site Sync
 
-An artist at home doesn't need the whole project, only the files of their shot. With Site Sync, they get exactly those, and what they publish comes back to the studio.
+Site Sync copies the published files between the studio storage and the computers of remote artists. To set it up:
 
-It syncs **published files**. Work files stay where they are, except for the [last published one](#start-from-the-last-work-file).
+1. [Add the SiteSync addon to the production bundle](#add-the-sitesync-addon-to-the-production-bundle).
+2. [Turn on Site Sync](#turn-on-site-sync). It's off by default.
+3. [Add a remote site to Site Sync](#add-a-remote-site-to-site-sync) that the studio and the artists can reach, such as an SFTP server.
+4. [Set the default sites of Site Sync](#set-the-default-sites-of-site-sync). People in the studio need no change.
+5. [Run the Site Sync host in the studio](#run-the-site-sync-host-in-the-studio), which copies the files between the studio storage and the remote site.
+6. [Set up Site Sync for a remote artist](#set-up-site-sync-for-a-remote-artist): their folder and their two sites.
 
-You need the SiteSync addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+## Add the SiteSync addon to the production bundle
 
-**In short**
+Install the **SiteSync** addon from the Market; it also comes with the pipeline releases. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-1. [Add a site](#1-add-your-site) that the studio and the artist can both reach, such as an SFTP server.
-2. [Turn it on for a project](#2-turn-it-on-for-a-project), and choose the default sites.
-3. [Set up the artist at home](#3-set-up-the-artist-at-home): their folder and their sites.
-4. [Run the sync in the studio](#4-keep-the-studio-in-sync), so new files go out by themselves.
+## Turn on Site Sync
 
-## Sites
+<SettingLocation uri="ayon+settings://sitesync" scope="studio project" />
 
-A site is a place where files are. Two always exist:
+Turn on the switch next to the name of the addon, for the studio or only for the projects with remote artists.
 
-- **studio** is your shared storage.
-- **local** is each person's own computer.
+## Add a remote site to Site Sync
 
-Between them, you usually need a third one that both can reach, such as an SFTP server or Google Drive. Files travel from the studio to that site, and from there to the artist.
+<SettingLocation uri="ayon+settings://sitesync/sites" scope="studio" />
 
-Everybody has two sites at a time: an **active** one, where they work, and a **remote** one, where files come from and go to.
+Two sites are built in: `studio` is the studio storage, and `local` the computer of each artist. Add a third one that both can reach, with a **Site name** and a **Provider**:
 
-## 1. Add your site
-
-Turn on Site Sync in the studio settings, and add a site. Choose what it is:
-
-**SFTP:** enter the address, the folder, and a password **or** a key. The key has to be in OpenSSH format, not a `.ppk` from PuTTY. Try the connection with FileZilla first, as that's easier to debug.
-
-**Google Drive:** in the Google Cloud Console, enable the Drive API and create a **service account**. Download its key as JSON, and share your Drive folder with the account's email. Then enter the path of that JSON in AYON.
-
-**Local drive:** any disk you can open with a normal path, including a network drive over VPN.
+- **SFTP**: the host name, port, user name and root folder, and a password or an SSH key. The key has to be in OpenSSH format, not a `.ppk` of PuTTY. Test the connection with a client such as FileZilla first.
+- **Google Drive**: in the Google Cloud Console, enable the Drive API and create a service account with a JSON key. Share the Drive folder with the email of the account, and set **Credentials url** to the path of the JSON file.
+- **Local Drive**: a disk or network storage with a path, also over VPN.
+- **Dropbox** and **Rclone**, which covers storages such as S3 and WebDAV.
 
 ![An SFTP site](assets/site-sync/site-sync-07.webp)
 
-## 2. Turn it on for a project
+The fields of each provider are in [Sites](../../../reference/addons/sitesync/settings.md#sites).
 
-In the project settings, enable Site Sync and choose the default sites. If only some people work outside, use `studio` for **both**. For everyone in the building, nothing changes.
+## Set the default sites of Site Sync
+
+<SettingLocation uri="ayon+settings://sitesync/config" scope="studio project" />
+
+Everyone works on an active site, and their files are copied to and from a remote site.
+
+- **User Default Active Site** and **User Default Remote Site**: keep `studio` for both when only some people work remotely. Nothing is copied then for the people in the studio.
+- **Always accessible on sites**: the sites that every published file has to reach. Add `studio`, to get the publishes of remote artists into the studio, and your remote site, to make the publishes of the studio available to them.
 
 ![The sites of a project](assets/site-sync/site-sync-08.webp)
 
-## 3. Set up the artist at home
+## Run the Site Sync host in the studio
 
-They need two things in their **Site settings**:
+One machine in the studio copies the files between the studio storage and the remote site. It needs the AYON launcher, and access to both. It isn't a service for the AYON Service Host.
 
-- A **local root**: the folder on their computer for the project.
-- Their sites: active `local`, and remote the one you've added.
+1. Start the launcher once on this machine with the environment variable `AYON_SITE_ID` set to `studio`.
+2. In the site settings of each project, choose `studio` as the active site and your remote site as the remote site of this machine.
+3. Run this command, and keep it running:
 
-![The settings of an artist at home](assets/site-sync/site-sync-09.webp)
-
-From then on, their Loader shows what's on their computer, and they can [download the rest](../../artists/tools/load-and-update.md#working-from-home).
-
-## 4. Keep the studio in sync
-
-Somebody has to move the files between your storage and the SFTP server, also at night. Run Site Sync as a service on a machine in the studio:
-
-```
+```bash
 ayon_console addon sitesync syncservice --active_site studio
 ```
 
-Before that, start AYON on that machine once with the environment variable `AYON_SITE_ID` set to `studio`, and choose the sites for each project in its site settings.
+See [Run sync host service](../../../reference/addons/sitesync/index.md#run-sync-host-service).
 
-In the project settings, add your site under **Always accessible on sites**. Then everything that's published also goes there.
+## Set up Site Sync for a remote artist
 
-## If both are the same disk
+<SettingLocation uri="ayon+settings://sitesync/local_setting?project=<project_name>&site=<site_id>" scope="site" />
 
-Is your SFTP server just another door to the studio storage? Then nothing has to be copied. Tell AYON that they're **alternative sites**. What's on one counts as being on the other.
+In the **Site settings** of the project, on the computer of the artist:
 
-## Start from the last work file
+- **My Active Site**: `local`
+- **My Remote Site**: the name of your remote site
+- **Local roots overrides**: the folder on their computer for each root of the project
 
-If an artist opens a task without a work file on their computer, AYON can download the last **published** one and continue from there. So ask people to keep the work file switched on when they publish.
+![The settings of an artist at home](assets/site-sync/site-sync-09.webp)
 
-:::caution
+The Loader then shows which files are on the computer, and the artist [downloads the others](../../artists/tools/load-and-update.md#working-from-home). Remove roots that don't exist on the computer, since they slow down the launcher.
 
-Remove sites and roots you no longer use. AYON keeps looking for them, and that makes the Launcher slow.
+## Tell Site Sync that two sites are the same storage
 
-:::
+When the SFTP server gives access to the studio storage itself, nothing has to be copied. Add `studio` to **Alternative sites** of the SFTP site. A file on one of them then counts as being on both.
+
+## What Site Sync copies
+
+Site Sync copies published files. Work files stay where they are, except the last published one: when an artist opens a task without a work file on their computer, AYON can download it and continue from there. So the work file has to be published too.
 
 ## Learn more
 
-- [Site Sync settings](../../../reference/addons/sitesync/settings.md): every option of the providers.
+- [SiteSync addon](../../../reference/addons/sitesync/index.md)
+- [SiteSync addon settings](../../../reference/addons/sitesync/settings.md)

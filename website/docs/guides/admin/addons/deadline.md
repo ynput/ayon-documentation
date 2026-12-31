@@ -25,9 +25,9 @@ Install the **Deadline** addon from the Market; it also comes with the pipeline 
 
 ## Install the AYON launcher on the Deadline render nodes
 
-A farm publish from AYON makes two jobs: the render, and a publish job that registers the frames in AYON. The publish job runs the AYON launcher, so it has to be installed on every render node, with access to the project storage. See [Render nodes](../set-up-ayon/workstations.md#render-nodes).
+A farm publish from AYON makes two jobs: the render, and a publish job that registers the frames in AYON. The publish job runs the AYON launcher, so it has to be installed on every render node, with access to the project storage. See [Render nodes](../set-up-ayon/workstations.md#set-up-render-nodes-for-ayon).
 
-On a large farm, give all render nodes the same `AYON_SITE_ID`, see [Share one site ID across render nodes](../set-up-ayon/workstations.md#share-one-site-id-across-render-nodes).
+On a large farm, give all render nodes the same `AYON_SITE_ID`, see [Share one site ID across render nodes](../set-up-ayon/workstations.md#share-one-ayon-site-id-across-render-nodes).
 
 ## Copy the AYON plug-ins into the Deadline repository
 

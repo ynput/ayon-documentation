@@ -85,6 +85,7 @@ const sidebars = {
                     ],
                 },
                 "guides/artists/addons/web-publisher",
+                "guides/artists/addons/workflow",
             ],
         },
         {

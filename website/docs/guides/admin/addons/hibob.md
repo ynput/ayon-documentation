@@ -1,43 +1,56 @@
 ---
 title: "Connect HiBob"
 sidebar_label: "HiBob"
-description: "How to show the time off from HiBob in the AYON Planner: the service user, matching people by email, the service and the ftrack action."
+description: "How to show the time off from HiBob in the AYON Planner: the HiBob addon and the Planner, a HiBob service user as secrets, matching people by email, the ayon_sync service, the absences that are left out, and the ftrack action."
 icon: hibob
 guide_for: hibob
 ---
 
 # Connect HiBob
 
-When somebody takes a holiday in HiBob, it shows up in the AYON Planner, so nobody plans work for that week.
+To show the time off from HiBob in the AYON Planner:
 
-The addon runs on the server. Install it from the Market, and set its version right in the [production bundle](../install-and-update-addons.md#update-or-add-a-single-addon). The **Planner** has to be in the same bundle.
+1. [Add the HiBob addon to the production bundle](#add-the-hibob-addon-to-the-production-bundle), with the Planner.
+2. [Set the HiBob service user in AYON](#set-the-hibob-service-user-in-ayon).
+3. [Match the HiBob employees with the AYON users](#match-the-hibob-employees-with-the-ayon-users), by email.
+4. [Start the HiBob sync service](#start-the-hibob-sync-service).
+5. [Leave out HiBob absences](#leave-out-hibob-absences), if some don't matter for planning.
 
-**In short**
+## Add the HiBob addon to the production bundle
 
-1. [Enter the HiBob service user](#1-enter-the-service-user) as secrets.
-2. [Compare the emails](#2-compare-the-emails) in AYON and HiBob.
-3. [Start the service](#3-start-the-service).
+Install the **HiBob** addon from the Market. It runs on the server only, so its version can be set directly in the production bundle, see [Update or add a single addon](../install-and-update-addons.md#update-or-add-a-single-addon). The [Planner](planner.md) has to be in the same bundle.
 
-## 1. Enter the service user
+## Set the HiBob service user in AYON
 
-Create a service user in HiBob. Store its ID and its token as two [secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings), and choose them in the settings of the HiBob addon under **Service Credentials**.
+<SettingLocation uri="ayon+settings://hibob/service_credentials" scope="studio" />
 
-## 2. Compare the emails
+1. Create a service user in HiBob, which can read the employees and their time off.
+2. Store its ID and its token as two [secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings).
+3. Choose them in **HiBob Service User** and **HiBob Service API key**.
 
-People are matched by their **email**. If somebody has a different one in AYON, their holidays are left out. They also have to be in the Planner as a person who is linked to their AYON user.
+## Match the HiBob employees with the AYON users
 
-## 3. Start the service
+The email of the employee in HiBob has to be the email of the user in AYON. Employees without a matching user are left out. In the Planner, the person has to be linked to that user.
 
-Press `V` twice, and create the service **ayon_sync**. You need a [service host](../set-up-ayon/service-host.md). It looks for changes every ten minutes, a year ahead.
+## Start the HiBob sync service
 
-## Leave something out
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create the service `ayon_sync` of the **HiBob** addon, with the addon version of the production bundle. It runs on an [AYON Service Host](../set-up-ayon/service-host.md).
 
-Not every absence matters for planning. Under **Ignored Policy Types**, list the types you don't want, in lowercase.
+It syncs every 10 minutes, from the last 7 days to a year ahead. Absences that were added by hand in the Planner aren't changed.
 
-## Holidays in ftrack
+## Leave out HiBob absences
 
-If you use ftrack, there's also an action, **Sync HiBob Holidays**, that writes them into its calendar. In the settings, you choose which roles can run it.
+<SettingLocation uri="ayon+settings://hibob/sync_config" scope="studio" />
+
+Add the policy types that aren't needed to **Ignored Policy Types**, in lowercase.
+
+## Write the HiBob absences to ftrack
+
+<SettingLocation uri="ayon+settings://hibob/ftrack_event_handlers/SyncHiBobHolidaysAction" scope="studio project" />
+
+With the [ftrack addon](../trackers/ftrack.md), the action **Sync HiBob Holidays** in ftrack writes the absences into its calendar. It's shown to administrators and project managers by default.
 
 ## Learn more
 
-- [HiBob addon](../../../reference/addons/hibob/index.md): how absences are created, changed and removed.
+- [HiBob addon](../../../reference/addons/hibob/index.md)
+- [HiBob addon settings](../../../reference/addons/hibob/settings.md)

@@ -35,7 +35,7 @@ Check that this path exists on the workstations, and change it if yours is diffe
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Substance Painter variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Substance Painter. Substance Painter isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the Substance Painter variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Substance Painter. Substance Painter isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Add the Substance Painter shelves and project templates of the studio
 

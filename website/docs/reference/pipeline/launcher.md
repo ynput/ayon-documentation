@@ -18,7 +18,7 @@ The AYON launcher is the desktop application that connects a workstation, or a r
 
 ## One install, everything else from the server
 
-A workstation gets the launcher once, usually downloaded from the AYON server (see [Artist workstations](../../guides/admin/set-up-ayon/workstations.md#ayon-launcher) for installation and shared storage). From then on, the [bundle](../server/bundles.md) of the launcher's mode decides what runs on the machine:
+A workstation gets the launcher once, usually downloaded from the AYON server (see [Artist workstations](../../guides/admin/set-up-ayon/workstations.md#install-the-ayon-launcher) for installation and shared storage). From then on, the [bundle](../server/bundles.md) of the launcher's mode decides what runs on the machine:
 
 - the launcher version;
 - the addons and their versions;

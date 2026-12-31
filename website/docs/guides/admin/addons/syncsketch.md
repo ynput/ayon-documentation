@@ -1,39 +1,47 @@
 ---
 title: "Connect SyncSketch"
 sidebar_label: "SyncSketch"
-description: "How to connect AYON with SyncSketch: the API key, the service, and how AYON projects find their SyncSketch project."
+description: "How to connect SyncSketch to AYON: the SyncSketch addon, the API user and key as secrets, the processor service, and the SyncSketch project that the lists of an AYON project go to."
 icon: syncsketch
 guide_for: syncsketch
 ---
 
 # Connect SyncSketch
 
-You send a list of versions to SyncSketch, review it there, and get the notes back in AYON.
+To review lists of AYON versions in SyncSketch:
 
-The addon runs on the server. Install it from the Market, and set its version right in the [production bundle](../install-and-update-addons.md#update-or-add-a-single-addon).
+1. [Add the SyncSketch addon to the production bundle](#add-the-syncsketch-addon-to-the-production-bundle).
+2. [Set the SyncSketch API key in AYON](#set-the-syncsketch-api-key-in-ayon).
+3. [Start the SyncSketch processor service](#start-the-syncsketch-processor-service).
+4. [Choose the SyncSketch project](#choose-the-syncsketch-project). By default, it's the one with the name of the AYON project.
 
-**In short**
+## Add the SyncSketch addon to the production bundle
 
-1. [Store your SyncSketch key](#1-enter-your-account) as a secret, and choose it in the settings.
-2. [Start the service](#2-start-the-service).
-3. [Choose the SyncSketch project](#3-choose-the-project) that a project's versions go to.
+Install the **SyncSketch** addon from the Market. It runs on the server only, so its version can be set directly in the production bundle, see [Update or add a single addon](../install-and-update-addons.md#update-or-add-a-single-addon).
 
-## 1. Enter your account
+## Set the SyncSketch API key in AYON
 
-Store the API username and the API key of your SyncSketch account as two [secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings). In the settings of the SyncSketch addon, choose them. If you have a SyncSketch server of your own, enter its address there, too.
+<SettingLocation uri="ayon+settings://syncsketch/config" scope="studio" />
 
-## 2. Start the service
+1. Store the API username and the API key of the SyncSketch account as two [secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings).
+2. Choose them in **API Username** and **API Key**.
+3. For a SyncSketch server of your own, set **SyncSketch Server URL**.
 
-Press `V` twice, and create the **processor** with the addon version from your production bundle. You need a [service host](../set-up-ayon/service-host.md).
+## Start the SyncSketch processor service
 
-## 3. Choose the project
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create the service `processor` of the **SyncSketch** addon, with the addon version of the production bundle. It runs on an [AYON Service Host](../set-up-ayon/service-host.md).
 
-AYON doesn't create projects in SyncSketch, so the project has to be there. AYON looks for one with the same name. If yours are called something else, change **Project Mapping** under the sync options, and list the names people can choose from.
+## Choose the SyncSketch project
 
-## Nothing happens?
+<SettingLocation uri="ayon+settings://syncsketch/sync" scope="studio project" />
 
-Every push and pull is an event. Press `E` twice to open the **Event Viewer**, and read what it says. If the key is wrong, the jobs fail with a message about the settings.
+AYON doesn't create projects in SyncSketch, so the project has to exist there. By default, AYON looks for one with the same name. When the names differ, set **Project Mapping** to **Select from list**, and add the names to **SyncSketch Project Names**. See [Sync options](../../../reference/addons/syncsketch/settings.md#sync-options).
+
+## When a list doesn't arrive in SyncSketch
+
+Every push and pull is an event. Open the [Event Viewer](../../../reference/web-ui/event-viewer.md) (press `E` twice) and read its message. With a wrong key, the jobs fail with a message about the addon settings. With a stopped service, they stay pending.
 
 ## Learn more
 
-- [SyncSketch addon](../../../reference/addons/syncsketch/index.md): what's sent, and what comes back.
+- [SyncSketch addon](../../../reference/addons/syncsketch/index.md)
+- [SyncSketch addon settings](../../../reference/addons/syncsketch/settings.md)

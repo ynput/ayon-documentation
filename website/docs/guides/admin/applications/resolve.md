@@ -120,7 +120,7 @@ Change the paths to the Python with PySide6 and OpenTimelineIO: the folder that 
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the DaVinci Resolve variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use DaVinci Resolve. DaVinci Resolve isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the DaVinci Resolve variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use DaVinci Resolve. DaVinci Resolve isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Allow external scripting in DaVinci Resolve
 

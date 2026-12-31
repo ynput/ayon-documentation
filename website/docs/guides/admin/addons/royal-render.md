@@ -50,7 +50,7 @@ Updating the addon in the bundle doesn't update these files. Copy them again whe
 
 The publish job registers the rendered frames in AYON from a render node. On every node:
 
-1. Install the [AYON launcher](../set-up-ayon/workstations.md#render-nodes), and give the node access to the project storage.
+1. Install the [AYON launcher](../set-up-ayon/workstations.md#set-up-render-nodes-for-ayon), and give the node access to the project storage.
 2. Set these environment variables:
 
 | Variable | Value |

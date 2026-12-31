@@ -911,6 +911,11 @@
       "api": "https://docs.ayon.dev/ayon-workflow-docs/latest/",
       "guides": [
         {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/workflow"
+        },
+        {
           "kind": "setup",
           "audience": "Admins",
           "url": "/docs/guides/admin/addons/workflow"
@@ -1279,6 +1284,10 @@
     },
     "/docs/guides/artists/addons/web-publisher": {
       "addon": "web-publisher",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/workflow": {
+      "addon": "workflow",
       "kind": "use"
     },
     "/docs/guides/artists/dcc/3dequalizer": {

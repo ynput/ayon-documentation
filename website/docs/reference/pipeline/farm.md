@@ -116,7 +116,7 @@ Two settings shape the farm environment:
 
 ## What a studio needs on the farm
 
-- **The AYON launcher on every render node** that runs AYON: render nodes run the launcher for the publish jobs (and, with Deadline and Royal Render, for environment extraction) and download the bundle's addons like any workstation, see [Render nodes](../../guides/admin/set-up-ayon/workstations.md#render-nodes). Dedicated render nodes of one operating system can share one site ID to reduce the load on the server.
+- **The AYON launcher on every render node** that runs AYON: render nodes run the launcher for the publish jobs (and, with Deadline and Royal Render, for environment extraction) and download the bundle's addons like any workstation, see [Render nodes](../../guides/admin/set-up-ayon/workstations.md#set-up-render-nodes-for-ayon). Dedicated render nodes of one operating system can share one site ID to reduce the load on the server.
 - **A connection to the AYON server.** The farm needs the server URL and an API key, normally of a service user.
 - **The farm addon in the bundle**, configured with the farm manager's address or root paths, see [Bundles](../server/bundles.md), and the farm addon's own files or packages in the farm manager.
 - **The applications and storage on the render nodes.** The rendering software has to be installed, with its executables defined in the [Applications settings](../addons/applications/settings.md) for the render nodes' operating system, and the project roots have to be reachable from the nodes.
@@ -210,7 +210,7 @@ flowchart TB
 - [Publishing](publishing.md): the publish stages, also run by the publish job
 - [Publisher](publisher.md): where artists set the render target and job options
 - [Launcher command line](launcher-command-line.md): the `publish` command and headless use of the launcher
-- [Workstations: render nodes](../../guides/admin/set-up-ayon/workstations.md#render-nodes)
+- [Workstations: render nodes](../../guides/admin/set-up-ayon/workstations.md#set-up-render-nodes-for-ayon)
 - [Deadline addon](../addons/deadline/index.md), [AWS Deadline Cloud addon](../addons/deadline-cloud/index.md), [Royal Render addon](../addons/royal-render/index.md)
 - [Applications addon](../addons/applications/index.md): the `extractenvironments` command
 - [Deadline setup guide](https://community.ynput.io/t/ayon-openpype-deadline-setup/468) on the community forum

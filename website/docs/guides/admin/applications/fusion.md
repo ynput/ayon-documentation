@@ -100,7 +100,7 @@ Older versions use another variable, set in the environment of their variant: `F
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Fusion variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Fusion. Fusion isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the Fusion variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Fusion. Fusion isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Check PySide2 in Fusion's Python
 
@@ -113,7 +113,7 @@ When the AYON tools don't open, run **AYON > Admin > Install PySide2** in Fusion
 AYON submits Fusion renders to Deadline's own Fusion plug-in. No AYON plug-in is needed for Fusion itself:
 
 1. In the Deadline Monitor, open **Tools > Configure Plugins > Fusion** and set the Fusion executables of the render nodes.
-2. Check that the AYON plug-in is installed and configured in the Deadline repository. It publishes the rendered frames and is the same for all applications, see [Setting up Deadline](../addons/deadline.md).
+2. Check that the AYON plug-in is installed and configured in the Deadline repository. It publishes the rendered frames and is the same for all applications, see [Set up Deadline](../addons/deadline.md).
 
 ## Learn more
 

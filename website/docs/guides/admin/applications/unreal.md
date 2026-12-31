@@ -76,7 +76,7 @@ The name has to be the engine version with a dash, such as `5-7`. AYON reads the
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Unreal Engine variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Unreal Engine. Unreal Engine isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the Unreal Engine variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Unreal Engine. Unreal Engine isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Provide the AYON plugin for Unreal Engine
 
@@ -165,7 +165,7 @@ The default **Template name profiles** in the Core settings use this template fo
 AYON submits Unreal renders to Deadline's own `UnrealEngine5` plug-in, with version 0.7.6 of the [Deadline addon](../../../reference/addons/deadline/index.md) or newer:
 
 1. In the Deadline Monitor, open **Tools > Configure Plugins > UnrealEngine5** and set the Unreal executables of the render nodes.
-2. Check that the AYON plug-in is installed and configured in the Deadline repository. It publishes the rendered frames and is the same for all applications, see [Setting up Deadline](../addons/deadline.md).
+2. Check that the AYON plug-in is installed and configured in the Deadline repository. It publishes the rendered frames and is the same for all applications, see [Set up Deadline](../addons/deadline.md).
 3. Prepare a render queue and a render configuration in the Unreal project, see [Prepare the project](../../artists/dcc/unreal/rendering.md#prepare-the-project).
 
 ## Learn more

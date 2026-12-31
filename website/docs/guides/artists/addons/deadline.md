@@ -56,4 +56,4 @@ A Houdini render normally keeps a Houdini license busy on every machine. Choose 
 ## Learn more
 
 - [Deadline addon](../../../reference/addons/deadline/index.md): what the addon adds and how it is set up.
-- [Setting up Deadline](../../admin/addons/deadline.md): the setup, for admins.
+- [Set up Deadline](../../admin/addons/deadline.md): the setup, for admins.

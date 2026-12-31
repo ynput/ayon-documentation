@@ -1,75 +1,68 @@
 ---
-title: "Setting up Slack"
+title: "Set up Slack"
 sidebar_label: "Slack"
-description: "How to send Slack messages when something is published in AYON: the Slack app, the token, and messages people want to read."
+description: "How to send Slack messages when something is published in AYON: the Slack addon, the Slack app and its token, the profiles that choose the publishes, the channels and the message, and private channels."
 icon: slack
 help_article: 8988101
 guide_for: slack
 ---
 
-# Setting up Slack
+# Set up Slack
 
-When a render is published, the right channel knows about it, with a picture and a link.
+To send a Slack message when something is published in AYON:
 
-You need the Slack addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the Slack addon to the production bundle](#add-the-slack-addon-to-the-production-bundle).
+2. [Create the Slack app for AYON](#create-the-slack-app-for-ayon) from the manifest of the addon.
+3. [Set the Slack token in AYON](#set-the-slack-token-in-ayon).
+4. [Choose which publishes send a Slack message](#choose-which-publishes-send-a-slack-message), to which channel, and what it says. Nothing is sent by default.
+5. [Add the Slack app to private channels](#add-the-slack-app-to-private-channels). Public channels work without it.
 
-**In short**
+## Add the Slack addon to the production bundle
 
-1. [Create the Slack app](#1-create-the-slack-app) from AYON's manifest.
-2. [Enter its token](#2-connect-ayon) in the settings.
-3. [Say what's worth a message](#3-decide-whats-worth-a-message), and in which channel.
-4. [Invite the app](#private-channels) to private channels.
+Install the **Slack** addon from the Market; it also comes with the pipeline releases. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-## 1. Create the Slack app
+## Create the Slack app for AYON
 
-AYON comes with a description of the app, so you don't have to configure it. You find the file `manifest.yml` in the addon's folder on a workstation where AYON is installed. On Windows, that's:
+The addon has a manifest that describes the Slack app, `manifest.yml`. On a workstation with AYON, it's in the addons folder of the launcher, on Windows:
 
-```
-%LOCALAPPDATA%\Ynput\AYON\addons\slack_X.X.X\ayon_slack
-```
-
-At [api.slack.com/apps](https://api.slack.com/apps), create a new app **from a manifest**, paste the file, and install the app in your workspace. Then copy its **bot token**.
-
-You can give it your studio's icon there, too.
-
-## 2. Connect AYON
-
-Open the settings of the Slack addon and enter the token. You can use a different one for a project, for example if a client has their own workspace.
-
-## 3. Decide what's worth a message
-
-Under **Notification to Slack**, a profile says *when* to send and *where*. Let's announce every render from compositing:
-
-- **Product type:** `render`
-- **Task type:** `Compositing`
-- **Channel:** `dailies`
-
-Then write the message. The words in curly brackets are filled in:
-
-```
-{product[name]} of {folder[name]} is ready: {comment}
+```text
+%LOCALAPPDATA%\Ynput\AYON\addons\slack_<version>\ayon_slack\manifest.yml
 ```
 
-Turn on **Upload thumbnail**, so people see what it is without a click.
+At [api.slack.com/apps](https://api.slack.com/apps), create a new app **from a manifest**, paste the content of the file, and install the app in the Slack workspace. Then copy its **Bot User OAuth Token**. What the app may do is in [Slack app](../../../reference/addons/slack/index.md#slack-app).
 
-:::tip Less is more
+## Set the Slack token in AYON
 
-Start with one channel and one type of product. A channel that gets two hundred messages a day is muted by the end of the week.
+<SettingLocation uri="ayon+settings://slack/token" scope="studio project" />
 
-:::
+Set **Auth Token** to the bot token of the app. A project can have another one, for example for the Slack workspace of a client.
 
-## Private channels
+The token is stored as plain text in the settings, so everyone who can open them can read it.
 
-The app can write to every public channel. For a private one, someone has to invite it: type `/invite @AyonNotifier` in the channel.
+## Choose which publishes send a Slack message
 
-## Mention people
+<SettingLocation uri="ayon+settings://slack/publish/CollectSlackFamilies" scope="studio project" />
 
-Write `@` and a Slack name in the message, and they're notified. Artists can add their own text in the Publisher, for example to ask someone in particular to have a look.
+A profile chooses the publishes, and its **Messages to channels** what is sent. The default profile matches every publish, but has no message. For example, to announce the renders of compositing:
 
-## Reviews and storage
+- **Task types**: `Compositing`
+- **Product base types**: `render`
+- **Messages to channels > Channels**: `dailies`
+- **Messages to channels > Message**:
 
-AYON can upload the review movie too. But the publish waits until the upload is finished, and Slack's storage fills up quickly. Set a **maximum size**. For bigger files, the message has the path instead.
+  ```text
+  {product[name]} of {folder[name]} is ready: {comment}
+  ```
+
+**Upload thumbnail** and **Upload review** add the image and the movie. The publish waits for the upload. A review larger than **Upload review maximum file size (MB)**, 50 by default, isn't uploaded; `{review_filepath}` in the message gives its path instead.
+
+To notify a person or a group, write `@` and their Slack name in the message. When several profiles match, the most specific one is used. See [Notification to Slack](../../../reference/addons/slack/settings.md#notification-to-slack).
+
+## Add the Slack app to private channels
+
+The app can post to every public channel. For a private channel, type `/invite @AyonNotifier` in it. Without that, Slack refuses the message with `not_in_channel`.
 
 ## Learn more
 
-- [Slack addon](../../../reference/addons/slack/index.md): all template keys, and how a profile is chosen.
+- [Slack addon](../../../reference/addons/slack/index.md)
+- [Slack addon settings](../../../reference/addons/slack/settings.md)

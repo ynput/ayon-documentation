@@ -72,7 +72,7 @@ Change the version in the environment too. Maya, for example, has `MAYA_VERSION`
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use the application. An application isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+Add the variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use the application. An application isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Render the application on the farm
 

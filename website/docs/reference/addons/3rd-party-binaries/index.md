@@ -48,7 +48,7 @@ The **Download from server** setting of each tool set chooses where the tools co
 
 | Option | Where the tools come from |
 |---|---|
-| Download from server (default) | The builds stored in the addon on the AYON server. A workstation downloads them when the tray starts, or the first time a tool is needed, and keeps them in the `addons_resources/ayon_third_party` folder of the [launcher storage](../../../guides/admin/set-up-ayon/workstations.md#ayon-launcher). The `AYON_ADDONS_RESOURCES_DIR` environment variable moves that folder elsewhere. |
+| Download from server (default) | The builds stored in the addon on the AYON server. A workstation downloads them when the tray starts, or the first time a tool is needed, and keeps them in the `addons_resources/ayon_third_party` folder of the [launcher storage](../../../guides/admin/set-up-ayon/workstations.md#install-the-ayon-launcher). The `AYON_ADDONS_RESOURCES_DIR` environment variable moves that folder elsewhere. |
 | Studio builds (download off) | The studio's own installs: the **Custom arguments** are tried first, then the **Custom root** folders are searched for the tool. A root can use environment variables as `{VARIABLE}`. |
 
 ### Used by other addons

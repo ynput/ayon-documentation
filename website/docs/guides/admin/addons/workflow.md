@@ -1,94 +1,54 @@
 ---
-title: "Your first workflows"
+title: "Set up the Workflow Editor"
 sidebar_label: "Workflow Editor"
-description: "How to build a first workflow in the AYON Workflow Editor, render and publish a Blender file with it, and send it to the farm."
+description: "How to set up the AYON Workflow addon: the addon, the applications that its nodes start, the folder for farm jobs, workflows as actions in the web app, and the event processor for workflows that start on an event or a schedule."
 icon: workflow
-help_article: 8963758
 guide_for: workflow
 ---
 
-# Your first workflows
+# Set up the Workflow Editor
 
-A workflow is a chain of steps that you connect with lines instead of writing code: *render this file, wait for the frames, publish them*.
+To let people build and run workflows in AYON:
 
-**In short**
+1. [Add the Workflow addon to the production bundle](#add-the-workflow-addon-to-the-production-bundle).
+2. [Set up Blender and Nuke for the Workflow nodes](#set-up-blender-and-nuke-for-the-workflow-nodes), if your workflows render.
+3. [Set the folder for Workflow farm jobs](#set-the-folder-for-workflow-farm-jobs), if they run on the farm.
+4. [Start workflows from the AYON web app](#start-workflows-from-the-ayon-web-app), as actions on folders and versions.
+5. [Start workflows on an event or a schedule](#start-workflows-on-an-event-or-a-schedule), with the event processor.
 
-1. [Prepare the addon](#before-you-start): your applications, and a folder for the farm.
-2. [Build three workflows](#three-examples), from Hello World to a render on the farm.
-3. [Start them by themselves](#start-workflows-by-themselves), on an event or at a fixed time.
+## Add the Workflow addon to the production bundle
 
-## Before you start
+Install the **Workflow** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md). People then open **Workflow Editor** from the tray menu of the AYON launcher. The guide for them is [Your first workflows](../../artists/addons/workflow.md).
 
-The addon needs a subscription that includes it. Then add it to your production bundle, see [Install and update addons](../install-and-update-addons.md).
+## Set up Blender and Nuke for the Workflow nodes
 
-- **To render with Blender or Nuke**, set them up in the [Applications addon](../applications-and-tools.md).
-- **To use the farm**, you need the addon of your farm manager, for example [Deadline](deadline.md). In the settings of the Workflow addon, set the **Dispatch directory** to a folder that the render nodes can reach.
+The render nodes start the versions that are set in the Applications addon, see [Set up Blender](../applications/blender.md) and [Set up Nuke](../applications/nuke.md).
 
-## Three examples
+## Set the folder for Workflow farm jobs
 
-Let's build three, each a bit bigger than the last. If you'd rather start from the finished ones, open them with **File → Open**: [Hello World](./assets/workflow/hello_world.json), [render a file](./assets/workflow/render_a_blender_file.json) with its [Blender scene](./assets/workflow/example_render.blend), and [render it on the farm](./assets/workflow/render_a_blender_file_on_farm.json).
+<SettingLocation uri="ayon+settings://workflow/dispatch_directory" scope="studio project" />
 
-### 1. Hello World
+A workflow can be sent to [Deadline](deadline.md) or [Royal Render](royal-render.md). The render nodes read it from a folder, so set **Root directory (path)** to one on the shared storage, for each platform. The default is a temporary folder of the workstation, which render nodes can't reach. See [Dispatch directory](../../../reference/addons/workflow/settings.md#dispatch-directory).
 
-Start AYON on your computer, click its icon in the tray, and choose **Workflow Editor**. It opens in your browser.
+## Start workflows from the AYON web app
 
-Press **Tab** and look for `NoOp`, a node that does nothing. Select it, and on the right, set its input to a text: `Hello World!`
+<SettingLocation uri="ayon+settings://workflow/simple_actions" scope="studio project" />
 
-Click **Execute**, and open the **Output** panel. There's your text.
+Register the workflow in the Workflow Editor first, with **File > Registered Workflows > Register Current Workflow...**. It has to have the node `OnActionFromFolder` or `OnActionFromVersion`. Then add it under **From Folder** or **From Version**, with a label, and turn on **Enabled**.
 
-![The first workflow](assets/workflow/workflow-06.webp)
+- **Execute Locally** on: it runs on the workstation of the person, through the AYON launcher. Rendering and publishing need this.
+- **Execute Locally** off: the event processor runs it.
 
-Give it a name at the top, and save it with **File → Save**. It's a small JSON file, so you can send it to someone.
+## Start workflows on an event or a schedule
 
-### 2. Render and publish a Blender file
+A registered workflow can also start on an AYON event, such as a new version, or at a fixed time. The event processor watches for them. Run **one**:
 
-This needs four nodes:
+- **As a service**, on an [AYON Service Host](../set-up-ayon/service-host.md): for small steps. It can't render or publish.
+- **On a workstation with the AYON launcher**: for all workflows, also the ones that render, publish or use the farm.
 
-| Node | What it knows |
-|---|---|
-| **Context** | The project, the shot and the task |
-| **Image sequence** | Where the frames will be, and what they're called |
-| **Blender render** | The file, the frames and the Blender version |
-| **Publish** | What the result is, for example `render` with the variant `Main` |
-
-![The render workflow](assets/workflow/workflow-09.webp)
-
-Connect them:
-
-- **Context** to **Blender render** and to **Publish**. Both have to know where they are.
-- **Image sequence** to the output of the render, so AYON knows which files to wait for. It has to match what's set in the Blender file.
-- **Blender render** to the input of **Publish**.
-
-Click **Execute**. After a while, there's a new version in your project.
-
-### 3. Send it to the farm
-
-Take the same workflow. Now you only decide which steps belong in one job.
-
-1. Click **Dispatch Graph → New...**, give it a name, and choose **DeadlineThinkbox**.
-2. Select the context, the sequence and the render, and press **Ctrl+G**. That's the first job.
-3. Select **Publish** and press **Ctrl+G** again. That's the second.
-4. Name both, so you recognize them in Deadline. For the render, you can set how many frames go in one chunk.
-
-![The workflow with two groups](assets/workflow/workflow-10.webp)
-
-Click **Submit**. You're asked for a folder. Choose one that the **render nodes can reach**, because they read the workflow from there.
-
-## Start workflows by themselves
-
-A workflow can also start on an event, such as a new version, or at a fixed time. For that, register it from the editor, and run **one** event processor:
-
-- **As a service on the server**, for small steps. It can't render or publish.
-- **On a workstation with AYON**, for everything, including the farm.
-
-[WorkflowEventProcessor](../../../reference/addons/workflow/index.md#workfloweventprocessor) says how to start each of them. To let people start a workflow from the web app, add it under **Simple actions** in the settings.
-
-## Good to know
-
-- Closing the browser tab doesn't stop the editor. Click **Stop**.
-- **L** tidies up your graph, **F** shows all of it.
-- Hold **C** and drag over a line to cut it.
+How to start each is in [WorkflowEventProcessor](../../../reference/addons/workflow/index.md#workfloweventprocessor).
 
 ## Learn more
 
-- [Workflow addon](../../../reference/addons/workflow/index.md): all the nodes, and how it is set up.
+- [Workflow addon](../../../reference/addons/workflow/index.md)
+- [Workflow addon settings](../../../reference/addons/workflow/settings.md)

@@ -1,67 +1,68 @@
 ---
-title: "Archiving projects"
+title: "Set up the ArchivalTool"
 sidebar_label: "ArchivalTool"
-description: "How to free up storage with the AYON ArchivalTool: decide what to keep, analyze a project, check the report, and delete safely."
+description: "How to delete old published versions and work files with the AYON ArchivalTool: the addon, the profiles that decide what is kept, analyzing a project, checking the report, and running the deletion."
 icon: archival-tool
 help_article: 7924402
 guide_for: archival-tool
 ---
 
-# Archiving projects
+# Set up the ArchivalTool
 
-A shot with a hundred versions of its render uses a hundred times the space, and you'll never look at ninety of them again. The ArchivalTool finds them and removes them.
+The ArchivalTool deletes old published versions and work files from the storage. To set it up and use it:
 
-:::note
+1. [Add the ArchivalTool addon to the production bundle](#add-the-archivaltool-addon-to-the-production-bundle).
+2. [Choose which published versions the ArchivalTool keeps](#choose-which-published-versions-the-archivaltool-keeps). The default profile deletes all but the last two versions of every product.
+3. [Choose which work files the ArchivalTool deletes](#choose-which-work-files-the-archivaltool-deletes). The default profile deletes the work files of all tasks.
+4. [Analyze a project with the ArchivalTool](#analyze-a-project-with-the-archivaltool). This deletes nothing.
+5. [Check the ArchivalTool report and run it](#check-the-archivaltool-report-and-run-it). The deletion can't be undone.
 
-The ArchivalTool needs a subscription that includes it. Then add it to your production bundle, see [Install and update addons](../install-and-update-addons.md).
+## Add the ArchivalTool addon to the production bundle
+
+Install the **ArchivalTool** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md).
+
+## Choose which published versions the ArchivalTool keeps
+
+<SettingLocation uri="ayon+settings://archival_tool/publish" scope="studio project" />
+
+:::danger The default profiles delete
+
+The profile `default` matches every product, and its deleting switches are on. Change it before the first analysis, try it on a test project, and have a backup.
 
 :::
 
-:::danger
-
-It deletes files from your storage, and there's no undo. Try it on a test project first, and have a backup.
-
-:::
-
-**In short**
-
-1. [Decide what stays](#1-decide-what-stays). Change the default profiles first, because they delete.
-2. [Analyze a project](#2-analyze). Nothing is deleted yet.
-3. [Read the report](#3-read-the-report), and adjust it.
-4. [Delete](#4-delete).
-
-## 1. Decide what stays
-
-In the addon's settings, there are profiles for two areas. Each already has one, called `default`. It matches **everything**, and it deletes. So change these two before you do anything else.
-
-**Published files:** which products, and how many of the **last versions** to keep. A good start is `render` with two. Then decide if only the **files** go, or also the entries in AYON. If you keep the entries, you can still see that the version existed.
-
-**Work files:** which folders, and whether to delete only what AYON has made, or also what artists put there. Be careful with the second one. There may be references in it that nobody has a copy of.
+- **Product types** and **Product names**: the products of the profile, as regular expressions, for example `render`. Empty lists match everything.
+- **Keep versions**: the number of newest versions that stay, 2 by default.
+- **Delete files**, **Delete reviewables** and **Delete in DB**: what is deleted of the others. With **Delete in DB** off, the version stays visible in AYON without its files.
+- **Copy kept files**: copies the versions that stay to **Copy to directory**, as an archive.
 
 ![A profile for published files](assets/archival-tool/archival-tool-06.webp)
 
-If you want to keep the remaining files somewhere else, turn on **Copy kept files** and enter a folder. That gives you a small archive of the project.
+## Choose which work files the ArchivalTool deletes
 
-## 2. Analyze
+<SettingLocation uri="ayon+settings://archival_tool/work" scope="studio project" />
 
-Nothing is deleted in this step.
+- **Directory regex**: the names of the tasks, `.*` for all by default.
+- **Delete known files**: files that AYON has made.
+- **Delete unknown files**: everything else in the work folder, such as references that artists put there. Turn it off if there may be files that exist nowhere else.
 
-In the web app, select the project's folder, or just one sequence, and run **Analyse in Archival Tool** from its actions. It runs on your computer, so the AYON launcher has to be running.
+The fields are in [Work area configs](../../../reference/addons/archival-tool/settings.md#work-area-configs).
 
-## 3. Read the report
+## Analyze a project with the ArchivalTool
 
-Open the **Archival Tool** page of the project. When the report says `analyse_finished`, click **Details**.
+As an admin, select a folder in the web app and run **Analyse in Archival Tool** from its actions. It analyzes the folder and everything below it. It runs on your workstation, so the AYON launcher has to be running there, with access to the project storage.
+
+## Check the ArchivalTool report and run it
+
+Open the **Archival Tool** tab of the project. When the report has the status `analyse_finished`, click **Details**: it lists the paths that would be deleted and kept.
 
 ![A report](assets/archival-tool/archival-tool-04.webp)
 
-Look at what it would remove, and how much space you'd get. If it's too much, or too little, click **Update config** and change it for this report only.
+To change something for this report only, click **Update config**. Then click **Run**. The deletion runs on your workstation, and the status changes to `delete_finished`.
 
-## 4. Delete
-
-Click **Run**. When it's done, the report says `delete_finished`.
-
-It doesn't run by itself. Put it in your calendar, for example after each delivery. If you'd rather use a script, the [commands](../../../reference/addons/archival-tool/index.md) do the same two steps.
+Nothing runs on its own. For a script, use the [commands](../../../reference/addons/archival-tool/index.md#command-line) `analyse` and `delete`.
 
 ## Learn more
 
-- [ArchivalTool settings](../../../reference/addons/archival-tool/settings.md): every option of the profiles.
+- [ArchivalTool addon](../../../reference/addons/archival-tool/index.md)
+- [ArchivalTool addon settings](../../../reference/addons/archival-tool/settings.md)

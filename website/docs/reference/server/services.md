@@ -47,7 +47,7 @@ The [AYON Service Host (ASH)](../../guides/admin/set-up-ayon/service-host.md) is
 5. When a service is stopped or deleted on the Services page, ASH stops its container.
 
 :::note Orphaned service containers
-A container that fails to stop keeps running after its service was stopped or deleted, for example when its ASH worker is no longer running. It is recognizable by the `aysvc_` prefix and is stopped on the machine of the ASH worker, see [Orphaned service containers](../../guides/admin/set-up-ayon/service-host.md#orphaned-service-containers).
+A container that fails to stop keeps running after its service was stopped or deleted, for example when its ASH worker is no longer running. It is recognizable by the `aysvc_` prefix and is stopped on the machine of the ASH worker, see [Orphaned service containers](../../guides/admin/set-up-ayon/service-host.md#stop-orphaned-containers-of-the-ayon-service-host).
 :::
 
 ### Outside AYON

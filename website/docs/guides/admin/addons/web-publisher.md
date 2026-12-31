@@ -1,66 +1,68 @@
 ---
-title: "Setting up the Web Publisher"
+title: "Set up the Web Publisher"
 sidebar_label: "Web Publisher"
-description: "How to set up the AYON Web Publisher: the service with access to your storage, what people can upload per task, and finding errors."
+description: "How to set up the AYON Web Publisher for freelancers: the addon, the Webpublisher service on a host in the studio with the project storage, the files that each task type accepts, and what to check when a publish fails."
 icon: web-publisher
 guide_for: web-publisher
 ---
 
-# Setting up the Web Publisher
+# Set up the Web Publisher
 
-Freelancers upload in the browser, and a service in your studio publishes the files. So the service is the part that needs your attention.
+To let freelancers publish files in the browser:
 
-You need the Web Publisher addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the Web Publisher addon to the production bundle](#add-the-web-publisher-addon-to-the-production-bundle).
+2. [Start the Webpublisher service in the studio network](#start-the-webpublisher-service-in-the-studio-network), with the project storage mounted.
+3. [Choose which files the Web Publisher accepts](#choose-which-files-the-web-publisher-accepts), for each task type.
+4. [Give freelancers access to the Web Publisher](#give-freelancers-access-to-the-web-publisher).
 
-**In short**
+## Add the Web Publisher addon to the production bundle
 
-1. [Start the service](#1-start-the-service-where-your-storage-is) on a machine that reaches your storage.
-2. [Choose what can be uploaded](#2-choose-what-can-be-uploaded) for each task type.
-3. [Test it](#3-test-it) as a freelancer.
+Install the **Web Publisher** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md).
 
-## 1. Start the service where your storage is
+## Start the Webpublisher service in the studio network
 
-The service writes to your project folders, so it has to run **inside your network**, on an [AYON Service Host](../set-up-ayon/service-host.md) that can reach the storage. This is also true if your AYON server is in the cloud.
+The service publishes the uploaded files to the project storage. So it has to run on an [AYON Service Host](../set-up-ayon/service-host.md) in the studio network that can reach the storage, also when the AYON server is on Ynput Cloud.
 
-Press `V` twice and create the service of the Web Publisher. In its advanced settings, add your storage under **storages**, first as the host sees it, and then as the service should:
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service**. Choose the host in the studio, the addon **Webpublisher** with the version of the production bundle, and the service `Webpublisher`. In the advanced settings, mount the storage under **Storages**, as `<path on the host>:<path in the container>`:
 
-```
+```text
 /mnt/share/projects:/mnt/share/projects
 ```
 
-The second path has to match the Linux root in your project's anatomy.
+The second path has to be the **Linux** root of the projects, as set in the anatomy.
 
-## 2. Choose what can be uploaded
+The launcher version of the bundle needs a Linux installer on the server: the service downloads it when it starts.
 
-In the addon's settings, under **Collect published files**, each **task type** has its own boxes. Let's set up compositing:
+## Choose which files the Web Publisher accepts
 
-- A box for the **work file**: product type `workfile`, extension `nk`.
-- A box for the **render**: product type `render`, extensions `exr` and `png`, and **Require sequence** on.
+<SettingLocation uri="ayon+settings://webpublisher/publish/CollectPublishedFiles" scope="studio project" />
 
-That's exactly what the freelancer sees.
+Each task type has its own upload boxes. Four entries are there by default, and `default_task_type` is used for the task types without one. For example, for `Compositing`:
+
+| Box | Resulting product base type | Extensions | Require sequence |
+|---|---|---|---|
+| Work file | `workfile` | `nk` | Off |
+| Render | `render` | `exr`, `png` | On |
 
 ![The upload boxes of a task](../../artists/addons/assets/web-publisher/web-publisher-03.webp)
 
-A task type without a mapping has nothing to upload.
+Turn on **Sync next publish version** to give all products of an upload the same version. The fields are in [Collect published files](../../../reference/addons/web-publisher/settings.md#collect-published-files).
 
-Turn on **Sync next publish version**, and the work file and the render always get the same number.
+## Give freelancers access to the Web Publisher
 
-## 3. Test it
+Create a user for each freelancer, with an access group that gives them only what they need, see [Control access](../control-access.md). Test it with such a user before you invite people. The guide for them is [Web Publisher](../../artists/addons/web-publisher.md).
 
-Publish a few frames as a user who has only the `artist` or `freelancer` group. Then send people [their guide](../../artists/addons/web-publisher.md).
+## When a Web Publisher publish fails
 
-## When a publish fails
+<SettingLocation uri="ayon+settings://webpublisher" scope="studio" />
 
-Open the **Event Viewer** by pressing `E` twice, and look for `webpublisher.process`. If that doesn't say enough, there's a log for each publish in the upload folder of the service.
+- **The publish has an error**: open the [Event Viewer](../../../reference/web-ui/event-viewer.md) (press `E` twice), and look for `webpublisher.process`.
+- **The event doesn't say enough**: set **Copy failed logs to studio drive** to a folder on the storage, for example `{root[work]}/webpublisher_logs`. The logs of failed publishes are copied there.
+- **The first publish after a restart is slow**: the service downloads the launcher and the addons when it starts.
 
-Uploaded files are deleted after the **retention time**, normally seven days. You set it in the addon's settings, together with the folder on the server they're kept in. Before an update, turn on **Maintenance mode**, so nobody loses an upload.
-
-:::note
-
-When the service starts again, it installs AYON inside itself first. The first publish after a restart takes a few minutes longer.
-
-:::
+Uploads are kept for **Retention time (days)**, 7 by default. Before an update, turn on **Maintenance mode**: only admins can upload then.
 
 ## Learn more
 
-- [Web Publisher addon](../../../reference/addons/web-publisher/index.md) and its [settings](../../../reference/addons/web-publisher/settings.md)
+- [Web Publisher addon](../../../reference/addons/web-publisher/index.md)
+- [Web Publisher addon settings](../../../reference/addons/web-publisher/settings.md)

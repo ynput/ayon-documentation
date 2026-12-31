@@ -16,7 +16,7 @@ To publish whole folders of files with Batch Ingest:
 
 ## Add the Batch Ingest addon to the production bundle
 
-Install the **Batch Ingest** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The files are published in the [Tray Publisher](traypublisher.md), so its addon has to be in the same bundle.
+Install the **Batch Ingest** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md). The files are published in the [Tray Publisher](traypublisher.md), so its addon has to be in the same bundle.
 
 ## Add a Batch Ingest preset
 

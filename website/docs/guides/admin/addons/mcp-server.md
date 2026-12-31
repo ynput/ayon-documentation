@@ -8,29 +8,26 @@ guide_for: mcp
 
 # Connect an AI assistant
 
-With the MCP server, an assistant such as Claude can look things up in AYON, and change them if you allow it.
+With the MCP server, an AI assistant such as Claude can read and change data in AYON, with the permissions of the person who connects it. To set it up:
+
+1. [Start the MCP server of AYON](#start-the-mcp-server-of-ayon).
+2. [Create an AYON API key for each person](#create-an-ayon-api-key-for-each-person) who connects.
+3. [Configure the AI assistant for AYON](#configure-the-ai-assistant-for-ayon) with the address and the key.
 
 :::danger Try it on a test server first
 
-The addon is experimental and not released yet. An assistant can make mistakes, and it works with the **real permissions** of the person who connects it. Begin with a user who can only read.
+The addon is experimental. An assistant can make mistakes, and it works with the **real permissions** of the person who connects it. Begin with a user who can only read.
 
 :::
 
-**In short**
+## Start the MCP server of AYON
 
-1. [Start the service](#1-start-the-service).
-2. [Create an API key](#2-create-api-keys) for each person who connects.
-3. [Enter the address and the key](#3-configure-the-assistant) in the assistant.
+1. Add the **MCP server** addon to the production bundle. It runs on the server only, so its version can be set there directly, see [Update or add a single addon](../install-and-update-addons.md#update-or-add-a-single-addon).
+2. On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create the service `mcp` of the **AYON MCP server** addon, with the same version. It runs on an [AYON Service Host](../set-up-ayon/service-host.md).
 
-## 1. Start the service
+Restart the service after an update of the AYON server, since it reads the API of the server when it starts. After an update of the addon, create it again with the new version: the service and the addon have to have the same version.
 
-Add the addon to your production bundle. You can do that right in the bundle, see [Install and update addons](../install-and-update-addons.md#update-or-add-a-single-addon).
-
-Then press `V` twice and create a service with the **AYON MCP server** addon, its version and the service `mcp`. You need a [service host](../set-up-ayon/service-host.md).
-
-After an update of the AYON server, restart the service.
-
-## 2. Create API keys
+## Create an AYON API key for each person
 
 Each person connects with their own AYON credentials, so the assistant acts with that person's permissions:
 
@@ -62,7 +59,7 @@ echo "$KEY"
 
 The key expires after the time set in `expires`, here 90 days. It is shown only by the last command, because AYON stores only its hash. To revoke it, `DELETE $AYON/api/users/<username>/apikeys/<id>`, with the id listed by `GET $AYON/api/users/<username>/apikeys`. The same steps are in the README of the [ayon-mcp repository](https://github.com/ynput/ayon-mcp#getting-your-api-key).
 
-## 3. Configure the assistant
+## Configure the AI assistant for AYON
 
 The assistant needs the address, `https://<ayon-server>/api/mcp`, and the API key, sent in the `x-api-key` header.
 

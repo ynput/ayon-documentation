@@ -1,65 +1,63 @@
 ---
-title: "Setting up premium burnins"
+title: "Set up Premium burnins"
 sidebar_label: "Premium burnins"
-description: "How to design burnins with logos and flexible columns in AYON's Premium burnins addon: a bar at the top, one at the bottom, and different versions per product."
+description: "How to set up the AYON Premium burnins addon: turning off the burnins of Core, the review outputs that get burnins, a bar with a logo and text, its style, and different burnins per task or product."
 icon: premium-burnins
 help_article: 7585314
 guide_for: premium-burnins
 ---
 
-# Setting up premium burnins
+# Set up Premium burnins
 
-The standard burnins put text on a review. With the premium ones, you design two bars, at the top and the bottom, with your logo, columns and transparency.
+To put a logo and text on reviews with Premium burnins:
 
-:::note
+1. [Add the Premium burnins addon to the production bundle](#add-the-premium-burnins-addon-to-the-production-bundle).
+2. [Turn off the burnins of Core for Premium burnins](#turn-off-the-burnins-of-core-for-premium-burnins). Otherwise reviews get both.
+3. [Check which reviews get Premium burnins](#check-which-reviews-get-premium-burnins): the outputs with the tag `burnin`.
+4. [Design the bars of Premium burnins](#design-the-bars-of-premium-burnins), at the top and the bottom.
+5. [Set the style of Premium burnins](#set-the-style-of-premium-burnins).
+6. [Use different Premium burnins per task or product](#use-different-premium-burnins-per-task-or-product), if you need that.
 
-Premium burnins need a subscription that includes them. Then add the addon to your production bundle, see [Install and update addons](../install-and-update-addons.md).
+## Add the Premium burnins addon to the production bundle
 
-:::
+Install the **Premium burnins** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md).
 
-**In short**
+## Turn off the burnins of Core for Premium burnins
 
-1. [Switch over](#switch-over): turn off the burnins of Core, and turn on these.
-2. [Build a bar](#build-a-bar) with your logo and texts.
-3. [Set the style](#set-the-style-once) for all of it.
-4. [Add more profiles](#different-burnins-for-different-things), if you need different burnins.
+<SettingLocation uri="ayon+settings://core/publish/ExtractBurnin" scope="studio project" />
 
-## Switch over
+Turn off **Enabled** of **Extract Burnin** in the Core settings. **Premium Extract Burnin** is on by default. To try it out, do this in the settings of one project first.
 
-You don't want both at once. In the **Core** settings, turn off **Extract Burnin**. Then turn on the one in the Premium burnins addon. You can do it for one project first.
+## Check which reviews get Premium burnins
 
-Burnins only go on reviews that have the tag `burnin`. The standard movie output, `h264`, has it. If you made your own under **Extract Review** in the Core settings, check that it's there.
+Burnins are added to the review outputs with the tag `burnin`. The default output `h264` has it. When you have outputs of your own, check their tags in [Extract Review](../../../reference/addons/core/settings.md#extract-review) of the Core settings.
 
-## Build a bar
+## Design the bars of Premium burnins
 
-Let's make one at the top, with the logo on the left, the shot in the middle and the frame on the right.
+<SettingLocation uri="ayon+settings://premium_burnins/publish/PremiumExtractBurnin" scope="studio project" />
 
-Open the profile, add an **output**, and go to its **top** part.
+The default profile has one burnin, with three items in the **Top** and in the **Bottom** bar. Change the items, for example to a logo, the shot and the frame:
+
+1. An **Image**, with the path of the logo for each platform. Every machine that publishes has to reach it, render nodes too. PNG transparency is kept.
+2. A **Text**: `{folder[name]}  {task[name]}  {anatomy[version]}`
+3. A **Text**: `{current_frame}`
 
 ![The top part of a burnin](assets/premium-burnins/premium-burnins-06.webp)
 
-**Height:** it's a share of the picture. `0.05` on a full HD image gives a bar of 54 pixels, and it still fits in 4K.
+- **Height** of a bar is a share of the image height: `0.05` is 54 pixels in HD.
+- **Stretch** is the share of the width: with `1`, `2` and `1`, the middle item gets half of it. A **Spacer** is an empty item.
 
-**Items:** they're placed from left to right:
+The keys for the texts are in [Template keys](../../../reference/addons/premium-burnins/index.md#template-keys).
 
-1. An **image**, with the path to your logo. Every render node has to be able to read it. PNGs with transparency work.
-2. A **text**: `{folder[name]}  {task[name]}  {@version}`
-3. A **text** with the frame number.
+## Set the style of Premium burnins
 
-**Stretch** decides how wide each one is. With `1`, `2` and `1`, the middle gets half the width, and the others a quarter each. A **spacer** is an item that's just empty.
+**Default Style Options** of a burnin set the font, colors, size and margins of all its items. An item overrides one with **Style option > Override**, for example a larger font for the shot name. The transparency of the bars is the alpha value of **Background color**. See [Default Style Options](../../../reference/addons/premium-burnins/settings.md#default-style-options).
 
-## Set the style once
+## Use different Premium burnins per task or product
 
-Font, size, colors and margins are set for the whole output. An item can have its own, for example to make the shot name bigger.
-
-Use a background color with some **transparency**, and the text is readable on every shot without hiding much.
-
-## Different burnins for different things
-
-You can have several profiles, for example one for compositing and one for playblasts. AYON takes the **first** one that fits, so put the special ones above the general one.
-
-One profile can also have several outputs, such as one for your team and one for the client without the artist's name.
+Add a profile for the hosts, task types or products that need other burnins. When several profiles match, the most specific one is used. One profile can also have several burnins, for example one for the studio and one for the client: each makes a review of its own.
 
 ## Learn more
 
-- [Premium burnins settings](../../../reference/addons/premium-burnins/settings.md): every option.
+- [Premium burnins addon](../../../reference/addons/premium-burnins/index.md)
+- [Premium burnins addon settings](../../../reference/addons/premium-burnins/settings.md)

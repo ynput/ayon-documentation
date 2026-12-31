@@ -34,7 +34,7 @@ The MCP server addon (addon name `mcp`) exposes an AYON server to AI assistants 
 - A service host on the AYON server, such as the AYON Service Host, to run the `mcp` service (image `ynput/ayon-mcp:<addon version>`).
 - The API key of the service belongs to an AYON service user.
 - Redis, which the server addon uses to route tunnel traffic between server workers.
-- An API key for each person who connects, see [API keys](../../../guides/admin/addons/mcp-server.md#2-create-api-keys).
+- An API key for each person who connects, see [API keys](../../../guides/admin/addons/mcp-server.md#create-an-ayon-api-key-for-each-person).
 
 ## Features
 
@@ -49,7 +49,7 @@ The MCP server addon (addon name `mcp`) exposes an AYON server to AI assistants 
 
 ### `mcp`
 
-The `mcp` service implements the MCP tools, applies the [guardrails](tools.md#guardrails) and calls the AYON API on behalf of the caller. It is started on the [Services](../../web-ui/services.md) page, see [Connect an AI assistant](../../../guides/admin/addons/mcp-server.md#1-start-the-service). The tools it offers are described on [MCP tools](tools.md).
+The `mcp` service implements the MCP tools, applies the [guardrails](tools.md#guardrails) and calls the AYON API on behalf of the caller. It is started on the [Services](../../web-ui/services.md) page, see [Connect an AI assistant](../../../guides/admin/addons/mcp-server.md#start-the-mcp-server-of-ayon). The tools it offers are described on [MCP tools](tools.md).
 
 When it starts, the service fetches the OpenAPI specification of the AYON server to build its [REST tools](tools.md#rest-tools), so it is restarted after an AYON server upgrade. In the background, it then asks the addons of the bundle for their [addon tools](tools.md#addon-tools).
 

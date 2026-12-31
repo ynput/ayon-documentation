@@ -299,7 +299,7 @@ One settings path per line, such as `ayon+settings://core/imageio`. Each listed 
 
 <SettingLocation uri="ayon+settings://powerpack/personal_api_keys" scope="studio" />
 
-Whether users can create API keys for themselves on their [Profile page](../../web-ui/account/profile.md#personal-api-keys), and how long such a key can live.
+Whether users can create API keys for themselves on their [Profile page](../../web-ui/account/profile.md#personal-api-keys), and how long such a key can live. The settings apply to the keys created there. They have no effect on keys created through the REST API of the server, which works without the Power Pack.
 
 <Settings>
 <Setting name="Enabled" default="Enabled">
@@ -309,7 +309,7 @@ Users can create personal API keys on their profile page. When disabled, the car
 </Setting>
 <Setting name="Maximum lifetime (days)" default="90">
 
-Every personal API key expires within this many days, from 1 to 3650. The **Expires** date of a new key cannot be later.
+Every key created on the Profile page expires within this many days, from 1 to 3650. The **Expires** date of a new key cannot be later.
 
 </Setting>
 </Settings>

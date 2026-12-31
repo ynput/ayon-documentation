@@ -1,79 +1,93 @@
 ---
-title: "Setting up Batch Delivery"
+title: "Set up Batch Delivery"
 sidebar_label: "Batch Delivery"
-description: "How to set up Batch Delivery in AYON: the service, a place for the files, a transcoding preset and a delivery preset, step by step."
+description: "How to set up AYON Batch Delivery: the addon with Deadline and Nuke, the DeadlineSubmitter service, a delivery template in the anatomy, a transcoding preset, a delivery preset, and the automatic transcoding of publishes, which is on by default."
 icon: batch-delivery
 help_article: 9181441
 guide_for: batch-delivery
 ---
 
-# Setting up Batch Delivery
+# Set up Batch Delivery
 
-A delivery answers three questions: **how** is it converted, **where** do the files go, and **which** versions does it take? Each has its own setting. Let's set them up for one client.
+Batch Delivery converts published versions with Nuke on the farm, and names them for the client. To set it up:
 
-You need the Batch Delivery, the Deadline and the Nuke addon in your production bundle, see [Install and update addons](../install-and-update-addons.md), and Nuke on the farm.
+1. [Add the Batch Delivery addon to the production bundle](#add-the-batch-delivery-addon-to-the-production-bundle), with Deadline and Nuke.
+2. [Start the DeadlineSubmitter service of Batch Delivery](#start-the-deadlinesubmitter-service-of-batch-delivery).
+3. [Turn off or limit the automatic transcoding of Batch Delivery](#turn-off-or-limit-the-automatic-transcoding-of-batch-delivery). By default, every publish with an `exr` starts a transcode.
+4. [Add a delivery template for Batch Delivery](#add-a-delivery-template-for-batch-delivery): where the files go, and their names.
+5. [Add a transcoding preset to Batch Delivery](#add-a-transcoding-preset-to-batch-delivery): how the files are converted.
+6. [Add a delivery preset to Batch Delivery](#add-a-delivery-preset-to-batch-delivery): which files go to the client, and how.
 
-**In short**
+## Add the Batch Delivery addon to the production bundle
 
-1. [Start the service](#1-start-the-service) that talks to Deadline.
-2. [Add a delivery template](#2-make-a-place-for-the-files) to the project's anatomy: where the files go, and their names.
-3. [Add a transcoding preset](#3-say-how-its-converted): how they're converted.
-4. [Add a delivery preset](#4-put-it-together) for the client, which puts it all together.
+Install the **Batch Delivery** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md). It also needs the [Deadline](deadline.md), [Nuke](../applications/nuke.md) and Applications addons in the same bundle, and Nuke on the farm.
 
-## 1. Start the service
+## Start the DeadlineSubmitter service of Batch Delivery
 
-Press `V` twice and create the **Deadline Submitter** service. It needs an [AYON Service Host](../set-up-ayon/service-host.md) that can reach your Deadline web service.
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create the service `DeadlineSubmitter` of the **Batch delivery** addon, with the addon version of the production bundle. It runs on an [AYON Service Host](../set-up-ayon/service-host.md).
 
-The pool, the group and the priority of its jobs are in the addon's settings, under **Deadline submitter**.
+The host has to reach the Deadline web service. The pool, group and priority of the jobs are in the [Deadline submitter](../../../reference/addons/batch-delivery/settings.md#deadline-submitter) settings.
 
-## 2. Make a place for the files
+## Turn off or limit the automatic transcoding of Batch Delivery
 
-Keep deliveries away from your production files. In the project's **Anatomy**, add a root called `deliverables`, for example `P:/deliverables`.
+<SettingLocation uri="ayon+settings://batchdelivery/publish" scope="studio project" />
 
-Then add a template under **Templates → Delivery**, and call it `Client_A`:
+**Integrate Enroll Offloaded Transcoding** submits a transcode for the versions that are published. It's on by default, and its profile matches every publish with an `exr` representation.
 
-- **Directory:** `{root[deliverables]}/{project[name]}/{hierarchy}/{folder[name]}/{product[name]}/{@version}`
-- **File:** `{project[code]}_{folder[name]}_{product[name]}_{@version}<_{output}><.{@frame}>.{ext}`
+- To not transcode automatically, turn off **Enable**.
+- To limit it, set the task types and product base types in the profile, and choose the **Linked transcoding preset**.
+- To let artists decide, turn on **Optional** and turn off **Active**.
 
-The client's naming rules go here.
+In **Extract Offloaded Transcoding**, set **Nuke variant** to the Nuke that the farm uses, as `<application>/<variant>`: `nukex/16-0` for one variant, or `nukex/16.*` for the highest 16. The default is `nuke/.*`.
 
-## 3. Say how it's converted
+## Add a delivery template for Batch Delivery
 
-In the addon's settings, add a **transcoding preset**, such as `prores_rec709`. Set the output extension to `mov`, and choose how Nuke does it:
+Keep deliveries away from the production files. In the **Anatomy** of the project, add a root, for example `deliverables` with the path `P:/deliverables`. Then add a template under **Templates > Delivery**, for example `Client_A`, with the naming rules of the client:
 
-- **Transcoder:** you describe the steps in the settings, such as a resize and a target color space. Good for simple conversions.
-- **Template builder:** you give it a Nuke script with **one Read and one Write node**. Good if a compositor should decide what happens.
+```text title="Directory"
+{root[deliverables]}/{project[name]}/{hierarchy}/{folder[name]}/{product[name]}/{@version}
+```
+
+```text title="File"
+{project[code]}_{folder[name]}_{product[name]}_{@version}<_{output}><.{@frame}>.{ext}
+```
+
+## Add a transcoding preset to Batch Delivery
+
+<SettingLocation uri="ayon+settings://batchdelivery/transcoding_presets" scope="studio project" />
+
+Add a preset, for example `prores_rec709`, with one job:
+
+- **Output extension**: `mov`
+- **Processing backend**: **Via Nuke - transcoder** builds the Nuke script from the settings, such as a resize and a target colorspace. **Via Nuke - template builder** uses a Nuke script of yours, with exactly one Read and one Write node.
 
 ![A transcoding preset](assets/batch-delivery/batch-delivery-04.webp)
 
-To choose the Nuke version, write it as in the Applications settings: `nukex/16-06`, or `nukex/16.*` for the newest 16.
+Test it with **Submit Batch Transcode** on one shot: it uses only this preset. The fields are in [Transcoding presets](../../../reference/addons/batch-delivery/settings.md#transcoding-presets).
 
-**Test it now.** Run **Submit Batch Transcode** on one shot. It only uses this preset, so if something's wrong, you know where.
+## Add a delivery preset to Batch Delivery
 
-## 4. Put it together
+<SettingLocation uri="ayon+settings://batchdelivery/delivery_presets" scope="studio project" />
 
-Add a **delivery preset** with the name of the client, because that's what people will choose from.
+People choose this preset when they deliver, so name it after the client. In its delivery job, set:
 
-- **Anatomy template:** `Client_A`.
-- **Versions:** should the client get their own count, starting at 1? Or the same number as yours?
-- **Which products:** a pattern, such as `renderCompositing.*`.
-- **Which file:** the representation to start from, usually `exr`.
-- **Transcoding preset:** `prores_rec709`.
+- **Anatomy template name**: the delivery template, `Client_A`. The default, `delivery_template`, doesn't exist in the anatomy until you add it.
+- **Version distribution type**: whether the client gets its own version numbers or the ones of the studio.
+- **Product name**: a pattern for the products, for example `renderCompositing.*`.
+- **Representation name**: the files to start from, for example `exr`.
+- **Linked transcoding preset**: `prores_rec709`.
 
 ![A delivery preset](assets/batch-delivery/batch-delivery-16.webp)
 
-Under **Hierarchy options**, you can publish the results to a separate folder. [Ideas for your deliveries](../../production/batch-delivery/handbook.md#keep-the-clients-files-apart) shows what that looks like.
+By default, the result is published under the folder and task of its source. **Publish result to new folder** puts it into a folder of its own, see [Ideas for your deliveries](../../production/batch-delivery/handbook.md#keep-the-clients-files-apart). The fields are in [Delivery presets](../../../reference/addons/batch-delivery/settings.md#delivery-presets).
 
-Then deliver one shot, and look at everything: the name, the folder, the color.
+Deliver one shot first, and check its name, folder and colors.
 
-## Convert during a publish
+## When Batch Delivery sends nothing to Deadline
 
-To make a format automatically, turn on **Integrate Enroll Offloaded Transcode**, and add a profile with the task type and the preset. If artists should decide, make it **optional**.
-
-## Nothing arrives in Deadline?
-
-Check that the service is running, and that its machine can open the address of your Deadline web service. The log of the service says if the connection was refused.
+Check on the Services page that `DeadlineSubmitter` runs, and that its host can open the address of the Deadline web service. The log of the service shows when the connection was refused.
 
 ## Learn more
 
-- [Batch Delivery settings](../../../reference/addons/batch-delivery/settings.md): every option and template key.
+- [Batch Delivery addon](../../../reference/addons/batch-delivery/index.md)
+- [Batch Delivery addon settings](../../../reference/addons/batch-delivery/settings.md)

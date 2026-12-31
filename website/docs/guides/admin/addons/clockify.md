@@ -1,42 +1,46 @@
 ---
 title: "Connect Clockify"
 sidebar_label: "Clockify"
-description: "How to track time in Clockify from AYON: the workspace, the projects, an API key for each person, and timers that start by themselves."
+description: "How to track time in Clockify from AYON: the Clockify addon, the name of the workspace, the projects and tags in Clockify, the API key of each artist, and timers that start with the application."
 icon: clockify
 guide_for: clockify
 ---
 
 # Connect Clockify
 
-Artists start their work in AYON, and the time is counted in Clockify.
+To track the time of AYON tasks in Clockify:
 
-You need the Clockify addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the Clockify addon to the production bundle](#add-the-clockify-addon-to-the-production-bundle).
+2. [Set the Clockify workspace in AYON](#set-the-clockify-workspace-in-ayon). The addon is off until then.
+3. [Create the AYON projects in Clockify](#create-the-ayon-projects-in-clockify). Timers need a project with the same name.
+4. [Let artists enter their Clockify API key](#let-artists-enter-their-clockify-api-key) in the tray.
+5. [Start Clockify timers automatically](#start-clockify-timers-automatically), with the Timers Manager addon.
 
-**In short**
+## Add the Clockify addon to the production bundle
 
-1. [Enter the name of your workspace](#1-enter-your-workspace).
-2. [Create the projects in Clockify](#2-create-the-projects).
-3. [Let everyone enter their key](#3-tell-your-artists).
-4. [Add the Timers Manager](#start-timers-automatically), if timers should start by themselves.
+Install the **Clockify** addon from the Market; it also comes with the pipeline releases. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-## 1. Enter your workspace
+## Set the Clockify workspace in AYON
 
-Write the name of your Clockify workspace in the settings of the addon. As long as it's empty, nothing happens.
+<SettingLocation uri="ayon+settings://clockify/workspace_name" scope="studio" />
 
-## 2. Create the projects
+Set **Workspace name** to the exact name of the Clockify workspace.
 
-A timer only starts if Clockify has a project with the **same name**. In the Launcher, select a project and run **Sync to Clockify**. It creates the project, and a tag for each task type. Without a selected project, it does that for all of them.
+## Create the AYON projects in Clockify
 
-You have to be an owner or an admin of the Clockify workspace for it.
+In the Launcher, select a project and run **Sync to Clockify**. It creates the project in Clockify, with a tag for each task type. Without a selected project, it does that for all projects. Your Clockify user has to be an owner or admin of the workspace.
 
-## 3. Tell your artists
+It only adds what is missing, so run it again for new projects.
 
-Everyone needs an API key from their own Clockify profile. They enter it once: click the AYON icon in the tray, and choose **Clockify > Settings**.
+## Let artists enter their Clockify API key
 
-## Start timers automatically
+Each artist creates an API key in their Clockify profile, and enters it once with **Clockify > Settings** in the tray menu of the AYON launcher. The key stays on their computer.
 
-With the **Timers Manager** addon in the bundle, a timer starts when an artist opens an application, and changes with their task. Without it, they start it themselves with **Clockify - Start Timer** in the Launcher.
+## Start Clockify timers automatically
+
+With the [Timers Manager](timers-manager.md) in the same bundle, a timer starts when an artist launches an application, and changes with the task. Without it, they start it with the action **Clockify - Start Timer** in the Launcher.
 
 ## Learn more
 
-- [Clockify addon](../../../reference/addons/clockify/index.md): what's written to Clockify.
+- [Clockify addon](../../../reference/addons/clockify/index.md)
+- [Clockify addon settings](../../../reference/addons/clockify/settings.md)
