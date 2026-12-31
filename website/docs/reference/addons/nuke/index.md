@@ -25,7 +25,7 @@ The Nuke addon connects [Nuke](https://www.foundry.com/products/nuke-family/nuke
 
 ## Requirements
 
-- The <Icon name="nuke" /> Nuke, <Icon name="nukex" /> NukeX and Nuke Assist versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="nuke" /> Nuke, <Icon name="nukex" /> NukeX and Nuke Assist, added in the [Applications addon](../applications/index.md).
 - Nuke 14.0 or newer with a commercial Nuke license; the other licenses lack the full Python API.
 - The slate generation option needs the [Slater addon](../slater/index.md).
 
@@ -40,12 +40,6 @@ The Nuke addon connects [Nuke](https://www.foundry.com/products/nuke-family/nuke
 - **Color management**: the script's color settings from the project, see [Color management](pipeline.md#color-management).
 - **Directory mapping**: file paths in the script rewritten to the paths of the current site, see [Directory mapping](pipeline.md#directory-mapping).
 - **Custom menus**: a studio menu of scripts and toolbar menus for gizmos, set in the [Scripts menu definition](settings.md#scripts-menu-definition) and [Gizmo menu](settings.md#gizmo-menu) settings, see [Studio scripts and gizmos](pipeline.md#studio-scripts-and-gizmos).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Nuke, NukeX and Nuke Assist versions are listed in `ayon+settings://applications/applications/nuke`, `ayon+settings://applications/applications/nukex` and `ayon+settings://applications/applications/nukeassist`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. For farm rendering, set up a farm manager addon such as [Deadline](../deadline/index.md).
 
 ## Pipeline
 

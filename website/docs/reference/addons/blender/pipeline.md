@@ -175,7 +175,7 @@ The **Workfile** group of the same settings sets the scene color management: the
 ## Troubleshooting
 
 - **The AYON menu is missing**: Blender didn't start with `--python-use-system-env`, see [AYON menu](#ayon-menu), or the Qt binding is missing, see below.
-- **The Qt binding isn't installed**: the launch hook looks for Blender's install folder, a version folder such as `4.5` with a `python` folder, next to the executable, below it or in its parent folders, so the executable in the Applications settings can be a wrapper script inside the installation. When no install folder is found, the log explains how to fix the executable path. When the installation fails, for example without write access to the Blender folder, install the binding by hand, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
+- **The Qt binding isn't installed**: the launch hook looks for Blender's install folder, a version folder such as `4.5` with a `python` folder, next to the executable, below it or in its parent folders, so the executable in the Applications settings can be a wrapper script inside the installation. When no install folder is found, the log explains how to fix the executable path. When the installation fails, for example without write access to the Blender folder, install the binding by hand, see [Install PySide in Blender by hand](../../../guides/admin/applications/blender.md#install-pyside-in-blender-by-hand).
 
 ## Related
 

@@ -62,7 +62,12 @@ One habit saves you trouble: **don't change the Production bundle while people a
 
 ### Connect AYON
 
-The setup of single applications, trackers, sign-in and addons is in the list on the left.
+<Cards>
+<Card icon="brush" title="Set up an application" href="/docs/guides/admin/applications">Maya, Nuke, Photoshop and all the others.</Card>
+<Card icon="extension" title="Set up an addon" href="/docs/guides/admin/addons">The farm, Slack, Planner, Review and more.</Card>
+</Cards>
+
+Trackers and sign-in are in the list on the left.
 
 ## Learn more
 

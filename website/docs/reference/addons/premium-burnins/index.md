@@ -33,16 +33,6 @@ The Premium burnins addon adds an alternative burnin extractor to publishing. Bu
 - **Template keys**: version, comment, intent, frame range, slate range, running frame and timecode, see [Template keys](#template-keys).
 - **Profiles**: burnin definitions chosen per host, product and task, see [Publishing](#publishing).
 
-## Setting up
-
-[Setting up premium burnins](../../../guides/admin/addons/premium-burnins.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Profiles and burnin definitions | [Premium Extract Burnin](settings.md#premium-extract-burnin) |
-| Core's own burnins, turned off for the same products | [Extract Burnin](../core/settings.md#extract-burnin) of Core |
-| The `burnin` tag of the review outputs | [Extract Review](../core/settings.md#extract-review) of Core |
-
 ## Pipeline
 
 ### Publishing
@@ -86,7 +76,6 @@ Text items are formatted with the data of the instance. Besides the keys of the 
 - `source_timecode`: the timecode from the metadata of the source video, when present.
 
 Host integrations can add keys of their own through the `burninDataMembers` data of the instance, for example camera data.
-
 
 ## Settings
 

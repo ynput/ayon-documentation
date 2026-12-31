@@ -33,16 +33,6 @@ The Slater addon adds slates to review media. A slate is an image drawn from a l
 - **Slates on publish**: slates rendered with the publish data and put in front of review representations, see [Publishing](#publishing).
 - **Web action**: the Slate Editor opened from the web app for a project, folder or task, see [Frontend](#frontend).
 
-## Setting up
-
-[Making slates](../../../guides/admin/addons/slate-editor.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Layout of a slate | [Slate Editor](slate-editor.md) |
-| Which publishes get which slate | [Extract Slates](settings.md#extract-slates) |
-| The `slate-frame` tag of the review outputs | [Extract Review](../core/settings.md#extract-review) of Core |
-
 ## Frontend
 
 - **Slate Editor**: a web action in the category **Desktop tools**, on a project, a folder or a task. It opens the [Slate Editor](slate-editor.md) for the selected entity on the workstation of the user, through the AYON launcher, see [Web app actions run on the workstation](../../pipeline/launcher.md#web-app-actions-run-on-the-workstation).

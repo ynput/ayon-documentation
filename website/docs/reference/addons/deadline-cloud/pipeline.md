@@ -80,13 +80,13 @@ The values the artist sets in the Publisher are applied to parameters that the s
 
 ### Files and job attachments
 
-The asset references come from the submitter, which walks the scene for the files it reads and the folders it writes. At submission, the files that are not under a SHARED location of the storage profile are uploaded to the job attachments bucket of the queue in S3; files already there are skipped, and the paths are mapped for the workers. Output folders that are not under a SHARED location are synchronized back through S3 to the publishing worker. Files under SHARED locations stay where they are, see [Storage profiles](index.md#storage-profiles).
+The asset references come from the submitter, which walks the scene for the files it reads and the folders it writes. At submission, the files that are not under a SHARED location of the storage profile are uploaded to the job attachments bucket of the queue in S3; files already there are skipped, and the paths are mapped for the workers. Output folders that are not under a SHARED location are synchronized back through S3 to the publishing worker. Files under SHARED locations stay where they are, see [Storage profiles](../../../guides/admin/addons/deadline-cloud.md#create-the-aws-deadline-cloud-storage-profiles).
 
 Files that the submitter does not detect are not uploaded, and the render fails or misses them on the worker. Examples are LUT files referenced by an older OCIO config beside the `.ocio` file, or all frames of an Alembic sequence in an Arnold stand-in (only one frame is detected). A single-file OCIO config avoids the first.
 
 ### Job steps
 
-The publishing step is named `publish to AYON`. It depends on every other step of the template and runs a `bash` script that calls `ayon addon deadline_cloud publish` with the AYON context taken from the job parameters and the path mapping file of the session. The render steps get the render roles and the publishing step the publish roles (see [Worker roles](index.md#worker-roles)); the code treats every step of the template as a render step. The publishing step sets `DISABLE_CONDA_ENV` to `true` and passes `AYON_STUDIO_BUNDLE_NAME` and `AYON_BUNDLE_NAME` from the submitting session, so the worker publishes with the same bundle.
+The publishing step is named `publish to AYON`. It depends on every other step of the template and runs a `bash` script that calls `ayon addon deadline_cloud publish` with the AYON context taken from the job parameters and the path mapping file of the session. The render steps get the render roles and the publishing step the publish roles (see [Worker roles](../../../guides/admin/addons/deadline-cloud.md#set-the-roles-of-the-aws-deadline-cloud-workers)); the code treats every step of the template as a render step. The publishing step sets `DISABLE_CONDA_ENV` to `true` and passes `AYON_STUDIO_BUNDLE_NAME` and `AYON_BUNDLE_NAME` from the submitting session, so the worker publishes with the same bundle.
 
 ## Publishing on the worker
 

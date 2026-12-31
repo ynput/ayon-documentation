@@ -24,7 +24,7 @@ The Substance Designer addon connects [Substance 3D Designer](https://www.adobe.
 
 ## Requirements
 
-- The <Icon name="substance-designer" /> Substance Designer versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="substance-designer" /> Substance Designer, added in the [Applications addon](../applications/index.md).
 
 ## Features
 
@@ -34,12 +34,6 @@ The Substance Designer addon connects [Substance 3D Designer](https://www.adobe.
 - **SBSAR publishing**: the package exported as an `.sbsar` file, see [Products](pipeline.md#products).
 - **Texture loading**: published textures imported as bitmap resources of the package, see [Loading](pipeline.md#loading).
 - **Workfiles tool**: open, save and version up packages in their task context, see [Workfiles](pipeline.md#workfiles).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Substance Designer versions are listed in `ayon+settings://applications/applications/substancedesigner`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Optionally, set the graphs of new packages in the [Project creation](settings.md#project-creation) settings.
 
 ## Pipeline
 

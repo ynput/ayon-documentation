@@ -13,6 +13,13 @@ A delivery answers three questions: **how** is it converted, **where** do the fi
 
 You need the Batch Delivery, the Deadline and the Nuke addon in your production bundle, see [Install and update addons](../install-and-update-addons.md), and Nuke on the farm.
 
+**In short**
+
+1. [Start the service](#1-start-the-service) that talks to Deadline.
+2. [Add a delivery template](#2-make-a-place-for-the-files) to the project's anatomy: where the files go, and their names.
+3. [Add a transcoding preset](#3-say-how-its-converted): how they're converted.
+4. [Add a delivery preset](#4-put-it-together) for the client, which puts it all together.
+
 ## 1. Start the service
 
 Press `V` twice and create the **Deadline Submitter** service. It needs an [AYON Service Host](../set-up-ayon/service-host.md) that can reach your Deadline web service.

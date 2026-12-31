@@ -144,6 +144,26 @@ A guide about one addon, an application included, names it in its front matter:
 
 Then run `python scripts/build_addon_guides.py` in `website/`. It feeds the addon cards of the Guides page, and the bar above the title of every page about the addon, guides and reference. A new addon also needs a `<GuideCard />` in `website/docs/guides/index.md`.
 
+### Setup guides
+
+How to set up an addon is in `website/docs/guides/admin/`, and only there. The bar of every addon page has a **Set it up** button that leads to it.
+
+Every addon has a setup guide of its own, also a short one, with `guide_for` in its front matter: in `applications/` for an application, in `addons/`, `trackers/` or `sign-in/` for the others. The button opens the top of that page, never a section of a shared page. [Set up an application](website/docs/guides/admin/applications/index.md) and [Set up an addon](website/docs/guides/admin/addons/index.md) hold only what is the same for all of them.
+
+An addon with nothing to set up, because it comes with every pipeline release or is archived, is listed in `NO_SETUP` in `build_addon_guides.py`. It gets no button.
+
+Setup guides are written for admins and TDs. [Set up Blender](website/docs/guides/admin/applications/blender.md) is the model:
+
+- **It opens with what has to be done**: "To use Blender with AYON:" and a numbered list, one line per step. Each line starts with the title of its section, as a link, and says what may be skipped. Someone who has done it before needs nothing else.
+- **Every title names the product**: "Set the Blender versions in the Applications addon", not "Check your versions". Search and AI tools pick up single sections.
+- **A section about a setting starts with its `<SettingLocation />`**, and links to the entry in the reference.
+- **Values are there to copy**: a whole JSON value that can be pasted into the setting (right-click, **Paste**), taken from the defaults of the addon. No table that describes the fields.
+- **It says what really happens**, checked in the code of the addon: which launch hook runs, when it installs something, what makes it fail. No promises, and no "it only takes a few minutes".
+- **For the farm, only what is needed**: which Deadline plug-in to configure, and that the AYON plug-in has to be installed.
+- It ends with **Learn more**.
+
+Commands come in `<Tabs groupId="os">` with a `windows` and a `unix` ("Linux & macOS") tab, `cd` into the folder first (no `cd /d`), and use placeholders instead of versions in paths (`<Blender folder>\<version>\python\bin`, `py3<N>_inst`).
+
 ### Adding a topic
 
 1. Create the page next to the main page, for example `website/docs/guides/artists/dcc/<app>/<topic>.md`.
@@ -187,29 +207,26 @@ sources:                         # the tag the facts come from; not help.ayon.ap
 
 ### The index page
 
-`index.md` has these H2s, in this order, plus optional feature sections after Setting up. A surface H2 is there if and only if the surface is in `addon_surfaces`; the other H2s are left out when they have nothing to say.
+`index.md` has these H2s, in this order, plus optional feature sections after Features. A surface H2 is there if and only if the surface is in `addon_surfaces`; the other H2s are left out when they have nothing to say.
 
 1. **Intro** (no heading): one or two sentences: what the addon connects or adds, and who uses it. An addon that synchronizes with another tool says in its first sentence whether the sync is one-way or two-way, and in which direction ("The Kitsu addon provides a one-way sync from Kitsu to AYON"), and the same in its `description`.
 2. **Requirements**: bullets, not a table, one line each. Only what isn't obvious, and only what matters for AYON; details are linked, not repeated. A paid Pro addon lists:
    - The [Power Pack](../power-pack/index.md) in the production bundle.
    - On AYON Pro, <Addon> is bought as a paid addon, see [Plans](../../../ayon/plans.md).
 
-   An application addon lists its application first, with its icon: `` - The <Icon name="maya" /> Maya versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). `` (an addon used by several applications, such as Nuke, NukeX and Nuke Assist, names them all, with the URI of each in Setting up). The page icon stays the one of the main application. Without a setup guide, its Setting up step says where: `` 2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Maya versions are listed in `ayon+settings://applications/applications/maya`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters). `` When the application definition comes with environment variables (Maya, Blender, Flame, Fusion, Resolve), the step adds: "The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup."
+   An application addon lists its application first, with its icon: `` - <Icon name="maya" /> Maya, added in the [Applications addon](../applications/index.md). `` (an addon used by several applications, such as Nuke, NukeX and Nuke Assist, names them all). The page icon stays the one of the main application.
+   Requirements are facts that answer "does this work for us?": versions, licenses, other addons, accounts. How to set the addon up is not in the reference, see [Setup guides](#setup-guides).
 3. **Features**: bullets that start with a bold label and end with a `see [...]` link to where the feature is described.
-4. **Setting up**: one of two forms. The setup of an addon is explained in one place: in its guide when it has one, here otherwise.
-   **With a setup guide** (a page in `docs/guides/admin/` with `guide_for: <addon>`): one line that links the guide, `[Setting up Deadline](../../../guides/admin/addons/deadline.md) goes through it step by step. This is where each part is set:`, and a table `| Part | Where |` with a row for each thing to set, that links the setting, service or tab. No steps, and no explanation: a fact that is missing in the guide goes into the guide. An application addon names the `ayon+settings://applications/applications/<name>` URI in the table.
-   **Without a setup guide**: numbered steps. Step 1 is always `1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).`
-   For an addon without a client part (`client_dir` missing or `None` in `package.py`), such as Power Pack, Reports, Planner or Review, step 1 is instead `1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).` Steps say what to do, not why; the explanation stays on the linked page. When the install step is the only step, it is a sentence without the `1. `, so the section doesn't read as a list with missing steps.
-   Anything to install or set up outside AYON belongs here, as a step or as an H3 below the steps or the table: installing a Qt binding or Python dependencies by hand (Blender, Resolve), per-version environment variables (Fusion), a plugin built from the addon (Unreal). Commands come in `<Tabs groupId="os">` with a `windows` and a `unix` ("Linux & macOS") tab, `cd` into the folder first (no `cd /d`), and use placeholders instead of versions in paths (`<Blender folder>\<version>\python\bin`, `py3<N>_inst`).
+
 **Feature sections** (optional): a feature that needs more explanation than a Features bullet, and spans several surfaces, gets an H2 of its own here, named after the feature (SiteSync's `## Sync`), like the content H2s of a web UI page. Its Features bullet links to it. Files that go outside AYON, such as the plug-ins of a farm manager's repository, get an H2 of their own here too (Deadline's `## Deadline repository plug-ins`, Royal Render's `## Files for RR_ROOT`). A feature that belongs to one surface stays under that surface's H2, and a large one gets its own page instead (see Subpages).
-5. **Frontend**: a link to each tab page, then the smaller additions (menu entries, web actions) as bullets.
-6. **Pipeline**: how the addon works in the pipeline, in the style of `pipeline.md` (see Subpages) where it applies: menus in prose, `### What a publish does` and `### Validators` as bullets. With a `pipeline.md`, one line that links it. Launcher commands go in a `### Command line` H3: one line naming the command group, then a table `| Command | What it does |` with the options in the description.
-7. **Services**: one H3 per service: what it does and how it is started.
-8. **Server**: free H3s first (what it stores, synchronizes or automates), then:
+4. **Frontend**: a link to each tab page, then the smaller additions (menu entries, web actions) as bullets.
+5. **Pipeline**: how the addon works in the pipeline, in the style of `pipeline.md` (see Subpages) where it applies: menus in prose, `### What a publish does` and `### Validators` as bullets. With a `pipeline.md`, one line that links it. Launcher commands go in a `### Command line` H3: one line naming the command group, then a table `| Command | What it does |` with the options in the description.
+6. **Services**: one H3 per service: what it does and how it is started.
+7. **Server**: free H3s first (what it stores, synchronizes or automates), then:
    - `### Endpoints`: a table `| Endpoint | What it does |`, the base path (`/api/addons/<addon>/<version>`) above it, and one line under it with who may call them. Check the handlers: an endpoint without `CurrentUser` needs no sign-in.
    - `### Events`: a table `| Event | When | Used by |` of the events the addon emits. An addon that only listens to server events says so in one line.
-9. **Settings**: the `<SettingLocation />` of the addon root with its `scope` (see [Scope](#scope)), a short digest: what the settings cover and the parts whose scope differs, and a link to `settings.md`. No count of the settings or description of each one: that goes stale when settings change, and an update of `settings.md` can miss it.
-10. **Related**: links to the pages that belong with it.
+8. **Settings**: the `<SettingLocation />` of the addon root with its `scope` (see [Scope](#scope)), a short digest: what the settings cover and the parts whose scope differs, and a link to `settings.md`. No count of the settings or description of each one: that goes stale when settings change, and an update of `settings.md` can miss it.
+9. **Related**: links to the pages that belong with it.
 
 ### Subpages
 
@@ -229,7 +246,7 @@ Next to `index.md`, only these:
   - `## Publishing` > `### What a publish does`: Collect, Validate, Extract and Integrate as bold-label bullets; then `### Validators`, one bullet per validator saying when it fails.
   - `## Loading`: a table with the loader names in bold, then `### Scene Inventory`.
   - `## Workfiles`, color management when the addon has it, and `## Troubleshooting`.
-  - No launch hook section and no plugin tables; what a launch hook does is told where it matters (Setting up, Workfiles). Lookup tables (files, command options, a mapping per application) are fine.
+  - No launch hook section and no plugin tables; what a launch hook does is told where it matters (Workfiles, or the setup guide). Lookup tables (files, command options, a mapping per application) are fine.
 - A page for a feature too large for the index, such as `power-pack/calculated-attributes.md`.
 
 The addon gets a sidebar category with the index as its link, in alphabetical order in the Addons sidebar (one flat list, no groups), then the tab pages, `pipeline.md`, feature pages and `settings.md`.

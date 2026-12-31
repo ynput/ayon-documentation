@@ -1,7 +1,7 @@
 ---
 title: "Connect Flow (ShotGrid)"
 sidebar_label: "Flow (ShotGrid)"
-description: "How to connect AYON with Autodesk Flow Production Tracking: the script user, the hierarchy, the services, the first sync and what to watch out for."
+description: "How to connect Autodesk Flow Production Tracking (ShotGrid) to AYON: the Shotgrid addon, a script user, the entities and attributes that are synced, the tracking settings of the Flow project, the three services, the first sync, the users, and the automatic sync."
 icon: flow-shotgrid
 help_article: 3639938
 guide_for: flow-shotgrid
@@ -9,67 +9,83 @@ guide_for: flow-shotgrid
 
 # Connect Flow (ShotGrid)
 
-Your producers stay in Flow, your artists work in AYON, and shots, tasks, statuses and notes go back and forth. In AYON, the addon is still called **Shotgrid**.
+The addon is named **Shotgrid** in AYON. To sync Flow Production Tracking with AYON in both directions:
 
-You need admin access to both, and the Shotgrid addon in your production bundle, see [Install and update addons](../install-and-update-addons.md). Try it with a small project first.
+1. [Add the Shotgrid addon to the production bundle](#add-the-shotgrid-addon-to-the-production-bundle).
+2. [Create a Flow script for AYON](#create-a-flow-script-for-ayon), with an API key.
+3. [Set the Flow site and script in AYON](#set-the-flow-site-and-script-in-ayon).
+4. [Choose the Flow entities and fields that are synced](#choose-the-flow-entities-and-fields-that-are-synced).
+5. [Check the tracking settings of the Flow project](#check-the-tracking-settings-of-the-flow-project). They decide the hierarchy in AYON.
+6. [Start the Shotgrid services](#start-the-shotgrid-services): `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter`.
+7. [Sync a Flow project and its users](#sync-a-flow-project-and-its-users), once by hand.
+8. [Turn on the automatic sync with Flow](#turn-on-the-automatic-sync-with-flow), for each project and direction.
 
-## 1. Let AYON into Flow
+## Add the Shotgrid addon to the production bundle
 
-In Flow, open the admin menu, choose **Scripts**, and add one called `ayon_connector` with the permission **API Admin**. Copy its key now, because Flow never shows it again.
+Install the **Shotgrid** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-In AYON, store the key under [Secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings). Then open the settings of the Shotgrid addon and enter the address of your Flow site, the name of the script, and the secret.
+## Create a Flow script for AYON
 
-## 2. Check the hierarchy in Flow
+In Flow, open the admin menu, choose **Scripts**, and add a script, for example `ayon_connector`, with the permission **API Admin**. Copy its key: Flow doesn't show it again.
 
-This is where most first syncs go wrong, so take a moment.
+## Set the Flow site and script in AYON
 
-In your Flow project, open **Project Actions → Tracking Settings**. AYON uses what it finds there:
+<SettingLocation uri="ayon+settings://shotgrid" scope="studio" />
 
-- An entity that's **hidden** isn't synced.
-- An entity **without a parent** lands directly under the project.
+1. Store the key of the script as a [secret](../service-users-and-secrets.md#keep-passwords-out-of-the-settings).
+2. Set **ShotGrid URL**, for example `https://my-site.shotgrid.autodesk.com`.
+3. Under [Service settings](../../../reference/addons/flow-shotgrid/settings.md#service-settings), at `ayon+settings://shotgrid/service_settings`, set **ShotGrid's Script Name** and choose the secret in **ShotGrid's Script api key**.
 
-So make sure that shots are under sequences, and assets under their type.
+## Choose the Flow entities and fields that are synced
 
-In AYON's settings, **ShotGrid Enabled Entities** says what's synced at all. Add `Task` for tasks and `Note` for comments. The **attribute mapping** next to it says which Flow field goes into which AYON attribute.
+<SettingLocation uri="ayon+settings://shotgrid/compatibility_settings" scope="studio project" />
 
-## 3. Start the services
+- **ShotGrid Enabled Entities**: projects, episodes, sequences, shots, assets, tasks, versions and notes are on by default. Turn off the ones that the studio doesn't use.
+- **Folder Attributes Map**: set the Flow field of each AYON attribute that is synced, without the `sg_` prefix. No attribute is mapped by default.
+- **Folder re-parenting**: puts folders somewhere else than in Flow, for example all assets below one folder.
 
-The sync is done by three small programs that run all the time: the **leecher** listens to Flow, the **processor** does the work, and the **transmitter** sends AYON's changes to Flow.
+The fields are described in [compatibility settings](../../../reference/addons/flow-shotgrid/settings.md#shotgrid--ayon-compatibility-settings).
 
-Press `V` twice, and create each of them with **New service**. You need an [AYON Service Host](../set-up-ayon/service-host.md) for that. Always use the addon version from your production bundle.
+## Check the tracking settings of the Flow project
 
-:::caution
+The folders in AYON follow the hierarchy of the Flow project. In the Flow project, open **Project Actions > Tracking Settings**:
 
-The services read the settings when they start. **After every change in the settings, restart them.**
+- An entity type that is hidden there isn't synced.
+- An entity type without a parent goes directly below the project.
 
-:::
+So check that shots are under sequences, and assets under their type. The sync from Flow also needs a project name without spaces, and a project code that doesn't start with a number.
 
-## 4. Sync a project
+## Start the Shotgrid services
 
-Restart the server, and you find a **Shotgrid** page in the studio settings. Click **Fetch Projects**.
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` of the **Shotgrid** addon, with the addon version of the production bundle. They run on an [AYON Service Host](../set-up-ayon/service-host.md).
 
-- **Flow ► AYON** for a project that already exists in Flow.
-- **AYON ► Flow** for one that you've started in AYON. If it stops with an error, one of your folder types is hidden in Flow's tracking settings.
+The services read the settings when they start. Restart them after a change of the settings.
 
-Do it again whenever you change the synced entities or the tracking settings.
+## Sync a Flow project and its users
 
-Then click **Sync Active Users**, and give them access to the project. People are matched by their login. Without that, tasks arrive with nobody on them.
+Restart the AYON server after the first setup, and open the [Flow Sync tab](../../../reference/addons/flow-shotgrid/shotgrid-tab.md) in the studio settings:
 
-## 5. Keep it in sync
+1. Click **Fetch Projects**, which lists the projects of both sides.
+2. Click **Flow ► AYON** for a project that exists in Flow, or **AYON ► Flow** for one that exists in AYON. The project is created on the other side.
+3. Click **Sync Active Users**, and give the users access to the project. Task assignees are matched through them, so without this step the tasks have none.
 
-Turn on both directions for the project:
+Run the sync again after a change of the enabled entities or of the tracking settings.
 
-- In **Flow**, tick the field **Ayon Auto Sync** on the project.
-- In **AYON**, turn on the attribute **shotgridPush** in the project's anatomy.
+## Turn on the automatic sync with Flow
 
-Create a shot in Flow. It should appear in AYON within seconds. If not, look at the **Event Viewer**, by pressing `E` twice.
+Each direction has a switch per project:
 
-## Good to know
+- **Flow to AYON**: the checkbox **Ayon Auto Sync** of the project in Flow.
+- **AYON to Flow**: the attribute `shotgridPush` of the project in AYON. It's off by default.
 
-- **Don't move shots** to another sequence once they're synced. Create them again instead.
-- **Versions** go from AYON to Flow. A version created in Flow doesn't become one in AYON.
-- **To put all assets under one folder**, use *Folder re-parenting* in the settings.
+To test it, create a shot in Flow. The services look for changes every 10 seconds by default, so it appears in AYON shortly after. When it doesn't, look for `shotgrid` events in the [Event Viewer](../../../reference/web-ui/event-viewer.md) (press `E` twice).
+
+## What the Flow sync doesn't do
+
+- A version created in Flow isn't created in AYON, since Flow has no product for it.
+- Moving a synced shot to another sequence isn't supported. Create it again there instead.
 
 ## Learn more
 
-- [Flow addon](../../../reference/addons/flow-shotgrid/index.md): exactly what's synced, and in which direction.
+- [Flow (ShotGrid) addon](../../../reference/addons/flow-shotgrid/index.md): what is synced, and in which direction.
+- [Flow (ShotGrid) addon settings](../../../reference/addons/flow-shotgrid/settings.md)

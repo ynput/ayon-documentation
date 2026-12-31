@@ -2,7 +2,7 @@
 title: Cinema4D addon
 icon: cinema4d
 sidebar_label: Overview
-description: "The AYON integration for Cinema 4D: requirements and setup, the products Cinema 4D can create, publish and load, render takes for the farm, color management, and where its settings are."
+description: "The AYON integration for Cinema 4D: requirements, the products Cinema 4D can create, publish and load, render takes for the farm, color management, and where its settings are."
 addon: cinema4d
 addon_repo: ayon-cinema4d
 addon_category: 3d-applications
@@ -17,9 +17,6 @@ sources:
   - https://github.com/ynput/ayon-cinema4d/releases
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 # Cinema4D addon
 
 <AddonInfo />
@@ -28,7 +25,7 @@ The Cinema4D addon connects Maxon Cinema 4D to AYON, for artists who animate, li
 
 ## Requirements
 
-- The <Icon name="cinema4d" /> Cinema 4D versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="cinema4d" /> Cinema 4D, added in the [Applications addon](../applications/index.md).
 - A `PySide6` or `PySide2` package that matches the Python version of the Cinema 4D release, available to Cinema 4D. The addon does not install it: its PySide launch hook is turned off in the code.
 - The Redshift renderer for Redshift proxies, loading VDB files to Redshift, the default render settings and the colorspace values applied to Redshift.
 - Render instances are always rendered on the farm, through the [Deadline addon](../deadline/index.md).
@@ -41,41 +38,6 @@ The Cinema4D addon connects Maxon Cinema 4D to AYON, for artists who animate, li
 - **Load and update versions**: Alembic, Redshift proxies, VDB volumes and XRefs, updated in the Scene Inventory, see [Loading](pipeline.md#loading).
 - **Workfiles**: `.c4d` scenes opened, saved and versioned up in their task context, see [Workfiles](pipeline.md#workfiles).
 - **Color management**: OCIO from the core addon and the render space, display and view of the project, see [Color management](pipeline.md#color-management).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Cinema 4D versions are listed in `ayon+settings://applications/applications/cinema4d`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Make a Qt binding available to Cinema 4D's Python, see [Installing the Qt binding by hand](#installing-the-qt-binding-by-hand).
-4. For renders, set up the [Deadline addon](../deadline/index.md), version 0.7.0 or newer.
-
-### Installing the Qt binding by hand
-
-1. Find the Python of Cinema 4D: `c4dpy` in the Cinema 4D installation folder, `c4dpy.exe` on Windows and `c4dpy.app/Contents/MacOS/c4dpy` on macOS.
-2. Choose the binding: `PySide6`, or `PySide2` for an older release whose Python has no `PySide6`.
-3. When `c4dpy` has no pip, download [get-pip.py](https://bootstrap.pypa.io/get-pip.py).
-4. From a terminal that can write to the Cinema 4D installation folder (on Windows, run it as administrator; on macOS, use `sudo`), change to that folder, run `get-pip.py` when pip is missing, then install the binding:
-
-<Tabs groupId="os">
-<TabItem value="windows" label="Windows" default>
-
-```bat
-cd "<Cinema 4D folder>"
-c4dpy.exe "<download folder>\get-pip.py"
-c4dpy.exe -m pip install --ignore-installed PySide6
-```
-
-</TabItem>
-<TabItem value="macos" label="macOS">
-
-```bash
-cd "<Cinema 4D folder>"
-sudo c4dpy.app/Contents/MacOS/c4dpy "<download folder>/get-pip.py"
-sudo c4dpy.app/Contents/MacOS/c4dpy -m pip install --ignore-installed PySide6
-```
-
-</TabItem>
-</Tabs>
 
 ## Pipeline
 

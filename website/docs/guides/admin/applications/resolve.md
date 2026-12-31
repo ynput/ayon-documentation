@@ -1,51 +1,139 @@
 ---
 title: "Set up DaVinci Resolve"
 sidebar_label: "DaVinci Resolve"
-description: "How to set up DaVinci Resolve for AYON: Python with its libraries, the scripting preference, and what to check if the menu is missing."
+description: "How to set up DaVinci Resolve for AYON: the Resolve addon, Python with PySide6 and OpenTimelineIO, the Resolve executable and Python folder in the Applications addon, the tasks that offer it, and external scripting in Resolve."
 icon: resolve
 help_article: 3786946
 guide_for: resolve
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Set up DaVinci Resolve
 
-Resolve doesn't come with its own Python, so AYON needs one on every workstation.
+To use DaVinci Resolve with AYON:
 
-You need the Resolve addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the DaVinci Resolve addon to the production bundle](#add-the-davinci-resolve-addon-to-the-production-bundle).
+2. [Check the DaVinci Resolve edition](#check-the-davinci-resolve-edition). From version 21, AYON needs Resolve Studio.
+3. [Install Python for DaVinci Resolve](#install-python-for-davinci-resolve) on every workstation, with PySide6 and OpenTimelineIO.
+4. [Set the DaVinci Resolve executable in the Applications addon](#set-the-davinci-resolve-executable-in-the-applications-addon).
+5. [Set the Python folder of DaVinci Resolve](#set-the-python-folder-of-davinci-resolve) in the environment of the application. Resolve doesn't launch without it.
+6. [Choose the tasks that offer DaVinci Resolve](#choose-the-tasks-that-offer-davinci-resolve) in the Applications Filters.
+7. [Allow external scripting in DaVinci Resolve](#allow-external-scripting-in-davinci-resolve) on every workstation.
 
-:::caution Which edition?
+## Add the DaVinci Resolve addon to the production bundle
 
-From version 21, only **Resolve Studio** works with AYON, because the free edition no longer allows external scripts.
+Install the **DaVinci Resolve** addon from the Market; it also comes with the pipeline releases. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-:::
+## Check the DaVinci Resolve edition
 
-## Install Python
+The free edition of DaVinci Resolve 21 and newer has no external scripting, so it can't run AYON; **Resolve Studio** can. Up to version 20, both work. The launch checks this and stops with a message, unless **Check Resolve license version compatibility on start** is off in the [Resolve settings](../../../reference/addons/resolve/settings.md#general).
 
-Install **Python 3.9 or 3.10** on the workstation. Then add the two libraries AYON uses. Open a terminal in the Python folder:
+## Install Python for DaVinci Resolve
+
+Resolve runs the AYON tools in a Python that is installed on the workstation. Install Python 3.9, which the default settings expect, and add PySide6 and OpenTimelineIO to it. AYON doesn't install them.
+
+From a terminal that can write to the Python folder:
+
+<Tabs groupId="os">
+<TabItem value="windows" label="Windows" default>
 
 ```bat
+cd "<Python folder>"
 python.exe -m pip install PySide6 OpenTimelineIO
 ```
 
-On macOS and Linux, use `./python3` instead of `python.exe`. The [addon page](../../../reference/addons/resolve/index.md#installing-the-python-dependencies) has the versions that go with Resolve 18 and 19.
+</TabItem>
+<TabItem value="unix" label="Linux & macOS">
 
-## Tell AYON where it is
+```bash
+cd "<Python folder>/bin"
+./python3 -m pip install PySide6 OpenTimelineIO
+```
 
-In the settings of the **Applications** addon, find Resolve. In its environment, `RESOLVE_PYTHON3_HOME` points to the folder of that Python. It's already set to the usual place for Python 3.9, so you only have to change it if yours is somewhere else.
+</TabItem>
+</Tabs>
 
-Check the executable of your version too. The one that's there is Resolve in its normal Windows folder. Then add it to the [filters](../applications-and-tools.md#decide-who-gets-it) of the tasks that should have it.
+For Resolve 18 and 19, install version 0.17.0 of OpenTimelineIO: `OpenTimelineIO==0.17.0`.
 
-## Allow scripts in Resolve
+## Set the DaVinci Resolve executable in the Applications addon
 
-On each workstation, open **Preferences → System → General** in Resolve, and set **External scripting using** to **Local**. Then restart Resolve.
+<SettingLocation uri="ayon+settings://applications/applications/resolve/variants" scope="studio" />
 
-## If there's no AYON menu
+The [DaVinci Resolve entry](../../../reference/addons/applications/settings.md#resolve) in the settings of the Applications addon has one variant, `stable`, since a workstation has one Resolve at a time. To open it, paste the location above into the [URI bar](../../../reference/web-ui/app-header.md#uri-bar) of AYON. Only Windows has a default path. For Linux and macOS:
 
-Open the console in Resolve's Fusion page and click **Py3**.
+1. Copy this variant:
 
-- **It's grayed out or shows an error:** Resolve can't find Python. Check `RESOLVE_PYTHON3_HOME`, and the Python version in the Fusion settings under **Script**.
-- **It works:** the libraries may be missing. Install them again, with exactly the Python that the variable points to.
+   ```json title="DaVinci Resolve variant"
+   {
+     "name": "stable",
+     "label": "",
+     "group_label": "",
+     "show_grouped": true,
+     "executables": {
+       "windows": [
+         "C:/Program Files/Blackmagic Design/DaVinci Resolve/Resolve.exe"
+       ],
+       "linux": [
+         "/opt/resolve/bin/resolve"
+       ],
+       "darwin": [
+         "/Applications/DaVinci Resolve/DaVinci Resolve.app"
+       ]
+     },
+     "arguments": {
+       "windows": [],
+       "linux": [],
+       "darwin": []
+     },
+     "environment": "{}",
+     "redirect_output": true
+   }
+   ```
+
+2. Right-click the title of the variant **stable** and choose **Paste**.
+3. Change the paths to yours, and click **Save Changes**.
+
+The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
+
+## Set the Python folder of DaVinci Resolve
+
+<SettingLocation uri="ayon+settings://applications/applications/resolve/environment" scope="studio" />
+
+`RESOLVE_PYTHON3_HOME` in the environment of Resolve points to the Python folder. These are the defaults:
+
+```json title="Environment"
+{
+    "RESOLVE_UTILITY_SCRIPTS_SOURCE_DIR": [],
+    "RESOLVE_PYTHON3_HOME": {
+        "windows": "{LOCALAPPDATA}/Programs/Python/Python39",
+        "darwin": "~/Library/Python/3.9",
+        "linux": "/opt/Python/3.9"
+    }
+}
+```
+
+Change the paths to the Python with PySide6 and OpenTimelineIO: the folder that holds `python.exe` on Windows, and the folder above `bin` on Linux and macOS. When the folder doesn't exist, Resolve doesn't launch.
+
+## Choose the tasks that offer DaVinci Resolve
+
+<SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
+
+Add the DaVinci Resolve variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use DaVinci Resolve. DaVinci Resolve isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+
+## Allow external scripting in DaVinci Resolve
+
+On each workstation, open **Preferences > System > General** in Resolve, set **External scripting using** to **Local**, and restart Resolve. Without it, Resolve starts without AYON.
+
+## When DaVinci Resolve has no AYON menu
+
+Open the console on the Fusion page of Resolve and click **Py3**:
+
+- **It's grayed out or shows an error**: Resolve doesn't find Python. Check `RESOLVE_PYTHON3_HOME`, and the Python version in the Fusion settings under **Script**.
+- **It works**: PySide6 or OpenTimelineIO is missing in this Python. Install them with the Python that `RESOLVE_PYTHON3_HOME` points to.
 
 ## Learn more
 
-- [Resolve addon](../../../reference/addons/resolve/index.md): the requirements, and the setup for older versions.
+- [Resolve addon](../../../reference/addons/resolve/index.md): features, products and publishing.
+- [Resolve addon settings](../../../reference/addons/resolve/settings.md)

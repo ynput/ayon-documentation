@@ -24,7 +24,7 @@ sources:
 
 The Reports addon adds this tab to every project, next to Overview and Task progress. How to read and build reports for a production is described in [Report on the production](../../../guides/production/report-on-the-production.md); this page lists what the tab offers.
 
-Until an administrator starts **Initialize history** for the project, see [Setting up](index.md#setting-up), other users see that Reports is not set up for the project.
+Until an administrator starts **Initialize history** for the project, see [Set up Reports](../../../guides/admin/addons/reports.md), other users see that Reports is not set up for the project.
 
 ## Dashboards
 

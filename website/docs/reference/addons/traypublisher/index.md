@@ -36,12 +36,6 @@ The TrayPublisher addon (`traypublisher`) adds the Tray Publisher, a standalone 
 - **Tray Publisher web action**: the Tray Publisher opened in the context of a project, folder or task from the web app, see [Frontend](#frontend).
 - **Command line**: launch and headless CSV ingest commands, see [Command line](pipeline.md#command-line).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
-2. Adjust the [simple creators](settings.md#simple-create-plugins) to the product types and file extensions of the studio.
-3. For editorial or CSV ingest, set the shot hierarchy and the product presets of the [editorial creators](settings.md#editorial-creators), or the column presets of [Ingest CSV](settings.md#ingest-csv).
-
 ## Frontend
 
 - **Tray Publisher** web action, in the **Desktop tools** category on a project, folder or task, for example in the [details panel](../../web-ui/details-panel.md#header): starts the Tray Publisher on the workstation in that context, through the AYON launcher (see [Web app actions run on the workstation](../../pipeline/launcher.md#web-app-actions-run-on-the-workstation)).

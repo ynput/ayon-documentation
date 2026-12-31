@@ -34,17 +34,6 @@ The ComfyUI addon connects [ComfyUI](https://github.com/Comfy-Org/ComfyUI), a no
 - **Supported products**: images, videos, 3D models and workfiles, see [Products](pipeline.md#products).
 - **Load and switch versions**: images, videos and models loaded into the graph, see [Loading](pipeline.md#loading).
 
-## Setting up
-
-[Set up ComfyUI](../../../guides/admin/applications/comfyui.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| The `comfyui` application | [Additional Applications](../applications/settings.md#additional-applications) |
-| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
-| ComfyUI on the workstations | [ComfyUI local launch options](settings.md#comfyui-local-launch-options) |
-| ComfyUI on a server | [ComfyUI remote launch options](settings.md#comfyui-remote-launch-options), and the `ayon_menu` plugin in the `custom_nodes` folder of the server |
-
 ## Pipeline
 
 How AYON works with ComfyUI, from launching and connecting to creating, publishing and loading, is described on [ComfyUI pipeline](pipeline.md).

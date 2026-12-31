@@ -24,7 +24,7 @@ The Substance Painter addon connects [Substance 3D Painter](https://www.adobe.co
 
 ## Requirements
 
-- The <Icon name="substance-painter" /> Substance Painter versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="substance-painter" /> Substance Painter, added in the [Applications addon](../applications/index.md).
 - The [3rd party binaries addon](../3rd-party-binaries/index.md): OpenImageIO's `maketx`, for the optional **Extract TX** plugin.
 
 ## Features
@@ -35,12 +35,6 @@ The Substance Painter addon connects [Substance 3D Painter](https://www.adobe.co
 - **TX textures**: an extra `tx` representation for renderers, see [Extract TX](pipeline.md#extract-tx).
 - **Shelves**: studio resource folders added as shelves at startup, see [Shelves](pipeline.md#shelves).
 - **Workfiles tool**: open, save and version up projects in their task context, see [Workfiles](pipeline.md#workfiles).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Substance Painter versions are listed in `ayon+settings://applications/applications/substancepainter`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Optionally, set the project templates of the [Load Mesh](settings.md#load-mesh) settings and the studio [Shelves](settings.md#shelves).
 
 ## Pipeline
 

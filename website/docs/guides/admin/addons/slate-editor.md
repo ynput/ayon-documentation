@@ -15,6 +15,12 @@ You need the Slater addon in your production bundle, see [Install and update add
 
 ![The Slate Editor](assets/slate-editor/slate-editor-01.webp)
 
+**In short**
+
+1. [Design the slate](#design-it) with the data of a real shot.
+2. [Upload it](#use-it) to the server.
+3. Choose it under **Extract Slates**, and tag the reviews that get it with `slate-frame`. Both are in [Use it](#use-it).
+
 ## Open the editor
 
 Select a shot in the web app and run **Slate Editor** from its actions, or start it from the Launcher.

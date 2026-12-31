@@ -8,6 +8,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/3dequalizer"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/3dequalizer"
         }
       ]
     },
@@ -19,6 +24,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/3dsmax"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/3dsmax"
         }
       ]
     },
@@ -35,6 +45,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/after-effects"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/after-effects"
         }
       ]
     },
@@ -95,6 +110,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/addons/batch-ingest"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/batch-ingest"
         }
       ]
     },
@@ -106,6 +126,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/blender"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/blender"
         }
       ]
     },
@@ -117,6 +142,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/celaction"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/celaction"
         }
       ]
     },
@@ -128,13 +158,24 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/cinema4d"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/cinema4d"
         }
       ]
     },
     "clockify": {
       "repo": "ayon-clockify",
       "api": "https://docs.ayon.dev/ayon-clockify/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/clockify"
+        }
+      ]
     },
     "comfyui": {
       "repo": "ayon-comfyui",
@@ -176,12 +217,24 @@
     "deadline-cloud": {
       "repo": "ayon-deadline-cloud",
       "api": "https://docs.ayon.dev/ayon-deadline-cloud/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/deadline-cloud"
+        }
+      ]
     },
     "djv": {
       "repo": "ayon-djv",
       "api": "https://docs.ayon.dev/ayon-djv/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/djv"
+        }
+      ]
     },
     "flame": {
       "repo": "ayon-flame",
@@ -239,6 +292,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/fusion"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/fusion"
         }
       ]
     },
@@ -250,13 +308,24 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/harmony"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/harmony"
         }
       ]
     },
     "hibob": {
       "repo": "ayon-hibob",
       "api": "https://docs.ayon.dev/ayon-hibob/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/hibob"
+        }
+      ]
     },
     "hiero": {
       "repo": "ayon-hiero",
@@ -266,6 +335,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/hiero"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/hiero"
         }
       ]
     },
@@ -277,6 +351,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/houdini"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/houdini"
         }
       ]
     },
@@ -336,13 +415,24 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/maya"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/maya"
         }
       ]
     },
     "mcp": {
       "repo": "ayon-mcp",
       "api": null,
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/mcp-server"
+        }
+      ]
     },
     "mocha-pro": {
       "repo": "ayon-mocha",
@@ -352,6 +442,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/mocha-pro"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/mocha-pro"
         }
       ]
     },
@@ -363,13 +458,24 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/motionbuilder"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/motionbuilder"
         }
       ]
     },
     "node-graph": {
       "repo": null,
       "api": null,
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/node-graph"
+        }
+      ]
     },
     "nuke": {
       "repo": "ayon-nuke",
@@ -379,6 +485,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/nuke"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/nuke"
         }
       ]
     },
@@ -395,6 +506,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/open-rv"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/open-rv"
         }
       ]
     },
@@ -406,6 +522,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/addons/perforce"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/perforce"
         }
       ]
     },
@@ -417,6 +538,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/photoshop"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/photoshop"
         }
       ]
     },
@@ -428,13 +554,24 @@
           "kind": "use",
           "audience": "Production",
           "url": "/docs/guides/production/plan-the-studio"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/planner"
         }
       ]
     },
     "power-pack": {
       "repo": null,
       "api": null,
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/power-pack"
+        }
+      ]
     },
     "premiere-pro": {
       "repo": "ayon-premiere",
@@ -444,6 +581,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/premiere-pro"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/premiere-pro"
         }
       ]
     },
@@ -461,7 +603,13 @@
     "pureref": {
       "repo": "ayon-pureref",
       "api": "https://docs.ayon.dev/ayon-pureref/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/pureref"
+        }
+      ]
     },
     "reports": {
       "repo": null,
@@ -471,6 +619,11 @@
           "kind": "use",
           "audience": "Production",
           "url": "/docs/guides/production/report-on-the-production"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/reports"
         }
       ]
     },
@@ -498,6 +651,11 @@
           "kind": "use",
           "audience": "Production",
           "url": "/docs/guides/production/review-and-approve"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/review"
         }
       ]
     },
@@ -509,13 +667,24 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/addons/desktop-review"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/review-desktop"
         }
       ]
     },
     "royal-render": {
       "repo": "ayon-royalrender",
       "api": "https://docs.ayon.dev/ayon-royalrender/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/royal-render"
+        }
+      ]
     },
     "silhouette": {
       "repo": "ayon-silhouette",
@@ -525,6 +694,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/silhouette"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/silhouette"
         }
       ]
     },
@@ -574,6 +748,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/speedtree"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/speedtree"
         }
       ]
     },
@@ -596,6 +775,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/substance-designer"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/substance-designer"
         }
       ]
     },
@@ -607,18 +791,35 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/substance-painter"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/substance-painter"
         }
       ]
     },
     "syncsketch": {
       "repo": "ayon-syncsketch",
       "api": "https://docs.ayon.dev/ayon-syncsketch/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/syncsketch"
+        }
+      ]
     },
     "timers-manager": {
       "repo": "ayon-timers-manager",
       "api": "https://docs.ayon.dev/ayon-timers-manager/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/timers-manager"
+        }
+      ]
     },
     "traypublisher": {
       "repo": "ayon-traypublisher",
@@ -628,6 +829,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/addons/tray-publisher"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/traypublisher"
         }
       ]
     },
@@ -639,6 +845,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/tvpaint"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/tvpaint"
         }
       ]
     },
@@ -714,18 +925,35 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/wrap"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/wrap"
         }
       ]
     },
     "xstudio": {
       "repo": "ayon-xstudio",
       "api": "https://docs.ayon.dev/ayon-xstudio/latest/",
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/xstudio"
+        }
+      ]
     },
     "ynput-cloud": {
       "repo": null,
       "api": null,
-      "guides": []
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/ynput-cloud"
+        }
+      ]
     },
     "zbrush": {
       "repo": "ayon-zbrush",
@@ -735,6 +963,11 @@
           "kind": "use",
           "audience": "Artists",
           "url": "/docs/guides/artists/dcc/zbrush"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/zbrush"
         }
       ]
     }
@@ -748,12 +981,60 @@
       "addon": "batch-delivery",
       "kind": "setup"
     },
+    "/docs/guides/admin/addons/batch-ingest": {
+      "addon": "batch-ingest",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/clockify": {
+      "addon": "clockify",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/deadline-cloud": {
+      "addon": "deadline-cloud",
+      "kind": "setup"
+    },
     "/docs/guides/admin/addons/deadline": {
       "addon": "deadline",
       "kind": "setup"
     },
+    "/docs/guides/admin/addons/hibob": {
+      "addon": "hibob",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/mcp-server": {
+      "addon": "mcp",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/node-graph": {
+      "addon": "node-graph",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/perforce": {
+      "addon": "perforce",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/planner": {
+      "addon": "planner",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/power-pack": {
+      "addon": "power-pack",
+      "kind": "setup"
+    },
     "/docs/guides/admin/addons/premium-burnins": {
       "addon": "premium-burnins",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/reports": {
+      "addon": "reports",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/review": {
+      "addon": "review",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/royal-render": {
+      "addon": "royal-render",
       "kind": "setup"
     },
     "/docs/guides/admin/addons/site-sync": {
@@ -768,6 +1049,18 @@
       "addon": "slater",
       "kind": "setup"
     },
+    "/docs/guides/admin/addons/syncsketch": {
+      "addon": "syncsketch",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/timers-manager": {
+      "addon": "timers-manager",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/traypublisher": {
+      "addon": "traypublisher",
+      "kind": "setup"
+    },
     "/docs/guides/admin/addons/usd-resolver": {
       "addon": "usd",
       "kind": "setup"
@@ -780,24 +1073,140 @@
       "addon": "workflow",
       "kind": "setup"
     },
+    "/docs/guides/admin/addons/ynput-cloud": {
+      "addon": "ynput-cloud",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/3dequalizer": {
+      "addon": "3dequalizer",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/3dsmax": {
+      "addon": "3dsmax",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/after-effects": {
+      "addon": "after-effects",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/blender": {
+      "addon": "blender",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/celaction": {
+      "addon": "celaction",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/cinema4d": {
+      "addon": "cinema4d",
+      "kind": "setup"
+    },
     "/docs/guides/admin/applications/comfyui": {
       "addon": "comfyui",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/djv": {
+      "addon": "djv",
       "kind": "setup"
     },
     "/docs/guides/admin/applications/flame": {
       "addon": "flame",
       "kind": "setup"
     },
+    "/docs/guides/admin/applications/fusion": {
+      "addon": "fusion",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/harmony": {
+      "addon": "harmony",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/hiero": {
+      "addon": "hiero",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/houdini": {
+      "addon": "houdini",
+      "kind": "setup"
+    },
     "/docs/guides/admin/applications/marvelous-designer": {
       "addon": "marvelous-designer",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/maya": {
+      "addon": "maya",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/mocha-pro": {
+      "addon": "mocha-pro",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/motionbuilder": {
+      "addon": "motionbuilder",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/nuke": {
+      "addon": "nuke",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/open-rv": {
+      "addon": "open-rv",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/photoshop": {
+      "addon": "photoshop",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/premiere-pro": {
+      "addon": "premiere-pro",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/pureref": {
+      "addon": "pureref",
       "kind": "setup"
     },
     "/docs/guides/admin/applications/resolve": {
       "addon": "resolve",
       "kind": "setup"
     },
+    "/docs/guides/admin/applications/review-desktop": {
+      "addon": "review-desktop",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/silhouette": {
+      "addon": "silhouette",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/speedtree": {
+      "addon": "speedtree",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/substance-designer": {
+      "addon": "substance-designer",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/substance-painter": {
+      "addon": "substance-painter",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/tvpaint": {
+      "addon": "tvpaint",
+      "kind": "setup"
+    },
     "/docs/guides/admin/applications/unreal": {
       "addon": "unreal",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/wrap": {
+      "addon": "wrap",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/xstudio": {
+      "addon": "xstudio",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/zbrush": {
+      "addon": "zbrush",
       "kind": "setup"
     },
     "/docs/guides/admin/applications-and-tools": {

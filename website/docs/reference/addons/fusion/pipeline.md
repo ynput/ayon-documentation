@@ -29,7 +29,7 @@ The Fusion integration shows the [AYON menu](../../pipeline/ayon-menu.md) as a s
 
 ### Fusion profile
 
-The **AYON** menu comes from the AYON MasterPrefs, which a launch hook applies so that Fusion finds the AYON scripts and uses Python 3. The same hook prepares the local Fusion profile folder of the [Local Fusion profile settings](settings.md#local-fusion-profile-settings), and can copy the existing Fusion profile into it on the first launch or on every launch. Another launch hook sets the Python 3 home of Fusion from the variable of its version in the application environment, see [Setting up](index.md#setting-up).
+The **AYON** menu comes from the AYON MasterPrefs, which a launch hook applies so that Fusion finds the AYON scripts and uses Python 3. The same hook prepares the local Fusion profile folder of the [Local Fusion profile settings](settings.md#local-fusion-profile-settings), and can copy the existing Fusion profile into it on the first launch or on every launch. Another launch hook sets the Python 3 home of Fusion from the variable of its version in the application environment, see [Set up Fusion](../../../guides/admin/applications/fusion.md#set-the-python-folder-of-fusion).
 
 :::caution Keep the AYON MasterPrefs
 **Set AYON Fusion MasterPrefs** in the [Hooks](settings.md#hooks) settings decides how the AYON MasterPrefs combine with other MasterPrefs. With the append, prepend or unmanaged options, other MasterPrefs can hide the AYON path map, and the AYON menu is missing.
@@ -128,7 +128,7 @@ When enabled in the [Color management](settings.md#color-management-imageio) set
 ## Troubleshooting
 
 - **The AYON menu is missing from Fusion's menu bar**: the MasterPrefs of AYON were not applied, see [Fusion profile](#fusion-profile).
-- **Fusion doesn't start: Python 3 is not installed at the provided path**: the Python 3 home variable of the Fusion version doesn't point to an existing folder. Set it in the environment of the Fusion application or variant, see [Setting up](index.md#setting-up).
+- **Fusion doesn't start: Python 3 is not installed at the provided path**: the Python 3 home variable of the Fusion version doesn't point to an existing folder. Set it in the environment of the Fusion application or variant, see [Set up Fusion](../../../guides/admin/applications/fusion.md#set-the-python-folder-of-fusion).
 - **The AYON tools don't open**: Fusion's Python has no Qt binding. Run **AYON > Admin > Install PySide2**.
 - **Validate Expected Frames Exists fails**: **Use existing frames** is set but frames are missing. The repair switches the instance to local rendering.
 - **Validate Saver Passthrough fails**: a Saver is set to pass-through but its instance is active, or the other way round. Match the Saver's state to the instance in the Publisher.

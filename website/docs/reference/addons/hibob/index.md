@@ -34,14 +34,6 @@ The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON, 
 - **Time off in ftrack**: the **Sync HiBob Holidays** action writes HiBob time off as ftrack leave events, see [ftrack action](#ftrack-action).
 - **Ignored policy types**: HiBob policy types left out of the synchronization, see [Sync Configuration](settings.md#sync-configuration).
 
-## Setting up
-
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Store the HiBob service user id and API token as [secrets](../../web-ui/studio/secrets.md), and select them in the [Service Credentials](settings.md#service-credentials) settings.
-3. Make sure the AYON users have the same email address as their HiBob employee, and that their Planner resources are linked to them.
-4. Start the `ayon_sync` service, see [Services](#services).
-5. For ftrack, enable the [Sync HiBob Holidays](settings.md#sync-hibob-holidays) action and set its roles.
-
 ## Services
 
 ### `ayon_sync`

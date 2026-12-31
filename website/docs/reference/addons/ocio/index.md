@@ -27,11 +27,6 @@ The OCIO configs addon (`ayon_ocio`, shown as **OCIO Distribution**) ships a set
 - **Built-in OCIO configs**: ACES and Nuke default configs on every workstation, see [Configs in the package](#configs-in-the-package).
 - **`BUILTIN_OCIO_ROOT`**: one variable for the config paths of every machine, see [How the configs are used](#how-the-configs-are-used).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
-2. Choose the config of the studio or of a project in the [color management settings](../core/settings.md#color-management-imageio) of the core addon.
-
 ## Pipeline
 
 ### Configs in the package

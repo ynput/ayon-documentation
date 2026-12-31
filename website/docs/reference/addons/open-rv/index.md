@@ -25,7 +25,7 @@ The Open RV addon connects [Open RV](https://github.com/AcademySoftwareFoundatio
 ## Requirements
 
 - AYON server 1.1.2 or newer.
-- The <Icon name="open-rv" /> Open RV versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). Any executable set for Open RV is started, OpenUTV included: the launch hook looks for the RV package manager as `utvpkg` or `rvpkg` next to the executable, and prefers `utvpkg`.
+- <Icon name="open-rv" /> Open RV, added in the [Applications addon](../applications/index.md). Any executable set for Open RV is started, OpenUTV included: the launch hook looks for the RV package manager as `utvpkg` or `rvpkg` next to the executable, and prefers `utvpkg`.
 
 ## Features
 
@@ -35,12 +35,6 @@ The Open RV addon connects [Open RV](https://github.com/AcademySoftwareFoundatio
 - **Open in RV from the web app**: a web action on a version, see [Open in RV web action](#open-in-rv-web-action).
 - **RV workfiles**: RV sessions saved, published and opened as `.rv` workfiles, see [Publishing](pipeline.md#publishing).
 - **Command line**: `openrv` commands of the AYON launcher, see [Command line](pipeline.md#command-line).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Open RV versions are listed in `ayon+settings://applications/applications/openrv`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. When Open RV runs on a port other than 45124, set it in the [Network Settings](settings.md#network-settings).
 
 ## Frontend
 

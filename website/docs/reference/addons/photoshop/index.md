@@ -25,7 +25,7 @@ The Photoshop addon connects [Adobe Photoshop](https://www.adobe.com/products/ph
 ## Requirements
 
 - AYON server 1.1.2 or newer.
-- The <Icon name="photoshop" /> Photoshop versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="photoshop" /> Photoshop, added in the [Applications addon](../applications/index.md).
 - The AYON extension in Photoshop, installed by the launch hook when **Install AYON Extension** is on, see [General](settings.md#general).
 
 ## Features
@@ -36,12 +36,6 @@ The Photoshop addon connects [Adobe Photoshop](https://www.adobe.com/products/ph
 - **PSD and PSB workfiles**: large documents saved as PSB, see [Workfiles](pipeline.md#workfiles).
 - **Remote publishing**: images, review and workfile published without an artist, from color-coded layers, see [Remote publishing](pipeline.md#remote-publishing).
 - **Color management**: the document's color profile mapped to an OCIO colorspace, see [Color management](pipeline.md#color-management).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Photoshop versions are listed in `ayon+settings://applications/applications/photoshop`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Leave **Install AYON Extension** on in the [General](settings.md#general) settings, or install the extension on the workstations another way.
 
 ## Pipeline
 

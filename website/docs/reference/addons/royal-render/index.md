@@ -2,7 +2,7 @@
 title: Royal Render addon
 icon: royal-render
 sidebar_label: Overview
-description: "The AYON integration for the Royal Render farm manager: its requirements and setup, the render, cache and publish jobs it creates from Maya and Nuke, what a publish does, the job attributes in the Publisher, the files it ships for RR_ROOT, and its settings."
+description: "The AYON integration for the Royal Render farm manager: its requirements, the render, cache and publish jobs it creates from Maya and Nuke, what a publish does, the job attributes in the Publisher, the files it ships for RR_ROOT, and its settings."
 addon: royalrender
 addon_repo: ayon-royalrender
 addon_category: farm-managers
@@ -32,14 +32,6 @@ The Royal Render addon connects AYON to the Royal Render (RR) render farm manage
 - **Farm rendering from Maya and Nuke**: render jobs, Maya cache jobs and a publish job that waits for them, see [What it submits](#what-it-submits).
 - **Job attributes in the Publisher**: priority, chunk size, concurrency and other options per instance, see [Job attributes in the Publisher](#job-attributes-in-the-publisher).
 - **Reviews from rendered sequences**: reviews made in the publish job, see [What a publish does](#what-a-publish-does).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Turn the addon on in [Enable addon](settings.md#enable-addon); it ships disabled.
-3. Add the RR root folders per operating system to [Royal Render Root Paths](settings.md#royal-render-root-paths), and select the ones of each project in [Selected Royal Render Paths](settings.md#selected-royal-render-paths).
-4. Copy the folder `client/ayon_royalrender/rr_root` of the addon into `RR_ROOT`.
-5. Install the AYON launcher on the render nodes and set its environment variables, see [Requirements](#requirements).
 
 ## Files for RR_ROOT
 

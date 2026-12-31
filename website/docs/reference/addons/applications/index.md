@@ -36,18 +36,6 @@ The Applications addon defines the software AYON can launch and the tools added 
 - **Command line**: launch and environment extraction commands of the launcher, see [Command line](#command-line).
 - **Process Monitor**: the output of launched applications in a tray tool, see [Process Monitor](#process-monitor).
 
-## Setting up
-
-[Applications and tools](../../../guides/admin/applications-and-tools.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Versions, executables and environment of the applications | [Applications Definitions](settings.md#applications-definitions) |
-| Applications AYON has no integration for | [Additional Applications](settings.md#additional-applications) |
-| Renderers, plugins and other tools | [Tools Definitions](settings.md#tools-definitions) |
-| Which tasks get which application | [Applications Filters](settings.md#applications-filters) |
-| Where a tool is used | [Tool Filters](settings.md#tool-filters) |
-
 ## Frontend
 
 The Applications addon adds an **Applications** category of actions to the web app, for example in the [details panel](../../web-ui/details-panel.md#header). The actions run on the workstation of the user through the AYON launcher, see [Web app actions run on the workstation](../../pipeline/launcher.md#web-app-actions-run-on-the-workstation).

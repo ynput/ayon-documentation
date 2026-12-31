@@ -35,12 +35,6 @@ The Reports addon adds a **Reports** tab to AYON projects, with dashboards that 
 - **Charts from the Overview**: chart a column or open a folder in Reports from the Overview, see [Frontend](#frontend).
 - **Metrics catalog for AI agents**: production metrics that the MCP server offers as tools, see [Server](#server).
 
-## Setting up
-
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In each project, an administrator starts **Initialize history** on the Reports tab, once. It builds the daily history used by historical timelines and rebuilds the earlier days from the events of the project.
-3. Optionally, set the [review statuses](settings.md#review-statuses).
-
 ## Frontend
 
 - [Reports tab](reports-tab.md), in the project tab row: dashboards of charts and text cards.

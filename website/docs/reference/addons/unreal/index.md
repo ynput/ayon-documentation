@@ -17,9 +17,6 @@ sources:
   - https://github.com/ynput/ayon-unreal/releases
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 # Unreal addon
 
 <AddonInfo />
@@ -30,7 +27,7 @@ The editor side of the integration is the AYON Unreal plugin, which the addon bu
 
 ## Requirements
 
-- The <Icon name="unreal" /> Unreal Engine versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). The integration supports Unreal 4.26 and newer.
+- <Icon name="unreal" /> Unreal Engine, added in the [Applications addon](../applications/index.md). The integration supports Unreal 4.26 and newer.
 - The AYON plugin for Unreal in each engine: the [AYON Pipeline Integration](https://www.unrealengine.com/marketplace/en-US/product/ayon-pipeline-integration) plugin from Fab, or the one that ships with the addon, which the first launch builds when the engine has none. Building it needs the C++ build tools of Unreal and write access to the engine folder, see [Launch and project preparation](pipeline.md#launch-and-project-preparation).
 - Movie Render Graph presets need Unreal 5.4 or newer.
 - Farm rendering needs the [Deadline addon](../deadline/index.md) 0.7.6 or newer, and Deadline's own `UnrealEngine5` plug-in on the farm.
@@ -43,47 +40,6 @@ The editor side of the integration is the AYON Unreal plugin, which the addon bu
 - **Load and update assets**: meshes, animation, cameras, layouts, textures, Yeti caches and Unreal assets, updated in the [Scene Inventory](../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
 - **Rendering**: level sequences rendered locally or on the farm with Movie Render Queue or Movie Render Graph presets, see [Rendering](pipeline.md#rendering).
 - **Sequence hierarchy**: maps and level sequences built from the folder hierarchy of the project, see [AYON tools](pipeline.md#ayon-tools).
-
-## Setting up
-
-[Set up Unreal Engine](../../../guides/admin/applications/unreal.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/unreal` |
-| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
-| AYON plugin of the engine | Fab, `AYON_BUILT_UNREAL_PLUGIN` or the first launch, see [Launch and project preparation](pipeline.md#launch-and-project-preparation) |
-| Qt binding | [Prelaunch settings](settings.md#prelaunch-settings), or [by hand](#installing-the-qt-binding-by-hand) |
-| How the Unreal project of a task is made | [Project setup](settings.md#project-setup) |
-| Publish template of `.uasset` and `.umap` files | `unrealuasset` in the [project anatomy](../../web-ui/project/anatomy.md), assigned in the [Template name profiles](../core/settings.md#publish-tool) of Core |
-| Rendering | [Render setup](settings.md#render-setup), and the [Deadline addon](../deadline/index.md) for the farm |
-
-### Installing the Qt binding by hand
-
-1. Find Unreal's Python: `Engine/Binaries/ThirdParty/Python3` in the Unreal installation folder, then `Win64/python.exe` on Windows, `Linux/bin/python3` on Linux and `Mac/bin/python3` on macOS.
-2. Choose the binding: PySide6 for Unreal 5.4 and newer (Python 3.11), PySide2 for older engines.
-3. From a terminal that can write to the Unreal installation folder (on Windows, run it as administrator), change to the folder of that Python and install the binding:
-
-<Tabs groupId="os">
-<TabItem value="windows" label="Windows" default>
-
-```bat
-cd "<Unreal folder>\Engine\Binaries\ThirdParty\Python3\Win64"
-python.exe -m pip install --ignore-installed PySide6 --target Lib
-```
-
-</TabItem>
-<TabItem value="unix" label="Linux & macOS">
-
-```bash
-cd "<Unreal folder>/Engine/Binaries/ThirdParty/Python3/Linux/bin"
-./python3 -m pip install --ignore-installed PySide6
-```
-
-On macOS, the folder is `Python3/Mac/bin`.
-
-</TabItem>
-</Tabs>
 
 ## Pipeline
 

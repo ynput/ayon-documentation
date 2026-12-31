@@ -28,7 +28,7 @@ The current addon versions require the SpeedTree Pipeline SDK v10, which is no l
 
 ## Requirements
 
-- The <Icon name="speedtree" /> SpeedTree versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="speedtree" /> SpeedTree, added in the [Applications addon](../applications/index.md).
 - The SpeedTree Pipeline SDK version 10, with its Python bindings folder set in the [Pipeline SDK directory](settings.md#general) setting.
 
 ## Features
@@ -37,12 +37,6 @@ The current addon versions require the SpeedTree Pipeline SDK v10, which is no l
 - **Workfiles**: `.spm` workfiles in their task context, started from a template when there is none, see [Workfiles](pipeline.md#workfiles).
 - **Model publishing**: the scene published as FBX and XML, see [Products](pipeline.md#products) and [Publishing](pipeline.md#publishing).
 - **Workfile loading**: a published workfile opened as the next version of the task's workfile, see [Loading](pipeline.md#loading).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the SpeedTree versions are listed in `ayon+settings://applications/applications/speedtree`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Set the **Pipeline SDK directory** to the Python bindings folder of the SDK, and optionally a **Custom Template Path**, in the [General](settings.md#general) settings.
 
 ## Pipeline
 

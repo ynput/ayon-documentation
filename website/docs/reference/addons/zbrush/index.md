@@ -24,7 +24,7 @@ The Zbrush addon connects [Zbrush](https://www.maxon.net/en/zbrush) to AYON, for
 
 ## Requirements
 
-- The <Icon name="zbrush" /> Zbrush versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="zbrush" /> Zbrush, added in the [Applications addon](../applications/index.md).
 
 ## Features
 
@@ -33,11 +33,6 @@ The Zbrush addon connects [Zbrush](https://www.maxon.net/en/zbrush) to AYON, for
 - **Mesh loading**: published meshes imported as subtools, updated in the Scene Inventory, see [Loading](pipeline.md#loading).
 - **Workfiles tool**: open, save and version up `.zpr` files with their AYON data, see [Workfile metadata](pipeline.md#workfile-metadata).
 - **Timer stop on exit**: the running timer stopped when Zbrush closes, see [Workfiles](pipeline.md#workfiles).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Zbrush versions are listed in `ayon+settings://applications/applications/zbrush`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 
 ## Pipeline
 

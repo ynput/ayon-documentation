@@ -47,17 +47,6 @@ The Workflow addon is in initial development: backwards incompatible changes are
 - **Registered workflows**: workflow files stored on the server, see [Registered workflows](#registered-workflows).
 - **Demo workflows**: trigger templates and Python examples, see [Demo workflows](#demo-workflows).
 
-## Setting up
-
-[Your first workflows](../../../guides/admin/addons/workflow.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Blender and Nuke for the application nodes | [Applications Definitions](../applications/settings.md#applications-definitions) |
-| Folder of the dispatched workflows | [Dispatch directory](settings.md#dispatch-directory) |
-| Workflows started by events and schedules | [`WorkflowEventProcessor`](#workfloweventprocessor) |
-| Workflows as actions in the web app | [Simple actions](settings.md#simple-actions) |
-
 ## Frontend
 
 - **Simple actions**: a registered workflow that starts with an `OnActionFromFolder` or `OnActionFromVersion` node can be exposed in the actions menu of folders or versions in the web app. Each exposed workflow is configured in the [Simple actions settings](settings.md#simple-actions) and appears under the category `workflow` with the configured label, and can be run on several selected entities. When **Execute Locally** is on, the action starts `ayon addon workflow process-event` for the generated event on the user's machine, through the AYON launcher; otherwise the server emits an event and the event processor runs the workflow (see [Events](#events)).

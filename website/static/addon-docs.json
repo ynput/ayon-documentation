@@ -7,6 +7,11 @@
     "url": "/docs/guides/artists/dcc/3dequalizer"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/3dequalizer"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/3dequalizer"
@@ -19,6 +24,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/3dsmax"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/3dsmax"
    },
    {
     "label": "Reference",
@@ -42,6 +52,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/after-effects"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/after-effects"
    },
    {
     "label": "Reference",
@@ -86,6 +101,11 @@
     "url": "/docs/guides/artists/dcc/blender"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/blender"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/blender"
@@ -98,6 +118,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/celaction"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/celaction"
    },
    {
     "label": "Reference",
@@ -114,6 +139,11 @@
     "url": "/docs/guides/artists/dcc/cinema4d"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/cinema4d"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/cinema4d"
@@ -122,6 +152,11 @@
  },
  "ayon-clockify": {
   "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/clockify"
+   },
    {
     "label": "Reference",
     "icon": "menu_book",
@@ -179,6 +214,11 @@
  "ayon-deadline-cloud": {
   "docs": [
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/deadline-cloud"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/deadline-cloud"
@@ -187,6 +227,11 @@
  },
  "ayon-djv": {
   "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/djv"
+   },
    {
     "label": "Reference",
     "icon": "menu_book",
@@ -259,6 +304,11 @@
     "url": "/docs/guides/artists/dcc/fusion"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/fusion"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/fusion"
@@ -273,6 +323,11 @@
     "url": "/docs/guides/artists/dcc/harmony"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/harmony"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/harmony"
@@ -281,6 +336,11 @@
  },
  "ayon-hibob": {
   "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/hibob"
+   },
    {
     "label": "Reference",
     "icon": "menu_book",
@@ -296,6 +356,11 @@
     "url": "/docs/guides/artists/dcc/hiero"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/hiero"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/hiero"
@@ -308,6 +373,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/houdini"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/houdini"
    },
    {
     "label": "Reference",
@@ -371,6 +441,11 @@
     "url": "/docs/guides/artists/dcc/maya"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/maya"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/maya"
@@ -383,6 +458,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/mocha-pro"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/mocha-pro"
    },
    {
     "label": "Reference",
@@ -399,6 +479,11 @@
     "url": "/docs/guides/artists/dcc/motionbuilder"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/motionbuilder"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/motionbuilder"
@@ -411,6 +496,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/nuke"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/nuke"
    },
    {
     "label": "Reference",
@@ -436,6 +526,11 @@
     "url": "/docs/guides/artists/dcc/open-rv"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/open-rv"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/open-rv"
@@ -448,6 +543,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/addons/perforce"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/perforce"
    },
    {
     "label": "Reference",
@@ -464,6 +564,11 @@
     "url": "/docs/guides/artists/dcc/photoshop"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/photoshop"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/photoshop"
@@ -478,6 +583,11 @@
     "url": "/docs/guides/artists/dcc/premiere-pro"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/premiere-pro"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/premiere-pro"
@@ -486,6 +596,11 @@
  },
  "ayon-pureref": {
   "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/pureref"
+   },
    {
     "label": "Reference",
     "icon": "menu_book",
@@ -515,6 +630,11 @@
  "ayon-royalrender": {
   "docs": [
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/royal-render"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/royal-render"
@@ -527,6 +647,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/silhouette"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/silhouette"
    },
    {
     "label": "Reference",
@@ -571,6 +696,11 @@
     "url": "/docs/guides/artists/dcc/speedtree"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/speedtree"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/speedtree"
@@ -583,6 +713,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/substance-designer"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/substance-designer"
    },
    {
     "label": "Reference",
@@ -599,6 +734,11 @@
     "url": "/docs/guides/artists/dcc/substance-painter"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/substance-painter"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/substance-painter"
@@ -608,6 +748,11 @@
  "ayon-syncsketch": {
   "docs": [
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/syncsketch"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/syncsketch"
@@ -616,6 +761,11 @@
  },
  "ayon-timers-manager": {
   "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/timers-manager"
+   },
    {
     "label": "Reference",
     "icon": "menu_book",
@@ -631,6 +781,11 @@
     "url": "/docs/guides/artists/addons/tray-publisher"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/addons/traypublisher"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/traypublisher"
@@ -643,6 +798,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/tvpaint"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/tvpaint"
    },
    {
     "label": "Reference",
@@ -720,6 +880,11 @@
     "url": "/docs/guides/artists/dcc/wrap"
    },
    {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/wrap"
+   },
+   {
     "label": "Reference",
     "icon": "menu_book",
     "url": "/docs/reference/addons/wrap"
@@ -728,6 +893,11 @@
  },
  "ayon-xstudio": {
   "docs": [
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/xstudio"
+   },
    {
     "label": "Reference",
     "icon": "menu_book",
@@ -741,6 +911,11 @@
     "label": "Use it",
     "icon": "play_arrow",
     "url": "/docs/guides/artists/dcc/zbrush"
+   },
+   {
+    "label": "Set it up",
+    "icon": "settings",
+    "url": "/docs/guides/admin/applications/zbrush"
    },
    {
     "label": "Reference",

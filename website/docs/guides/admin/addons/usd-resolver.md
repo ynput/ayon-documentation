@@ -21,6 +21,12 @@ ayon://my_project/assets/chair?product=usdAsset&version=latest&representation=us
 
 Instead of `latest`, it can be `hero` or a fixed number.
 
+**In short**
+
+1. [Turn on the distribution](#turn-it-on) and enter the LakeFS credentials.
+2. Add your Houdini, Maya and other versions as aliases, in the same place.
+3. [Keep the pinning file on](#on-the-farm-pin-the-versions), so a render doesn't change halfway.
+
 ## Turn it on
 
 In the settings of the OpenUSD addon:

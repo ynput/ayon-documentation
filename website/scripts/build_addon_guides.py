@@ -19,7 +19,8 @@ same bar for the API sites of the addons, which the shared MkDocs theme draws
 the site_name of the API sites. Keep its format: published API sites read it.
 
 --check writes nothing and exits with 1 when the file is out of date. Both report guides
-of unknown addons, two main guides of one kind, and addons without a card.
+of unknown addons, two main guides of one kind, addons without a card, and addons without a
+setup guide of their own: a button of the bar always opens the top of a page about that addon.
 """
 from __future__ import annotations
 
@@ -39,6 +40,8 @@ KINDS = ["use", "manage", "setup"]
 # as KINDS in src/components/AddonDocs/index.js
 BAR = {"use": ("Use it", "play_arrow"), "manage": ("Manage it", "view_timeline"), "setup": ("Set it up", "settings"),
        "reference": ("Reference", "menu_book")}
+# archived, or part of every pipeline release with nothing to set up
+NO_SETUP = {"jira", "soko", "version-control", "core", "3rd-party-binaries", "ocio"}
 AUDIENCE = {"artists": "Artists", "production": "Production", "admin": "Admins"}
 
 
@@ -104,10 +107,12 @@ def main() -> int:
         if any(g["kind"] == kind for g in guides):
             problems.append(f"{name}: {addon} has two main guides to {kind}; set guide_main: false on one")
         guides.append({"kind": kind, "audience": AUDIENCE.get(section, ""), "url": url(path)})
+    with_guides = {name for name, entry in addons.items() if entry["guides"]}
+    problems += [f"{name}: no setup guide" for name, entry in sorted(addons.items())
+                 if name not in NO_SETUP and not any(g["kind"] == "setup" for g in entry["guides"])]
     for entry in addons.values():
         entry["guides"].sort(key=lambda g: KINDS.index(g["kind"]))
 
-    with_guides = {name for name, entry in addons.items() if entry["guides"]}
     cards = set(re.findall(r'<GuideCard addon="([^"]+)"', (GUIDES / "index.md").read_text(encoding="utf-8")))
     problems += [f"docs/guides/index.md: no <GuideCard /> for {a}" for a in sorted(with_guides - cards)]
     problems += [f"docs/guides/index.md: {a} has a card but no guide" for a in sorted(cards - with_guides)]

@@ -2,7 +2,7 @@
 title: Maya addon
 icon: maya
 sidebar_label: Overview
-description: "The AYON integration for Autodesk Maya: requirements and setup, the AYON menu, the products Maya creates, publishes and loads, rendering and the supported renderers, the third-party plugins Yeti, XGen, Ornatrix and Multiverse, workfiles and workfile building, and where its settings are."
+description: "The AYON integration for Autodesk Maya: requirements, the AYON menu, the products Maya creates, publishes and loads, rendering and the supported renderers, the third-party plugins Yeti, XGen, Ornatrix and Multiverse, workfiles and workfile building, and where its settings are."
 addon: maya
 addon_repo: ayon-maya
 addon_category: 3d-applications
@@ -25,7 +25,7 @@ The Maya addon connects [Autodesk Maya](https://www.autodesk.com/products/maya) 
 
 ## Requirements
 
-- The <Icon name="maya" /> Maya versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). The workspace launch hook also applies to the `mayapy` application group.
+- <Icon name="maya" /> Maya, added in the [Applications addon](../applications/index.md). The workspace launch hook also applies to the `mayapy` application group.
 - For farm rendering and farm caches, a farm manager addon such as [Deadline](../deadline/index.md).
 - The **Open without references** workfile action needs Core 1.10.7 or newer.
 
@@ -40,13 +40,6 @@ The Maya addon connects [Autodesk Maya](https://www.autodesk.com/products/maya) 
 - **Workfiles**: open, save and version up scenes in their task context, also with all references unloaded, see [Workfiles](pipeline.md#workfiles).
 - **Workfile building**: new scenes built from profiles or from templates with placeholders, see [Workfile build](pipeline.md#workfile-build).
 - **Scene setup**: units, frame handles, dirmap, explicit plugin loading, the Maya workspace and color management from the project, see [Scene setup](pipeline.md#scene-setup).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Maya versions are listed in `ayon+settings://applications/applications/maya`, and add missing ones as variants with their executables. The definition comes with the environment variables the application needs: keep them in added variants, and change them for a custom setup. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Set the render settings of the renderers the studio uses in the [Render settings](settings.md#render-settings).
-4. For farm rendering, set up a farm manager addon such as [Deadline](../deadline/index.md).
 
 ## Pipeline
 

@@ -25,7 +25,7 @@ The Review Desktop addon opens a version list of the AYON server as a session in
 
 ## Requirements
 
-- The <Icon name="open-rv" /> OpenRV versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). OpenRV is needed on the reviewer's machine.
+- <Icon name="open-rv" /> OpenRV, added in the [Applications addon](../applications/index.md). OpenRV is needed on the reviewer's machine.
 - The [Review addon](../review/index.md) in the bundle.
 
 ## Features
@@ -33,12 +33,6 @@ The Review Desktop addon opens a version list of the AYON server as a session in
 - **Open a list in OpenRV**: a web action that opens a version list or review session in the player, see [Opening a list as a session](#opening-a-list-as-a-session).
 - **Activity panel**: the version's feedback, comments, status and annotations inside the player, see [Activity panel in the player](#activity-panel-in-the-player).
 - **Annotations on comments**: drawings made in the player submitted with a comment, see [Activity panel in the player](#activity-panel-in-the-player).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the OpenRV versions are listed in `ayon+settings://applications/applications/openrv`, and add missing ones as variants with their executables.
-3. Optionally, set the variant filter and the default representation of the action in the [settings](settings.md#actions).
 
 ## Frontend
 

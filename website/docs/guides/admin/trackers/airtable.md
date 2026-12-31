@@ -1,7 +1,7 @@
 ---
 title: "Connect Airtable"
 sidebar_label: "Airtable"
-description: "How to connect AYON with Airtable to keep version statuses in step: the token, the table, the services and the field mapping."
+description: "How to connect Airtable to AYON to sync version statuses: the Airtable addon, the table and its fields, the access token, the leecher, processor and transmitter services, and the projects that are sent."
 icon: airtable
 help_article: 5634320
 guide_for: airtable
@@ -9,36 +9,62 @@ guide_for: airtable
 
 # Connect Airtable
 
-If your producers keep their overview in Airtable, AYON can add a record for every new version there, and keep its status the same on both sides.
+The addon adds a record to an Airtable table for each new AYON version, and syncs the version statuses in both directions. To connect Airtable with AYON:
 
-You need the Airtable addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the Airtable addon to the production bundle](#add-the-airtable-addon-to-the-production-bundle).
+2. [Prepare the Airtable table](#prepare-the-airtable-table), with the statuses and task types of AYON as options.
+3. [Set the Airtable base and token in AYON](#set-the-airtable-base-and-token-in-ayon).
+4. [Map the Airtable fields](#map-the-airtable-fields).
+5. [Start the Airtable services](#start-the-airtable-services): `leecher`, `processor` and `transmitter`.
+6. [Choose the AYON projects that are sent to Airtable](#choose-the-ayon-projects-that-are-sent-to-airtable). All are by default.
 
-## 1. Prepare your table
+## Add the Airtable addon to the production bundle
 
-You need a base with a table that has a field for each thing AYON will write: the project, the product, the version, the status and the tags. You can choose the names of the fields.
+Install the **Airtable** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-The **options** matter more. The options of the status field have to be spelled exactly like the statuses in AYON.
+## Prepare the Airtable table
 
-## 2. Connect it
+One table takes the versions of all projects. It needs a field for the project, the product name, the version, the version ID, the status and the task type. Their names are free.
 
-Create a personal access token in Airtable, and store it as a [secret](../service-users-and-secrets.md#keep-passwords-out-of-the-settings).
+The options have to be spelled as in AYON: those of the status field like the statuses of the projects, and those of the task type field like the task types.
 
-In the settings of the Airtable addon, enter the names of the base and the table, and choose the secret. Then fill in the **attribute mapping**, which says which of your fields is which.
+## Set the Airtable base and token in AYON
 
-## 3. Start the services
+<SettingLocation uri="ayon+settings://airtable/service_settings" scope="studio" />
 
-Press `V` twice and create the **leecher**, the **processor** and the **transmitter**. Use the addon version from your production bundle. They need an [AYON Service Host](../set-up-ayon/service-host.md) with access to the internet.
+1. Create a personal access token in Airtable, and store it as a [secret](../service-users-and-secrets.md#keep-passwords-out-of-the-settings).
+2. Set **Base Name** and **Table Name**, and choose the secret in **Airtable's Script api key**.
 
-If you only want to send versions to Airtable, and nothing back, the transmitter is enough.
+The services don't start before the base and the token are set. They read the studio settings only, so project overrides have no effect.
 
-## 4. Choose the projects
+## Map the Airtable fields
 
-Every project is sent to Airtable, until you say otherwise. For those that shouldn't be, turn off the attribute **airtablePush** in the project's anatomy.
+<SettingLocation uri="ayon+settings://airtable/attribute_maps" scope="studio" />
 
-## Assignees are missing?
+Set the name of the field in your table for each value. These are the defaults:
 
-Airtable only lets AYON write to user fields with an Enterprise plan.
+| Setting | Airtable field |
+|---|---|
+| **Project Name** | `Project` |
+| **Product Name** | `VFX_ID` |
+| **Version** | `V` |
+| **Version ID** | `VersionId` |
+| **Status** | `Status` |
+| **Tags**, for the task type | `Types` |
+
+A value with an empty setting isn't written. **Assignee** has no effect, since assignees aren't synced.
+
+## Start the Airtable services
+
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create `leecher`, `processor` and `transmitter` of the **Airtable** addon, with the addon version of the production bundle. They run on an [AYON Service Host](../set-up-ayon/service-host.md).
+
+The host needs access to the internet. To only send versions to Airtable, without statuses coming back, the `transmitter` is enough.
+
+## Choose the AYON projects that are sent to Airtable
+
+The project attribute `airtablePush` is on by default. Turn it off in the anatomy of the projects that shouldn't be sent.
 
 ## Learn more
 
-- [Airtable addon](../../../reference/addons/airtable/index.md) and its [settings](../../../reference/addons/airtable/settings.md)
+- [Airtable addon](../../../reference/addons/airtable/index.md): what is synced, and the editorial return.
+- [Airtable addon settings](../../../reference/addons/airtable/settings.md)

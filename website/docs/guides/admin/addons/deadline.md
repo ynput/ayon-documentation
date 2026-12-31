@@ -1,82 +1,101 @@
 ---
-title: "Setting up Deadline"
+title: "Set up Deadline"
 sidebar_label: "Deadline"
-description: "How to set up Deadline with AYON: the web service, the plugins on the farm, the connection, defaults for artists, and fixing failing jobs."
+description: "How to set up Thinkbox Deadline for AYON: the Deadline addon, the AYON launcher on the render nodes, the AYON plug-in in the Deadline repository, the web service address, the default job parameters, and what to check when a job fails."
 icon: deadline
 help_article: 5372986
 guide_for: deadline
 ---
 
-# Setting up Deadline
+# Set up Deadline
 
-A render from AYON takes a trip: from the artist's computer to Deadline, to a render node, and back to AYON. You prepare each of these stops once.
+To render on Deadline from AYON:
 
-You need the Deadline addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the Deadline addon to the production bundle](#add-the-deadline-addon-to-the-production-bundle).
+2. [Install the AYON launcher on the Deadline render nodes](#install-the-ayon-launcher-on-the-deadline-render-nodes). They publish the rendered frames with it.
+3. [Copy the AYON plug-ins into the Deadline repository](#copy-the-ayon-plug-ins-into-the-deadline-repository), and again when an addon update changes them.
+4. [Configure the AYON plug-in in the Deadline Monitor](#configure-the-ayon-plug-in-in-the-deadline-monitor): the launcher, the AYON server and an API key.
+5. [Set the address of the Deadline web service in AYON](#set-the-address-of-the-deadline-web-service-in-ayon).
+6. [Configure the Deadline plug-ins of the applications](#configure-the-deadline-plug-ins-of-the-applications) that the farm renders.
+7. [Set the default job parameters for Deadline](#set-the-default-job-parameters-for-deadline): pools, groups and priority. The defaults work for a first test.
 
-## 1. Prepare the farm
+## Add the Deadline addon to the production bundle
 
-**Install AYON on every render node.** After the render, a node publishes the frames, and it needs the launcher for that.
+Install the **Deadline** addon from the Market; it also comes with the pipeline releases. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-**Start the Deadline web service.** AYON sends its jobs through it. Try to open its address from an artist's workstation, for example `http://deadline:8081`. If you can't, AYON can't either.
+## Install the AYON launcher on the Deadline render nodes
 
-**Copy the plugins.** The Deadline addon has a folder called `repository`. Copy its content into your Deadline repository. You find it on any workstation with AYON, in the addons folder.
+A farm publish from AYON makes two jobs: the render, and a publish job that registers the frames in AYON. The publish job runs the AYON launcher, so it has to be installed on every render node, with access to the project storage. See [Render nodes](../set-up-ayon/workstations.md#render-nodes).
 
-:::caution
+On a large farm, give all render nodes the same `AYON_SITE_ID`, see [Share one site ID across render nodes](../set-up-ayon/workstations.md#share-one-site-id-across-render-nodes).
 
-This doesn't happen by itself when you update the addon. Look in the release notes if the plugins have changed, and copy them again.
+## Copy the AYON plug-ins into the Deadline repository
 
-:::
+Copy the content of the folder `ayon_deadline/repository` of the addon into the Deadline repository. On a workstation with AYON, the addon is in the addons folder of the launcher, on Windows:
 
-## 2. Tell Deadline about AYON
+```text
+%LOCALAPPDATA%\Ynput\AYON\addons\deadline_<version>\ayon_deadline\repository
+```
 
-Create a [service user](../service-users-and-secrets.md) for the farm, and copy its key.
+It holds `GlobalJobPreLoad.py`, which gives each job the environment of its task, and the plug-ins `Ayon`, `CelAction` and `HarmonyAYON`. If the repository already has a `GlobalJobPreLoad.py` of the studio, merge the two instead of replacing yours.
 
-In the Deadline Monitor, turn on **Super User Mode**, open **Configure Plugins** and choose **AYON**.
+Updating the addon in the bundle doesn't update these files. Copy them again when they have changed. What each file does is in [Deadline repository plug-ins](../../../reference/addons/deadline/index.md#deadline-repository-plug-ins).
+
+## Configure the AYON plug-in in the Deadline Monitor
+
+In the Deadline Monitor, turn on **Super User Mode**, open **Tools > Configure Plugins** and choose **Ayon**:
 
 ![The AYON plugin in Deadline](assets/deadline/deadline-02.webp)
 
-- **The executable:** where the launcher is on the nodes. Use `ayon_console`, as its logs tell you more. Add a line for each system.
-- **Your server:** its address and the key.
+- **AYON Executable**: the path of `ayon_console` on the render nodes, one line for each path. Use it rather than `ayon`, which has no console output for the job log on Windows.
+- **AYON Server Url**: the address of the AYON server, as the render nodes reach it.
+- **AYON API key**: the key of a [service user](../service-users-and-secrets.md).
 
-## 3. Tell AYON about Deadline
+## Set the address of the Deadline web service in AYON
 
-In the addon's settings, enter the address of the web service under **Deadline URLs**. If it asks for a password, turn on **Require authentication** and enter it here, or let each artist enter their own in the [site settings](../../../reference/addons/deadline/settings.md#site-settings).
+<SettingLocation uri="ayon+settings://deadline/deadline_urls" scope="studio" />
 
-Do you have more than one Deadline? Add each with its own name, and choose the one a project uses under **Selected Deadline server name** in the project's settings.
+AYON submits jobs through the Deadline web service, so it has to run and be reachable from the workstations. Set its address in **Url** of the entry `default`, for example `http://deadline:8082`. To test it, open the address in a browser on a workstation.
 
-## 4. Test it
+- **The web service needs a password**: turn on **Require authentication**, and set **Default user name** and **Default password**. Artists can use their own instead, in the [site settings](../../../reference/addons/deadline/settings.md#site-settings).
+- **More than one Deadline**: add an entry for each, and choose the one of a project in its project settings, under [Selected Deadline server name](../../../reference/addons/deadline/settings.md#selected-deadline-server-name).
 
-Publish something small from one application with **Farm Rendering**. You should see two jobs, and a few minutes later a new version. Only then go on to the next application.
+## Configure the Deadline plug-ins of the applications
 
-## Choose good defaults
+The render job uses the Deadline plug-in of the application. In the Deadline Monitor, open **Tools > Configure Plugins** and set the executables of the render nodes for each application you use:
 
-Artists shouldn't have to think about pools. Under **Collect job info**, add a profile for each application with the priority, the group, the pool and the frames per task.
+| Applications | Deadline plug-in |
+|---|---|
+| After Effects, Blender, Cinema 4D, Fusion, 3ds Max, Maya, Nuke, Houdini | Deadline's own |
+| Unreal Engine | Deadline's own `UnrealEngine5` |
+| CelAction, Harmony | `CelAction` and `HarmonyAYON`, copied from the addon |
+| Houdini USD renders | `HuskStandalone`, a [separate download](https://github.com/BigRoy/HuskStandaloneSubmitter) |
 
-Under **Exposed overrides**, choose what they may change. Priority and frames are usually enough.
+## Set the default job parameters for Deadline
 
-Do only some machines have Houdini? Make a group for them in Deadline, and set it in the Houdini profile.
+<SettingLocation uri="ayon+settings://deadline/publish/CollectJobInfo" scope="studio project" />
 
-## Applications that need more
+Profiles set the priority, pools, group and frames per task of the render jobs, by application and task type. Add a profile for the applications that need other values, for example a Houdini profile with the group of the machines that have Houdini.
 
-- **Unreal, Harmony and CelAction** have their own plugin in the folder you've copied. Configure their executables in Deadline, too.
-- **USD renders from Houdini** need the *Husk Standalone* plugin. It's [a separate download](https://github.com/BigRoy/HuskStandaloneSubmitter).
+**Exposed Overrides** lists what artists can change in the Publisher. The parameters are described in [Render Job Settings](../../../reference/addons/deadline/settings.md#render-job-settings). The publish job has its own priority, group and pool, in [Publish Job Settings](../../../reference/addons/deadline/settings.md#publish-job-settings).
 
-## Many render nodes
+## Test Deadline with a small render
 
-Every node that starts registers with AYON. With hundreds of them, set `AYON_SITE_ID` to the **same value** on all, so they count as one, and start faster.
+Publish a few frames from one application with the farm as the render target. Deadline shows two jobs, the render and the publish job, and when both are done, the new version is in AYON.
 
-## When jobs fail
+## When a Deadline job fails
 
 | What you see | What to check |
 |---|---|
-| The publish fails before anything is in Deadline | Can this workstation reach the web service? |
-| *AYON executable was not found* | Is AYON on that node, and is its path in the plugin? |
-| *Invalid API key* | The key in the plugin. If you use Deadline's secrets management, the node also needs access to it. |
-| The render is fine, but there's no version | Open the log of the **publish** job. |
-| Jobs stay queued | Does any machine belong to that group and pool? |
-| *ffmpeg not installed* | The settings of the 3rd party binaries addon. |
+| The publish fails before a job is in Deadline | Whether the workstation reaches the web service. |
+| *AYON executable was not found* | The launcher on that render node, and **AYON Executable** in the `Ayon` plug-in. |
+| *Invalid API key* | **AYON API key** in the `Ayon` plug-in. With Deadline's secrets management, the render node also needs access to the secret. |
+| The render is done, but there is no version in AYON | The log of the publish job. |
+| The jobs stay queued | Whether a Worker belongs to the group and pool of the job. |
+| *ffmpeg not installed* | The settings of the [3rd party binaries addon](../../../reference/addons/3rd-party-binaries/index.md). |
 
 ## Learn more
 
-- [Deadline settings](../../../reference/addons/deadline/settings.md): every option, for each application.
-- [Rendering on the farm](../../artists/addons/deadline.md): what artists see.
+- [Deadline addon](../../../reference/addons/deadline/index.md): what it submits, from which applications.
+- [Deadline addon settings](../../../reference/addons/deadline/settings.md)
+- [Rendering on the farm](../../artists/addons/deadline.md): the guide for artists.

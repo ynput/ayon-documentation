@@ -24,7 +24,7 @@ The Mocha Pro addon connects the standalone [Mocha Pro](https://borisfx.com/prod
 
 ## Requirements
 
-- The <Icon name="mocha-pro" /> Mocha Pro versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="mocha-pro" /> Mocha Pro, added in the [Applications addon](../applications/index.md).
 - The standalone Mocha Pro application; the Mocha Pro plugins inside other applications are not supported.
 - The project notes of a Mocha project hold the AYON data, so they can't be used for anything else, see [Where AYON stores its data](pipeline.md#where-ayon-stores-its-data).
 
@@ -33,11 +33,6 @@ The Mocha Pro addon connects the standalone [Mocha Pro](https://borisfx.com/prod
 - **AYON menu**: the pipeline tools and the task's frame range and frame rate, in Mocha Pro's main window, see [AYON menu](pipeline.md#ayon-menu).
 - **Track points and shapes**: tracking and shape data of chosen layers, exported in one or more formats per version, see [Products](pipeline.md#products).
 - **Load clips**: published images as the trackable clip or as separate clips, see [Loading](pipeline.md#loading).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Mocha Pro versions are listed in `ayon+settings://applications/applications/mochapro`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 
 ## Pipeline
 

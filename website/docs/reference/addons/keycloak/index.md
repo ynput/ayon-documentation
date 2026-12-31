@@ -2,7 +2,7 @@
 title: Keycloak addon
 icon: keycloak
 sidebar_label: Overview
-description: "The AYON Keycloak addon: sign-in to AYON through a Keycloak realm with OpenID Connect, its requirements and setup, how users are created and given access levels and access groups from Keycloak client roles, its callback endpoint and its settings."
+description: "The AYON Keycloak addon: sign-in to AYON through a Keycloak realm with OpenID Connect, its requirements, how users are created and given access levels and access groups from Keycloak client roles, its callback endpoint and its settings."
 addon: keycloak
 addon_repo: ayon-keycloak
 addon_category: server-features
@@ -32,18 +32,6 @@ The Keycloak addon lets users sign in to AYON with their account in a [Keycloak]
 - **Keycloak sign-in button**: a button on the AYON login page that signs the user in through the Keycloak realm, see [Sign-in](#sign-in).
 - **Users created on first sign-in**: an AYON user for each new Keycloak account, matched by email address, see [Users and roles](#users-and-roles).
 - **Access from Keycloak roles**: the access level, guest flag and access groups follow the user's Keycloak client roles at every sign-in, see [Users and roles](#users-and-roles).
-
-## Setting up
-
-[Keycloak](../../../guides/admin/sign-in/keycloak.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| OpenID Connect client | Keycloak, with client authentication and the redirect URI `<AYON server URL>/login/keycloak` |
-| Client ID and secret | [Secrets](../../web-ui/studio/secrets.md), selected in [Connection](settings.md#connection) |
-| Keycloak URL and realm | [Connection](settings.md#connection) |
-| Access of each role | [Role mappings](settings.md#role-mappings) |
-| Users without a mapped role | [Default role](settings.md#default-role) |
 
 ## Server
 

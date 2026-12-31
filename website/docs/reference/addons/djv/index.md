@@ -32,11 +32,6 @@ The DJV player addon opens published images, image sequences and videos in [DJV]
 - **Open in DJV**: a Loader action that opens a published image, sequence or video in DJV, see [Open in DJV](#open-in-djv).
 - **DJV View in ftrack**: an ftrack action that opens a component of an asset version in DJV, see [DJV View (ftrack)](#djv-view-ftrack).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Install DJV on the workstations and list its executable path for each platform in the [DJV paths](settings.md#djv-paths) setting.
-
 ## Pipeline
 
 The DJV player addon has no AYON menu, creators, publish plugins or loaders that load into a scene. It adds two actions.

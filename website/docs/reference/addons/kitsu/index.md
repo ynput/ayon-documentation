@@ -2,7 +2,7 @@
 title: Kitsu addon
 icon: kitsu
 sidebar_label: Overview
-description: "The AYON integration for Kitsu, a one-way sync from Kitsu to AYON: its requirements and setup, the pairing page in the Studio Settings, the tray login, launcher action and publishing to Kitsu on workstations, the processor service, what is synchronized, and its settings."
+description: "The AYON integration for Kitsu, a one-way sync from Kitsu to AYON: its requirements, the pairing page in the Studio Settings, the tray login, launcher action and publishing to Kitsu on workstations, the processor service, what is synchronized, and its settings."
 addon: kitsu
 addon_repo: ayon-kitsu
 addon_category: third-party-trackers
@@ -34,18 +34,6 @@ The Kitsu addon provides a one-way sync from a [Kitsu](https://www.cg-wire.com/k
 - **Publishing to Kitsu**: posts publish comments as notes on the Kitsu tasks, with status changes and review files, see [What a publish does](#what-a-publish-does).
 - **Show in Kitsu**: opens a project, folder or task in Kitsu from the launcher, see [Show in Kitsu](#show-in-kitsu).
 - **Kitsu login**: signs artists in to Kitsu from the tray, and checks the login before an application starts, see [Kitsu login](#kitsu-login).
-
-## Setting up
-
-[Connect Kitsu](../../../guides/admin/trackers/kitsu.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Kitsu server URL | [General](settings.md#general) |
-| Email and password of the Kitsu account | [Secrets](../../web-ui/studio/secrets.md), selected in [General](settings.md#general) |
-| `processor` | [Services](#services) |
-| Pairing the projects | [Kitsu tab](kitsu-tab.md) |
-| Sign-in of an artist | **Kitsu Connect** in the tray, see [Kitsu login](#kitsu-login) |
 
 ## Frontend
 

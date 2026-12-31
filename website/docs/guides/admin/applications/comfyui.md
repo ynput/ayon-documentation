@@ -1,7 +1,7 @@
 ---
 title: "Set up ComfyUI"
 sidebar_label: "ComfyUI"
-description: "How to set up ComfyUI for AYON: the application entry, a local or a remote profile, shared models, and your own Python."
+description: "How to set up ComfyUI for AYON: the ComfyUI addon, ComfyUI as an additional application, the tasks that offer it, a local profile, a remote ComfyUI server with the ayon_menu plugin, and shared models."
 icon: comfyui
 help_article: 6794401
 guide_for: comfyui
@@ -9,41 +9,110 @@ guide_for: comfyui
 
 # Set up ComfyUI
 
-First decide where ComfyUI runs: on the artist's own machine, or on a server with a big graphics card. You can offer both.
+To use ComfyUI with AYON:
 
-You need the ComfyUI addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the ComfyUI addon to the production bundle](#add-the-comfyui-addon-to-the-production-bundle).
+2. [Add ComfyUI to the Applications addon](#add-comfyui-to-the-applications-addon). It isn't one of the default applications.
+3. [Choose the tasks that offer ComfyUI](#choose-the-tasks-that-offer-comfyui) in the Applications Filters.
+4. [Add a local ComfyUI profile](#add-a-local-comfyui-profile), when ComfyUI runs on the workstation of the artist.
+5. [Connect to a remote ComfyUI server](#connect-to-a-remote-comfyui-server), when it runs on another machine. An artist who has both profiles chooses at launch.
+6. [Share the ComfyUI models](#share-the-comfyui-models) between the workstations.
 
-## Add the application
+## Add the ComfyUI addon to the production bundle
 
-AYON doesn't know ComfyUI as an application yet. In the settings of the **Applications** addon, add it under **Additional applications**. The name and the host name both have to be `comfyui`, in lowercase.
+Install the **ComfyUI** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-Add it to the [filters](../applications-and-tools.md#decide-who-gets-it) of the tasks that should have it.
+## Add ComfyUI to the Applications addon
 
-## On the artist's machine
+<SettingLocation uri="ayon+settings://applications/applications/additional_apps" scope="studio" />
 
-Download ComfyUI, and put it in a folder that the workstations can reach.
+ComfyUI is added as an [additional application](../../../reference/addons/applications/settings.md#additional-applications). To open the setting, paste the location above into the [URI bar](../../../reference/web-ui/app-header.md#uri-bar) of AYON.
 
-In the settings of the ComfyUI addon, add a **local** profile. It only needs a name and the path to the `ComfyUI` folder. If you use the portable version for Windows, that's the folder **inside** the one you unpacked.
+1. Copy this application:
 
-You can use your project roots in the path, for example `{roots[work]}/tools/comfyui/ComfyUI`.
+   ```json title="ComfyUI application"
+   {
+     "enabled": true,
+     "name": "comfyui",
+     "label": "ComfyUI",
+     "host_name": "comfyui",
+     "icon": "",
+     "environment": "{}",
+     "variants": [
+       {
+         "name": "main",
+         "label": "ComfyUI",
+         "group_label": "",
+         "show_grouped": true,
+         "executables": {
+           "windows": [
+             "powershell.exe"
+           ],
+           "linux": [
+             "/bin/bash"
+           ],
+           "darwin": [
+             "/bin/bash"
+           ]
+         },
+         "arguments": {
+           "windows": [],
+           "linux": [],
+           "darwin": []
+         },
+         "environment": "{}",
+         "redirect_output": false
+       }
+     ]
+   }
+   ```
 
-On Linux and macOS, you also need a Python. Leave the **managed virtual environment** on, so ComfyUI's libraries don't end up in your normal Python.
+2. Under **Additional Applications**, click the **+** button (**Add item**).
+3. Right-click the title of the new application, **Unnamed item**, and choose **Paste**.
+4. Click **Save Changes**.
 
-## On a server
+The name and the host name have to be `comfyui`, in lowercase. The executables are only placeholders that exist on every workstation: AYON launches an application only when it finds its executable, and the launch hook of the ComfyUI addon then replaces it with its own launch script. Where ComfyUI is, is set in the profiles below.
 
-This is the simpler way if your workstations are mixed. ComfyUI runs on one machine, and the artists connect to it.
+## Choose the tasks that offer ComfyUI
+
+<SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
+
+Add the ComfyUI variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use ComfyUI. ComfyUI isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+
+## Add a local ComfyUI profile
+
+<SettingLocation uri="ayon+settings://comfyui/local_settings/local_setting_list" scope="studio project" />
+
+With a local profile, AYON starts ComfyUI on the workstation of the artist and adds its `ayon_menu` plugin at launch.
+
+1. Get [ComfyUI](https://github.com/Comfy-Org/ComfyUI/releases), and put it in a folder that the workstations can reach.
+2. Add an entry in the setting above, and set its **Setting name** and the ComfyUI folder for each platform. The folder is the one that contains ComfyUI itself. In the portable build for Windows, that's the `ComfyUI` folder inside the unpacked one.
+
+The paths can use the roots of the project, for example `{roots[work]}/tools/comfyui/ComfyUI`.
+
+On Windows, the portable build brings its own Python. On Linux and macOS, AYON uses the `python3` of the workstation: keep **Use managed virtual environment with python** on, so that it installs the requirements of ComfyUI into an environment of their own. The other fields are described in [Local configuration entry](../../../reference/addons/comfyui/settings.md#local-configuration-entry).
+
+## Connect to a remote ComfyUI server
+
+<SettingLocation uri="ayon+settings://comfyui/remote_settings/remote_setting_list" scope="studio project" />
+
+With a remote profile, AYON connects to a ComfyUI that is already running. This is the simpler way for Linux and macOS workstations.
 
 1. Install ComfyUI on the server.
-2. Copy the folder `ayon_menu` from the addon to ComfyUI's `custom_nodes`. Without it, artists see ComfyUI, but not AYON.
-3. Start ComfyUI.
-4. Add a **remote** profile in the settings, with its address.
+2. Copy the folder `client/ayon_comfyui/_comfyui_plugin/ayon_menu` of the ComfyUI addon into `custom_nodes` of that ComfyUI. Without it, ComfyUI opens without the AYON tools. Copy it again after each update of the addon.
+3. Start ComfyUI so that the workstations can reach it.
+4. Add an entry in the setting above, and set its **Entry Name** and **ComfyUI Web Address**, for example `http://<server>:8188`.
 
-When you update the addon, copy `ayon_menu` again.
+The ports, and what a reverse proxy must not block, are in [ComfyUI pipeline](../../../reference/addons/comfyui/pipeline.md#wrapper-page). The fields are described in [ComfyUI remote launch options](../../../reference/addons/comfyui/settings.md#comfyui-remote-launch-options).
 
-## Share your models
+## Share the ComfyUI models
 
-Checkpoints are huge, so don't keep them on every machine. In the profile, add an entry under **Extra directories** that points to a shared folder. If its subfolders have the names ComfyUI uses, such as `checkpoints` and `loras`, AYON finds them by itself.
+A local profile can load models from a shared folder, so that they aren't copied to every workstation. In the local profile, open **Launch configuration**, add an entry under **Extra directories**, and set the shared folder for each platform.
+
+With the folder type **Automatic (Based on subdirectory name)**, AYON adds the subfolders that are named as in ComfyUI, such as `checkpoints` and `loras`.
 
 ## Learn more
 
+- [ComfyUI addon](../../../reference/addons/comfyui/index.md): features, products and publishing.
+- [ComfyUI addon settings](../../../reference/addons/comfyui/settings.md)
 - [ComfyUI pipeline](../../../reference/addons/comfyui/pipeline.md): the connection, the ports and reverse proxies.

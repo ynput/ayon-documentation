@@ -12,6 +12,13 @@ When an artist clicks on Maya, AYON has to know where Maya is, which plugins it 
 
 The addon is part of every pipeline release, so you already have it in your bundle if you installed one.
 
+**In short**
+
+1. [Add your versions](#add-a-version) with the path to their executable.
+2. [Decide who gets them](#decide-who-gets-it), by task type.
+3. [Set environment variables](#set-the-environment), if you need any.
+4. [Add plugins as tools](#add-a-plugin-as-a-tool), such as Arnold or Redshift.
+
 ## Add a version
 
 Open the studio settings, choose **Applications**, and find your application under the definitions. Each version is a **variant**. Click **+**, name it like the others, for example `2026`, and enter the path to its executable for each system you use.

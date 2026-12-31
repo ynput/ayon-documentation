@@ -13,7 +13,7 @@ Perforce and AYON don't compete. **Perforce keeps the Unreal project**, with eve
 
 ## Once on each computer
 
-You need a Perforce workspace, and a first sync with P4V. Then enter your username, your password and the path of your workspace in AYON's site settings.
+Click the AYON icon in the tray, open the **Perforce** menu and sign in with your Perforce name and password. AYON creates your workspace when you first start Unreal.
 
 ## Start Unreal
 
@@ -30,12 +30,12 @@ You'll do both:
 - **Submit in Perforce** while you work, as often as you like. Only the people in the Unreal project see it.
 - **Publish in AYON** when something is ready for others.
 
-When you publish, AYON **first submits everything you haven't submitted yet**. So before you click, make sure there's nothing half-finished in your project.
+**Submit first, then publish.** If there are changes you haven't submitted, the publish stops. Click **Repair**, and choose for each file whether to submit or revert it.
 
 ## Rendering on the farm
 
-Your publish also contains a small product called `changelist_metadata`. It tells the farm which state of the project to render. Leave it on. Otherwise, the farm renders whatever happens to be on that machine.
+The farm renders the state of the project you've last submitted. AYON tells it which one that is, so you can keep working in the meantime.
 
 ## Learn more
 
-- [Perforce addon](../../../reference/addons/perforce/index.md): what the addon adds and how it is set up.
+- [Perforce addon](../../../reference/addons/perforce/index.md): what the addon does, in detail.

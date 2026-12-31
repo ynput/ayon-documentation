@@ -28,11 +28,6 @@ The 3rd party binaries addon (`ayon_third_party`, shown as **3rd Party Distribut
 - **Studio builds**: custom command lines or folders instead of the downloaded builds, see [Download options](#download-options).
 - **Download on tray start**: missing tools fetched when the tray starts, see [Download options](#download-options).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
-2. To use the studio's own builds, turn off **Download from server** and set the custom arguments or roots in the [settings](settings.md).
-
 ## Pipeline
 
 ### Tools it supplies

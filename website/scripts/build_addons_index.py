@@ -23,7 +23,7 @@ WEBSITE = Path(__file__).resolve().parent.parent
 ADDONS = WEBSITE / "docs" / "reference" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
 API_CATALOGUE = WEBSITE / "src" / "data" / "addon-api-catalogue.json"
-ADDON_DOC = re.compile(r"^addons/([^/]+)/index$")
+ADDON_DOC = re.compile(r"^reference/addons/([^/]+)/index$")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
@@ -82,7 +82,9 @@ def main() -> None:
     for idx in sorted(ADDONS.glob("*/index.md")):
         slug = idx.parent.name
         fm = front_matter(idx)
-        label = addon_labels.get(slug, fm.get("title", slug))
+        if slug not in addon_labels:
+            raise SystemExit(f"{slug} is not in the Addons sidebar (sidebars.js)")
+        label = addon_labels[slug]
         rows.append((label.replace(" (archived)", ""), slug, fm))
     rows.sort(key=lambda r: r[0].lower())
     out = [

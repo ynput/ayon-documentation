@@ -93,7 +93,7 @@ Marvelous Designer projects (`.zprj`) are opened and saved with the [Workfiles t
 
 ## Troubleshooting
 
-- **The AYON tools don't open**: the Python of Marvelous Designer has no Qt binding. The launch skips the install, with a warning in the launcher log, when the [Qt Binding Directory](settings.md#prelaunch-settings) doesn't exist, and the install fails without internet access; see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
+- **The AYON tools don't open**: the Python of Marvelous Designer has no Qt binding. The launch skips the install, with a warning in the launcher log, when the [Qt Binding Directory](settings.md#prelaunch-settings) doesn't exist, and the install fails without internet access; see [Installing the Qt binding by hand](../../../guides/admin/applications/marvelous-designer.md#install-pyside6-in-marvelous-designer-by-hand).
 - **ayon_plugins is missing from the Plug-in menu**: the [Plugins Directory](settings.md#prelaunch-settings) doesn't exist, so the launch skipped the registration (with a warning in the launcher log). Set the directory, or add `ayon_plugins.py` from `ayon_marvelousdesigner/deploy` in the local addon folder with **Plugins > Plug-in Manager**.
 
 ## Related

@@ -42,18 +42,6 @@ The Planner addon adds resource planning and task scheduling to the AYON web app
 - **Views and export**: saved timeline views, and export of bookings as CSV or ICS, see [Timeline settings](plan-tab.md#timeline-settings).
 - **Event access**: who can see and edit events, for the studio and per project, see [Access and permissions](#access-and-permissions).
 
-## Setting up
-
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Optionally, set the [Event access](settings.md#event-access) and the [Default durations](settings.md#default-durations) in the addon settings.
-3. On the [Resources tab](resources-tab.md), add the resources other than people, and the attributes, resource types and booking statuses the studio needs. Every AYON user already has a person resource.
-
-The addon can also be added to a staging or developer bundle, which is then selected in the **Bundle mode** of the [App header](../../web-ui/app-header.md).
-
-:::caution
-All bundles share the same Planner data, so changes made while testing in a staging or developer bundle are real. To try changes safely, use a scenario that is not live.
-:::
-
 ## Frontend
 
 - [Plan tab](plan-tab.md), **Home > Plan**: the studio timeline of bookings, capacity, time off and milestones.
@@ -79,7 +67,6 @@ With the addon in a staging or developer bundle, the Planner tabs show a dot; it
 </Column>
 </Columns>
 :::
-
 
 ## Server
 

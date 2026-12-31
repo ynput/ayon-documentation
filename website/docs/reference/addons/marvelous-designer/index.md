@@ -2,7 +2,7 @@
 title: Marvelous Designer addon
 icon: marvelous-designer
 sidebar_label: Overview
-description: "The AYON integration for Marvelous Designer: requirements and setup, what it adds to Marvelous Designer, and where its pipeline and settings pages are."
+description: "The AYON integration for Marvelous Designer: requirements, what it adds to Marvelous Designer, and where its pipeline and settings pages are."
 addon: marvelous_designer
 addon_repo: ayon-marvelous-designer
 addon_category: 3d-applications
@@ -16,9 +16,6 @@ sources:
   - https://github.com/ynput/ayon-marvelous-designer/releases
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 # Marvelous Designer addon
 
 <AddonInfo />
@@ -27,8 +24,8 @@ The Marvelous Designer addon (addon name `marvelous_designer`) connects [Marvelo
 
 ## Requirements
 
-- The <Icon name="marvelous-designer" /> Marvelous Designer and <Icon name="clo" /> CLO 3D versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
-- PySide6 for the Python of Marvelous Designer. The launch installs it, see [Installing the Qt binding by hand](#installing-the-qt-binding-by-hand).
+- <Icon name="marvelous-designer" /> Marvelous Designer and <Icon name="clo" /> CLO 3D, added in the [Applications addon](../applications/index.md).
+- PySide6 for the Python of Marvelous Designer. The launch installs it, see [Installing the Qt binding by hand](../../../guides/admin/applications/marvelous-designer.md#install-pyside6-in-marvelous-designer-by-hand).
 
 ## Features
 
@@ -37,46 +34,6 @@ The Marvelous Designer addon (addon name `marvelous_designer`) connects [Marvelo
 - **Publishing**: garments as Alembic, OBJ and FBX, fabrics as `.zfab`, see [Publishing](pipeline.md#publishing).
 - **Loading**: avatars, animated caches and fabrics, tracked in the [Scene Inventory](../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
 - **Prepared launch**: the launch installs PySide6, registers the **ayon_plugins** plugin and opens a workfile, see [Workfiles](pipeline.md#workfiles).
-
-## Setting up
-
-[Set up Marvelous Designer](../../../guides/admin/applications/marvelous-designer.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/marvelousdesigner`, `ayon+settings://applications/applications/clo` |
-| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
-| Qt binding and plugins folders | [Prelaunch settings](settings.md#prelaunch-settings) |
-| Export formats | [Publishers](settings.md#publishers) |
-
-### Installing the Qt binding by hand
-
-The launch downloads PySide6 6.10.1 from PyPI into the [Qt Binding Directory](settings.md#prelaunch-settings) when it is not there yet, so the first launch needs internet access.
-
-1. Find the `site-packages` folder of the Python of Marvelous Designer, the folder set as **Qt Binding Directory**, such as `C:\Users\Public\Documents\MarvelousDesigner\Configuration\python311\Lib\site-packages` on Windows.
-2. Choose the binding: PySide6 6.10.1, the version the launch installs. The packages work with any Python 3.9 or newer, so the command runs with a Python installed on the workstation, not the one of Marvelous Designer.
-3. From a terminal that can write to that folder, change to it and install the binding into it:
-
-<Tabs groupId="os">
-<TabItem value="windows" label="Windows" default>
-
-```bat
-cd "<Qt Binding Directory>"
-python -m pip install --ignore-installed PySide6==6.10.1 --target .
-```
-
-</TabItem>
-<TabItem value="unix" label="Linux & macOS">
-
-```bash
-cd "<Qt Binding Directory>"
-python3 -m pip install --ignore-installed PySide6==6.10.1 --target .
-```
-
-</TabItem>
-</Tabs>
-
-On a workstation without internet access, copy the binding from a machine where it is installed into the Qt Binding Directory instead. The launch skips the packages that are already there.
 
 ## Pipeline
 

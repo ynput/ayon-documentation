@@ -17,6 +17,13 @@ Premium burnins need a subscription that includes them. Then add the addon to yo
 
 :::
 
+**In short**
+
+1. [Switch over](#switch-over): turn off the burnins of Core, and turn on these.
+2. [Build a bar](#build-a-bar) with your logo and texts.
+3. [Set the style](#set-the-style-once) for all of it.
+4. [Add more profiles](#different-burnins-for-different-things), if you need different burnins.
+
 ## Switch over
 
 You don't want both at once. In the **Core** settings, turn off **Extract Burnin**. Then turn on the one in the Premium burnins addon. You can do it for one project first.

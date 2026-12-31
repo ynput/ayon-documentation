@@ -2,7 +2,7 @@
 title: Motionbuilder addon
 icon: motionbuilder
 sidebar_label: Overview
-description: "The AYON integration for Autodesk MotionBuilder: requirements and setup, the AYON menu, FBX workfiles, the animation product it creates and publishes, the FBX loader, troubleshooting, and where its settings are."
+description: "The AYON integration for Autodesk MotionBuilder: requirements, the AYON menu, FBX workfiles, the animation product it creates and publishes, the FBX loader, troubleshooting, and where its settings are."
 addon: motionbuilder
 addon_repo: ayon-motionbuilder
 addon_category: 3d-applications
@@ -24,7 +24,7 @@ The Motionbuilder addon connects [Autodesk MotionBuilder](https://www.autodesk.c
 
 ## Requirements
 
-- The <Icon name="motionbuilder" /> MotionBuilder versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). The addon was developed with MotionBuilder 2024 and 2025.
+- <Icon name="motionbuilder" /> MotionBuilder, added in the [Applications addon](../applications/index.md). The addon was developed with MotionBuilder 2024 and 2025.
 
 ## Features
 
@@ -32,11 +32,6 @@ The Motionbuilder addon connects [Autodesk MotionBuilder](https://www.autodesk.c
 - **FBX workfiles**: scenes opened and saved as `.fbx` in their task context, see [Workfiles](pipeline.md#workfiles).
 - **Animation publishing**: animation published as FBX, optionally only the selected models, see [Products](pipeline.md#products) and [Publishing](pipeline.md#publishing).
 - **Load and update**: FBX products appended under their own namespace and updated in the [Scene Inventory](../../pipeline/scene-inventory.md), see [Loading](pipeline.md#loading).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the MotionBuilder versions are listed in `ayon+settings://applications/applications/motionbuilder`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
 
 ## Pipeline
 

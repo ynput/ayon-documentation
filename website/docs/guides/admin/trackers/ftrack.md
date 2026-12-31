@@ -1,7 +1,7 @@
 ---
 title: "Connect ftrack"
 sidebar_label: "ftrack"
-description: "How to connect AYON with ftrack: the service user, the services, custom attributes, preparing projects and automating statuses."
+description: "How to connect ftrack to AYON: the ftrack addon, an ftrack user and API key for the services, the leecher, processor and transmitter services, the custom attributes, syncing a project, the sign-in of the artists, and the status automations."
 icon: ftrack
 help_article: 1229195
 guide_for: ftrack
@@ -9,55 +9,76 @@ guide_for: ftrack
 
 # Connect ftrack
 
-Once they're connected, your ftrack projects show up in AYON with their shots, tasks and people, and changes go both ways.
+To sync ftrack with AYON in both directions:
 
-You need the ftrack addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the ftrack addon to the production bundle](#add-the-ftrack-addon-to-the-production-bundle).
+2. [Create an ftrack user for the AYON services](#create-an-ftrack-user-for-the-ayon-services), with an API key.
+3. [Set the ftrack server and user in AYON](#set-the-ftrack-server-and-user-in-ayon).
+4. [Start the ftrack services](#start-the-ftrack-services): `leecher`, `processor` and `transmitter`.
+5. [Create the AYON custom attributes in ftrack](#create-the-ayon-custom-attributes-in-ftrack), once per ftrack server.
+6. [Sync an ftrack project to AYON](#sync-an-ftrack-project-to-ayon), for each project.
+7. [Let artists sign in to ftrack from the tray](#let-artists-sign-in-to-ftrack-from-the-tray).
+8. [Check the ftrack status automations](#check-the-ftrack-status-automations). Several are on by default.
 
-## 1. Prepare a user for the services
+## Add the ftrack addon to the production bundle
 
-Create a user in ftrack that only AYON uses. Give it the **Administrator** role, and access to the private projects you want to sync. Then create an API key for it.
+Install the **ftrack** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-Don't use a real person's account. Some automations ignore changes made by the service user, so an artist with that account would wonder why their statuses don't sync.
+## Create an ftrack user for the AYON services
 
-## 2. Enter it in AYON
+In ftrack, create a user that only AYON uses, with the **Administrator** role and access to the private projects that are synced. Then create an API key for it.
 
-Store the username and the API key as two [secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings). In the settings of the ftrack addon, enter the address of your ftrack server, and choose both secrets under the service settings.
+Don't use the account of a person: some automations ignore the changes made by this user.
 
-## 3. Start the services
+## Set the ftrack server and user in AYON
 
-Press `V` twice and create the **leecher**, the **processor** and the **transmitter**, with the addon version from your production bundle. They need an [AYON Service Host](../set-up-ayon/service-host.md) that can reach both servers.
+<SettingLocation uri="ayon+settings://ftrack/ftrack_server" scope="studio" />
 
-Keep them running. What happens in ftrack while the leecher is off is lost to the automatic sync.
+1. Store the user name and the API key as two [secrets](../service-users-and-secrets.md#keep-passwords-out-of-the-settings).
+2. Set **ftrack server url**, for example `https://studio.ftrackapp.com`.
+3. Under [Service settings](../../../reference/addons/ftrack/settings.md#service-settings), at `ayon+settings://ftrack/service_settings`, choose the two secrets in **ftrack user name** and **ftrack API key**.
 
-## 4. Prepare ftrack
+## Start the ftrack services
 
-Start AYON on your own computer, and sign in to ftrack from the tray. In ftrack, open the actions of any project and run **AYON Admin → Create/Update Custom Attributes**. It adds the fields AYON needs.
+On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create `leecher`, `processor` and `transmitter` of the **ftrack** addon, with the addon version of the production bundle. They run on an [AYON Service Host](../set-up-ayon/service-host.md).
 
-## 5. Bring in a project
+The host has to reach both the ftrack and the AYON server. Keep the services running: the automatic sync misses what changes in ftrack while the `leecher` is stopped.
 
-Run these two on each project:
+## Create the AYON custom attributes in ftrack
 
-1. **AYON Admin → Prepare Project for AYON**
-2. **AYON Admin → Sync to AYON**
+The sync stores its data in custom attributes of ftrack. An action creates them, which runs on your workstation:
 
-If the sync refuses something, it's usually a **name**. AYON only accepts letters, numbers and underscores, and each name only once in a project. Tasks can't be directly under the project either.
+1. Start the AYON launcher, and sign in with **ftrack > Credentials** in the tray menu.
+2. In ftrack, open the **Actions** of any project and run **AYON Admin > Create/Update Custom Attributes**. It's shown to users with the **Administrator** role.
 
-[Managing ftrack projects](../../production/ftrack-projects.md) is the part for your producers.
+## Sync an ftrack project to AYON
 
-## 6. Tell your artists
+In the **Actions** of the ftrack project, run:
 
-They sign in to ftrack once, with **Credentials** in the menu of the AYON icon in the tray. [Working with ftrack](../../artists/addons/ftrack.md) is the page to send them.
+1. **AYON Admin > Prepare Project for AYON**, which sets the attributes that AYON needs.
+2. **AYON Admin > Sync to AYON**, which creates the project in AYON and syncs it.
 
-## Automate your statuses
+The sync refuses names with characters other than letters, numbers and underscores, names that appear twice in a project, and tasks directly on the project. The guide for producers is [ftrack projects](../../production/ftrack-projects.md).
 
-This is why many studios do it. In the settings, you can let statuses follow each other:
+## Let artists sign in to ftrack from the tray
 
-- A **version** is approved, and its **task** follows.
-- Modeling is **done**, and rigging becomes **ready**.
-- An artist **starts** a task from ftrack, and it's **in progress**.
+Each artist signs in once, with **ftrack > Credentials** in the tray menu of the AYON launcher. The application actions in ftrack and publishing to ftrack use this sign-in. The guide for artists is [Working with ftrack](../../artists/addons/ftrack.md).
 
-Turn them on one at a time, and watch what happens for a week. Two rules that push against each other are hard to find later.
+## Check the ftrack status automations
+
+<SettingLocation uri="ayon+settings://ftrack/service_event_handlers" scope="studio project" />
+
+The `processor` can change statuses in ftrack when another status changes. These are on by default:
+
+| Automation | Default |
+|---|---|
+| [Sync status from Task to Parent](../../../reference/addons/ftrack/settings.md#sync-status-from-task-to-parent) | A shot or asset is `Completed` when all its tasks are `Approved` or `Omitted`, and `In Progress` when one task is in progress. |
+| [Update status on next task](../../../reference/addons/ftrack/settings.md#update-status-on-next-task) | When all tasks of a task type are done, the next ones change from `Not Ready` to `Ready`. |
+| [Sync status from Task to Version](../../../reference/addons/ftrack/settings.md#sync-status-from-task-to-version) and [from Version to Task](../../../reference/addons/ftrack/settings.md#sync-status-from-version-to-task) | On, but without a status mapping they change nothing. |
+
+Turn off the ones that don't fit the studio, and check that two mappings don't set each other's statuses in a loop.
 
 ## Learn more
 
-- [ftrack addon](../../../reference/addons/ftrack/index.md): all actions, automations and what's synced.
+- [ftrack addon](../../../reference/addons/ftrack/index.md): what is synced, the actions and the services.
+- [ftrack addon settings](../../../reference/addons/ftrack/settings.md)

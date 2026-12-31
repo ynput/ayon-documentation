@@ -15,6 +15,13 @@ It syncs **published files**. Work files stay where they are, except for the [la
 
 You need the SiteSync addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
 
+**In short**
+
+1. [Add a site](#1-add-your-site) that the studio and the artist can both reach, such as an SFTP server.
+2. [Turn it on for a project](#2-turn-it-on-for-a-project), and choose the default sites.
+3. [Set up the artist at home](#3-set-up-the-artist-at-home): their folder and their sites.
+4. [Run the sync in the studio](#4-keep-the-studio-in-sync), so new files go out by themselves.
+
 ## Sites
 
 A site is a place where files are. Two always exist:

@@ -2,7 +2,7 @@
 title: ftrack addon
 icon: ftrack
 sidebar_label: Overview
-description: "The AYON integration for ftrack, a two-way sync between an ftrack server and AYON: its requirements and setup, the user and server actions in ftrack, the tray, launcher and publish plugins on workstations, the leecher, processor and transmitter services with their status automation, what is synchronized, and its settings."
+description: "The AYON integration for ftrack, a two-way sync between an ftrack server and AYON: its requirements, the user and server actions in ftrack, the tray, launcher and publish plugins on workstations, the leecher, processor and transmitter services with their status automation, what is synchronized, and its settings."
 addon: ftrack
 addon_repo: ayon-ftrack
 addon_category: third-party-trackers
@@ -25,7 +25,7 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
 
 ## Requirements
 
-- An ftrack user with the **Administrator** role and its API key for the services, stored as AYON [secrets](../../web-ui/studio/secrets.md), see [Setting up](#setting-up).
+- An ftrack user with the **Administrator** role and its API key for the services, stored as AYON [secrets](../../web-ui/studio/secrets.md).
 - The [Applications addon](../applications/index.md) in the bundle, for the application actions in ftrack.
 - The [Timers Manager addon](../timers-manager/index.md), optional: needed for ftrack timers that start when an application is launched or the task changes.
 - ftrack entity names with letters, numbers and underscores only, unique names within a project, and no tasks directly on the project.
@@ -39,20 +39,6 @@ The ftrack addon provides a two-way sync between an [ftrack](https://www.ftrack.
   - **Server actions**: project preparation, synchronization, review sessions, notes, daily lists and more, run by the `processor`.
 - **Publishing to ftrack**: asset versions, components, review media, notes and task statuses, see [What a publish does](#what-a-publish-does).
 - **Tray and launcher**: ftrack login, the action server and the **Show in ftrack** action of the AYON launcher, see [Tray and launcher](#tray-and-launcher).
-
-## Setting up
-
-[Connect ftrack](../../../guides/admin/trackers/ftrack.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| ftrack server URL | [General](settings.md#general) |
-| User name and API key of the services | [Secrets](../../web-ui/studio/secrets.md), selected in [Service settings](settings.md#service-settings) |
-| `leecher`, `processor` and `transmitter` | [Services](#services) |
-| Custom attributes in ftrack | The user action **Create/Update Custom Attributes**, see [Custom attributes](#custom-attributes) |
-| Preparing and synchronizing a project | [Server actions](#server-actions) |
-| Status automation | [Server actions and events](settings.md#server-actions-and-events) |
-| Sign-in of an artist | **Credentials** in the tray menu, see [Tray and launcher](#tray-and-launcher) |
 
 ## ftrack actions
 

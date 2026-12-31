@@ -37,13 +37,6 @@ The Perforce addon connects AYON to a Perforce (Helix Core) server, for studios 
 - **Publish checks**: publishing from Unreal checks that the workspace has no pending changes, see [Publishing](#publishing).
 - **Farm renders at the same changelist**: the changelist passed to the Deadline job and synced on the render node, see [Farm renders](#farm-renders).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Turn Perforce on for the project and set the server, the workspace and depot name templates and, for stream depots, the stream profiles in the [settings](settings.md).
-3. Make the Unreal work template of the [project anatomy](../../web-ui/project/anatomy.md) point to the folder the workspace should use.
-4. Each artist enters their Perforce login in the tray, see [Perforce login](#perforce-login).
-
 ## Pipeline
 
 ### Perforce login

@@ -24,8 +24,8 @@ The Fusion addon connects Blackmagic Fusion to AYON, for compositors who work on
 
 ## Requirements
 
-- The <Icon name="fusion" /> Fusion versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). The addon supports Fusion 9 or newer.
-- A Python 3 install on each workstation, of a version the Fusion version supports, for Fusion's scripting and the AYON tools, see [Setting up](#setting-up).
+- <Icon name="fusion" /> Fusion, added in the [Applications addon](../applications/index.md). The addon supports Fusion 9 or newer.
+- A Python 3 install on each workstation, of a version the Fusion version supports, for Fusion's scripting and the AYON tools.
 - Farm rendering needs a farm manager addon, such as [Deadline](../deadline/index.md).
 
 ## Features
@@ -35,16 +35,6 @@ The Fusion addon connects Blackmagic Fusion to AYON, for compositors who work on
 - **Validators**: checks of Savers, frame ranges and resolution, most with a repair action, see [Validators](pipeline.md#validators).
 - **Load products**: image sequences, Alembic, FBX and USD files and published compositions, see [Loading](pipeline.md#loading).
 - **Managed Fusion profile**: a local Fusion profile and AYON MasterPrefs for AYON launches, see [Fusion profile](pipeline.md#fusion-profile).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Fusion versions are listed in `ayon+settings://applications/applications/fusion`, and add missing ones as variants with their executables. The defaults list Fusion 17 to 20, each variant named after its version number, such as `19`: the addon reads the Fusion version from that number, not from the installed Fusion, so name added variants the same way. A variant name without a number counts as Fusion 18 or newer. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Point the Python 3 home of each Fusion version to the Python 3 install, in the environment of the application or the variant. The launch reads a different variable by version:
-   - Fusion 18 and newer: `FUSION_PYTHON3_HOME`. The application environment sets it by default to a Python 3.9 install, `{LOCALAPPDATA}/Programs/Python/Python39` on Windows, `~/Library/Python/3.9/bin` on macOS and `/opt/Python/3.9/bin` on Linux; change it when Python is installed elsewhere.
-   - Fusion 16 and 17: `FUSION16_PYTHON36_HOME`, to a Python 3.6 install. The defaults don't set it, so add it to the environment of these variants.
-   - Fusion 9: `FUSION_PYTHON36_HOME`, to a Python 3.6 install.
-4. For farm rendering, set up a farm manager addon such as [Deadline](../deadline/index.md).
 
 ## Pipeline
 

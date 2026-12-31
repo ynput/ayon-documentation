@@ -2,7 +2,7 @@
 title: Airtable addon
 icon: airtable
 sidebar_label: Overview
-description: "The AYON integration for Airtable, a two-way sync of version statuses between AYON and an Airtable table: its requirements and setup, the tray entry and the editorial return publish plugins on workstations, the leecher, processor and transmitter services, what is synchronized, and its settings."
+description: "The AYON integration for Airtable, a two-way sync of version statuses between AYON and an Airtable table: its requirements, the tray entry and the editorial return publish plugins on workstations, the leecher, processor and transmitter services, what is synchronized, and its settings."
 addon: airtable
 addon_repo: ayon-airtable
 addon_category: third-party-trackers
@@ -33,18 +33,6 @@ The Airtable addon provides a two-way sync of version statuses between one table
 - **Version records**: an Airtable record created for each new AYON version, see [What it synchronizes](#what-it-synchronizes).
 - **Editorial return**: editorial publishes write their name into the Airtable records of the products picked in the Publisher, see [What a publish does](#what-a-publish-does).
 - **Token check**: the tray shows whether the Airtable token is valid, see [Tray menu](#tray-menu).
-
-## Setting up
-
-[Connect Airtable](../../../guides/admin/trackers/airtable.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Airtable personal access token | [Secrets](../../web-ui/studio/secrets.md), selected in [Service settings](settings.md#service-settings) |
-| Base and table | [Service settings](settings.md#service-settings) |
-| Field names | [Attribute mapping](settings.md#airtable--ayon-attributes-mapping) |
-| `leecher`, `processor` and `transmitter` | [Services](#services) |
-| Projects that aren't sent to Airtable | The `airtablePush` attribute of the project, see [Attributes](#attributes) |
 
 ## Pipeline
 

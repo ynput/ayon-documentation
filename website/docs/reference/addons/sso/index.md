@@ -2,7 +2,7 @@
 title: SSO addon
 icon: sso
 sidebar_label: Overview
-description: "The AYON SSO addon: sign-in to AYON with Authentik, Discord, Microsoft Entra, Google or Okta accounts, its requirements and setup, how users are matched, created and given access from provider groups, its callback endpoint and its settings."
+description: "The AYON SSO addon: sign-in to AYON with Authentik, Discord, Microsoft Entra, Google or Okta accounts, its requirements, how users are matched, created and given access from provider groups, its callback endpoint and its settings."
 addon: sso
 addon_repo: ayon-sso
 addon_category: server-features
@@ -33,17 +33,6 @@ The SSO addon lets users sign in to AYON with an account of an external identity
 - **Sign-in buttons**: one button per enabled provider on the AYON login page, see [Providers](#providers).
 - **Users created on first sign-in**: an AYON user for a new account, when the provider allows it, see [Users and access](#users-and-access).
 - **Access from provider groups**: the access level, guest flag and access groups follow the user's Authentik, Entra or Okta groups, see [Users and access](#users-and-access).
-
-## Setting up
-
-[Single sign-on](../../../guides/admin/sign-in/single-sign-on.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Application or client | The provider, with the redirect URI `<AYON server URL>/login/<provider>` |
-| Client ID and secret, and the directory ID of Entra | [Secrets](../../web-ui/studio/secrets.md), selected in the settings of the provider |
-| Provider, role mappings and new users | The [settings](settings.md) of each provider |
-| Hiding the password form | **Hide Password Authentication** in the [Global settings](../../web-ui/studio/global.md#authentication) |
 
 ## Server
 

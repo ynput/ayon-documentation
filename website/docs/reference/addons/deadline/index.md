@@ -2,7 +2,7 @@
 title: Deadline addon
 icon: deadline
 sidebar_label: Overview
-description: "The AYON integration for the Deadline render farm manager: its requirements and setup, the render and publish jobs it submits from each application, the job parameters in the Publisher, its publish plugins and validators, the Deadline repository plug-ins and the task environment on Workers, and its settings."
+description: "The AYON integration for the Deadline render farm manager: its requirements, the render and publish jobs it submits from each application, the job parameters in the Publisher, its publish plugins and validators, the Deadline repository plug-ins and the task environment on Workers, and its settings."
 addon: deadline
 addon_repo: ayon-deadline
 addon_category: farm-managers
@@ -37,19 +37,6 @@ The Deadline addon connects AYON to the AWS Thinkbox Deadline render farm manage
 - **Custom frames**: rendering only some frames, or re-rendering frames of the last version, see [Job parameters in the Publisher](#job-parameters-in-the-publisher).
 - **Task environment on Workers**: each job gets the environment of its task from AYON, see [Deadline repository plug-ins](#deadline-repository-plug-ins).
 - **Several Deadline servers**: named servers, one selected per project, with per-user credentials, see [What it connects](#what-it-connects).
-
-## Setting up
-
-[Setting up Deadline](../../../guides/admin/addons/deadline.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Deadline servers, and whether they need a sign-in | [System Deadline Webservice Info](settings.md#system-deadline-webservice-info) |
-| The server of a project | [Selected Deadline server name](settings.md#selected-deadline-server-name) |
-| User name and password of an artist | [Site settings](settings.md#site-settings) |
-| Default job parameters | [Render Job Settings](settings.md#render-job-settings) |
-| AYON executable, server URL and API key on the farm | The `AYON` plug-in in the Deadline Monitor, see [Deadline repository plug-ins](#deadline-repository-plug-ins) |
-| AYON launcher on the Workers | [Render nodes](../../../guides/admin/set-up-ayon/workstations.md#render-nodes) |
 
 ## Deadline repository plug-ins
 

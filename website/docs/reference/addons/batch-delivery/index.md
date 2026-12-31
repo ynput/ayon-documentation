@@ -40,19 +40,6 @@ The Batch delivery addon prepares published versions for hand-off to clients and
 - **ftrack action**: delivery started from ftrack, see [ftrack](#ftrack).
 - **Template keys**: keys for naming deliverables in delivery templates, see [Template keys](#template-keys).
 
-## Setting up
-
-[Setting up Batch Delivery](../../../guides/admin/addons/batch-delivery.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Paths and names of the delivered files | The delivery templates of the [project anatomy](../../web-ui/project/anatomy.md) |
-| How the files are converted | [Transcoding presets](settings.md#transcoding-presets) |
-| Which versions are delivered, and with which template | [Delivery presets](settings.md#delivery-presets) |
-| The Nuke the farm uses | **Extract Offloaded Transcoding** in the [publish plugins](settings.md#publish-plugins) |
-| Deadline job parameters | [Deadline submitter](settings.md#deadline-submitter) |
-| `DeadlineSubmitter` | [Services](#services) |
-
 ## Frontend
 
 Both web actions are offered on versions, with several versions selected, where the web app lists versions, for example in the details panel of the Products and Lists pages. The server handles them; nothing runs on the workstation.

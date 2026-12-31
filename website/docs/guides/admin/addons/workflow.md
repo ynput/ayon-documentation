@@ -11,6 +11,12 @@ guide_for: workflow
 
 A workflow is a chain of steps that you connect with lines instead of writing code: *render this file, wait for the frames, publish them*.
 
+**In short**
+
+1. [Prepare the addon](#before-you-start): your applications, and a folder for the farm.
+2. [Build three workflows](#three-examples), from Hello World to a render on the farm.
+3. [Start them by themselves](#start-workflows-by-themselves), on an event or at a fixed time.
+
 ## Before you start
 
 The addon needs a subscription that includes it. Then add it to your production bundle, see [Install and update addons](../install-and-update-addons.md).

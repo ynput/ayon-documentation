@@ -34,17 +34,7 @@ The Slack addon posts a message to Slack channels when products are published fr
 - **Message templates and mentions**: publish data, an artist's additional message, and `@` mentions of Slack users and groups, see [Message content](#message-content).
 - **Thumbnail and review uploads**: files attached to the message, with a size limit for reviews, see [Message content](#message-content).
 
-## Setting up
-
-[Setting up Slack](../../../guides/admin/addons/slack.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| The app in the Slack workspace | `manifest.yml` of the addon, see [Slack app](#slack-app) |
-| Bot token | [Authentication](settings.md#authentication) |
-| When a message is sent, where, and its text | [Notification to Slack](settings.md#notification-to-slack) |
-
-### Slack app
+## Slack app
 
 The Slack app in `manifest.yml` is named **AyonNotifier**, has a bot user, and requests these bot scopes:
 

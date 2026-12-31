@@ -16,9 +16,6 @@ sources:
   - https://github.com/ynput/ayon-resolve/releases
 ---
 
-import Tabs from '@theme/Tabs';
-import TabItem from '@theme/TabItem';
-
 # DaVinci Resolve addon
 
 <AddonInfo />
@@ -27,9 +24,9 @@ The Resolve addon connects [DaVinci Resolve](https://www.blackmagicdesign.com/pr
 
 ## Requirements
 
-- The <Icon name="resolve" /> DaVinci Resolve versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up).
+- <Icon name="resolve" /> DaVinci Resolve, added in the [Applications addon](../applications/index.md).
 - Resolve's **External scripting using** preference set to allow local scripting. The free edition of Resolve 21 and newer has no external scripting and can't be used; Resolve Studio can.
-- A Python installation on each workstation, with PySide2 or PySide6 and OpenTimelineIO, see [Installing the Python dependencies](#installing-the-python-dependencies).
+- A Python installation on each workstation, with PySide2 or PySide6 and OpenTimelineIO, see [Installing the Python dependencies](../../../guides/admin/applications/resolve.md#install-python-for-davinci-resolve).
 
 ## Features
 
@@ -39,41 +36,6 @@ The Resolve addon connects [DaVinci Resolve](https://www.blackmagicdesign.com/pr
 - **Intermediate renders**: plates and packages rendered with Resolve's render queue from studio profiles, see [Publishing](pipeline.md#publishing).
 - **Load media and timelines**: Media Pool items, clips on per-product tracks and published timelines, see [Loading](pipeline.md#loading).
 - **Workfiles and project database**: `.drp` workfiles kept in sync with Resolve's project database, see [Workfiles and project database](pipeline.md#workfiles-and-project-database).
-
-## Setting up
-
-[Set up DaVinci Resolve](../../../guides/admin/applications/resolve.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/resolve` |
-| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
-| Python of the AYON tools | `RESOLVE_PYTHON3_HOME` in the environment of the application, see [Installing the Python dependencies](#installing-the-python-dependencies) |
-| Scripting | **External scripting using** in the preferences of Resolve, set to **Local** |
-| Intermediate renders of plates and editorial packages | [Extract Product Resources](settings.md#extract-product-resources) |
-
-### Installing the Python dependencies
-
-Resolve doesn't come with Python: the AYON tools use the installation that `RESOLVE_PYTHON3_HOME` points to. Python 3.9 or 3.10 is recommended for Resolve 18 and 19, with OpenTimelineIO 0.17.0. Install a Qt binding (PySide6, or PySide2 on Windows and Linux with an older Python) and OpenTimelineIO with that Python: from a terminal that can write to the Python folder, change to the folder of that Python and install them:
-
-<Tabs groupId="os">
-<TabItem value="windows" label="Windows" default>
-
-```bat
-cd "<RESOLVE_PYTHON3_HOME>"
-python.exe -m pip install PySide6 OpenTimelineIO
-```
-
-</TabItem>
-<TabItem value="unix" label="Linux & macOS">
-
-```bash
-cd "<RESOLVE_PYTHON3_HOME>/bin"
-./python3 -m pip install PySide6 OpenTimelineIO
-```
-
-</TabItem>
-</Tabs>
 
 ## Pipeline
 

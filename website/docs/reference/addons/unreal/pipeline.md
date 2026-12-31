@@ -25,7 +25,7 @@ Unreal is started from the AYON launcher, not from the Epic Games Launcher. The 
 - **Project**: the Unreal project is the workfile, a `.uproject` file in the work folder of the task, see [Workfiles](#workfiles). When it doesn't exist and **Allow project creation** is on, the addon copies the project of **Use Existing UProject for Project Creation** when that folder holds a `.uproject`, sets its engine version and renames it, or generates a new project.
 - **Missing project**: when project creation is off and **Force existing project** is on, the launch stops with an error. When both are off, Unreal starts without a project.
 - **Project name**: a name longer than 20 characters stops the launch. A name that doesn't start with a letter gets a `P` prefix.
-- **Qt binding**: a launch hook installs PySide into Unreal's Python when none is available, see the [Prelaunch settings](settings.md#prelaunch-settings) and [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
+- **Qt binding**: a launch hook installs PySide into Unreal's Python when none is available, see the [Prelaunch settings](settings.md#prelaunch-settings) and [Installing the Qt binding by hand](../../../guides/admin/applications/unreal.md#install-pyside-in-unreal-engine-by-hand).
 
 These options are in the [Project setup](settings.md#project-setup) settings. The addon sets the environment variables `AYON_UNREAL_PLUGIN`, `AYON_UNREAL_VERSION`, `AYON_LOG_NO_COLORS` and `UE_PYTHONPATH` when they are not set already; `AYON_UNREAL_VERSION` is set for farm launches too.
 
@@ -195,7 +195,7 @@ When [color management](settings.md#color-management-imageio) is on, Unreal foll
 ## Troubleshooting
 
 - **The launch fails while building the AYON plugin**: the engine has no compiled AYON plugin, so the launch builds it, which needs the C++ build tools of Unreal and write access to the engine folder. Install the plugin from Fab, or point `AYON_BUILT_UNREAL_PLUGIN` to a compiled plugin, see [Launch and project preparation](#launch-and-project-preparation).
-- **Unreal warns that PySide6 is missing, and the AYON tools don't open**: the Qt binding install of the launch failed, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
+- **Unreal warns that PySide6 is missing, and the AYON tools don't open**: the Qt binding install of the launch failed, see [Installing the Qt binding by hand](../../../guides/admin/applications/unreal.md#install-pyside-in-unreal-engine-by-hand).
 - **The launch stops with a project name error**: the project name is longer than 20 characters. See [Launch and project preparation](#launch-and-project-preparation).
 - **The Render creator stops with an error**: the project has no render preset. Create a Movie Render Queue configuration or a Movie Render Graph in the project, or set the **Render Config Path** in the [Render setup](settings.md#render-setup) settings.
 - **Validate Media Render Queue fails**: maps or assets have unsaved changes. Save them, and check them in when the project is under source control, then publish again.

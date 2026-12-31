@@ -1,6 +1,6 @@
 [
     {
-        "label": "3dequalizer",
+        "label": "3DEqualizer",
         "repo": "ayon-equalizer",
         "icon": "3dequalizer",
         "category": "3d-applications",
@@ -8,7 +8,7 @@
         "url": "https://docs.ayon.dev/ayon-equalizer/latest/"
     },
     {
-        "label": "3dsmax",
+        "label": "3ds Max",
         "repo": "ayon-3dsmax",
         "icon": "3dsmax",
         "category": "3d-applications",
@@ -16,7 +16,7 @@
         "url": "https://docs.ayon.dev/ayon-3dsmax/latest/"
     },
     {
-        "label": "3rd-party-binaries",
+        "label": "3rd party binaries",
         "repo": "ayon-third-party",
         "icon": "ayon",
         "category": "essentials",
@@ -24,7 +24,7 @@
         "url": "https://docs.ayon.dev/ayon-third-party/latest/"
     },
     {
-        "label": "after-effects",
+        "label": "After Effects",
         "repo": "ayon-aftereffects",
         "icon": "after-effects",
         "category": "compositing-editorial-applications",
@@ -32,7 +32,7 @@
         "url": "https://docs.ayon.dev/ayon-aftereffects/latest/"
     },
     {
-        "label": "airtable",
+        "label": "Airtable",
         "repo": "ayon-airtable",
         "icon": "airtable",
         "category": "third-party-trackers",
@@ -40,7 +40,7 @@
         "url": "https://docs.ayon.dev/ayon-airtable/latest/"
     },
     {
-        "label": "applications",
+        "label": "Applications",
         "repo": "ayon-applications",
         "icon": "ayon",
         "category": "essentials",
@@ -48,7 +48,7 @@
         "url": "https://docs.ayon.dev/ayon-applications/latest/"
     },
     {
-        "label": "blender",
+        "label": "Blender",
         "repo": "ayon-blender",
         "icon": "blender",
         "category": "3d-applications",
@@ -56,7 +56,7 @@
         "url": "https://docs.ayon.dev/ayon-blender/latest/"
     },
     {
-        "label": "celaction",
+        "label": "CelAction",
         "repo": "ayon-celaction",
         "icon": "celaction",
         "category": "2d-drawing-applications",
@@ -64,7 +64,7 @@
         "url": "https://docs.ayon.dev/ayon-celaction/latest/"
     },
     {
-        "label": "cinema4d",
+        "label": "Cinema4D",
         "repo": "ayon-cinema4d",
         "icon": "cinema4d",
         "category": "3d-applications",
@@ -72,7 +72,7 @@
         "url": "https://docs.ayon.dev/ayon-cinema4d/latest/"
     },
     {
-        "label": "clockify",
+        "label": "Clockify",
         "repo": "ayon-clockify",
         "icon": "clockify",
         "category": "integrations",
@@ -80,7 +80,7 @@
         "url": "https://docs.ayon.dev/ayon-clockify/latest/"
     },
     {
-        "label": "comfyui",
+        "label": "ComfyUI",
         "repo": "ayon-comfyui",
         "icon": "comfyui",
         "category": "ai",
@@ -88,7 +88,7 @@
         "url": "https://docs.ayon.dev/ayon-comfyui/latest/"
     },
     {
-        "label": "core",
+        "label": "Core",
         "repo": "ayon-core",
         "icon": "ayon-black",
         "category": "essentials",
@@ -96,7 +96,15 @@
         "url": "https://docs.ayon.dev/ayon-core/latest/"
     },
     {
-        "label": "deadline",
+        "label": "DaVinci Resolve",
+        "repo": "ayon-resolve",
+        "icon": "resolve",
+        "category": "compositing-editorial-applications",
+        "page": "/docs/reference/addons/resolve",
+        "url": "https://docs.ayon.dev/ayon-resolve/latest/"
+    },
+    {
+        "label": "Deadline",
         "repo": "ayon-deadline",
         "icon": "deadline",
         "category": "farm-managers",
@@ -104,7 +112,7 @@
         "url": "https://docs.ayon.dev/ayon-deadline/latest/"
     },
     {
-        "label": "deadline-cloud",
+        "label": "Deadline Cloud",
         "repo": "ayon-deadline-cloud",
         "icon": "deadline-cloud",
         "category": "farm-managers",
@@ -112,7 +120,7 @@
         "url": "https://docs.ayon.dev/ayon-deadline-cloud/latest/"
     },
     {
-        "label": "djv",
+        "label": "DJV player",
         "repo": "ayon-djv",
         "icon": "djv",
         "category": "review-and-media-players",
@@ -120,7 +128,7 @@
         "url": "https://docs.ayon.dev/ayon-djv/latest/"
     },
     {
-        "label": "flame",
+        "label": "Flame",
         "repo": "ayon-flame",
         "icon": "flame",
         "category": "compositing-editorial-applications",
@@ -128,7 +136,7 @@
         "url": "https://docs.ayon.dev/ayon-flame/latest/"
     },
     {
-        "label": "flow-shotgrid",
+        "label": "Flow (ShotGrid)",
         "repo": "ayon-shotgrid",
         "icon": "flow-shotgrid",
         "category": "third-party-trackers",
@@ -144,7 +152,7 @@
         "url": "https://docs.ayon.dev/ayon-ftrack/latest/"
     },
     {
-        "label": "fusion",
+        "label": "Fusion",
         "repo": "ayon-fusion",
         "icon": "fusion",
         "category": "compositing-editorial-applications",
@@ -152,7 +160,7 @@
         "url": "https://docs.ayon.dev/ayon-fusion/latest/"
     },
     {
-        "label": "harmony",
+        "label": "Harmony",
         "repo": "ayon-harmony",
         "icon": "harmony",
         "category": "2d-drawing-applications",
@@ -160,7 +168,7 @@
         "url": "https://docs.ayon.dev/ayon-harmony/latest/"
     },
     {
-        "label": "hibob",
+        "label": "HiBob",
         "repo": "ayon-hibob",
         "icon": "hibob",
         "category": "integrations",
@@ -168,7 +176,7 @@
         "url": "https://docs.ayon.dev/ayon-hibob/latest/"
     },
     {
-        "label": "hiero",
+        "label": "Hiero",
         "repo": "ayon-hiero",
         "icon": "hiero",
         "category": "compositing-editorial-applications",
@@ -176,7 +184,7 @@
         "url": "https://docs.ayon.dev/ayon-hiero/latest/"
     },
     {
-        "label": "houdini",
+        "label": "Houdini",
         "repo": "ayon-houdini",
         "icon": "houdini",
         "category": "3d-applications",
@@ -184,7 +192,7 @@
         "url": "https://docs.ayon.dev/ayon-houdini/latest/"
     },
     {
-        "label": "jira",
+        "label": "Jira",
         "repo": "ayon-jira",
         "icon": "jira",
         "category": "integrations",
@@ -192,7 +200,7 @@
         "url": "https://docs.ayon.dev/ayon-jira/latest/"
     },
     {
-        "label": "kitsu",
+        "label": "Kitsu",
         "repo": "ayon-kitsu",
         "icon": "kitsu",
         "category": "third-party-trackers",
@@ -200,7 +208,7 @@
         "url": "https://docs.ayon.dev/ayon-kitsu/latest/"
     },
     {
-        "label": "marvelous-designer",
+        "label": "Marvelous Designer",
         "repo": "ayon-marvelous-designer",
         "icon": "marvelous-designer",
         "category": "3d-applications",
@@ -208,7 +216,7 @@
         "url": "https://docs.ayon.dev/ayon-marvelous-designer/latest/"
     },
     {
-        "label": "maya",
+        "label": "Maya",
         "repo": "ayon-maya",
         "icon": "maya",
         "category": "3d-applications",
@@ -216,7 +224,7 @@
         "url": "https://docs.ayon.dev/ayon-maya/latest/"
     },
     {
-        "label": "mocha-pro",
+        "label": "Mocha Pro",
         "repo": "ayon-mocha",
         "icon": "mocha-pro",
         "category": "compositing-editorial-applications",
@@ -224,7 +232,7 @@
         "url": "https://docs.ayon.dev/ayon-mocha/latest/"
     },
     {
-        "label": "motionbuilder",
+        "label": "Motionbuilder",
         "repo": "ayon-motionbuilder",
         "icon": "motionbuilder",
         "category": "3d-applications",
@@ -232,7 +240,7 @@
         "url": "https://docs.ayon.dev/ayon-motionbuilder/latest/"
     },
     {
-        "label": "nuke",
+        "label": "Nuke",
         "repo": "ayon-nuke",
         "icon": "nuke",
         "category": "compositing-editorial-applications",
@@ -240,7 +248,7 @@
         "url": "https://docs.ayon.dev/ayon-nuke/latest/"
     },
     {
-        "label": "ocio",
+        "label": "OCIO configs",
         "repo": "ayon-ocio",
         "icon": "ayon",
         "category": "essentials",
@@ -248,7 +256,7 @@
         "url": "https://docs.ayon.dev/ayon-ocio/latest/"
     },
     {
-        "label": "open-rv",
+        "label": "Open RV",
         "repo": "ayon-openrv",
         "icon": "open-rv",
         "category": "review-and-media-players",
@@ -256,7 +264,7 @@
         "url": "https://docs.ayon.dev/ayon-openrv/latest/"
     },
     {
-        "label": "perforce",
+        "label": "Perforce",
         "repo": "ayon-perforce",
         "icon": "perforce",
         "category": "pipeline-features",
@@ -264,7 +272,7 @@
         "url": "https://docs.ayon.dev/ayon-perforce/latest/"
     },
     {
-        "label": "photoshop",
+        "label": "Photoshop",
         "repo": "ayon-photoshop",
         "icon": "photoshop",
         "category": "2d-drawing-applications",
@@ -272,7 +280,7 @@
         "url": "https://docs.ayon.dev/ayon-photoshop/latest/"
     },
     {
-        "label": "premiere-pro",
+        "label": "Premiere Pro",
         "repo": "ayon-premiere",
         "icon": "premiere-pro",
         "category": "compositing-editorial-applications",
@@ -280,7 +288,7 @@
         "url": "https://docs.ayon.dev/ayon-premiere/latest/"
     },
     {
-        "label": "pureref",
+        "label": "PureRef",
         "repo": "ayon-pureref",
         "icon": "pureref",
         "category": "3d-applications",
@@ -288,15 +296,7 @@
         "url": "https://docs.ayon.dev/ayon-pureref/latest/"
     },
     {
-        "label": "resolve",
-        "repo": "ayon-resolve",
-        "icon": "resolve",
-        "category": "compositing-editorial-applications",
-        "page": "/docs/reference/addons/resolve",
-        "url": "https://docs.ayon.dev/ayon-resolve/latest/"
-    },
-    {
-        "label": "royal-render",
+        "label": "Royal Render",
         "repo": "ayon-royalrender",
         "icon": "royal-render",
         "category": "farm-managers",
@@ -304,7 +304,7 @@
         "url": "https://docs.ayon.dev/ayon-royalrender/latest/"
     },
     {
-        "label": "silhouette",
+        "label": "Silhouette",
         "repo": "ayon-silhouette",
         "icon": "silhouette",
         "category": "compositing-editorial-applications",
@@ -312,7 +312,7 @@
         "url": "https://docs.ayon.dev/ayon-silhouette/latest/"
     },
     {
-        "label": "sitesync",
+        "label": "SiteSync",
         "repo": "ayon-sitesync",
         "icon": "ayon",
         "category": "pipeline-features",
@@ -320,7 +320,7 @@
         "url": "https://docs.ayon.dev/ayon-sitesync/latest/"
     },
     {
-        "label": "slack",
+        "label": "Slack",
         "repo": "ayon-slack",
         "icon": "slack",
         "category": "integrations",
@@ -328,7 +328,7 @@
         "url": "https://docs.ayon.dev/ayon-slack/latest/"
     },
     {
-        "label": "speedtree",
+        "label": "SpeedTree",
         "repo": "ayon-speedtree",
         "icon": "speedtree",
         "category": "3d-applications",
@@ -336,7 +336,7 @@
         "url": "https://docs.ayon.dev/ayon-speedtree/latest/"
     },
     {
-        "label": "substance-designer",
+        "label": "Substance Designer",
         "repo": "ayon-substance-designer",
         "icon": "substance-designer",
         "category": "3d-applications",
@@ -344,7 +344,7 @@
         "url": "https://docs.ayon.dev/ayon-substance-designer/latest/"
     },
     {
-        "label": "substance-painter",
+        "label": "Substance Painter",
         "repo": "ayon-substance-painter",
         "icon": "substance-painter",
         "category": "3d-applications",
@@ -352,7 +352,7 @@
         "url": "https://docs.ayon.dev/ayon-substance-painter/latest/"
     },
     {
-        "label": "syncsketch",
+        "label": "SyncSketch",
         "repo": "ayon-syncsketch",
         "icon": "syncsketch",
         "category": "review-and-media-players",
@@ -360,7 +360,7 @@
         "url": "https://docs.ayon.dev/ayon-syncsketch/latest/"
     },
     {
-        "label": "timers-manager",
+        "label": "TimersManager",
         "repo": "ayon-timers-manager",
         "icon": "ayon",
         "category": "integrations",
@@ -368,7 +368,7 @@
         "url": "https://docs.ayon.dev/ayon-timers-manager/latest/"
     },
     {
-        "label": "traypublisher",
+        "label": "TrayPublisher",
         "repo": "ayon-traypublisher",
         "icon": "ayon",
         "category": "essentials",
@@ -376,7 +376,7 @@
         "url": "https://docs.ayon.dev/ayon-traypublisher/latest/"
     },
     {
-        "label": "tvpaint",
+        "label": "TVPaint",
         "repo": "ayon-tvpaint",
         "icon": "tvpaint",
         "category": "2d-drawing-applications",
@@ -384,7 +384,7 @@
         "url": "https://docs.ayon.dev/ayon-tvpaint/latest/"
     },
     {
-        "label": "unreal",
+        "label": "Unreal",
         "repo": "ayon-unreal",
         "icon": "unreal",
         "category": "3d-applications",
@@ -392,7 +392,7 @@
         "url": "https://docs.ayon.dev/ayon-unreal/latest/"
     },
     {
-        "label": "usd",
+        "label": "USD",
         "repo": "ayon-usd",
         "icon": "openusd",
         "category": "pipeline-features",
@@ -400,7 +400,7 @@
         "url": "https://docs.ayon.dev/ayon-usd/latest/"
     },
     {
-        "label": "version-control",
+        "label": "Version Control",
         "repo": "ayon-version-control",
         "icon": "version-control",
         "category": "pipeline-features",
@@ -408,7 +408,7 @@
         "url": "https://docs.ayon.dev/ayon-version-control/latest/"
     },
     {
-        "label": "workflow",
+        "label": "Workflow",
         "repo": "ayon-workflow",
         "icon": "workflow",
         "category": "automation",
@@ -416,7 +416,7 @@
         "url": "https://docs.ayon.dev/ayon-workflow-docs/latest/"
     },
     {
-        "label": "wrap",
+        "label": "Wrap",
         "repo": "ayon-wrap",
         "icon": "wrap",
         "category": "3d-applications",
@@ -424,7 +424,7 @@
         "url": "https://docs.ayon.dev/ayon-wrap/latest/"
     },
     {
-        "label": "xstudio",
+        "label": "xStudio",
         "repo": "ayon-xstudio",
         "icon": "xstudio",
         "category": "review-and-media-players",
@@ -432,7 +432,7 @@
         "url": "https://docs.ayon.dev/ayon-xstudio/latest/"
     },
     {
-        "label": "zbrush",
+        "label": "Zbrush",
         "repo": "ayon-zbrush",
         "icon": "zbrush",
         "category": "3d-applications",

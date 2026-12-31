@@ -32,12 +32,6 @@ The Timers Manager addon does nothing on its own: it is the shared timer service
 - **Connector interface**: the methods an addon exposes to take part, see [Connector interface](#connector-interface).
 - **Local REST API**: start and stop timers and read tracked time through the tray web server, see [REST API](#rest-api).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Add the [ftrack addon](../ftrack/index.md) or the [Clockify addon](../clockify/index.md) to the same bundle and set it up.
-3. Optionally, change the idle times or turn on **Disregard publishing** in the [settings](settings.md#timers).
-
 ## Pipeline
 
 The Timers Manager addon has no service of its own: it runs inside the AYON tray, where its label is **Timers Service**.

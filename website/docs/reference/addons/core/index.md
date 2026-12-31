@@ -41,11 +41,6 @@ Core expects these two addons in the bundle. It lists them only as compatible, s
 - **Command line**: the commands of the AYON launcher, see [Command line](pipeline.md#command-line).
 - **Web actions**: project folder structure and deliveries from the web app, see [Frontend](#frontend).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production). A [pipeline release](../../web-ui/studio/bundles.md#pipeline-releases) already includes it.
-2. Add the [3rd party binaries](../3rd-party-binaries/index.md) and [OCIO configs](../ocio/index.md) addons to the same bundle, see [Requirements](#requirements).
-
 ## Frontend
 
 Core adds web actions to the [details panel](../../web-ui/details-panel.md#header) of the web app. Both run on the workstation of the user who starts them, through the AYON launcher (see [Web app actions run on the workstation](../../pipeline/launcher.md#web-app-actions-run-on-the-workstation)):

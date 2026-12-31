@@ -24,7 +24,7 @@ The Flame addon connects Autodesk Flame to AYON, for editors and finishing artis
 
 ## Requirements
 
-- The <Icon name="flame" /> Flame, <Icon name="flame-assist" /> Flame Assist and <Icon name="flare" /> Flare versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). Flame Assist and Flare need the Applications addon 1.4.10 or newer.
+- <Icon name="flame" /> Flame, <Icon name="flame-assist" /> Flame Assist and <Icon name="flare" /> Flare, added in the [Applications addon](../applications/index.md). Flame Assist and Flare need the Applications addon 1.4.10 or newer.
 - Flame runs on Linux and macOS; the addon launches it on the local machine only.
 - Wiretap environment variables on the Flame application variant, for the project setup, see [Project setup](pipeline.md#project-setup).
 
@@ -36,17 +36,6 @@ The Flame addon connects Autodesk Flame to AYON, for editors and finishing artis
 - **Batch publishing**: batch groups as workfiles, and Write File renders as `render` products, see [Batch and batch renders](pipeline.md#batch-and-batch-renders).
 - **Load into reels and batches**: published media as OpenClips in reels or the current batch group, see [Loading](pipeline.md#loading).
 - **Custom menu**: studio scripts in the AYON menus, see [Custom menu](settings.md#custom-menu).
-
-## Setting up
-
-[Set up Flame](../../../guides/admin/applications/flame.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Versions, executables and environment | [Applications Definitions](../applications/settings.md#applications-definitions): `ayon+settings://applications/applications/flame`, `ayon+settings://applications/applications/flameassist`, `ayon+settings://applications/applications/flare` |
-| Which tasks get it | [Applications Filters](../applications/settings.md#applications-filters) |
-| Python and Wiretap variables | The environment of the application and its variants, see [Project setup](pipeline.md#project-setup) |
-| Where the Flame projects are stored | [Flame project roots](settings.md#flame-project-roots) |
 
 ## Pipeline
 

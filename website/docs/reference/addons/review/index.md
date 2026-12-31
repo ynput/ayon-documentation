@@ -2,7 +2,7 @@
 title: Review addon
 icon: review
 sidebar_label: Overview
-description: "The AYON Review addon (review sessions): requirements and setup, the Review tab and the actions that create sessions, temporary and permanent sessions, how reviewables are chosen, synchronization, guest and open-link access with its permissions, its endpoints, what other addons can add, and the guest links setting."
+description: "The AYON Review addon (review sessions): requirements, the Review tab and the actions that create sessions, temporary and permanent sessions, how reviewables are chosen, synchronization, guest and open-link access with its permissions, its endpoints, what other addons can add, and the guest links setting."
 addon: review
 addon_repo: ayon-review
 addon_category: production-tracking
@@ -38,14 +38,6 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 - **Synchronized sessions**: one session followed live by several people, with a presenter, see [Synchronized sessions](review-tab.md#synchronized-sessions).
 - **Guest access**: external reviewers invited by email or through an open link, with comments and approvals, see [Guest access](review-tab.md#guest-access).
 - **Sessions from a selection**: actions on folders, tasks, versions and lists that create or extend sessions, see [Frontend](#frontend).
-
-## Setting up
-
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. For guest comments, set up the [comment categories](../power-pack/settings.md#comment-categories) of the Power Pack that guests may use.
-3. Optionally, turn guest links off for the studio or a project with [Allow guest links](settings.md#allow-guest-links).
-
-The **Review** tab of a project is only active when the addon is in the production bundle. Otherwise the tab shows an overview of the addon's features.
 
 ## Frontend
 

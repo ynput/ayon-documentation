@@ -13,6 +13,13 @@ When a render is published, the right channel knows about it, with a picture and
 
 You need the Slack addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
 
+**In short**
+
+1. [Create the Slack app](#1-create-the-slack-app) from AYON's manifest.
+2. [Enter its token](#2-connect-ayon) in the settings.
+3. [Say what's worth a message](#3-decide-whats-worth-a-message), and in which channel.
+4. [Invite the app](#private-channels) to private channels.
+
 ## 1. Create the Slack app
 
 AYON comes with a description of the app, so you don't have to configure it. You find the file `manifest.yml` in the addon's folder on a workstation where AYON is installed. On Windows, that's:

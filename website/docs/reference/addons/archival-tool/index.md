@@ -35,16 +35,6 @@ The ArchivalTool addon frees storage by removing old published versions and work
 - **Delete run**: deletes files, reviewables and database entries, archives versions in ftrack and copies kept files, see [Delete run](#delete-run).
 - **Launcher commands**: `analyse` and `delete`, see [Command line](#command-line).
 
-## Setting up
-
-[Archiving projects](../../../guides/admin/addons/archival-tool.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Which published versions are kept | [Publish area configs](settings.md#publish-area-configs) |
-| Which work files are deleted | [Work area configs](settings.md#work-area-configs) |
-| The configuration of a single report | [Report page](archival-tool-tab.md#report-page) |
-
 ## Frontend
 
 - [ArchivalTool tab](archival-tool-tab.md), in the project tab row, for administrators: the reports of the project, their configuration and the **Run** button.

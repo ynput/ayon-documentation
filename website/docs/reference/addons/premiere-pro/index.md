@@ -24,7 +24,7 @@ The Premiere Pro addon connects Adobe Premiere Pro to AYON, for editors who work
 
 ## Requirements
 
-- The <Icon name="premiere-pro" /> Premiere Pro versions and executables in the [Applications addon](../applications/index.md), see [Setting up](#setting-up). Premiere Pro 11.0 or newer is supported.
+- <Icon name="premiere-pro" /> Premiere Pro, added in the [Applications addon](../applications/index.md). Premiere Pro 11.0 or newer is supported.
 - The AYON extension in Premiere Pro on each machine, installed by the launcher or by hand, see [AYON panel](pipeline.md#ayon-panel).
 
 ## Features
@@ -32,12 +32,6 @@ The Premiere Pro addon connects Adobe Premiere Pro to AYON, for editors who work
 - **AYON panel**: the pipeline tools in a panel inside Premiere Pro, see [AYON panel](pipeline.md#ayon-panel).
 - **Workfile publishing**: the project file published as a `workfile` product, see [Publishing](pipeline.md#publishing).
 - **Load into bins**: footage, image sequences and After Effects compositions in managed bins, updated without losing trims, see [Loading](pipeline.md#loading).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. In the [Applications addon](../applications/settings.md#applications-definitions) settings, check that the Premiere Pro versions are listed in `ayon+settings://applications/applications/premiere`, and add missing ones as variants with their executables. Make the variants available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. Keep **Install AYON Extension** on in the [settings](settings.md#extension-installation), or deploy the extension another way.
 
 ## Pipeline
 

@@ -39,14 +39,6 @@ Release 0.4.0 replaced the earlier design of the SyncSketch addon (an ftrack syn
 - **Pull from SyncSketch**: brings the comments and drawings of that review session back to the versions, see [Pull](#pull).
 - **Project mapping**: the SyncSketch project with the name of the AYON project, or one chosen from a list, see [Sync options](settings.md#sync-options).
 
-## Setting up
-
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Store the SyncSketch API username and API key as [secrets](../../web-ui/studio/secrets.md).
-3. In the studio settings, select the two secrets and, for a SyncSketch server other than `https://www.syncsketch.com`, set its URL (see [SyncSketch server config](settings.md#syncsketch-server-config)).
-4. Start the `processor` service, see [`processor`](#processor).
-5. Optionally, set how AYON projects map to SyncSketch projects in the [Sync options](settings.md#sync-options).
-
 ## Frontend
 
 The SyncSketch addon adds two web actions to version lists, in the actions of the [Lists](../../web-ui/production-tracking/lists.md#toolbar) page, in the category **SyncSketch**. They are offered inside a project and work on the selected version lists; lists of other entity types are ignored.

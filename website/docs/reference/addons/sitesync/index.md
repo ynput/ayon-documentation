@@ -41,18 +41,6 @@ The SiteSync addon (Site Sync) keeps published files in step between storage loc
 - **SiteSync tab**: the sync state of the representations of a project, see [SiteSync tab](sitesync-tab.md).
 - **Last published workfile**: a new workfile copied from the last published one when an application starts, see [Copy last published workfile](#copy-last-published-workfile).
 
-## Setting up
-
-[Setting up Site Sync](../../../guides/admin/addons/site-sync.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Sites and their providers | [Sites](settings.md#sites) |
-| Projects that use SiteSync | [Enabled](settings.md#enabled) in the project settings |
-| Default sites of a project | [Config](settings.md#config) |
-| Sites and local root of a user | The [site settings](../../web-ui/project/site-settings.md) of the project, see [Local setting](settings.md#local-setting) |
-| Sync between the studio and a remote storage | [Run sync host service](#run-sync-host-service) |
-
 ## Sync
 
 ### Sites and providers

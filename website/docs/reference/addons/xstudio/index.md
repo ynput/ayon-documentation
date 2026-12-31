@@ -33,11 +33,6 @@ The xStudio addon has not been released yet: it has no release tag and is not on
 
 - **Open in xStudio**: a Loader action that opens a published image, sequence or video in xStudio, see [Open in xStudio](#open-in-xstudio).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Install xStudio on the workstations and list its executable path for each platform in the [xStudio paths](settings.md#xstudio-paths) setting.
-
 ## Pipeline
 
 The xStudio addon has no AYON menu, creators, publish plugins or loaders that load into a scene. It adds one action.

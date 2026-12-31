@@ -1,7 +1,7 @@
 ---
 title: "Set up Flame"
 sidebar_label: "Flame"
-description: "How to set up Autodesk Flame for AYON: the executable, the Wiretap server, the storage volume and the environment."
+description: "How to set up Autodesk Flame, Flame Assist and Flare for AYON: the Flame addon, Flame versions in the Applications addon with their Python and Wiretap paths, the Wiretap server, the tasks that offer Flame, and the folder of the Flame projects."
 icon: flame
 help_article: 3647766
 guide_for: flame
@@ -9,44 +9,115 @@ guide_for: flame
 
 # Set up Flame
 
-AYON prepares a Flame project before Flame opens, with the resolution and frame rate of your task. To do that, it talks to Flame's **Wiretap** server, and that's what you have to set up.
+To use Flame, Flame Assist or Flare with AYON:
 
-You need the Flame addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the Flame addon to the production bundle](#add-the-flame-addon-to-the-production-bundle).
+2. [Set the Flame versions in the Applications addon](#set-the-flame-versions-in-the-applications-addon): one variant per version, with its executables and three paths that contain the version.
+3. [Set the Wiretap server of Flame](#set-the-wiretap-server-of-flame) in the environment of the application. The defaults fit Wiretap on the Flame workstation.
+4. [Choose the tasks that offer Flame](#choose-the-tasks-that-offer-flame) in the Applications Filters.
+5. [Set the folder of the Flame projects](#set-the-folder-of-the-flame-projects), if it isn't `/opt/Autodesk/project`.
+6. [Check OpenTimelineIO in Flame's Python](#check-opentimelineio-in-flames-python). A launch hook installs it when it's missing.
 
-Then open the settings of the **Applications** addon and find Flame. Flame Assist and Flare have their own entries there, and are set up the same way.
+## Add the Flame addon to the production bundle
 
-## Point AYON to Flame
+Install the **Flame** addon from the Market; it also comes with the pipeline releases. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-Check the executable of your version. Then look at the environment of that variant. These paths contain the version of Flame, so they have to match yours:
+## Set the Flame versions in the Applications addon
 
-- `AYON_FLAME_PYTHON_EXEC`: Flame's Python
-- `AYON_FLAME_PYTHONPATH`: its Python folder
-- `AYON_WIRETAP_TOOLS`: the Wiretap tools
+<SettingLocation uri="ayon+settings://applications/applications/flame/variants" scope="studio" />
 
-When you add a new version of Flame, copy these three and change the version in them. Forgetting it is the most common reason why Flame doesn't start.
+Flame versions are the variants of the [Flame entry](../../../reference/addons/applications/settings.md#flame) in the settings of the Applications addon. To open it, paste the location above into the [URI bar](../../../reference/web-ui/app-header.md#uri-bar) of AYON. The defaults are 2021, 2021.1, 2024.2 and 2026, with the default install paths on Linux and macOS.
 
-Then add Flame to the [filters](../applications-and-tools.md#decide-who-gets-it) of the tasks that should have it.
+For each Flame version in the studio, check that there is a variant and that its executable path exists on the workstations.
 
-## Connect to Wiretap
+To add a version, for example Flame 2026.2:
 
-- `FLAME_WIRETAP_HOSTNAME`: leave it empty if Wiretap runs on the same machine as Flame.
-- `FLAME_WIRETAP_GROUP`: the group that owns the Flame projects, usually `staff`. If you set another one, it has to exist on the Wiretap machine.
-- `FLAME_WIRETAP_VOLUME`: usually `stonefs`. Flame 2026 and newer don't need it. To see what yours is called, run this on the Flame machine:
+1. Copy this variant:
 
-```bash
-/opt/Autodesk/io/<your version>/bin/vic -v stonefs
+   ```json title="Flame 2026.2 variant"
+   {
+     "name": "2026-2",
+     "label": "2026.2",
+     "group_label": "",
+     "show_grouped": true,
+     "executables": {
+       "windows": [],
+       "linux": [
+         "/opt/Autodesk/flame_2026.2/bin/flame"
+       ],
+       "darwin": [
+         "/opt/Autodesk/flame_2026.2/bin/flame.app"
+       ]
+     },
+     "arguments": {
+       "windows": [],
+       "linux": [],
+       "darwin": []
+     },
+     "environment": "{\n    \"AYON_FLAME_PYTHON_EXEC\": \"/opt/Autodesk/python/2026.2/bin/python3.11\",\n    \"AYON_FLAME_PYTHONPATH\": \"/opt/Autodesk/flame_2026.2/python\",\n    \"AYON_WIRETAP_TOOLS\": \"/opt/Autodesk/wiretap/tools/2026.2\"\n}",
+     "redirect_output": true
+   }
+   ```
+
+2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
+3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
+4. Change the version and the paths to yours, and click **Save Changes**.
+
+The three variables in the environment have to match the Flame version, or the launch fails: `AYON_FLAME_PYTHON_EXEC` is Flame's Python, `AYON_FLAME_PYTHONPATH` its Python folder, and `AYON_WIRETAP_TOOLS` the Wiretap tools.
+
+[Flame Assist](../../../reference/addons/applications/settings.md#flame-assist) and [Flare](../../../reference/addons/applications/settings.md#flare) have their own entries, with 2026.2 as the default. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
+
+## Set the Wiretap server of Flame
+
+<SettingLocation uri="ayon+settings://applications/applications/flame/environment" scope="studio" />
+
+Before Flame starts, a launch hook creates the Flame project through Wiretap, with the resolution and frame rate of the AYON project. The environment of Flame tells it which Wiretap server to use. These are the defaults:
+
+```json title="Environment"
+{
+    "FLAME_SCRIPT_DIRS": {
+        "windows": "",
+        "darwin": "",
+        "linux": ""
+    },
+    "FLAME_WIRETAP_HOSTNAME": "",
+    "FLAME_WIRETAP_VOLUME": "stonefs",
+    "FLAME_WIRETAP_GROUP": "staff"
+}
 ```
 
-Do you have your own Flame scripts? Add their folder to `FLAME_SCRIPT_DIRS`.
+| Variable | Value |
+|---|---|
+| `FLAME_WIRETAP_HOSTNAME` | The host of the Wiretap server. Empty when it runs on the Flame workstation. |
+| `FLAME_WIRETAP_VOLUME` | The volume of the Flame projects. Flame 2026 and newer have no volumes and ignore it. |
+| `FLAME_WIRETAP_GROUP` | The group that owns the Flame projects. It has to exist on the Wiretap host. |
+| `FLAME_SCRIPT_DIRS` | Folders of your own Flame Python scripts, if you have any. |
 
-## Tell AYON where your Flame projects are
+To list the volumes, run this on the Flame workstation:
 
-In the settings of the Flame addon, look at **Flame project roots**. If your projects aren't in `/opt/Autodesk/project`, enter the folder there. AYON puts its bookmarks and export presets into the project it finds in it.
+```bash
+/opt/Autodesk/io/<Flame version>/bin/vic -v stonefs
+```
 
-## Test it
+When the Flame projects are created in another way, turn off **Automated Project setup** in the [Hooks](../../../reference/addons/flame/settings.md#hooks) settings. A Flame project with the name of the AYON project then has to exist already.
 
-Close Flame, and start it from the AYON launcher on an editorial task. It should open a project with the settings of that task. Then try [the Quick Start of the Flame guide](../../artists/dcc/flame/index.md).
+## Choose the tasks that offer Flame
+
+<SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
+
+Add the Flame variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Flame. Flame isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+
+## Set the folder of the Flame projects
+
+<SettingLocation uri="ayon+settings://flame/flame_projects_root" scope="studio project" />
+
+AYON writes its bookmarks and export presets into the Flame project on disk. The default folder is `/opt/Autodesk/project` for all versions. When yours is somewhere else, change **Path to Projects Folder**. For a different folder per version, add an entry whose **Name** is the name of the Flame variant, such as `2026-2`. Without a matching folder, Flame starts without the bookmarks and presets. See [Flame project roots](../../../reference/addons/flame/settings.md#flame-project-roots).
+
+## Check OpenTimelineIO in Flame's Python
+
+Editorial publishing from Flame needs OpenTimelineIO in Flame's Python. When it can't be imported, a launch hook runs `pip install` and puts it into the AYON launcher's data folder, not into Flame, so it needs no administrator rights. The workstation needs access to PyPI for it. To turn the hook off, use **Install OpenTimelineIO to Flame** in the [Hooks](../../../reference/addons/flame/settings.md#hooks) settings.
 
 ## Learn more
 
-- [Flame addon](../../../reference/addons/flame/index.md) and its [settings](../../../reference/addons/flame/settings.md)
+- [Flame addon](../../../reference/addons/flame/index.md): features, products and publishing.
+- [Flame addon settings](../../../reference/addons/flame/settings.md)

@@ -32,11 +32,6 @@ The Power Pack is the addon that unlocks the Power features of the web app on a 
 - **Server features**: comment categories, access to lists and shared entities, calculated attributes, hierarchy templates, status sync, pinned project settings and table export, see [Server](#server).
 - **Personal API keys**: keys users create on their profile, with ready-made MCP client configurations when the [AYON MCP addon](../mcp/index.md) is in the bundle; admins see and revoke them in Users, see [Personal API keys](../../web-ui/account/profile.md#personal-api-keys).
 
-## Setting up
-
-1. Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Turn on what the studio needs in the [settings](settings.md): the comment categories, formulas, hierarchy templates, status sync rules and pinned project settings.
-
 ## Frontend
 
 Most features are additions to existing pages of the AYON web app, not pages of their own. Each page describes its additions in a **Power features** section, marked with the Power Pack icon <Icon name="power-pack" />:

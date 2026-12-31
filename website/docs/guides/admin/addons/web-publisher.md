@@ -12,6 +12,12 @@ Freelancers upload in the browser, and a service in your studio publishes the fi
 
 You need the Web Publisher addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
 
+**In short**
+
+1. [Start the service](#1-start-the-service-where-your-storage-is) on a machine that reaches your storage.
+2. [Choose what can be uploaded](#2-choose-what-can-be-uploaded) for each task type.
+3. [Test it](#3-test-it) as a freelancer.
+
 ## 1. Start the service where your storage is
 
 The service writes to your project folders, so it has to run **inside your network**, on an [AYON Service Host](../set-up-ayon/service-host.md) that can reach the storage. This is also true if your AYON server is in the cloud.

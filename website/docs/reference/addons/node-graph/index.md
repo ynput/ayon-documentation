@@ -32,10 +32,6 @@ The Node Graph addon adds a **Node Graph** tab to every project of the AYON web 
 - **Creating and deleting links**: links made by connecting nodes, stored on the server, see [Managing links](node-graph-tab.md#managing-links).
 - **Shared graphs**: a URL that restores the current graph, see [Sharing a graph](node-graph-tab.md#sharing-a-graph).
 
-## Setting up
-
-Install the addon from the [Market](../../web-ui/market.md) and set its version in the production bundle. This can be done directly in the production bundle, without making a new bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-
 ## Frontend
 
 - [Node Graph tab](node-graph-tab.md), in the project tab row: the node graph of the project, with the folder hierarchy on the left. Every user who can open the project sees the tab.

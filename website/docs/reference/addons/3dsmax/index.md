@@ -2,7 +2,7 @@
 title: 3ds Max addon
 icon: 3dsmax
 sidebar_label: Overview
-description: "The AYON integration for Autodesk 3ds Max: requirements and setup, the products 3ds Max can create, publish and load, including tyFlow caches, Redshift proxies and renders, workfile templates, and where its settings are."
+description: "The AYON integration for Autodesk 3ds Max: requirements, the products 3ds Max can create, publish and load, including tyFlow caches, Redshift proxies and renders, workfile templates, and where its settings are."
 addon: max
 addon_repo: ayon-3dsmax
 addon_category: 3d-applications
@@ -37,12 +37,6 @@ The 3ds Max addon (addon name `max`) connects Autodesk 3ds Max to AYON, for arti
 - **Workfiles**: scenes opened and saved in their task context, with a prompt to update the scene when saved into another task, see [Workfiles](pipeline.md#workfiles).
 - **Workfile templates**: new scenes built from templates, see [Templated workfile build](pipeline.md#templated-workfile-build).
 - **Scene setup and color management**: unit scale, auto key frame, the 3ds Max project folder and OCIO, see [Scene setup](pipeline.md#scene-setup) and [Color management](pipeline.md#color-management).
-
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Set the 3ds Max variants and their executables in the [Applications addon](../applications/settings.md#applications-definitions) settings, and make them available to the projects with the [Applications Filters](../applications/settings.md#applications-filters).
-3. For farm rendering, set up a farm manager addon such as [Deadline](../deadline/index.md).
 
 ## Pipeline
 

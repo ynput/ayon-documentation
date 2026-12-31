@@ -35,14 +35,6 @@ The Clockify addon connects AYON to [Clockify](https://clockify.me/), a time tra
 - **ftrack actions**: sync ftrack projects and task types to Clockify, see [ftrack actions](#ftrack-actions).
 - **Timers Manager connector**: Clockify timers start and stop with the other AYON timers, see [Timers Manager connection](#timers-manager-connection).
 
-## Setting up
-
-1. Install the addon and add it to the production bundle, see [Adding an addon to production](../../server/bundles.md#adding-an-addon-to-production).
-2. Set the Clockify [workspace name](settings.md#workspace). The addon does nothing while it is empty.
-3. Create the Clockify projects for the AYON projects, for example with the **Sync to Clockify** launcher action, see [Launcher actions](#launcher-actions).
-4. Each user enters their Clockify API key in the tray (**Clockify** > **Settings**), see [Tray menu](#tray-menu).
-5. Optionally, add the [Timers Manager addon](../timers-manager/index.md) to the bundle.
-
 ## Pipeline
 
 The Clockify addon has no service and no server code besides its settings: everything runs in the AYON launcher and tray.
@@ -62,7 +54,6 @@ A Clockify project must already exist for a time entry to start. When the projec
 ### Tray menu
 
 The Clockify addon adds a **Clockify** submenu to the AYON [tray menu](../../pipeline/tray-and-launcher-window.md#tray-menu). When no API key is stored, the tray opens the settings window when it starts.
-
 
 - **Settings**: opens the **Clockify settings** window, where the user enters their Clockify API key. The key is validated against Clockify before it is accepted.
 - **Stop timer**: finishes the running Clockify time entry. Only visible while a timer is running.

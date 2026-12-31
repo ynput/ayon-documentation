@@ -1,50 +1,105 @@
 ---
 title: "Set up Marvelous Designer"
 sidebar_label: "Marvelous Designer"
-description: "How to set up Marvelous Designer and CLO for AYON: the executable, the Qt binding, who gets it, and the export formats."
+description: "How to set up Marvelous Designer and CLO for AYON: the addon, the executable in the Applications addon, the tasks that offer it, the Qt binding and plugins directories, installing PySide6 by hand, and the export formats."
 icon: marvelous-designer
 help_article: 2112433
 guide_for: marvelous-designer
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Set up Marvelous Designer
 
-You set up a path, a folder for a library, and who should get it. CLO works the same way, so do it twice if you use both.
+To use Marvelous Designer or CLO with AYON:
 
-You need the Marvelous Designer addon in your production bundle, see [Install and update addons](../install-and-update-addons.md).
+1. [Add the Marvelous Designer addon to the production bundle](#add-the-marvelous-designer-addon-to-the-production-bundle).
+2. [Set the Marvelous Designer executable in the Applications addon](#set-the-marvelous-designer-executable-in-the-applications-addon). The default is the Personal edition.
+3. [Choose the tasks that offer Marvelous Designer](#choose-the-tasks-that-offer-marvelous-designer) in the Applications Filters.
+4. [Set the Marvelous Designer folders for PySide and the AYON plugin](#set-the-marvelous-designer-folders-for-pyside-and-the-ayon-plugin). A launch hook installs both there.
+5. [Set up CLO by hand](#set-up-clo-by-hand), if you use it. The launch hooks don't run for CLO.
+6. [Choose the export formats of Marvelous Designer](#choose-the-export-formats-of-marvelous-designer).
 
-## Add the application
+## Add the Marvelous Designer addon to the production bundle
 
-In the settings of the **Applications** addon, enable **Marvelous Designer**, add your version as a variant and enter its executable.
+Install the **Marvelous Designer** addon from the Market; it also comes with the pipeline releases. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md).
 
-Then decide who sees it. Under **Applications Filters**, add it to the profiles for **Modeling** and **CharacterFX**, or whoever makes clothes in your studio.
+## Set the Marvelous Designer executable in the Applications addon
 
-## Let AYON open its windows
+<SettingLocation uri="ayon+settings://applications/applications/marvelousdesigner/variants" scope="studio" />
 
-AYON's tools need the PySide library inside Marvelous Designer. AYON downloads it at the first launch, but it has to know where to put it.
+The [Marvelous Designer entry](../../../reference/addons/applications/settings.md#marvelous-designer) in the settings of the Applications addon has one variant, 2025, with the path of the **Personal** edition on Windows. To open it, paste the location above into the [URI bar](../../../reference/web-ui/app-header.md#uri-bar) of AYON.
 
-Open the settings of the Marvelous Designer addon and set the **Qt Binding Directory**. On Windows, it's normally:
+Check that the executable path exists on the workstations, and change it for another edition. The default is:
 
+```text title="Executables > Windows"
+C:\Program Files\Marvelous Designer Personal\MarvelousDesigner_Personal.exe
 ```
-C:\Users\Public\Documents\MarvelousDesigner\Configuration\python311\Lib\site-packages
+
+CLO has its own [entry](../../../reference/addons/applications/settings.md#clo), at `ayon+settings://applications/applications/clo/variants`.
+
+## Choose the tasks that offer Marvelous Designer
+
+<SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
+
+Add the Marvelous Designer variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Marvelous Designer. Marvelous Designer isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#decide-who-gets-it).
+
+## Set the Marvelous Designer folders for PySide and the AYON plugin
+
+<SettingLocation uri="ayon+settings://marvelous_designer/prelaunch_settings" scope="studio project" />
+
+When Marvelous Designer is launched from AYON on a workstation, launch hooks install PySide6 6.10.1, which the AYON tools need, and register the AYON plugin. They do it in these two folders, shown with their defaults:
+
+```text title="Qt Binding Directory"
+/Users/Public/Documents/MarvelousDesigner/Configuration/python311/Lib/site-packages
 ```
 
-The first launch needs internet access, and the right to write to that folder. If a machine has neither, copy the library there yourself. The [addon page](../../../reference/addons/marvelous-designer/index.md#installing-the-qt-binding-by-hand) has the commands.
+```text title="Plugins Directory"
+/Users/Public/Documents/MarvelousDesigner/Configuration/Plugins
+```
 
-Check the **Plugins Directory** below it, too. It's the folder with the file `pluginSettings.json`, where AYON adds its plugin.
+Check that both folders exist on the workstations and that the users can write to them. AYON doesn't create them: when one is missing, that hook is skipped, with a warning in the launcher log. The first launch downloads PySide6 and needs access to PyPI. See the [Prelaunch settings](../../../reference/addons/marvelous-designer/settings.md#prelaunch-settings).
 
-Each artist then [adds the AYON menu](../../artists/dcc/marvelous-designer/publishing-and-loading.md#add-the-ayon-menu) once.
+### Install PySide6 in Marvelous Designer by hand
 
-## Choose the formats
+On a workstation without access to PyPI, copy PySide6 from the Qt Binding Directory of a workstation that has it. The launch skips the packages that are already there.
 
-Garments are exported as Alembic, OBJ and FBX. For each format, you decide:
+To install it with pip instead, use any Python 3.9 or newer on the workstation, from a terminal that can write to the folder:
 
-- **Enabled:** does it exist at all?
-- **Optional:** may the artist switch it off?
-- **Active:** is it on at first?
+<Tabs groupId="os">
+<TabItem value="windows" label="Windows" default>
 
-If nobody uses OBJ, disable it, and every publish gets quicker.
+```bat
+cd "<Qt Binding Directory>"
+python -m pip install --ignore-installed PySide6==6.10.1 --target .
+```
 
-## If the AYON window doesn't open
+</TabItem>
+<TabItem value="unix" label="Linux & macOS">
 
-It's almost always the Qt folder. Check that the path is right for **this** version, that the library is in it, and that the artist can read it.
+```bash
+cd "<Qt Binding Directory>"
+python3 -m pip install --ignore-installed PySide6==6.10.1 --target .
+```
+
+</TabItem>
+</Tabs>
+
+## Set up CLO by hand
+
+The launch hooks run for Marvelous Designer only. For CLO, do their work once on each workstation:
+
+1. Install PySide6 into the `site-packages` folder of CLO's own Python, with the command [above](#install-pyside6-in-marvelous-designer-by-hand).
+2. Add the AYON plugin in CLO, see [Add the AYON menu](../../artists/dcc/marvelous-designer/publishing-and-loading.md#add-the-ayon-menu).
+
+## Choose the export formats of Marvelous Designer
+
+<SettingLocation uri="ayon+settings://marvelous_designer/publish" scope="studio project" />
+
+Garments are published as Alembic, OBJ and FBX. Turn off the formats that nobody uses, with **Enabled** of **Extract Point Cache**, **Extract OBJ** and **Extract FBX**. **Optional** lets the artist choose per publish, and **Active** is the state it starts with. See [Publishers](../../../reference/addons/marvelous-designer/settings.md#publishers).
+
+## Learn more
+
+- [Marvelous Designer addon](../../../reference/addons/marvelous-designer/index.md): features, products and publishing.
+- [Marvelous Designer addon settings](../../../reference/addons/marvelous-designer/settings.md)

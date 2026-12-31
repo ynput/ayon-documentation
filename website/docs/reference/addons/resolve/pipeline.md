@@ -154,7 +154,7 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 ## Troubleshooting
 
-- **Resolve starts without AYON**: Resolve's **External scripting using** preference must allow local scripting, and `RESOLVE_PYTHON3_HOME` must point to a Python with PySide2 or PySide6 and OpenTimelineIO, see [Installing the Python dependencies](index.md#installing-the-python-dependencies). The **Py3** tab of Resolve's console shows whether Python works in Resolve.
+- **Resolve starts without AYON**: Resolve's **External scripting using** preference must allow local scripting, and `RESOLVE_PYTHON3_HOME` must point to a Python with PySide2 or PySide6 and OpenTimelineIO, see [Installing the Python dependencies](../../../guides/admin/applications/resolve.md#install-python-for-davinci-resolve). The **Py3** tab of Resolve's console shows whether Python works in Resolve.
 - **The launch stops with a license message**: the free edition of Resolve 21 and newer has no external Python scripting; use Resolve Studio.
 - **Studio scripts disappeared from the Scripts menu**: the launch empties the `Comp` scripts folder, see [How the integration works](#how-the-integration-works).
 - **Saving fails with a folder message**: the open project is in another Project Manager folder than the current one. Open a workfile of the context or start a new project.

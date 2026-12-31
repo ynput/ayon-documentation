@@ -38,16 +38,6 @@ The Web Publisher addon lets users publish files from the AYON web app, without 
 - **Cleanup**: old uploads and batch records removed after the retention time, see [Processing](#processing).
 - **Batch statistics**: a CSV of the files, sizes and durations of the batches, see [Command line](#command-line).
 
-## Setting up
-
-[Setting up the Web Publisher](../../../guides/admin/addons/web-publisher.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Upload directory, retention time and maintenance mode | [General](settings.md#general) |
-| What can be uploaded for each task type | [Collect published files](settings.md#collect-published-files) |
-| `Webpublisher` | [Services](#services) |
-
 ## Frontend
 
 - [Web Publisher tab](web-publisher-tab.md), in the project tab row: the batch form and the list of published batches.

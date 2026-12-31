@@ -62,11 +62,11 @@ When animation publishes a new version of your character, open **Manage...** and
 
 ## Add the AYON menu
 
-You do this once on each machine:
+AYON adds it when it starts Marvelous Designer: it's under **Plugins → Plug-in**. If it isn't there, or you work in CLO, add it once on your machine:
 
 1. Open **Plugins → Plug-in Manager** and click **+**.
 2. Browse to the `ayon_plugins` script in the AYON addons folder. On Windows, that's `%LOCALAPPDATA%\Ynput\AYON\addons\marvelousdesigner_X.X.X\ayon_marvelousdesigner\deploy`.
-3. Click **OK**. From now on, it's under **Plugins → Plug-in**.
+3. Click **OK**.
 
 ![Adding the plug-in](../assets/marvelous-designer/marvelous-designer-02.webp)
 

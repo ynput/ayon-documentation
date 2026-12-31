@@ -23,6 +23,13 @@ It deletes files from your storage, and there's no undo. Try it on a test projec
 
 :::
 
+**In short**
+
+1. [Decide what stays](#1-decide-what-stays). Change the default profiles first, because they delete.
+2. [Analyze a project](#2-analyze). Nothing is deleted yet.
+3. [Read the report](#3-read-the-report), and adjust it.
+4. [Delete](#4-delete).
+
 ## 1. Decide what stays
 
 In the addon's settings, there are profiles for two areas. Each already has one, called `default`. It matches **everything**, and it deletes. So change these two before you do anything else.

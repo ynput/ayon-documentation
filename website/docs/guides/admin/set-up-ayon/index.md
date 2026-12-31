@@ -17,6 +17,14 @@ flowchart LR
   S --> O["On your own machine"]
 ```
 
+**In short**
+
+- You always need a **server**. To plan, track and review in the browser, that's enough.
+- To open applications and publish from AYON, you also need the **workstations**.
+- To connect a tracker, or for other addons that work in the background, you need a **service host**.
+
+You can start with the server and add the rest later.
+
 ## 1. The server
 
 It holds your projects, people and settings, and it's what everyone opens in the browser. You need one, and you choose where it runs. AYON is the same on both.
@@ -41,16 +49,6 @@ Every artist needs the AYON launcher, their applications, and access to your sto
 <Cards>
 <Card icon="computer" title="Workstations" href="/docs/guides/admin/set-up-ayon/workstations">Install the launcher, reach the files, and set up render nodes and people at home.</Card>
 </Cards>
-
-## Do you need all three?
-
-| What you do | What you need |
-|---|---|
-| Plan, track and review in the browser | The server |
-| Open applications and publish from AYON | The server and the workstations |
-| Connect a tracker, or use another addon with services | A service host, too |
-
-You can start with the server and add the rest later.
 
 ## Learn more
 

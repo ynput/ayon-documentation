@@ -114,7 +114,7 @@ Changing the `AYON_CONTEXT::` block breaks the version management of the loaded 
 ## Troubleshooting
 
 - **The AYON menu is missing**: a startup script replaced `PYTHON_CUSTOM_SCRIPTS_3DE4`, see [AYON menu](#ayon-menu).
-- **The AYON tools don't open**: the launch hook couldn't install the Qt binding, because 3DE is in a protected location, such as a network drive or a folder without write access. The hook finds 3DE through the `TDE4_ROOT` environment variable, or from the executable in the Applications settings. Install the binding by hand, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand).
+- **The AYON tools don't open**: the launch hook couldn't install the Qt binding, because 3DE is in a protected location, such as a network drive or a folder without write access. The hook finds 3DE through the `TDE4_ROOT` environment variable, or from the executable in the Applications settings. Install the binding by hand, see [Installing the Qt binding by hand](../../../guides/admin/applications/3dequalizer.md#install-pyside-in-3dequalizer-by-hand).
 
 ## Related
 

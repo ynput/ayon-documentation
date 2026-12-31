@@ -2,7 +2,7 @@
 title: Flow (ShotGrid) addon
 icon: flow-shotgrid
 sidebar_label: Overview
-description: "The AYON integration for Autodesk Flow Production Tracking (ShotGrid), a two-way sync between Flow and AYON: its requirements and setup, the Shotgrid tab of the Studio Settings, the movie path publish plugin, the leecher, processor and transmitter services, what is synchronized, and its settings."
+description: "The AYON integration for Autodesk Flow Production Tracking (ShotGrid), a two-way sync between Flow and AYON: its requirements, the Shotgrid tab of the Studio Settings, the movie path publish plugin, the leecher, processor and transmitter services, what is synchronized, and its settings."
 addon: shotgrid
 addon_repo: ayon-shotgrid
 addon_category: third-party-trackers
@@ -33,21 +33,6 @@ The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Product
 - **Automatic synchronization**: hierarchy, tasks, statuses, assignees, attributes, versions, notes and playlists kept in step in both directions, see [What it synchronizes](#what-it-synchronizes).
 - **Reviewables to Flow**: reviewables uploaded in AYON are uploaded to the matching Flow version, see [What it synchronizes](#what-it-synchronizes).
 - **Movie paths**: publishing writes the path of a review file onto the synchronized Flow version, see [What a publish does](#what-a-publish-does).
-
-## Setting up
-
-[Connect Flow (ShotGrid)](../../../guides/admin/trackers/flow.md) goes through it step by step. This is where each part is set:
-
-| Part | Where |
-|---|---|
-| Script and its key in Flow | **Admin > Scripts** in Flow, with the permission group **API Admin** |
-| Script name and key in AYON | [Secrets](../../web-ui/studio/secrets.md) and [Service settings](settings.md#service-settings) |
-| Flow site URL and project code field | [Connection](settings.md#connection) |
-| Entity types to synchronize, and attributes | [Compatibility settings](settings.md#shotgrid--ayon-compatibility-settings) |
-| Hierarchy | **Project Actions > Tracking Settings** in Flow, and [Folder re-parenting](settings.md#folder-re-parenting) |
-| `ShotgridLeecher`, `ShotgridProcessor` and `ShotgridTransmitter` | [Services](#services) |
-| Synchronizing projects and users | [Shotgrid tab](shotgrid-tab.md) |
-| Automatic synchronization of a project | [Automatic synchronization](#automatic-synchronization) |
 
 ## Frontend
 

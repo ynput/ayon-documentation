@@ -126,7 +126,7 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 ## Troubleshooting
 
-- **The AYON menu is missing or the AYON tools don't open**: Cinema 4D's Python has no Qt binding, see [Installing the Qt binding by hand](index.md#installing-the-qt-binding-by-hand), or a studio setup replaced `g_additionalModulePath`, see [AYON menu](#ayon-menu).
+- **The AYON menu is missing or the AYON tools don't open**: Cinema 4D's Python has no Qt binding, see [Installing the Qt binding by hand](../../../guides/admin/applications/cinema4d.md#install-pyside-in-cinema-4ds-python), or a studio setup replaced `g_additionalModulePath`, see [AYON menu](#ayon-menu).
 - **The Redshift render view is scaled wrongly on a high DPI monitor**: Qt scaling variables that AYON sets affect it. Set `QT_AUTO_SCREEN_SCALE_FACTOR` to `0` in the environment of the Cinema 4D application in the Applications addon:
 
   ```json
