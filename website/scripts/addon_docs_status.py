@@ -1,6 +1,6 @@
 """Report how far the addon pages are behind the addons' latest releases.
 
-Every addon page (docs/addons/**/index.md) records the addon version it was
+Every addon page (docs/reference/addons/**/index.md) records the addon version it was
 written and checked for in its front matter:
 
     addon_repo: ayon-blender      GitHub repository under github.com/ynput
@@ -26,7 +26,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-DOCS = Path(__file__).resolve().parent.parent / "docs" / "addons"
+DOCS = Path(__file__).resolve().parent.parent / "docs" / "reference" / "addons"
 SEMVER = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)$")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
@@ -87,7 +87,7 @@ def main() -> int:
                     help="exit with 1 if a page is at least this many releases behind")
     args = ap.parse_args()
 
-    pages = sorted(DOCS.glob("*/*/index.md"))
+    pages = sorted(DOCS.glob("*/index.md"))
     with ThreadPoolExecutor(max_workers=8) as pool:
         rows = list(pool.map(check, pages))
 

@@ -2,7 +2,7 @@
 title: AYON server event system
 sidebar_label: Event system
 description: "The event system of the AYON server: persistent and fire-and-forget events, event fields and statuses, dispatching and updating events on the server and from clients or services, permissions for changing and deleting events, the enroll endpoint that services use to take jobs (with retries), a short service example and a table of well known event topics."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/events/base.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/events/typing.py
@@ -26,7 +26,7 @@ sources:
 
 The AYON server records what happens on it as events. Events are used for logging, audit trails, job control and notifications. Services use them to find work and to report progress.
 
-Stored events can be browsed in the Event Viewer of the web app.
+Stored events can be browsed in the web app. See [Event Viewer](../../reference/web-ui/event-viewer.md).
 
 ## Event types
 
@@ -102,7 +102,7 @@ Clients and services use the REST API, or the matching [ayon-python-api](../api/
 | `POST /api/events` | `dispatch_event` | Create an event. Accepts `topic`, `sender`, `hash`, `project`, `description`, `summary`, `payload`, `finished`, `store` and `reuse`. The user is always the caller. |
 | `GET /api/events/{id}` | `get_event` | Read one event, payload included. |
 | `PATCH /api/events/{id}` | `update_event` | Update an event. |
-| `DELETE /api/events/{id}` | none | Delete an event. |
+| `DELETE /api/events/{id}` | `delete_event` | Delete an event. `delete_events` deletes all events that match a filter, with `POST /api/eventops`. |
 | `POST /api/enroll` | `enroll_event_job` | Take a job, see [Enroll](#enroll-taking-jobs). |
 
 Many events can be listed and filtered with the `events` query of the [GraphQL API](../api/graphql.md), or with `get_events` in ayon_api.
@@ -144,7 +144,7 @@ Only service users can enroll. Other users get `403 Forbidden`.
 
 ### What happens
 
-1. The server looks for the oldest `finished` source event that has no `finished` target event yet.
+1. The server looks for the oldest `finished` source event that has no `finished` or `aborted` target event yet.
 2. If there is no target event, it creates one with status `pending` and returns it. The target hash is built from the target topic and the source event ID, so two workers cannot create the same job.
 3. If a target event exists from another worker, the source event is skipped (or nothing is returned when `sequential` is set).
 4. If a target event exists from the same worker, it is returned again.
@@ -161,6 +161,7 @@ The response contains `id` (target event), `dependsOn` (source event), `hash` an
 
 - A `failed` target event is set back to `pending` and its `retries` count goes up by one. Once `retries` is above `maxRetries`, the source event is no longer offered.
 - A `restarted` target event is set back to `pending` without changing `retries`.
+- An `aborted` target event is not retried: its source event is no longer offered for that target topic.
 
 ### Example service loop
 
@@ -202,9 +203,10 @@ The server dispatches these topics, mostly as a response to a user action. The t
 | `access_group.updated`, `access_group.deleted` | An access group is saved or deleted. |
 | `action.launcher` | A user runs an action that the launcher has to execute. |
 | `activity.created`, `activity.updated`, `activity.deleted` | A comment or other activity changes. Status, assignee and version publish activities are not stored. |
+| `addon.hot_load` | A new addon version is loaded without a restart. Finished when every server instance has loaded it. |
 | `addon.install`, `addon.install_from_url` | An addon is uploaded, or installed from a URL. |
 | `auth.login`, `auth.logout` | A user logs in or out. |
-| `bundle.created`, `bundle.updated`, `bundle.status_changed` | A bundle is created, changed or promoted. |
+| `bundle.created`, `bundle.updated`, `bundle.status_changed` | A bundle is created, changed or promoted. `bundle.updated` also when Ynput Cloud updates a server addon in it. |
 | `database_import` | A database file is imported. |
 | `dependency_package.install`, `dependency_package.install_from_url` | A dependency package is uploaded, or installed from a URL. |
 | `entity.project.changed` | A project is updated. Also emitted per field: `config_changed`, `statuses_changed`, `tags_changed`, `folder_types_changed`, `task_types_changed`, `attrib_changed`, `active_changed` and the others above. |

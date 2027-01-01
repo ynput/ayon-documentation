@@ -2,17 +2,17 @@
 title: Core UI library
 sidebar_label: UI library
 description: "The Qt widget library of the AYON core addon (ayon_core.ui): the AYON style, a first window, variants defined in ayon_style.json, the paginated table model and its fetch callbacks, and the components by module."
-verified: 2026-12-10
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-core/tree/1.10.13/client/ayon_core/ui
-  - https://github.com/ynput/ayon-core/blob/1.10.13/client/ayon_core/ui/style_types.py
-  - https://github.com/ynput/ayon-core/blob/1.10.13/client/ayon_core/ui/variants.py
-  - https://github.com/ynput/ayon-core/blob/1.10.13/client/ayon_core/ui/components/table_model.py
+  - https://github.com/ynput/ayon-core/tree/1.11.0/client/ayon_core/ui
+  - https://github.com/ynput/ayon-core/blob/1.11.0/client/ayon_core/ui/style_types.py
+  - https://github.com/ynput/ayon-core/blob/1.11.0/client/ayon_core/ui/variants.py
+  - https://github.com/ynput/ayon-core/blob/1.11.0/client/ayon_core/ui/components/table_model.py
 ---
 
 # Core UI library
 
-`ayon_core.ui` is the Qt widget library of the [core addon](../../addons/essentials/core/index.md): AYON-styled widgets, data models and helpers for building desktop tools that look like the AYON web app. It brings its own Qt style, so the tools keep their look inside host applications that set stylesheets of their own.
+`ayon_core.ui` is the Qt widget library of the [core addon](../../reference/addons/core/index.md): AYON-styled widgets, data models and helpers for building desktop tools that look like the AYON web app. It brings its own Qt style, so the tools keep their look inside host applications that set stylesheets of their own.
 
 It contains:
 
@@ -112,34 +112,49 @@ All modules are in `client/ayon_core/ui/components/`.
 | <Chip label="Core widgets" /> | `buttons.py` | `AYButton`, `AYButtonMenu` |
 | <Chip label="Core widgets" /> | `check_box.py` | `AYCheckBox` |
 | <Chip label="Core widgets" /> | `combo_box.py` | `AYComboBox`, `AYComboBoxModel` |
+| <Chip label="Core widgets" /> | `searchable_combo_box.py` | `AYSearchableComboBox` |
 | <Chip label="Core widgets" /> | `line_edit.py` | `AYLineEdit` |
 | <Chip label="Core widgets" /> | `text_edit.py` | `AYTextEdit` |
 | <Chip label="Core widgets" /> | `text_box.py` | `AYTextBox`, `AYTextEditor` |
+| <Chip label="Core widgets" /> | `markdown_edit.py` | `AYMarkdownEdit` |
+| <Chip label="Core widgets" /> | `spinbox.py` | `AYSpinBox` |
+| <Chip label="Core widgets" /> | `slider.py` | `AYSlider`, `AYSliderBar` |
+| <Chip label="Core widgets" /> | `page_button.py` | `AYPageButton` |
+| <Chip label="Core widgets" /> | `option_action.py` | `AYMenu`, `AYOptionalMenu`, `AYOptionalAction` |
+| <Chip label="Core widgets" /> | `progress_bar.py` | `AYProgressBar` |
+| <Chip label="Core widgets" /> | `skeleton.py` | `AYSkeletonLoader` |
+| <Chip label="Core widgets" /> | `empty_placeholder.py` | `AYEmptyPlaceholder` |
 | <Chip label="Core widgets" /> | `label.py` | `AYLabel` |
 | <Chip label="Core widgets" /> | `frame.py` | `AYFrame` |
 | <Chip label="Core widgets" /> | `container.py` | `AYContainer` |
 | <Chip label="Core widgets" /> | `scroll_area.py` | `AYScrollArea`, `AYScrollBar` |
 | <Chip label="Views and models" /> | `table_model.py` | `PaginatedTableModel`, `TableColumn`, `BatchFetchRequest` |
 | <Chip label="Views and models" /> | `table_view.py` | `AYTableView`, `AYTableHeader` |
+| <Chip label="Views and models" /> | `header_view.py` | `AYHeaderView` |
 | <Chip label="Views and models" /> | `table_filter.py` | `AYTableFilter`, `AYTableFilterProxyModel` |
 | <Chip label="Views and models" /> | `tree_model.py` | `LazyTreeModel`, `TreeNode` |
 | <Chip label="Views and models" /> | `tree_view.py` | `AYTreeView` |
 | <Chip label="Views and models" /> | `card_view.py` | `AYCardView` |
+| <Chip label="Views and models" /> | `views/` | Saved views: selecting, editing and storing them |
 | <Chip label="Entities and content" /> | `entity_card.py` | `AYEntityCard` |
 | <Chip label="Entities and content" /> | `entity_path.py` | `AYEntityPath`, `AYEntityPathSegment` |
 | <Chip label="Entities and content" /> | `entity_thumbnail.py` | `AYEntityThumbnail` |
+| <Chip label="Entities and content" /> | `activity_stream.py` | `AYActivityStream` |
 | <Chip label="Entities and content" /> | `comment.py` | `AYComment` and the comment widgets |
 | <Chip label="Entities and content" /> | `comment_completion.py` | Completion of mentions in comments |
 | <Chip label="Entities and content" /> | `gallery_dialog.py` | `GalleryDialog` |
 | <Chip label="Entities and content" /> | `user_image.py` | `AYUserImage` |
+| <Chip label="Entities and content" /> | `user_avatars.py` | `UserAvatarCache` |
 | <Chip label="Filters, tags and selection" /> | `filter.py` | `AYFilter`, `AYFilterByCategory`, `FilterItem` |
 | <Chip label="Filters, tags and selection" /> | `filterable_list.py` | `FilterableList` |
 | <Chip label="Filters, tags and selection" /> | `tag.py` | `AYTag` |
 | <Chip label="Filters, tags and selection" /> | `tag_selector.py` | `AYTagSelector`, `TagData` |
 | <Chip label="Filters, tags and selection" /> | `dropdown.py` | `AYDropdownPopup` |
+| <Chip label="Filters, tags and selection" /> | `order.py` | `AYOrder` |
 | <Chip label="Layouts and utilities" /> | `layouts.py` | `AYHBoxLayout`, `AYVBoxLayout`, `AYGridLayout`, `AYFlowLayout` |
 | <Chip label="Layouts and utilities" /> | `task_queue.py` | `AsyncTaskQueue`, `AsyncTask` |
 | <Chip label="Layouts and utilities" /> | `task_queue_monitor.py` | `AsyncTaskQueueMonitor` |
+| <Chip label="Layouts and utilities" /> | `time_sliced_job.py` | `TimeSlicedJob` |
 | <Chip label="Layouts and utilities" /> | `checkbox_handler.py` | `CheckboxHandler`: Markdown check boxes in a `QTextEdit` |
 | <Chip label="Layouts and utilities" /> | `screenshot_capture.py` | `ScreenshotHandler`, `ScreenMarquee`: capturing a region of the screen |
 
@@ -149,6 +164,6 @@ The visual tests of the components are described in [Core UI tests](core-ui-test
 
 ## Related
 
-- [Core addon](../../addons/essentials/core/index.md)
+- [Core addon](../../reference/addons/core/index.md)
 - [Core UI tests](core-ui-testing.md)
 - [Host integration and pipeline plugins](../addon-development/host-integration.md)

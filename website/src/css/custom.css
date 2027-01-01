@@ -72,7 +72,7 @@ h6 {
 
 /* redoc */
 .menu-content {
-    top: 60px !important;
+    top: var(--ifm-navbar-height) !important;
 }
 
 .menu-content .scrollbar-container > ul + div {

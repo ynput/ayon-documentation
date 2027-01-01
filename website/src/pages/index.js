@@ -9,21 +9,39 @@ import SearchBar from "@theme/SearchBar";
 
 const links = [
     {
-        title: "AYON",
-        bio: "What AYON is, how it works, and how to set it up and run it",
-        to: "docs/ayon/introduction",
-        button: "Introduction",
+        title: "Guides",
+        bio: "How to do something in AYON, step by step: for artists, production and admins",
+        to: "docs/guides",
+        button: "All guides",
+    },
+    {
+        title: "Server",
+        bio: "How AYON works: projects, settings, bundles, permissions and services",
+        to: "docs/reference/server",
+        button: "How AYON works",
+    },
+    {
+        title: "Web UI",
+        bio: "Every page, button and setting of the web app, in the order of the app",
+        to: "docs/reference/web-ui",
+        button: "Overview",
     },
     {
         title: "Pipeline",
         bio: "How the pipeline works from launch to publish, and how to configure it",
-        to: "docs/pipeline",
+        to: "docs/reference/pipeline",
         button: "Introduction",
+    },
+    {
+        title: "Ynput Cloud",
+        bio: "AYON subscriptions and servers hosted by Ynput",
+        to: "docs/reference/ynput-cloud",
+        button: "Ynput Cloud",
     },
     {
         title: "Addons",
         bio: "Every addon: what it adds to AYON, how to set it up, and its settings",
-        to: "docs/addons",
+        to: "docs/reference/addons",
         button: "All addons",
     },
     {
@@ -33,10 +51,10 @@ const links = [
         button: "Introduction",
     },
     {
-        title: "Help center",
-        bio: "Using AYON day to day: guides for artists, producers and supervisors",
-        to: "https://help.ayon.app/",
-        button: "Help center",
+        title: "API",
+        bio: "The REST, GraphQL, Python and C++ APIs, and the API docs of the addons",
+        to: "api/addons",
+        button: "API references",
     },
 ];
 
@@ -93,7 +111,7 @@ export default function Home() {
                 </div>
                 <div className={styles.linksWrapper}>
                     <h2 className={clsx("hero__subtitle", styles.getStarted)}>
-                        Explore the reference
+                        Explore the docs
                     </h2>
                     <div className={styles.links}>
                         {links.map((link, i) => (

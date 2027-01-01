@@ -2,7 +2,7 @@
 title: Custom ftrack actions
 sidebar_label: ftrack
 description: "Adding ftrack actions and event handlers from another addon: user actions run by the AYON tray, listed with get_ftrack_event_handler_paths on the client addon, and server actions run by the processor service, downloaded from an archive the server addon points to with get_custom_ftrack_handlers_endpoint, with its manifest.json."
-verified: 2026-12-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-ftrack/blob/develop/client/ayon_ftrack/ftrack_addon.py
   - https://github.com/ynput/ayon-ftrack/blob/develop/server/__init__.py
@@ -14,7 +14,7 @@ sources:
 
 # Custom ftrack actions
 
-Custom ftrack actions are shipped in an addon of their own, which the ftrack addon picks up. The [HiBob addon](../../addons/integrations/hibob/index.md) adds its server action this way. There are two kinds of [ftrack actions](../../addons/third-party-trackers/ftrack/index.md#ftrack-actions), and for both, changing the ftrack addon itself does not work as well:
+Custom ftrack actions are shipped in an addon of their own, which the ftrack addon picks up. The [HiBob addon](../../reference/addons/hibob/index.md) adds its server action this way. There are two kinds of [ftrack actions](../../reference/addons/ftrack/index.md#ftrack-actions), and for both, changing the ftrack addon itself does not work as well:
 
 - **User actions** are run by the AYON tray of the user who clicks them. The tray loads them from the client code of the ftrack addon, so a changed package would work, but it is a fork to merge again with every ftrack release.
 - **Server actions** are run by the `processor` service, from its Docker image, which holds its own handlers. A changed ftrack package uploaded to the server does not change them; that would need a custom image of the service.
@@ -90,6 +90,6 @@ The addon's `create_package.py` builds the archive into the `private` folder, se
 
 ## Related
 
-- [ftrack addon](../../addons/third-party-trackers/ftrack/index.md)
+- [ftrack addon](../../reference/addons/ftrack/index.md)
 - [Client code](../addon-development/client.md)
 - [Server code](../addon-development/server.md)

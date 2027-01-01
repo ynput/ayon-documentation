@@ -2,15 +2,17 @@
 
     python scripts/check_addon_pages.py [--status path/to/prepare_status.json]
 
-Checks, for every docs/addons/<category>/<addon>/ folder:
+Checks, for every docs/reference/addons/<addon>/ folder:
   - index.md exists (settings.md only for addons that have settings)
   - front matter keys: title, description, addon, addon_repo, addon_version, verified,
+    addon_category (index.md)
     and addon_surfaces (or addon_scope on pages not yet in the surface shape)
   - pages with addon_surfaces (index.md): only the fixed H2s, in the fixed order
     (SECTIONS), and a section for every surface and none for a missing one
   - pages with addon_surfaces, the shape rules of README.md > Addon pages:
       Requirements as bullets, not a table; every Features bullet starts with a bold label
-      and has a "see [...]" link; Setting up starts with the fixed install step; Server ends
+      and has a "see [...]" link; no Setting up (it is in the
+      admin guides); Server ends
       with `### Endpoints` (| Endpoint | What it does |) and `### Events` (| Event | When |
       Used by |), in that order, when it has them; settings.md exists if and only if the
       settings surface does; sidebar_label is "Overview" if and only if the folder has
@@ -38,11 +40,11 @@ import sys
 from pathlib import Path
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-ADDONS = DOCS / "addons"
+ADDONS = DOCS / "reference" / "addons"
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 REQUIRED = ("title", "description", "addon", "addon_repo", "addon_version", "verified")
 # The H2s of an addon index page, in this order. The surface ones must match addon_surfaces.
-SECTIONS = ("Requirements", "Features", "Setting up", "Frontend", "Pipeline", "Services", "Server", "Settings", "Related")
+SECTIONS = ("Requirements", "Features", "Frontend", "Pipeline", "Services", "Server", "Settings", "Related")
 SURFACES = {"frontend": "Frontend", "pipeline": "Pipeline", "services": "Services", "server": "Server", "settings": "Settings"}
 BANNED = re.compile(r"\b(click(?:ing)? on|click the|navigate to|go to the|simply|easily)\b", re.I)
 # The scope words of <SettingLocation> and <Setting> (src/components/Setting/index.js).
@@ -64,7 +66,7 @@ def front_matter(text: str) -> dict:
 
 
 def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
-    """The H2s must be a subset of SECTIONS in order, with one per surface; feature H2s go between Setting up and the surface H2s."""
+    """The H2s must be a subset of SECTIONS in order, with one per surface; feature H2s go between Features and the surface H2s."""
     out = []
     surfaces = [v.strip() for v in surfaces_value.strip("[]").split(",") if v.strip()]
     for s in surfaces:
@@ -73,13 +75,13 @@ def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
     body = re.sub(r"^```.*?^```", "", body, flags=re.M | re.S)
     h2s = re.findall(r"^## (.+?)\s*$", body, re.M)
     last = -1
-    setup = SECTIONS.index("Setting up")
+    features = SECTIONS.index("Features")
     for h in h2s:
         if h not in SECTIONS:
             # A feature H2 of its own, like a content H2 of a web UI page: after
-            # Setting up (or Features) and before the surface H2s.
-            if last > setup or last < SECTIONS.index("Features"):
-                out.append(f"{name}: feature H2 `{h}` must come after `## Setting up` and before the surface H2s")
+            # Features and before the surface H2s.
+            if last != features:
+                out.append(f"{name}: feature H2 `{h}` must come after `## Features` and before the surface H2s")
             continue
         i = SECTIONS.index(h)
         if i < last:
@@ -92,9 +94,6 @@ def check_sections(name: str, body: str, surfaces_value: str) -> list[str]:
     return out
 
 
-INSTALL_STEP = ("Install the addon and add it to the production bundle",
-                "Install the addon from the **Market**")  # the second for addons without a client part
-INSTALL_LINK = "bundles.md#adding-an-addon-to-production"
 ENDPOINTS_HEAD = "| Endpoint | What it does |"
 EVENTS_HEAD = "| Event | When | Used by |"
 
@@ -104,11 +103,6 @@ def sections(body: str) -> dict[str, str]:
     body = re.sub(r"^```.*?^```", "", body, flags=re.M | re.S)
     parts = re.split(r"^## (.+?)\s*$", body, flags=re.M)
     return {parts[i]: parts[i + 1] for i in range(1, len(parts) - 1, 2)}
-
-
-# Production tracking addons whose screens are documented only on the help center: their
-# Features bullets name what the addon contains, with no page here to link to.
-HELP_CENTER_SCREENS = {"planner", "review", "reports", "node-graph"}
 
 
 def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
@@ -121,18 +115,12 @@ def check_shape(name: str, addon: Path, body: str, fm: dict) -> list[str]:
     for line in re.findall(r"^- .*$", sec.get("Features", ""), re.M):
         if not line.startswith("- **"):
             out.append(f"{name}: Features bullet without a bold label: {line[:50]}")
-        elif "see [" not in line and addon.name not in HELP_CENTER_SCREENS:
+        elif "see [" not in line:
             out.append(f"{name}: Features bullet without a `see [...]` link: {line[:50]}")
-    setup = sec.get("Setting up")
-    if setup is not None:
-        first = next((l for l in setup.splitlines() if l.strip()), "")
-        steps = re.findall(r"^\d+\. ", setup, re.M)
-        if not first.removeprefix("1. ").startswith(INSTALL_STEP) or INSTALL_LINK not in first:
-            out.append(f"{name}: Setting up must start with the install step (`{INSTALL_STEP[0]}`, or `{INSTALL_STEP[1]}` without a client part, linking {INSTALL_LINK})")
-        elif len(steps) == 1:
-            out.append(f"{name}: Setting up has a single step: write it as a sentence, not as a numbered list")
-        elif steps and not first.startswith("1. "):
-            out.append(f"{name}: Setting up with several steps starts with `1. ` (numbered list)")
+    if "Setting up" in sec:
+        out.append(f"{name}: how to set an addon up belongs in the admin guides, not in the reference")
+    if re.search(r"\[Setting up\]", req):
+        out.append(f"{name}: Requirements are facts, without a link to the setup")
     server = sec.get("Server")
     if server is not None:
         h3s = re.findall(r"^### (.+?)\s*$", server, re.M)
@@ -236,57 +224,58 @@ def main() -> int:
     status = json.loads(Path(args.status).read_text(encoding="utf-8")) if args.status else {}
     expected = {}
     for name, e in status.items():
-        expected[(e["category"], e["slug"])] = (name, e.get("documented_version"))
+        expected[e["slug"]] = (name, e.get("documented_version"))
 
     problems: list[str] = []
     seen = set()
     pages = 0
-    for cat in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
-        for addon in sorted(p for p in cat.iterdir() if p.is_dir()):
-            key = (cat.name, addon.name)
-            seen.add(key)
-            rel = f"{cat.name}/{addon.name}"
-            index = addon / "index.md"
-            if not index.exists():
-                problems.append(f"{rel}: missing index.md")
-                continue
-            for md in sorted(addon.glob("*.md")):
-                pages += 1
-                text = md.read_text(encoding="utf-8").replace("\r\n", "\n")
-                fm = front_matter(text)
-                name = f"{rel}/{md.name}"
-                for k in REQUIRED:
-                    if not fm.get(k):
-                        problems.append(f"{name}: front matter `{k}` missing")
-                if md.name == "index.md" and not (fm.get("addon_surfaces") or fm.get("addon_scope")):
-                    problems.append(f"{name}: front matter `addon_surfaces` missing")
-                body = FRONT.sub("", text, count=1)
-                if md.name == "index.md" and fm.get("addon_surfaces"):
-                    problems += check_sections(name, body, fm["addon_surfaces"])
-                    problems += check_shape(name, addon, body, fm)
-                # Pages of addon tabs (ui_location) use the web UI info box instead.
-                box = "PageInfo" if fm.get("ui_location") else "AddonInfo"
-                m = re.search(rf"^# .+\n\n<{box} />\n", body, re.M)
-                if not m:
-                    problems.append(f"{name}: `<{box} />` must follow the H1 title")
-                for hit in BANNED.finditer(body):
-                    line = body[: hit.start()].count("\n") + 1
-                    problems.append(f"{name}: wording `{hit.group(0)}` (body line {line})")
-                problems += check_scopes(name, body)
-                if fm.get("ui_location"):
-                    problems += check_tab_layout(name, body)
-                for link in LINK.findall(body):
-                    if link.startswith("http"):
-                        continue
-                    if not (md.parent / link).resolve().exists():
-                        problems.append(f"{name}: broken link {link}")
-                if key in expected:
-                    _, want = expected[key]
-                    if want and fm.get("addon_version") != want:
-                        problems.append(f"{name}: addon_version {fm.get('addon_version')} != {want}")
+    for addon in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
+        key = addon.name
+        seen.add(key)
+        rel = addon.name
+        index = addon / "index.md"
+        if not index.exists():
+            problems.append(f"{rel}: missing index.md")
+            continue
+        for md in sorted(addon.glob("*.md")):
+            pages += 1
+            text = md.read_text(encoding="utf-8").replace("\r\n", "\n")
+            fm = front_matter(text)
+            name = f"{rel}/{md.name}"
+            for k in REQUIRED:
+                if not fm.get(k):
+                    problems.append(f"{name}: front matter `{k}` missing")
+            if md.name == "index.md" and not fm.get("addon_category"):
+                problems.append(f"{name}: front matter `addon_category` missing")
+            if md.name == "index.md" and not (fm.get("addon_surfaces") or fm.get("addon_scope")):
+                problems.append(f"{name}: front matter `addon_surfaces` missing")
+            body = FRONT.sub("", text, count=1)
+            if md.name == "index.md" and fm.get("addon_surfaces"):
+                problems += check_sections(name, body, fm["addon_surfaces"])
+                problems += check_shape(name, addon, body, fm)
+            # Pages of addon tabs (ui_location) use the web UI info box instead.
+            box = "PageInfo" if fm.get("ui_location") else "AddonInfo"
+            m = re.search(rf"^# .+\n\n<{box} />\n", body, re.M)
+            if not m:
+                problems.append(f"{name}: `<{box} />` must follow the H1 title")
+            for hit in BANNED.finditer(body):
+                line = body[: hit.start()].count("\n") + 1
+                problems.append(f"{name}: wording `{hit.group(0)}` (body line {line})")
+            problems += check_scopes(name, body)
+            if fm.get("ui_location"):
+                problems += check_tab_layout(name, body)
+            for link in LINK.findall(body):
+                if link.startswith("http"):
+                    continue
+                if not (md.parent / link).resolve().exists():
+                    problems.append(f"{name}: broken link {link}")
+            if key in expected:
+                _, want = expected[key]
+                if want and fm.get("addon_version") != want:
+                    problems.append(f"{name}: addon_version {fm.get('addon_version')} != {want}")
     for key in expected:
         if key not in seen:
-            problems.append(f"{key[0]}/{key[1]}: no page written yet ({expected[key][0]})")
+            problems.append(f"{key}: no page written yet ({expected[key][0]})")
     for p in problems:
         print(p)
     print(f"\n{pages} pages, {len(seen)} addon folders, {len(problems)} problems")

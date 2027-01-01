@@ -2,7 +2,7 @@
 title: Addon frontend
 sidebar_label: Frontend
 description: "The frontend of an AYON addon: frontend_scopes and where the page shows (studio settings, project, dashboard), the sidebar, admin and manager keys, the two types of frontend (a Node project such as Vite, or plain HTML), how frontend/dist is served, the context message the web app posts to the iframe (scope, accessToken, context, addon name and version, user and project), requesting it again with request_context, calling the API with a Bearer token, a minimal Vite example, and testing live: inside the server with a clone in the server's addons folder and vite build --watch, or outside it with the Vite dev server and the standalone mode of @ynput/ayon-react-addon-provider (devConfig, login, scope and project toolbar, port 5173)."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/models.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/addon.py
@@ -34,9 +34,9 @@ Each scope adds a tab, named after the addon's `title`:
 
 | Scope | Where the tab shows | Address | Addon version used |
 |---|---|---|---|
-| `settings` | **Studio settings**, for managers and admins | `/settings/addon/{addon name}` | The production bundle's |
-| `project` | The project pages, in every project | `/projects/{project name}/addon/{addon name}` | The bundle of the user's bundle mode: production, staging or the user's dev bundle |
-| `dashboard` | The dashboard (**Home**) | `/dashboard/addon/{addon name}` | The same as `project` |
+| `settings` | **Studio settings**, for managers and admins | `/settings/addon/{addon name}` | The bundle of the user's bundle mode: production, staging or the user's dev bundle. Before server 1.18.2, always the production bundle |
+| `project` | The project pages, in every project | `/projects/{project name}/addon/{addon name}` | The same as `settings` |
+| `dashboard` | The dashboard (**Home**) | `/dashboard/addon/{addon name}` | The same as `settings` |
 
 Each scope takes these keys:
 
@@ -47,7 +47,7 @@ Each scope takes these keys:
 | Show the page only to managers and admins | `"manager": True` |
 | Show the page to all users | Skip setting `admin` or `manager` (the default) |
 
-`admin` and `manager` apply to addon pages in the `project` and `dashboard` scopes; the `settings` scope is for managers and admins anyway. The access levels are described in [Permissions](../../ayon/how-ayon-works/permissions.md).
+`admin` and `manager` apply to addon pages in the `project` and `dashboard` scopes; the `settings` scope is for managers and admins anyway. The access levels are described in [Permissions](../../reference/server/permissions.md).
 
 ## Types of frontend
 
@@ -161,9 +161,7 @@ The server reads `frontend/dist` from disk on every request, so on a development
 
 1. Clone the addon into the server's `addons` folder, restart the server once, and add the clone's version, for example `1.0.0+git`, to your [dev bundle](../developer-mode.md#create-a-dev-bundle-and-assign-it). See [Addon code inside the server](../developer-mode.md#addon-code-inside-the-server).
 2. In the clone's `frontend` folder, run `yarn install`, then `yarn vite build --watch`, which rebuilds `frontend/dist` on every change.
-3. With the bundle mode set to **Developer**, open the addon's tab in a project or on the dashboard. After a change, reload the page.
-
-The `settings` scope always uses the production bundle's version, so it does not show the clone.
+3. With the bundle mode set to **Developer**, open the addon's tab in a project, on the dashboard or in the studio settings. After a change, reload the page.
 
 ### Outside the server
 

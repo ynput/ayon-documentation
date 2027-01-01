@@ -2,7 +2,7 @@
 title: Addon overview and packaging
 sidebar_label: Overview and packaging
 description: "What an AYON addon is and its parts (server code, client code, frontend, services, files), the layout of an addon repository, every key of package.py and what reads it, building a package with create_package.py, installing it on a server, and how development works day to day."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/addon.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/definition.py
@@ -25,7 +25,7 @@ An addon has up to five parts. Only the server code is required.
 | Server code | `server/` | On the AYON server: settings, endpoints, actions, events | [Server side](server.md) |
 | Client code | `client/` | On workstations, in the launcher and in applications: tools, pipeline plugins, host integrations | [Client side](client.md), [Host integration](host-integration.md) |
 | Frontend | `frontend/` | In the web app, as a page of its own | [Frontend](frontend.md) |
-| Services | `services/`, by convention | In Docker, run by the [AYON Service Host](../../ayon/deployment/ash.md), for background work such as syncing with another tracker | [Services](services.md) |
+| Services | `services/`, by convention | In Docker, run by the [AYON Service Host](../../guides/admin/set-up-ayon/service-host.md), for background work such as syncing with another tracker | [Services](services.md) |
 | Files | `private/`, `public/` | Served by the server: `private` to signed-in users, `public` to anyone | [Files](files.md) |
 
 How the parts reach the places they run:
@@ -40,7 +40,7 @@ flowchart LR
     server -->|"service image names"| ash["AYON Service Host"]
 ```
 
-The server only uses an addon version that a [bundle](../../ayon/how-ayon-works/bundles.md) names. The launcher downloads the client code of the bundle's addon versions.
+The server only uses an addon version that a [bundle](../../reference/server/bundles.md) names. The launcher downloads the client code of the bundle's addon versions.
 
 ## Repository layout
 
@@ -87,8 +87,8 @@ ayon_compatible_addons = {}
 | `client_dir` | With client code | The folder inside `client/` with the client code. | `create_package.py` |
 | `services` | With services | The Docker image of each service, for example `{"processor": {"image": "ynput/my-addon-processor:1.0.0"}}`. | Server, AYON Service Host |
 | `app_host_name` | Host integrations | The host name of the application the addon integrates, for example `maya`, the same as `host_name` of its [host addon](host-integration.md#the-host-addon) in the client code. When an application is launched, the Applications addon finds its host addon by that `host_name`. | Server |
-| `project_can_override_addon_version` | No | `True` lets a [project bundle](../../ayon/how-ayon-works/bundles.md) use another version of the addon. | Server |
-| `ayon_server_version` | No | The server versions the addon works with, for example `">=1.0.7"`. | Bundle check |
+| `project_can_override_addon_version` | No | `True` lets a [project bundle](../../reference/server/bundles.md) use another version of the addon. | Server |
+| `ayon_server_version` | No | The server versions the addon works with, for example `">=1.0.7"`. The server refuses an upload that needs another version. | Server, bundle check |
 | `ayon_launcher_version` | No | The launcher versions the addon works with. | Bundle check |
 | `ayon_required_addons` | No | Addons that must be in the same bundle, with a version range. A range of `None` means the addon must not be in the bundle. | Bundle check |
 | `ayon_soft_required_addons` | No | Addons that may be missing, but must match the range when they are in the bundle. | Bundle check |
@@ -123,10 +123,10 @@ The package contains `package.py`, `server/`, `frontend/dist/`, `private/` (with
 
 | Way | How |
 |---|---|
-| Web app | **Upload Addons** on the Addons or Bundles tab of Studio settings. |
-| Script | `ayon_api.upload_addon_zip(<path to the zip>)` with the [Python API](../api/python.md), then `ayon_api.trigger_server_restart()`. |
+| Web app | **Upload addons** on the [Addons](../../reference/web-ui/studio/addons.md) or [Bundles](../../reference/web-ui/studio/bundles.md) tab of Studio settings. |
+| Script | `ayon_api.upload_addon_zip(<path to the zip>)` with the [Python API](../api/python.md). After uploading a version again, also `ayon_api.trigger_server_restart()`. |
 
-The server installs the package into its `addons` folder as `<name>/<version>/` and needs a restart to load it: after an upload, the app menu shows **Restart Required**. A bundle then puts the new version into use.
+The server installs the package into its `addons` folder as `<name>/<version>/` and loads a new version at once. When a restart is needed, for example because the version was installed before, the app menu shows **Restart Required**, see [Loading a new version without a restart](server.md#loading-a-new-version-without-a-restart). A bundle then puts the new version into use.
 
 ## Develop an addon
 
@@ -148,5 +148,5 @@ The tools for developing an addon are listed in [Requirements](../requirements.m
 - [Files](files.md)
 - [Developer mode](../developer-mode.md)
 - [Requirements](../requirements.md)
-- [Bundles](../../ayon/how-ayon-works/bundles.md)
-- [Addons catalogue](../../addons/index.md)
+- [Bundles](../../reference/server/bundles.md)
+- [Addons catalogue](../../reference/addons/index.md)

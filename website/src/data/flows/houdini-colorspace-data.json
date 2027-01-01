@@ -227,7 +227,7 @@
           "title": "colorspaceData (review out)",
           "subtitle": "ExtractReview · +0.02",
           "status": "warn",
-          "now": "colorspaceData is copied from the input representation. With the default output definitions the media is encoded with FFmpeg arguments -apply_trc gamma22 and BT.709 flags, so the copied colorspace describes the source image, not the encoded media. It runs for instances with the review family, on representations tagged review.",
+          "now": "colorspaceData is copied from the input representation. With the default output definitions the media is encoded without a color conversion, and the movie gets BT.709 flags, so the copied colorspace describes the source image, not the encoded media. It runs for instances with the review family, on representations tagged review.",
           "expected": "Colorspace of the encoded media (for example Rec.709).",
           "keys": [
             "rcs",
@@ -378,7 +378,7 @@
           "title": "colorspaceData (review out)",
           "subtitle": "ExtractReview · +0.02",
           "status": "warn",
-          "now": "colorspaceData is copied from the input representation. With the default output definitions the media is encoded with FFmpeg arguments -apply_trc gamma22 and BT.709 flags, so the copied colorspace describes the source image, not the encoded media. It runs for instances with the review family, on representations tagged review.",
+          "now": "colorspaceData is copied from the input representation. With the default output definitions the media is encoded without a color conversion, and the movie gets BT.709 flags, so the copied colorspace describes the source image, not the encoded media. It runs for instances with the review family, on representations tagged review.",
           "expected": "Colorspace of the encoded media (for example Rec.709).",
           "keys": [
             "rcs",
@@ -485,7 +485,7 @@
           "title": "colorspaceData (review out)",
           "subtitle": "ExtractReview · +0.02",
           "status": "warn",
-          "now": "colorspaceData is copied from the input representation. With the default output definitions the media is encoded with FFmpeg arguments -apply_trc gamma22 and BT.709 flags, so the copied colorspace describes the source image, not the encoded media. For this product type it runs only when a transcode output adds the review tag.",
+          "now": "colorspaceData is copied from the input representation. With the default output definitions the media is encoded without a color conversion, and the movie gets BT.709 flags, so the copied colorspace describes the source image, not the encoded media. For this product type it runs only when a transcode output adds the review tag.",
           "expected": "Colorspace of the encoded media (for example Rec.709).",
           "keys": [
             "rcs",

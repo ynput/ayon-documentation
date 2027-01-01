@@ -2,7 +2,7 @@
 title: Host integration and pipeline plugins
 sidebar_label: Host integration and plugins
 description: "How an application (host) is integrated into AYON and how pipeline plugins are written: the host addon (IHostAddon, workfile extensions, add_implementation_envs, launch hooks), the client folder layout, the host class (HostBase with IWorkfileHost, ILoadHost and IPublishHost) and install_host, the AYON context and its environment variables, creators (CreateContext, CreatedInstance, Creator, AutoCreator, HiddenCreator), publish plugins (pyblish orders, families and hosts filters, PublishValidationError and XML help files, repair actions, optional plugins, attribute definitions, settings applied to plugins, color-managed extractors), and loaders with containers and the load workflow."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/addon/interfaces.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/host/abstract.py
@@ -31,7 +31,7 @@ sources:
 
 # Host integration and pipeline plugins
 
-A host is an application that AYON integrates, such as Maya, Nuke or Photoshop. A host integration is an addon whose client code prepares the launch of the application, runs inside it, and provides pipeline plugins: creators, publish plugins and loaders. This page describes the developer side. The artist side of publishing is described in [Publishing](../../pipeline/publishing.md); addon classes and interfaces in general are described in [Client side](client.md).
+A host is an application that AYON integrates, such as Maya, Nuke or Photoshop. A host integration is an addon whose client code prepares the launch of the application, runs inside it, and provides pipeline plugins: creators, publish plugins and loaders. This page describes the developer side. The artist side of publishing is described in [Publishing](../../reference/pipeline/publishing.md); addon classes and interfaces in general are described in [Client side](client.md).
 
 ## How a host starts
 
@@ -71,7 +71,7 @@ class MayaAddon(AYONAddon, IHostAddon):
 
 | Member | Required | Used by |
 |---|---|---|
-| `host_name` | Yes | The name of the integration. It must match the **Host name** of the application group in the [Applications addon settings](../../addons/essentials/applications/settings.md) and `app_host_name` in [package.py](overview.md#packagepy). |
+| `host_name` | Yes | The name of the integration. It must match the **Host name** of the application group in the [Applications addon settings](../../reference/addons/applications/settings.md) and `app_host_name` in [package.py](overview.md#packagepy). |
 | `get_workfile_extensions()` | No | The Applications addon, to find the last workfile of the task at launch. The first extension is used for a new workfile name. |
 | `add_implementation_envs(env, app)` | No | The Applications addon, while it prepares the environment of the application. It changes `env` in place. Typical use: add the startup folder to `PYTHONPATH`. |
 | `get_launch_hook_paths(app)` | No | The Applications addon collects it from every enabled addon, not only host addons. Returns folders with launch hooks. |
@@ -126,9 +126,12 @@ The host class represents the integration inside the running application. It inh
 | Class | Required methods | Optional methods | Enables |
 |---|---|---|---|
 | `HostBase` | `name` (class attribute, for example `"maya"`) | `install()`, `get_app_information()`, `get_context_title()`, `maintained_selection()`, `get_current_context()` and `set_current_context()` (the defaults use the `AYON_*` environment variables) | Registration of the host. |
-| `IWorkfileHost` | `open_workfile(filepath)`, `save_workfile(dst_path=None)`, `get_current_workfile()` | `workfile_has_unsaved_changes()`, `get_workfile_extensions()` | The Workfiles tool. |
-| `ILoadHost` | `get_containers()` | | The Scene Inventory, and update, switch and remove of loaded content. |
-| `IPublishHost` | `get_context_data()`, `update_context_data(data, changes)` | | The Publisher. Context data holds values that belong to no instance, such as the toggles of optional context plugins. |
+| `IWorkfileHost` | `open_workfile(filepath)`, `save_workfile(dst_path=None)`, `get_current_workfile()` | `workfile_has_unsaved_changes()`, `get_workfile_extensions()`, `get_workfile_save_extensions()` when the application can open more extensions than it saves | The [Workfiles](../../reference/pipeline/workfiles.md) tool. |
+| `ILoadHost` | `get_containers()` | | The [Scene Inventory](../../reference/pipeline/scene-inventory.md), and update, switch and remove of loaded content. |
+| `IPublishHost` | `get_context_data()`, `update_context_data(data, changes)` | | The [Publisher](../../reference/pipeline/publisher.md). Context data holds values that belong to no instance, such as the toggles of optional context plugins. |
+| `ITaskInUseHost` | None. The host also needs `IWorkfileHost`, and calls `install_task_usage_tracker` from `ayon_core.pipeline.workfile.task_usage` when the application runs with its interface | `get_task_usage_contexts()`, `show_task_in_use_notice(notice)` | A notice when other users work on the same task. |
+
+A workfile method can raise `WorkfileError` from `ayon_core.host` for a problem the artist can solve: the Workfiles tool shows its message.
 
 The older method names (`open_file`, `save_file`, `current_file`, `has_unsaved_changes`, `file_extensions`, `ls`) still work but are deprecated.
 
@@ -222,7 +225,7 @@ for container in host.get_containers():
 
 ## Creators
 
-Creators define what is published: they make publish instances and store them in the scene. Each host decides how; Maya stores an instance as an object set with attributes, see [Where instances live](../../pipeline/publishing.md#where-instances-live).
+Creators define what is published: they make publish instances and store them in the scene. Each host decides how; Maya stores an instance as an object set with attributes, see [Where instances live](../../reference/pipeline/publishing.md#where-instances-live).
 
 ### CreateContext and CreatedInstance
 
@@ -242,7 +245,7 @@ Creators define what is published: they make publish instances and store them in
 |---|---|
 | `id` | Marks the data as an instance (`ayon.create.instance`). |
 | `instance_id` | Unique id, generated on creation. |
-| `productType`, `productBaseType` | See [Product types](../../pipeline/product-types.md#product-type-variant-and-product-name). |
+| `productType`, `productBaseType` | See [Product types](../../reference/pipeline/product-types.md#product-type-variant-and-product-name). |
 | `creator_identifier` | Identifier of the creator that owns the instance. |
 | `creator_attributes` | Values of the creator's instance attribute definitions. |
 | `publish_attributes` | Values of publish plugin attribute definitions, per plugin class name. |
@@ -264,8 +267,9 @@ Each creator implements `create()`, `collect_instances()`, `update_instances(upd
 | Attribute or method | Meaning |
 |---|---|
 | `identifier` | Unique id. Defaults to the product base type. |
-| `product_base_type`, `product_type` | The type the creator makes. |
+| `product_base_type` | Required. The type the creator makes. `product_type` is deprecated and returns the same value. |
 | `label`, `icon`, `description`, `detailed_description` | Shown in the Publisher. |
+| `product_type_items` | Product types offered for this creator, usually from its settings. The chosen one is in `instance_data["productType"]`, see [Product types](../../reference/pipeline/product-types.md#product-type-variant-and-product-name). |
 | `default_variants`, `default_variant` | Variants offered in the Create tab. |
 | `get_instance_attr_defs()` | Per-instance options, stored in `creator_attributes`. |
 | `get_pre_create_attr_defs()` | Options shown before creation, passed as `pre_create_data`. |
@@ -291,7 +295,6 @@ class CreateModel(Creator):
     identifier = "myhost.model"
     label = "Model"
     product_base_type = "model"
-    product_type = product_base_type
     icon = "cube"
     default_variants = ["Main", "Proxy"]
     settings_category = "myhost"
@@ -307,7 +310,7 @@ class CreateModel(Creator):
         node = lib.create_set(product_name, members)
         instance_data["instance_node"] = node
         instance = CreatedInstance(
-            product_type=self.product_type,
+            product_type=instance_data.get("productType") or self.product_base_type,
             product_name=product_name,
             data=instance_data,
             creator=self,
@@ -348,7 +351,7 @@ Publish plugins are [pyblish](https://github.com/pyblish/pyblish-base) plugins. 
 | `hosts` | The plugin runs only when one of these hosts is registered with pyblish. |
 | `targets` | The plugin runs only for these targets, for example `local` or `farm`. |
 | `label` | Shown in the Publisher. |
-| `enabled`, `active`, `optional` | See [Skipping and partial publishes](../../pipeline/publishing.md#skipping-and-partial-publishes). |
+| `enabled`, `active`, `optional` | See [Skipping and partial publishes](../../reference/pipeline/publishing.md#skipping-and-partial-publishes). |
 
 A `pyblish.api.InstancePlugin` runs `process(self, instance)` once per matching instance. A `pyblish.api.ContextPlugin` runs `process(self, context)` once per publish. Extractors usually inherit `ayon_core.pipeline.publish.Extractor`, whose `staging_dir(instance)` returns the staging directory. An extractor adds its files to `instance.data["representations"]` as dictionaries with `name`, `ext`, `files` and `stagingDir`; the integrator publishes them.
 
@@ -459,7 +462,7 @@ class ExtractComposite(ExtractROP, publish.ColormanagedPyblishPluginMixin):
             )
 ```
 
-What happens with `colorspaceData` afterwards, and where the config comes from, is described in [Color management in publishing](../../pipeline/color-management-in-publishing.md) and [Color management on launch](../../pipeline/color-management-on-launch.md#data-the-host-integration-reads).
+What happens with `colorspaceData` afterwards, and where the config comes from, is described in [Color management in publishing](../../reference/pipeline/color-management-in-publishing.md) and [Color management on launch](../../reference/pipeline/color-management-on-launch.md#data-the-host-integration-reads).
 
 ## Loaders
 
@@ -482,7 +485,7 @@ A loader brings a published representation into the scene. It subclasses `Loader
 
 ### Containers
 
-A loader marks what it loaded as a container: an object in the scene with metadata. `host.get_containers()` returns one dictionary per container, and the Scene Inventory builds its list from them.
+A loader marks what it loaded as a container: an object in the scene with metadata. `host.get_containers()` returns one dictionary per container, and the [Scene Inventory](../../reference/pipeline/scene-inventory.md) builds its list from them.
 
 | Key | Meaning |
 |---|---|
@@ -497,7 +500,7 @@ Writing the container is host-specific. Maya's `containerise()` in [api/pipeline
 
 ### Load workflow
 
-1. The Loader discovers the loader plugins and offers those compatible with the selected representation: matching product type, representation name and extension.
+1. The [Loader](../../reference/pipeline/loader.md) discovers the loader plugins and offers those compatible with the selected representation: matching product type, representation name and extension.
 2. The chosen loader's `load()` receives the representation context. The product name is used as `name` when none is given.
 3. The loader adds the content to the scene and writes the container metadata.
 4. The Scene Inventory lists `host.get_containers()` and compares each container's representation with the latest version.
@@ -555,7 +558,8 @@ class AlembicLoader(LoaderPlugin):
 - [Addon overview and packaging](overview.md)
 - [Client side](client.md)
 - [Server side](server.md)
-- [Publishing](../../pipeline/publishing.md)
-- [Product types](../../pipeline/product-types.md)
-- [Applications addon](../../addons/essentials/applications/index.md)
-- [Maya addon](../../addons/3d-applications/maya/index.md)
+- [Publishing](../../reference/pipeline/publishing.md)
+- [Publisher](../../reference/pipeline/publisher.md)
+- [Product types](../../reference/pipeline/product-types.md)
+- [Applications addon](../../reference/addons/applications/index.md)
+- [Maya addon](../../reference/addons/maya/index.md)

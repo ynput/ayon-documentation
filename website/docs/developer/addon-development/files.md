@@ -2,7 +2,7 @@
 title: Addon files
 sidebar_label: Files
 description: "Files of an AYON addon: the private and public folders shipped in the package (the URLs the server serves them at, who can access each, the client code package private/client.zip, downloading private files with ayon_api, serving them from another location), and addon data, files uploaded to the addon that every version uses, usually stored in /storage/addons/<addon name> (for example Slater templates and registered workflows)."
-verified: 2026-11-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/api/static.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/addon.py
@@ -37,7 +37,7 @@ Public files suit icons and other files that external services or the web app lo
 
 Addon data is files that users upload to an addon, for example slate templates or workflows. Every version of the addon uses the same addon data. The addon's server code stores it and serves it through its own [endpoints](server.md#endpoints).
 
-The usual place is `/storage/addons/<addon name>/`, in the server's own [storage folder](../../ayon/deployment/on-premise.md#storage-directory). The server does not enforce a location, but keeping to this one puts the files of all addons in one known place, which makes them easy to find when debugging or backing up the server. For example, the [Slater](../../addons/pipeline-features/slater/index.md) addon keeps its slate templates in `/storage/addons/slater/templates`, and the [Workflow](../../addons/automation/workflow/index.md) addon its registered workflows in `/storage/addons/workflow/registered_workflows`.
+The usual place is `/storage/addons/<addon name>/`, in the server's own [storage folder](../../reference/server/configuration.md#storage-directory). The server does not enforce a location, but keeping to this one puts the files of all addons in one known place, which makes them easy to find when debugging or backing up the server. For example, the [Slater](../../reference/addons/slater/index.md) addon keeps its slate templates in `/storage/addons/slater/templates`, and the [Workflow](../../reference/addons/workflow/index.md) addon its registered workflows in `/storage/addons/workflow/registered_workflows`.
 
 ## Related
 

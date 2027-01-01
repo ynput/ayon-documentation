@@ -1,6 +1,6 @@
 "use strict";
 // Run with: node src/components/TemplateExplorer/resolve.test.js
-// Checks the resolver against the worked examples of docs/pipeline/naming-conventions.md.
+// Checks the resolver against the worked examples of docs/reference/pipeline/naming-conventions.md.
 const assert = require("assert");
 const data = require("../../data/templates/naming.json");
 const { resolveAll, resolveTemplate, defaultValues, formatValue, TRANSFORMS } = require("./resolve");

@@ -1,6 +1,6 @@
 /**
  * App menu: a 9-dot button at the right end of the navbar that opens a list of links to the
- * other AYON places (website, cloud, playground, help center, feedback, community and the
+ * other AYON places (website, cloud, playground, feedback, community and the
  * social accounts), like the app menu of the AYON web app. It replaces the bar that sat above
  * the navbar. Plain links, so crawlers see them too.
  *
@@ -19,10 +19,7 @@ const GROUPS = [
         { label: "Try AYON", href: "https://playground.ayon.app/", icon: "play_circle" },
     ],
     [
-        { label: "Help center", href: "https://help.ayon.app/", icon: "help" },
         { label: "Feedback", href: "https://feedback.ayon.app/", icon: "lightbulb" },
-    ],
-    [
         { label: "Community", href: "https://community.ynput.io/", icon: "forum" },
         { label: "Discord", href: "https://discord.gg/ynput", Svg: Discord },
         { label: "GitHub", href: "https://github.com/ynput", Svg: Github },

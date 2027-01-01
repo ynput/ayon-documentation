@@ -624,3 +624,151 @@ foreignObject .material-symbols-outlined {
 [data-theme="light"] .theme-image--dark {
     display: none;
 }
+
+/* ---------- Left sidebar (src/components/NavRail) ----------
+   The layout of the AYON web app's new navigation: a frame in surface-container-low round the
+   sidebar and the page. In the frame, the top bar has the logo on the left, and the search, the
+   theme picker and the app menu on the right. The page is a panel in the background colour, 6px
+   from the sidebar, rounded at its top-left corner, with the tab row at its top. The page list,
+   the page and its table of contents are cards inside the panel. The tab row shows only the tabs of
+   the active place (html[data-rail]); the home page has no tabs. Below 997px there is no sidebar:
+   the navbar is as before, and its menu lists the places and the tabs of the active one. */
+:root {
+    --ayon-rail-width: 76px;
+    --ayon-topbar-height: 52px;
+    --ayon-tabrow-height: 46px;
+    --ayon-page-left: calc(var(--ayon-rail-width) + 12px);
+}
+@media (min-width: 997px) {
+    html[data-rail] {
+        --ifm-navbar-height: calc(var(--ayon-topbar-height) + var(--ayon-tabrow-height));
+    }
+    /* no tabs on the home page: only the panel's top edge is left of the row */
+    html[data-rail="home"] {
+        --ayon-tabrow-height: 12px;
+    }
+    html[data-rail] body {
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+
+    /* the navbar holds the top bar and the tab row under it */
+    html[data-rail] .navbar {
+        height: var(--ifm-navbar-height);
+        padding: 0;
+        display: block;
+        border-bottom: none;
+        box-shadow: none;
+    }
+    html[data-rail] .navbar__inner {
+        position: absolute;
+        left: var(--ayon-page-left);
+        right: 0;
+        bottom: 0;
+        /* Infima's width: 100% would win over left and right */
+        width: auto;
+        height: var(--ayon-tabrow-height);
+        padding: 0 12px;
+        background-color: var(--md-sys-color-background);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-right: none;
+        border-top-left-radius: 12px;
+    }
+    html[data-rail="home"] .navbar__inner {
+        border-bottom: none;
+    }
+    /* the logo in the top bar, above the sidebar */
+    html[data-rail] .navbar__items > .custom-logo {
+        position: absolute;
+        top: calc(-1 * var(--ayon-topbar-height));
+        left: calc(14px - var(--ayon-page-left));
+        height: var(--ayon-topbar-height);
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+    html[data-rail] .navbar__items > .custom-logo img {
+        height: 1.75rem;
+    }
+    /* search, theme picker and app menu at the top bar's right */
+    html[data-rail] .navbar__items--right {
+        position: absolute;
+        top: calc(-1 * var(--ayon-topbar-height));
+        right: 12px;
+        height: var(--ayon-topbar-height);
+        align-items: center;
+    }
+    html[data-rail] .navbar .navbar__search-input {
+        width: 16rem;
+    }
+    /* each place has few tabs, so they keep one size at every width */
+    html[data-rail] .navbar__items > .navbar__item.navbar__link {
+        font-size: 14px;
+        line-height: 20px;
+        padding: 0 0.6rem;
+    }
+
+    /* the page continues the panel under the tab row */
+    html[data-rail] .main-wrapper {
+        margin-left: var(--ayon-page-left);
+        background-color: var(--md-sys-color-background);
+        border-left: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    /* the page list: a card inset from the panel's edges, a step darker than the panel */
+    html[data-rail] .theme-doc-sidebar-container {
+        background-color: transparent;
+        border-right: none;
+    }
+    html[data-rail] .theme-doc-sidebar-container .menu {
+        margin: 8px 0 8px 8px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+
+    /* the page and its table of contents: two more cards, 8px apart */
+    html[data-rail] main[class*="docMainContainer"] > .container {
+        max-width: none;
+        /* over Infima's padding-top--md and padding-bottom--lg, which are !important */
+        padding: 8px !important;
+    }
+    html[data-rail] main[class*="docMainContainer"] > .container > .row {
+        flex-wrap: nowrap;
+        gap: 8px;
+        margin: 0;
+    }
+    html[data-rail] main[class*="docMainContainer"] [class*="docItemCol"] {
+        flex: 1 1 0;
+        min-width: 0;
+        /* over Docusaurus's 75% (!important), which keeps room for a table of contents even when
+           the page has none */
+        max-width: none !important;
+        padding: 16px 32px 32px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+    html[data-rail] main[class*="docMainContainer"] > .container > .row > .col--3 {
+        flex: 0 0 240px;
+        max-width: 240px;
+        padding: 16px 8px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+    html[data-rail] main[class*="docMainContainer"] .table-of-contents {
+        border-left: none;
+    }
+    html[data-rail] main[class*="docMainContainer"] [class*="generatedIndexPage"] {
+        max-width: none !important;
+        padding: 16px 32px 32px;
+        border-radius: 8px;
+        background-color: var(--md-sys-color-surface-container-low);
+    }
+}
+/* the tab row (and, on narrow screens, the menu) shows only the tabs of the active place. On the
+   home page the menu starts with the places alone. */
+html[data-rail="home"] .navbar .rail-tab,
+html[data-rail="guides"] .navbar .rail-tab:not(.rail-guides),
+html[data-rail="reference"] .navbar .rail-tab:not(.rail-reference),
+html[data-rail="developer"] .navbar .rail-tab:not(.rail-developer),
+html[data-rail="api"] .navbar .rail-tab:not(.rail-api) {
+    display: none;
+}

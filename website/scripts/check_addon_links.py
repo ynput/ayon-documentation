@@ -23,7 +23,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-ADDONS = Path(__file__).resolve().parent.parent / "docs" / "addons"
+ADDONS = Path(__file__).resolve().parent.parent / "docs" / "reference" / "addons"
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 URL = re.compile(r"https?://[^\s)>\]\"'`]+")
 
@@ -88,7 +88,7 @@ def main() -> int:
     urls: dict[str, list[str]] = {}
     flags: dict[str, bool] = {}
     private_flags: dict[str, bool] = {}
-    for page in sorted(ADDONS.glob("*/*/*.md")):
+    for page in sorted(ADDONS.glob("*/*.md")):
         text = page.read_text(encoding="utf-8").replace("\r\n", "\n")
         fm = front_matter(text)
         rel = page.relative_to(ADDONS).as_posix()

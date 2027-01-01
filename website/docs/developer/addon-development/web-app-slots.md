@@ -1,8 +1,8 @@
 ---
 title: Web app slots
 sidebar_label: Web app slots
-description: "Extending the AYON web app from an addon through slots: what slots and contributions are, the slots of the web app (header, details panel, project and dashboard pages, project table, menus, columns, shortcuts, users, profile, app service) and the context each one passes, writing the manifest with @ynput/ayon-addon, building with the ayonAddon Vite plugin and frontend_modules, what a contribution can use, slots declared by addons, the ayon-addon CLI and dev shell, and the slot inspector of developer mode with its Copy AI prompt."
-verified: 2026-11-24
+description: "Extending the AYON web app from an addon through slots: what slots and contributions are, the slots of the web app (header, details panel, project and dashboard pages, project table, lists, menus, columns, shortcuts, users, profile, addon settings, bundles, project search, app service) and the context each one passes, writing the manifest with @ynput/ayon-addon, building with the ayonAddon Vite plugin and frontend_modules, what a contribution can use, slots declared by addons, the ayon-addon CLI and dev shell, and the slot inspector of developer mode with its Copy AI prompt."
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-frontend/tree/develop/addon
   - https://github.com/ynput/ayon-frontend/blob/develop/addon/AGENTS.md
@@ -30,7 +30,7 @@ A contribution has two parts:
 - **The description**: the slot, an `id` and fields such as a label, an icon or where it shows. AYON reads it when the web app starts, without loading any of the addon's code.
 - **The pieces**: the code, loaded only when the slot needs it. A piece is a `component` (drawn in the slot), `run` (a function, for menu items), `dialog`, `menu`, `popover`, `cell` or `fetchValues` (for table columns).
 
-The `id` starts with a letter and holds letters, digits and `_`, unique within the slot. AYON keeps the contribution as `<addon name>.<id>`. An optional `minExposureLevel` (guest 100, user 500, manager 700, admin 900) hides it from lower roles; it only hides the interface and does not protect data.
+The `id` starts with a letter and holds letters, digits and `_`, unique within the slot. AYON keeps the contribution as `<addon name>.<id>`. An optional `minExposureLevel` hides it from lower roles: set it with `EXPOSURE.user`, `EXPOSURE.manager` or `EXPOSURE.admin`, imported from `@ynput/ayon-addon`; it only hides the interface and does not protect data.
 
 Every slot passes a context: the `slot`, the `user` (name, full name, email, admin, manager, guest, service and developer flags), and the values of that place. A component gets the context as props, and components below it call `useSlot()`; a `run` or `menu` piece gets it as its argument.
 
@@ -42,21 +42,27 @@ The helper in brackets is the manifest function for the slot.
 |---|---|---|---|
 | `project.page` (`projectPage`) | A tab on the project page, at `/projects/<project>/<id>` | `project`, `projectName`, `slicer`, `projectFolders`, `views` | component |
 | `studio.page` (`studioPage`) | A tab on Home, at `/dashboard/<id>` | `selectedProjects`, `views` | component |
-| `header.item` (`headerItem`) | A button in the App header, left (with its label) or right (an icon) | `projectName`, `navigate` | one of a link (`to`), run, dialog, menu, popover or component |
+| `header.item` (`headerItem`) | A button in the [App header](../../reference/web-ui/app-header.md), left (with its label) or right (an icon) | `projectName`, `navigate` | one of a link (`to`), run, dialog, menu, popover or component |
 | `detailsPanel.tab` (`detailsPanelTab`) | A tab in the details panel, for chosen entity types | `scope` (overview, dashboard, inbox, …), `projectName`, `entityType`, `entities` | component |
-| `detailsPanel.menuItem` (`detailsPanelMenuItem`) | An item in the details panel's more menu | `projectName`, `entityType`, `entities` | run |
+| `detailsPanel.menuItem` (`detailsPanelMenuItem`) | An item in the details panel's more menu, or with `pinned` a button in its header | `projectName`, `entityType`, `entities` | run or dialog |
+| `activityFeed.headerItem` (`activityFeedHeaderItem`) | A button in the header of the details panel's Activity tab | `projectName`, `entityType`, `entities`, `filter`, `entityListId`, `navigate` | one of a link (`to`), run, dialog, menu, popover or component |
 | `listDetails.tab` (`listDetailsTab`) | A tab in the details panel of a list, in Lists, Reviews and the review session | `list`, `scope`, `projectName` | component |
-| `projectList.menuItem` (`projectListMenuItem`) | An item in the project list's right-click or more menu | `projectNames`, `menu` | run |
-| `slicer.menuItem` (`slicerMenuItem`) | An item in the slicer's menus | `sliceType`, `selected`, `entities`, `menu`, `projectName` | run |
-| `entityMenuItem` (`entityMenuItem`) | An item in the right-click menu of the project table's cells | `page`, `entities`, `projectName`, `tableState` | run |
+| `projectList.menuItem` (`projectListMenuItem`) | An item in the project list's right-click or more menu | `projectNames`, `menu` | run or dialog |
+| `lists.menuItem` (`listsMenuItem`) | An item in the menus of the lists panel, on the Lists and Reviews pages | `listIds`, `entityListType`, `menu`, `projectName` | run or dialog |
+| `slicer.menuItem` (`slicerMenuItem`) | An item in the slicer's menus | `sliceType`, `selected`, `entities`, `menu`, `projectName` | run or dialog |
+| `entityMenuItem` (`entityMenuItem`) | An item in the right-click menu of the project table's cells | `page`, `entities`, `projectName`, `tableState` | run or dialog |
 | `projectTable.toolbarItem` (`projectTableToolbarItem`) | A button in the project table's toolbar, before **Customize** | `page`, `list`, `projectName`, `navigate`, `tableState` | run, dialog, menu, popover or component |
 | `projectTable.columnMenuItem` (`projectTableColumnMenuItem`) | An item in a column header's more menu | `page`, `columnId`, `columnLabel`, `groupField`, `projectName`, `tableState` | run or dialog |
 | `projectTable.customizeSection` (`projectTableCustomizeSection`) | A section in the **Customize** panel | `page`, `projectName` | component |
 | `tableColumn` (`tableColumn`) | A read-only column, hidden until the user shows it | `page`, `entity`, `value`, `projectName` | cell, and fetchValues to load the values |
 | `table.shortcut` (`tableShortcut`) | A keyboard shortcut on table cells, such as `shift+mod+c` | `table`, `projectName`, `rows`, `entities`, `focused`, `cells`, `tableState` | run or dialog |
-| `userDetails.section` (`userDetailsSection`) | A section in the details of the Users page | `readOnly`, `users` | component |
-| `userDetails.menuItem` (`userDetailsMenuItem`) | An item in the user details' more menu | `readOnly`, `users` | run |
-| `profile.section` (`profileSection`) | A section on the Profile page | none | component |
+| `userDetails.section` (`userDetailsSection`) | A section in the details of the [Users](../../reference/web-ui/studio/users.md) page | `readOnly`, `users` | component |
+| `userDetails.menuItem` (`userDetailsMenuItem`) | An item in the user details' more menu or in the right-click menu of the users table | `readOnly`, `users`, `menu` | run |
+| `profile.section` (`profileSection`) | A section on the [Profile](../../reference/web-ui/account/profile.md) page | none | component |
+| `addonSettings.section` (`addonSettingsSection`) | A section above the settings, in the studio and project settings | `addons`, `projectName`, `schemas`, `selected`, the unsaved changes and functions to change them | component |
+| `addonSettings.tab` (`addonSettingsTab`) | A tab in the side panel of the studio and project settings, after **Changes** | The same as `addonSettings.section` | component |
+| `bundles.section` (`bundlesSection`) | A section on the [Bundles](../../reference/web-ui/studio/bundles.md) page, for the selected bundles | `bundles`, `selected`, `selectBundle` | component |
+| `projectSearch.pick` (`projectSearchPick`) | The search bar of the entity picker and its results. The web app uses the first contribution | `entityTypes`, `query`, `reviewablesOnly`, `multiSelect`, `selectedIds`, `projectName` and the callbacks of the picker | component |
 | `app.service` (`appService`) | A component mounted once for the whole web app, drawing nothing, for background work | `projectName` | component |
 
 The full reference of every slot, with its fields and an example, is the `AGENTS.md` shipped in the `@ynput/ayon-addon` package, also listed by `ayon-addon slots`.
@@ -120,7 +126,7 @@ Everything below comes from `@ynput/ayon-addon`:
 | Area | Exports |
 |---|---|
 | The slot | `useSlot` (the context of the slot the component is in), `useContributions`, `SlotOutlet` and `useSlotMenuItems` (to show a slot's contributions), `runContribution` |
-| Navigation and panels | `navigate`, `entityUrl`, `navigateToEntity`, `openDetails`, `closeDetails`, `openViewer`, `openImport` (AYON's CSV and Excel import), the router's `Link`, `useLocation`, `useNavigate`, `useParams`, `useSearchParams` |
+| Navigation and panels | `navigate`, `entityUrl`, `navigateToEntity`, `openDetails`, `closeDetails`, `openViewer`, `openImport` (AYON's CSV and Excel import, also with file types of the addon), the router's `Link`, `useLocation`, `useNavigate`, `useParams`, `useSearchParams` |
 | Ready-made interface | `EntityTable` (the read-only project table), `EntityPicker`, `ListPicker`, `TabbedPanel` (AYON's panel with tabs), `PanelTabHeader`, `MoreMenu`, `useContextMenu`, `ProjectPageLayout`, `StudioPageLayout`, `Slicer`, `ProjectList` |
 | Table columns | `refreshTableColumn`, `addonColumnId`, `cellValue` |
 | App state | `dispatch` (AYON's store), `useUser`, `toast`, `useQueryParam` and `useQueryParams` |
@@ -177,8 +183,8 @@ The prompt names only the slot. The assistant finds the rest in the packages: `@
 
 | Package | Version | Use |
 |---|---|---|
-| `@ynput/ayon-addon` | 2.1.1 | Slots, manifest helpers and the web app's exports |
-| `@ynput/ayon-addon-dev` | 0.6.3 | Vite plugin, `ayon-addon` command, dev shell, ESLint preset |
+| `@ynput/ayon-addon` | 2.5.0 | Slots, manifest helpers and the web app's exports |
+| `@ynput/ayon-addon-dev` | 0.7.5 | Vite plugin, `ayon-addon` command, dev shell, ESLint preset |
 
 Both use the Functional Source License (FSL-1.1-ALv2). An addon that uses newer slots or exports raises its minimum AYON server version accordingly.
 
@@ -187,3 +193,4 @@ Both use the Functional Source License (FSL-1.1-ALv2). An addon that uses newer 
 - [Addon frontend](frontend.md): iframe pages with `frontend_scopes`
 - [Server addon](server.md)
 - [Developer mode](../developer-mode.md)
+- [App header](../../reference/web-ui/app-header.md)

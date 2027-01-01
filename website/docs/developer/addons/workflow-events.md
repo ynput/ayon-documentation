@@ -54,7 +54,7 @@ setting decides which event it emits, and so where the workflow runs:
   event processor runs the workflow.
 
 For setup steps, see
-[Simple actions](../../addons/automation/workflow/settings.md#simple-actions).
+[Simple actions](../../reference/addons/workflow/settings.md#simple-actions).
 
 To react to other event topics, you can write your own trigger node. See
 [Reference: creating your own EventTrigger or OnSchedule input node](#reference-creating-your-own-eventtrigger-or-onschedule-input-node).
@@ -93,7 +93,7 @@ in the Node Authoring Guide.
 Spawn the Workflow Event Processor from the Services page. This requires
 registry credentials, which are currently provided on request, so reach out
 to support to get them. For setup steps, see
-[WorkflowEventProcessor service](../../addons/automation/workflow/index.md#workfloweventprocessor).
+[WorkflowEventProcessor service](../../reference/addons/workflow/index.md#workfloweventprocessor).
 
 ### Through the CLI
 
@@ -138,7 +138,7 @@ Registering uploads a workflow to the server, so the event processor can run
 it. You can register a workflow in two ways:
 
 - **From the Workflow editor**, as shown in
-  [Demo workflows](../../addons/automation/workflow/index.md#demo-workflows).
+  [Demo workflows](../../reference/addons/workflow/index.md#demo-workflows).
 - **Through the API**, with the `api/addons/workflow/{version}/upload`
   endpoint, where `{version}` is the addon version (for example, `0.4.4`).
 
@@ -156,9 +156,9 @@ Event-triggered workflow demos are available in the
 [`ayon-workflow-nodes` repository](https://github.com/ynput/ayon-workflow-nodes/tree/develop/demo/workflow_from_events).
 They also ship with the addon. By default, you can find them at:
 
-- Windows: `C:\Users\YOUR_USER\AppData\Local\Ynput\AYON\addons\workflow_X.X.X\ayon_workflow\demo\workflow_from_events`
-- Linux: `~/.local/share/Ynput/AYON/addons/workflow_X.X.X/ayon_workflow/demo/workflow_from_events`
-- macOS: `~/Library/Application Support/Ynput/AYON/addons/workflow_X.X.X/ayon_workflow/demo/workflow_from_events`
+- Windows: `C:\Users\YOUR_USER\AppData\Local\Ynput\AYON\addons\workflow_X.X.X\ayon_workflow\plugins\demo\workflow_from_events`
+- Linux: `~/.local/share/AYON/addons/workflow_X.X.X/ayon_workflow/plugins/demo/workflow_from_events`
+- macOS: `~/Library/Application Support/AYON/addons/workflow_X.X.X/ayon_workflow/plugins/demo/workflow_from_events`
 
 | File | Trigger node | What it does |
 | --- | --- | --- |
@@ -172,7 +172,7 @@ The demos that dispatch to Deadline need a working Deadline setup, and an
 event processor [running through the CLI](#through-the-cli), since the AYON
 service can't dispatch to the farm. For step-by-step instructions and
 expected results, see
-[Workflow addon](../../addons/automation/workflow/index.md).
+[Workflow addon](../../reference/addons/workflow/index.md).
 
 ## Reference: creating your own EventTrigger or OnSchedule input node
 
@@ -183,8 +183,8 @@ subclassing one of these:
 - `OnSchedule`: For nodes that run on a cron schedule.
 - `EventTrigger`: For nodes that react to an AYON event. Each node handles its
   own event topic, so create one node per topic. For well-known event topics,
-  see
-  [Well known event topics](../server/event-system.md#well-known-event-topics).
+  see the
+  [Event Viewer](../../reference/web-ui/event-viewer.md).
 
 Trigger nodes are custom nodes like any other, so make them available to the
 Workflow addon the same way. See

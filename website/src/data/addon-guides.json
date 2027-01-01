@@ -1,0 +1,1690 @@
+{
+  "addons": {
+    "3dequalizer": {
+      "repo": "ayon-equalizer",
+      "api": "https://docs.ayon.dev/ayon-equalizer/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/3dequalizer"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/3dequalizer"
+        }
+      ]
+    },
+    "3dsmax": {
+      "repo": "ayon-3dsmax",
+      "api": "https://docs.ayon.dev/ayon-3dsmax/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/3dsmax"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/3dsmax"
+        }
+      ]
+    },
+    "3rd-party-binaries": {
+      "repo": "ayon-third-party",
+      "api": "https://docs.ayon.dev/ayon-third-party/latest/",
+      "guides": []
+    },
+    "after-effects": {
+      "repo": "ayon-aftereffects",
+      "api": "https://docs.ayon.dev/ayon-aftereffects/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/after-effects"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/after-effects"
+        }
+      ]
+    },
+    "airtable": {
+      "repo": "ayon-airtable",
+      "api": "https://docs.ayon.dev/ayon-airtable/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/trackers/airtable"
+        }
+      ]
+    },
+    "applications": {
+      "repo": "ayon-applications",
+      "api": "https://docs.ayon.dev/ayon-applications/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications-and-tools"
+        }
+      ]
+    },
+    "archival-tool": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/archival-tool"
+        }
+      ]
+    },
+    "batch-delivery": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Production",
+          "url": "/docs/guides/production/batch-delivery"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/batch-delivery"
+        }
+      ]
+    },
+    "batch-ingest": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/batch-ingest"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/batch-ingest"
+        }
+      ]
+    },
+    "blender": {
+      "repo": "ayon-blender",
+      "api": "https://docs.ayon.dev/ayon-blender/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/blender"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/blender"
+        }
+      ]
+    },
+    "celaction": {
+      "repo": "ayon-celaction",
+      "api": "https://docs.ayon.dev/ayon-celaction/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/celaction"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/celaction"
+        }
+      ]
+    },
+    "cinema4d": {
+      "repo": "ayon-cinema4d",
+      "api": "https://docs.ayon.dev/ayon-cinema4d/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/cinema4d"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/cinema4d"
+        }
+      ]
+    },
+    "clockify": {
+      "repo": "ayon-clockify",
+      "api": "https://docs.ayon.dev/ayon-clockify/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/clockify"
+        }
+      ]
+    },
+    "comfyui": {
+      "repo": "ayon-comfyui",
+      "api": "https://docs.ayon.dev/ayon-comfyui/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/comfyui"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/comfyui"
+        }
+      ]
+    },
+    "core": {
+      "repo": "ayon-core",
+      "api": "https://docs.ayon.dev/ayon-core/latest/",
+      "guides": []
+    },
+    "deadline": {
+      "repo": "ayon-deadline",
+      "api": "https://docs.ayon.dev/ayon-deadline/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/deadline"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/deadline"
+        }
+      ]
+    },
+    "deadline-cloud": {
+      "repo": "ayon-deadline-cloud",
+      "api": "https://docs.ayon.dev/ayon-deadline-cloud/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/deadline-cloud"
+        }
+      ]
+    },
+    "djv": {
+      "repo": "ayon-djv",
+      "api": "https://docs.ayon.dev/ayon-djv/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/djv"
+        }
+      ]
+    },
+    "flame": {
+      "repo": "ayon-flame",
+      "api": "https://docs.ayon.dev/ayon-flame/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/flame"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/flame"
+        }
+      ]
+    },
+    "flow-shotgrid": {
+      "repo": "ayon-shotgrid",
+      "api": "https://docs.ayon.dev/ayon-shotgrid/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/trackers/flow"
+        }
+      ]
+    },
+    "ftrack": {
+      "repo": "ayon-ftrack",
+      "api": "https://docs.ayon.dev/ayon-ftrack/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/ftrack"
+        },
+        {
+          "kind": "manage",
+          "audience": "Production",
+          "url": "/docs/guides/production/ftrack-projects"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/trackers/ftrack"
+        }
+      ]
+    },
+    "fusion": {
+      "repo": "ayon-fusion",
+      "api": "https://docs.ayon.dev/ayon-fusion/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/fusion"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/fusion"
+        }
+      ]
+    },
+    "harmony": {
+      "repo": "ayon-harmony",
+      "api": "https://docs.ayon.dev/ayon-harmony/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/harmony"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/harmony"
+        }
+      ]
+    },
+    "hibob": {
+      "repo": "ayon-hibob",
+      "api": "https://docs.ayon.dev/ayon-hibob/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/hibob"
+        }
+      ]
+    },
+    "hiero": {
+      "repo": "ayon-hiero",
+      "api": "https://docs.ayon.dev/ayon-hiero/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/hiero"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/hiero"
+        }
+      ]
+    },
+    "houdini": {
+      "repo": "ayon-houdini",
+      "api": "https://docs.ayon.dev/ayon-houdini/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/houdini"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/houdini"
+        }
+      ]
+    },
+    "jira": {
+      "repo": "ayon-jira",
+      "api": "https://docs.ayon.dev/ayon-jira/latest/",
+      "guides": []
+    },
+    "keycloak": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/sign-in/keycloak"
+        }
+      ]
+    },
+    "kitsu": {
+      "repo": "ayon-kitsu",
+      "api": "https://docs.ayon.dev/ayon-kitsu/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/kitsu"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/trackers/kitsu"
+        }
+      ]
+    },
+    "marvelous-designer": {
+      "repo": "ayon-marvelous-designer",
+      "api": "https://docs.ayon.dev/ayon-marvelous-designer/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/marvelous-designer"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/marvelous-designer"
+        }
+      ]
+    },
+    "maya": {
+      "repo": "ayon-maya",
+      "api": "https://docs.ayon.dev/ayon-maya/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/maya"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/maya"
+        }
+      ]
+    },
+    "mcp": {
+      "repo": "ayon-mcp",
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/mcp-server"
+        }
+      ]
+    },
+    "mocha-pro": {
+      "repo": "ayon-mocha",
+      "api": "https://docs.ayon.dev/ayon-mocha/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/mocha-pro"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/mocha-pro"
+        }
+      ]
+    },
+    "motionbuilder": {
+      "repo": "ayon-motionbuilder",
+      "api": "https://docs.ayon.dev/ayon-motionbuilder/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/motionbuilder"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/motionbuilder"
+        }
+      ]
+    },
+    "node-graph": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/node-graph"
+        }
+      ]
+    },
+    "nuke": {
+      "repo": "ayon-nuke",
+      "api": "https://docs.ayon.dev/ayon-nuke/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/nuke"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/nuke"
+        }
+      ]
+    },
+    "ocio": {
+      "repo": "ayon-ocio",
+      "api": "https://docs.ayon.dev/ayon-ocio/latest/",
+      "guides": []
+    },
+    "open-rv": {
+      "repo": "ayon-openrv",
+      "api": "https://docs.ayon.dev/ayon-openrv/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/open-rv"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/open-rv"
+        }
+      ]
+    },
+    "perforce": {
+      "repo": "ayon-perforce",
+      "api": "https://docs.ayon.dev/ayon-perforce/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/perforce"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/perforce"
+        }
+      ]
+    },
+    "photoshop": {
+      "repo": "ayon-photoshop",
+      "api": "https://docs.ayon.dev/ayon-photoshop/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/photoshop"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/photoshop"
+        }
+      ]
+    },
+    "planner": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Production",
+          "url": "/docs/guides/production/plan-the-studio"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/planner"
+        }
+      ]
+    },
+    "power-pack": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/power-pack"
+        }
+      ]
+    },
+    "premiere-pro": {
+      "repo": "ayon-premiere",
+      "api": "https://docs.ayon.dev/ayon-premiere/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/premiere-pro"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/premiere-pro"
+        }
+      ]
+    },
+    "premium-burnins": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/premium-burnins"
+        }
+      ]
+    },
+    "pureref": {
+      "repo": "ayon-pureref",
+      "api": "https://docs.ayon.dev/ayon-pureref/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/pureref"
+        }
+      ]
+    },
+    "reports": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Production",
+          "url": "/docs/guides/production/report-on-the-production"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/reports"
+        }
+      ]
+    },
+    "resolve": {
+      "repo": "ayon-resolve",
+      "api": "https://docs.ayon.dev/ayon-resolve/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/resolve"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/resolve"
+        }
+      ]
+    },
+    "review": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Production",
+          "url": "/docs/guides/production/review-and-approve"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/review"
+        }
+      ]
+    },
+    "review-desktop": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/desktop-review"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/review-desktop"
+        }
+      ]
+    },
+    "royal-render": {
+      "repo": "ayon-royalrender",
+      "api": "https://docs.ayon.dev/ayon-royalrender/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/royal-render"
+        }
+      ]
+    },
+    "silhouette": {
+      "repo": "ayon-silhouette",
+      "api": "https://docs.ayon.dev/ayon-silhouette/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/silhouette"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/silhouette"
+        }
+      ]
+    },
+    "sitesync": {
+      "repo": "ayon-sitesync",
+      "api": "https://docs.ayon.dev/ayon-sitesync/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/site-sync"
+        }
+      ]
+    },
+    "slack": {
+      "repo": "ayon-slack",
+      "api": "https://docs.ayon.dev/ayon-slack/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/slack"
+        }
+      ]
+    },
+    "slater": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/slate-editor"
+        }
+      ]
+    },
+    "soko": {
+      "repo": null,
+      "api": null,
+      "guides": []
+    },
+    "speedtree": {
+      "repo": "ayon-speedtree",
+      "api": "https://docs.ayon.dev/ayon-speedtree/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/speedtree"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/speedtree"
+        }
+      ]
+    },
+    "sso": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/sign-in/single-sign-on"
+        }
+      ]
+    },
+    "substance-designer": {
+      "repo": "ayon-substance-designer",
+      "api": "https://docs.ayon.dev/ayon-substance-designer/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/substance-designer"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/substance-designer"
+        }
+      ]
+    },
+    "substance-painter": {
+      "repo": "ayon-substance-painter",
+      "api": "https://docs.ayon.dev/ayon-substance-painter/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/substance-painter"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/substance-painter"
+        }
+      ]
+    },
+    "syncsketch": {
+      "repo": "ayon-syncsketch",
+      "api": "https://docs.ayon.dev/ayon-syncsketch/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/syncsketch"
+        }
+      ]
+    },
+    "timers-manager": {
+      "repo": "ayon-timers-manager",
+      "api": "https://docs.ayon.dev/ayon-timers-manager/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/timers-manager"
+        }
+      ]
+    },
+    "traypublisher": {
+      "repo": "ayon-traypublisher",
+      "api": "https://docs.ayon.dev/ayon-traypublisher/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/tray-publisher"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/traypublisher"
+        }
+      ]
+    },
+    "tvpaint": {
+      "repo": "ayon-tvpaint",
+      "api": "https://docs.ayon.dev/ayon-tvpaint/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/tvpaint"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/tvpaint"
+        }
+      ]
+    },
+    "unreal": {
+      "repo": "ayon-unreal",
+      "api": "https://docs.ayon.dev/ayon-unreal/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/unreal"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/unreal"
+        }
+      ]
+    },
+    "usd": {
+      "repo": "ayon-usd",
+      "api": "https://docs.ayon.dev/ayon-usd/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/openusd/contribution-workflow"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/usd-resolver"
+        }
+      ]
+    },
+    "version-control": {
+      "repo": "ayon-version-control",
+      "api": "https://docs.ayon.dev/ayon-version-control/latest/",
+      "guides": []
+    },
+    "web-publisher": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/web-publisher"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/web-publisher"
+        }
+      ]
+    },
+    "workflow": {
+      "repo": null,
+      "api": "https://docs.ayon.dev/ayon-workflow-docs/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/addons/workflow"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/workflow"
+        }
+      ]
+    },
+    "wrap": {
+      "repo": "ayon-wrap",
+      "api": "https://docs.ayon.dev/ayon-wrap/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/wrap"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/wrap"
+        }
+      ]
+    },
+    "xstudio": {
+      "repo": "ayon-xstudio",
+      "api": "https://docs.ayon.dev/ayon-xstudio/latest/",
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/xstudio"
+        }
+      ]
+    },
+    "ynput-cloud": {
+      "repo": null,
+      "api": null,
+      "guides": [
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/addons/ynput-cloud"
+        }
+      ]
+    },
+    "zbrush": {
+      "repo": "ayon-zbrush",
+      "api": "https://docs.ayon.dev/ayon-zbrush/latest/",
+      "guides": [
+        {
+          "kind": "use",
+          "audience": "Artists",
+          "url": "/docs/guides/artists/dcc/zbrush"
+        },
+        {
+          "kind": "setup",
+          "audience": "Admins",
+          "url": "/docs/guides/admin/applications/zbrush"
+        }
+      ]
+    }
+  },
+  "pages": {
+    "/docs/guides/admin/addons/archival-tool": {
+      "addon": "archival-tool",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/batch-delivery": {
+      "addon": "batch-delivery",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/batch-ingest": {
+      "addon": "batch-ingest",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/clockify": {
+      "addon": "clockify",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/deadline-cloud": {
+      "addon": "deadline-cloud",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/deadline": {
+      "addon": "deadline",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/hibob": {
+      "addon": "hibob",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/mcp-server": {
+      "addon": "mcp",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/node-graph": {
+      "addon": "node-graph",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/perforce": {
+      "addon": "perforce",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/planner": {
+      "addon": "planner",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/power-pack": {
+      "addon": "power-pack",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/premium-burnins": {
+      "addon": "premium-burnins",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/reports": {
+      "addon": "reports",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/review": {
+      "addon": "review",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/royal-render": {
+      "addon": "royal-render",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/site-sync": {
+      "addon": "sitesync",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/slack": {
+      "addon": "slack",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/slate-editor": {
+      "addon": "slater",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/syncsketch": {
+      "addon": "syncsketch",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/timers-manager": {
+      "addon": "timers-manager",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/traypublisher": {
+      "addon": "traypublisher",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/usd-resolver": {
+      "addon": "usd",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/web-publisher": {
+      "addon": "web-publisher",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/workflow": {
+      "addon": "workflow",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/addons/ynput-cloud": {
+      "addon": "ynput-cloud",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/3dequalizer": {
+      "addon": "3dequalizer",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/3dsmax": {
+      "addon": "3dsmax",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/after-effects": {
+      "addon": "after-effects",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/blender": {
+      "addon": "blender",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/celaction": {
+      "addon": "celaction",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/cinema4d": {
+      "addon": "cinema4d",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/comfyui": {
+      "addon": "comfyui",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/djv": {
+      "addon": "djv",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/flame": {
+      "addon": "flame",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/fusion": {
+      "addon": "fusion",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/harmony": {
+      "addon": "harmony",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/hiero": {
+      "addon": "hiero",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/houdini": {
+      "addon": "houdini",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/marvelous-designer": {
+      "addon": "marvelous-designer",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/maya": {
+      "addon": "maya",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/mocha-pro": {
+      "addon": "mocha-pro",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/motionbuilder": {
+      "addon": "motionbuilder",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/nuke": {
+      "addon": "nuke",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/open-rv": {
+      "addon": "open-rv",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/photoshop": {
+      "addon": "photoshop",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/premiere-pro": {
+      "addon": "premiere-pro",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/pureref": {
+      "addon": "pureref",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/resolve": {
+      "addon": "resolve",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/review-desktop": {
+      "addon": "review-desktop",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/silhouette": {
+      "addon": "silhouette",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/speedtree": {
+      "addon": "speedtree",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/substance-designer": {
+      "addon": "substance-designer",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/substance-painter": {
+      "addon": "substance-painter",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/tvpaint": {
+      "addon": "tvpaint",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/unreal": {
+      "addon": "unreal",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/wrap": {
+      "addon": "wrap",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/xstudio": {
+      "addon": "xstudio",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications/zbrush": {
+      "addon": "zbrush",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/applications-and-tools": {
+      "addon": "applications",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/sign-in/keycloak": {
+      "addon": "keycloak",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/sign-in/single-sign-on": {
+      "addon": "sso",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/trackers/airtable": {
+      "addon": "airtable",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/trackers/flow": {
+      "addon": "flow-shotgrid",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/trackers/ftrack": {
+      "addon": "ftrack",
+      "kind": "setup"
+    },
+    "/docs/guides/admin/trackers/kitsu": {
+      "addon": "kitsu",
+      "kind": "setup"
+    },
+    "/docs/guides/artists/addons/batch-ingest": {
+      "addon": "batch-ingest",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/deadline": {
+      "addon": "deadline",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/desktop-review": {
+      "addon": "review-desktop",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/ftrack": {
+      "addon": "ftrack",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/kitsu": {
+      "addon": "kitsu",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/perforce": {
+      "addon": "perforce",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/tray-publisher": {
+      "addon": "traypublisher",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/tray-publisher/many-files-from-a-spreadsheet": {
+      "addon": "traypublisher",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/tray-publisher/publish-files": {
+      "addon": "traypublisher",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/tray-publisher/shots-from-an-edit": {
+      "addon": "traypublisher",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/web-publisher": {
+      "addon": "web-publisher",
+      "kind": "use"
+    },
+    "/docs/guides/artists/addons/workflow": {
+      "addon": "workflow",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/3dequalizer": {
+      "addon": "3dequalizer",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/3dequalizer/publishing-and-loading": {
+      "addon": "3dequalizer",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/3dsmax": {
+      "addon": "3dsmax",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/3dsmax/publishing-and-loading": {
+      "addon": "3dsmax",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/3dsmax/rendering-and-previews": {
+      "addon": "3dsmax",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/3dsmax/tyflow": {
+      "addon": "3dsmax",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/after-effects": {
+      "addon": "after-effects",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/after-effects/initialize-the-workfile": {
+      "addon": "after-effects",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/after-effects/publishing-and-loading": {
+      "addon": "after-effects",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/blender": {
+      "addon": "blender",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/blender/openusd": {
+      "addon": "blender",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/blender/publishing-and-loading": {
+      "addon": "blender",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/blender/rendering": {
+      "addon": "blender",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/celaction": {
+      "addon": "celaction",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/celaction/publishing-and-loading": {
+      "addon": "celaction",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/cinema4d": {
+      "addon": "cinema4d",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/cinema4d/publishing-and-loading": {
+      "addon": "cinema4d",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/comfyui": {
+      "addon": "comfyui",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/comfyui/publishing-and-loading": {
+      "addon": "comfyui",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/flame": {
+      "addon": "flame",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/flame/loading-and-versions": {
+      "addon": "flame",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/flame/publish-from-batch-and-reels": {
+      "addon": "flame",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/flame/turn-a-sequence-into-shots": {
+      "addon": "flame",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/fusion": {
+      "addon": "fusion",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/fusion/publishing-and-loading": {
+      "addon": "fusion",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/harmony": {
+      "addon": "harmony",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/harmony/publishing-and-loading": {
+      "addon": "harmony",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/hiero/assemble-the-edit": {
+      "addon": "hiero",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/hiero": {
+      "addon": "hiero",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/hiero/pass-effects-to-nuke": {
+      "addon": "hiero",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/hiero/turn-a-timeline-into-shots": {
+      "addon": "hiero",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/houdini": {
+      "addon": "houdini",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/houdini/initialize-the-workfile": {
+      "addon": "houdini",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/houdini/load-with-nodes": {
+      "addon": "houdini",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/houdini/openusd": {
+      "addon": "houdini",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/houdini/publishing-and-loading": {
+      "addon": "houdini",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/houdini/rendering-in-solaris": {
+      "addon": "houdini",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/marvelous-designer": {
+      "addon": "marvelous-designer",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/marvelous-designer/publishing-and-loading": {
+      "addon": "marvelous-designer",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/hair-and-fur": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/initialize-the-workfile": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/layout": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/multiverse": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/openusd": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/publishing-and-loading": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/render-proxies": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/rendering": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/maya/rigging-and-animation": {
+      "addon": "maya",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/mocha-pro": {
+      "addon": "mocha-pro",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/mocha-pro/publishing-and-loading": {
+      "addon": "mocha-pro",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/motionbuilder": {
+      "addon": "motionbuilder",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/motionbuilder/publishing-and-loading": {
+      "addon": "motionbuilder",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/nuke/effects-from-hiero": {
+      "addon": "nuke",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/nuke": {
+      "addon": "nuke",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/nuke/initialize-the-workfile": {
+      "addon": "nuke",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/nuke/publishing-and-loading": {
+      "addon": "nuke",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/nuke/rendering-and-review": {
+      "addon": "nuke",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/open-rv": {
+      "addon": "open-rv",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/open-rv/publishing-and-loading": {
+      "addon": "open-rv",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/photoshop": {
+      "addon": "photoshop",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/photoshop/publishing-and-loading": {
+      "addon": "photoshop",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/premiere-pro": {
+      "addon": "premiere-pro",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/premiere-pro/publishing-and-loading": {
+      "addon": "premiere-pro",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/resolve": {
+      "addon": "resolve",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/resolve/load-shots": {
+      "addon": "resolve",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/resolve/share-the-edit": {
+      "addon": "resolve",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/resolve/turn-a-timeline-into-shots": {
+      "addon": "resolve",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/silhouette": {
+      "addon": "silhouette",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/silhouette/initialize-the-workfile": {
+      "addon": "silhouette",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/silhouette/publishing-and-loading": {
+      "addon": "silhouette",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/speedtree": {
+      "addon": "speedtree",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/speedtree/publishing-and-loading": {
+      "addon": "speedtree",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/substance-designer": {
+      "addon": "substance-designer",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/substance-designer/publishing-and-loading": {
+      "addon": "substance-designer",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/substance-painter": {
+      "addon": "substance-painter",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/substance-painter/publishing-and-loading": {
+      "addon": "substance-painter",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/tvpaint": {
+      "addon": "tvpaint",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/tvpaint/publishing-and-loading": {
+      "addon": "tvpaint",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/unreal": {
+      "addon": "unreal",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/unreal/publishing-and-loading": {
+      "addon": "unreal",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/unreal/rendering": {
+      "addon": "unreal",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/unreal/shots-and-sequences": {
+      "addon": "unreal",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/wrap": {
+      "addon": "wrap",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/wrap/prepare-a-template": {
+      "addon": "wrap",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/wrap/publishing-and-loading": {
+      "addon": "wrap",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/zbrush": {
+      "addon": "zbrush",
+      "kind": "use"
+    },
+    "/docs/guides/artists/dcc/zbrush/publishing-and-loading": {
+      "addon": "zbrush",
+      "kind": "use"
+    },
+    "/docs/guides/artists/openusd/contribution-workflow": {
+      "addon": "usd",
+      "kind": "use"
+    },
+    "/docs/guides/artists/openusd/what-is-openusd": {
+      "addon": "usd",
+      "kind": "use"
+    },
+    "/docs/guides/production/batch-delivery/handbook": {
+      "addon": "batch-delivery",
+      "kind": "use"
+    },
+    "/docs/guides/production/batch-delivery": {
+      "addon": "batch-delivery",
+      "kind": "use"
+    },
+    "/docs/guides/production/batch-delivery/user-guide": {
+      "addon": "batch-delivery",
+      "kind": "use"
+    },
+    "/docs/guides/production/ftrack-projects": {
+      "addon": "ftrack",
+      "kind": "manage"
+    },
+    "/docs/guides/production/plan-the-studio": {
+      "addon": "planner",
+      "kind": "use"
+    },
+    "/docs/guides/production/report-on-the-production": {
+      "addon": "reports",
+      "kind": "use"
+    },
+    "/docs/guides/production/review-and-approve": {
+      "addon": "review",
+      "kind": "use"
+    },
+    "/docs/guides/production/review-with-clients": {
+      "addon": "review",
+      "kind": "use"
+    },
+    "/docs/guides/production/schedule-the-tasks": {
+      "addon": "planner",
+      "kind": "use"
+    }
+  }
+}

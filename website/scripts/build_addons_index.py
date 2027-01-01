@@ -1,16 +1,16 @@
-"""Regenerate docs/addons/index.md, the catalogue of all addon pages.
+"""Regenerate docs/reference/addons/index.md, the catalogue of all addon pages.
 
     python scripts/build_addons_index.py
 
-Reads the front matter of every docs/addons/<folder>/<addon>/index.md, and the
+Reads the front matter of every docs/reference/addons/<addon>/index.md, and the
 labels of the addons from the Addons sidebar in sidebars.js (the single place
 where they are written), so the catalogue follows
 the sidebar: a new addon shows up after it is added to sidebars.js and this script
 runs. Needs Node.js to read sidebars.js. The page is written completely; do not
-edit docs/addons/index.md by hand.
+edit docs/reference/addons/index.md by hand.
 
-Also fills the addon API reference table of docs/developer/index.md (between its
-addon-api-docs markers) from src/data/addon-api-docs.json.
+Also writes src/data/addon-api-catalogue.json, the addons with API docs (from
+src/data/addon-api-docs.json), for the Addons tab of the API (src/pages/api/addons.js).
 """
 from __future__ import annotations
 
@@ -20,11 +20,10 @@ import subprocess
 from pathlib import Path
 
 WEBSITE = Path(__file__).resolve().parent.parent
-ADDONS = WEBSITE / "docs" / "addons"
+ADDONS = WEBSITE / "docs" / "reference" / "addons"
 API_DOCS = WEBSITE / "src" / "data" / "addon-api-docs.json"
-DEV_INDEX = WEBSITE / "docs" / "developer" / "index.md"
-LIBRARY_DOCS = WEBSITE / "src" / "data" / "library-api-docs.json"
-ADDON_DOC = re.compile(r"^addons/([^/]+)/([^/]+)/index$")
+API_CATALOGUE = WEBSITE / "src" / "data" / "addon-api-catalogue.json"
+ADDON_DOC = re.compile(r"^reference/addons/([^/]+)/index$")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 
@@ -49,7 +48,7 @@ def license_text(flags: str) -> str:
 
 
 def sidebar_labels() -> dict:
-    """Labels of the addons, from the Addons sidebar: {(folder, addon folder): label}."""
+    """Labels of the addons, from the Addons sidebar: {addon folder: label}."""
     script = "process.stdout.write(JSON.stringify(require('./sidebars.js').Addons))"
     sidebar = json.loads(subprocess.run(["node", "-e", script], cwd=WEBSITE, check=True,
                                         capture_output=True, text=True, encoding="utf-8").stdout)
@@ -65,12 +64,12 @@ def sidebar_labels() -> dict:
                 doc_id = item if isinstance(item, str) else item["id"]
                 m = ADDON_DOC.match(doc_id)
                 if m:
-                    addons[(m.group(1), m.group(2))] = doc_label(doc_id)
+                    addons[m.group(1)] = doc_label(doc_id)
                 continue
             link = item.get("link") or {}
             m = ADDON_DOC.match(link.get("id", "")) if link.get("type") == "doc" else None
             if m:
-                addons[(m.group(1), m.group(2))] = item["label"]
+                addons[m.group(1)] = item["label"]
             walk(item.get("items", []))
 
     walk(sidebar)
@@ -80,14 +79,13 @@ def sidebar_labels() -> dict:
 def main() -> None:
     addon_labels = sidebar_labels()
     rows = []
-    for folder in sorted(p for p in ADDONS.iterdir() if p.is_dir()):
-        for addon in sorted(p for p in folder.iterdir() if p.is_dir()):
-            idx = addon / "index.md"
-            if not idx.exists():
-                continue
-            fm = front_matter(idx)
-            label = addon_labels.get((folder.name, addon.name), fm.get("title", addon.name))
-            rows.append((label.replace(" (archived)", ""), folder.name, addon.name, fm))
+    for idx in sorted(ADDONS.glob("*/index.md")):
+        slug = idx.parent.name
+        fm = front_matter(idx)
+        if slug not in addon_labels:
+            raise SystemExit(f"{slug} is not in the Addons sidebar (sidebars.js)")
+        label = addon_labels[slug]
+        rows.append((label.replace(" (archived)", ""), slug, fm))
     rows.sort(key=lambda r: r[0].lower())
     out = [
         "---",
@@ -116,7 +114,7 @@ def main() -> None:
         '<TableFilter columns={["Adds", "License", "Status"]} combine="Filter" noun="addons" placeholder="Search the addons">',
         "<AddonCards>",
     ]
-    for addon_label, folder, slug, fm in rows:
+    for addon_label, slug, fm in rows:
         icon = f'icon="{fm["icon"]}" ' if fm.get("icon") else ""
         surfaces = [v.strip() for v in fm.get("addon_surfaces", "").strip("[]").split(",") if v.strip()]
         if surfaces:
@@ -126,7 +124,7 @@ def main() -> None:
             adds = f'scope="{fm.get("addon_scope", "pipeline")}"'
         flags = " ".join(v.strip() for v in fm.get("addon_flags", "").strip("[]").split(",") if v.strip())
         archived = " archived" if fm.get("addon_archived", "").lower() == "true" else ""
-        out.append(f'<AddonCard to="/docs/addons/{folder}/{slug}" {icon}name="{addon_label}" '
+        out.append(f'<AddonCard to="/docs/reference/addons/{slug}" {icon}name="{addon_label}" '
                    f'{adds} flags="{flags}"{archived} />')
     out += [
         "</AddonCards>",
@@ -137,17 +135,17 @@ def main() -> None:
         "together. The licenses follow the "
         "AYON Market. Every addon page states the addon version it was written and "
         "checked for. How addons are installed, activated and configured is described in "
-        "[how AYON works](../ayon/how-ayon-works/index.md).",
+        "[how AYON works](../server/index.md).",
         "",
         "## Community addons",
         "",
         "The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not "
         "described here. They are downloaded from their repositories, packaged as described in their README, and "
-        "installed with **Upload Addons** on the **Bundles** page. Their "
+        "installed with **Upload addons** on the [Bundles](../web-ui/studio/bundles.md#toolbar) page. Their "
         "authors support them.",
         "",
         "For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its "
-        "[default applications](essentials/applications/settings.md#default-applications). The integration most in "
+        "[default applications](applications/settings.md#default-applications). The integration most in "
         "use is [RVXStudio/ayon-gaffer](https://github.com/RVXStudio/ayon-gaffer), which RVX uses in production. It "
         "follows the way of working of that studio, with its own render layer nodes, and needs Deadline to render. "
         "Questions and experience with it are shared in the "
@@ -155,63 +153,38 @@ def main() -> None:
         "",
     ]
     (ADDONS / "index.md").write_text("\n".join(out), encoding="utf-8", newline="\n")
-    print(f"{len(rows)} addons -> docs/addons/index.md")
-    build_dev_api_table(addon_labels)
+    print(f"{len(rows)} addons -> docs/reference/addons/index.md")
+    build_api_catalogue(addon_labels)
 
 
-def build_dev_api_table(addon_labels: dict) -> None:
-    """Fill the addon API cards of docs/developer/index.md between its markers: the addons with API docs."""
+def build_api_catalogue(addon_labels: dict) -> None:
+    """Write src/data/addon-api-catalogue.json: the addons with API docs, for src/pages/api/addons.js."""
     api = json.loads(API_DOCS.read_text(encoding="utf-8"))
     urls = {repo: f"https://docs.ayon.dev/{repo}/latest/" for repo in api["repos"]}
     urls.update(api.get("other", {}))
-    text = DEV_INDEX.read_text(encoding="utf-8")
-    start = text.index("<!-- addon-api-docs:start")
-    start = text.index("\n", start) + 1
-    end = text.index("<!-- addon-api-docs:end -->")
-    cards = []
-    for idx in ADDONS.glob("*/*/index.md"):
+    catalogue = []
+    repos = set()
+    for idx in ADDONS.glob("*/index.md"):
         fm = front_matter(idx)
         repo = fm.get("addon_repo", "")
+        repos.add(repo)
         if repo not in urls:
             continue
-        cat, slug = idx.parent.parent.name, idx.parent.name
-        label = addon_labels.get((cat, slug), slug).replace(" (archived)", "")
-        icon = f'icon="{fm["icon"]}" ' if fm.get("icon") else ""
-        cards.append((label.lower(), f'<AddonApiCard href="{urls[repo]}" {icon}name="{label}" repo="{repo}" />'))
-    missing = set(urls) - {r for r in (front_matter(i).get("addon_repo", "") for i in ADDONS.glob("*/*/index.md"))}
+        slug = idx.parent.name
+        catalogue.append({
+            "label": addon_labels.get(slug, slug).replace(" (archived)", ""),
+            "repo": repo,
+            "icon": fm.get("icon", ""),
+            "category": fm.get("addon_category", ""),
+            "page": f"/docs/reference/addons/{slug}",
+            "url": urls[repo],
+        })
+    missing = set(urls) - repos
     if missing:
         raise SystemExit(f"no addon page for {sorted(missing)} in {API_DOCS.name}")
-    # HTML comments as markers: MDX v1 drops them, while it prints a {/* */} comment as text
-    table = [
-        "",
-        '<TableFilter columns={[]} noun="addons" placeholder="Search the addons">',
-        "<AddonCards>",
-        *(card for _key, card in sorted(cards)),
-        "</AddonCards>",
-        "</TableFilter>",
-        "",
-    ]
-    DEV_INDEX.write_text(text[:start] + "\n".join(table) + "\n" + text[end:], encoding="utf-8", newline="\n")
-    print(f"{len(cards)} addons with API docs -> docs/developer/index.md")
-    build_dev_libraries()
-
-
-def build_dev_libraries() -> None:
-    """Fill the library cards of docs/developer/index.md between their markers, from src/data/library-api-docs.json."""
-    libs = json.loads(LIBRARY_DOCS.read_text(encoding="utf-8"))["libraries"]
-    text = DEV_INDEX.read_text(encoding="utf-8")
-    start = text.index("<!-- library-api-docs:start")
-    start = text.index("\n", start) + 1
-    end = text.index("<!-- library-api-docs:end -->")
-    cards = ["", '<Cards variant="compact">']
-    for lib in sorted(libs, key=lambda x: x["name"].lower()):
-        # the whole card is a link, so the addons are plain text (no nested links)
-        used = ", ".join(u["label"] for u in lib.get("used_by", []))
-        body = lib["description"] + (f" Used by {used}." if used else "")
-        cards += [f'<Card icon="{lib["icon"]}" title="{lib["name"]}" href="{lib["url"]}">', body, "</Card>"]
-    cards += ["</Cards>", ""]
-    DEV_INDEX.write_text(text[:start] + "\n".join(cards) + "\n" + text[end:], encoding="utf-8", newline="\n")
-    print(f"{len(libs)} libraries -> docs/developer/index.md")
+    catalogue.sort(key=lambda e: e["label"].lower())
+    API_CATALOGUE.write_text(json.dumps(catalogue, indent=4) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(catalogue)} addons with API docs -> {API_CATALOGUE.relative_to(WEBSITE).as_posix()}")
 
 
 if __name__ == "__main__":

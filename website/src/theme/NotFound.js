@@ -7,9 +7,11 @@ import SearchBar from '@theme/SearchBar';
 import {track} from '@site/src/components/PageRating';
 
 const sections = [
-  ['AYON', '/docs/ayon/introduction'],
-  ['Pipeline', '/docs/pipeline'],
-  ['Addons', '/docs/addons'],
+  ['Server', '/docs/reference/server'],
+  ['Running a production', '/docs/guides/production'],
+  ['Pipeline', '/docs/reference/pipeline'],
+  ['Ynput Cloud', '/docs/reference/ynput-cloud'],
+  ['Addons', '/docs/reference/addons'],
   ['Developer', '/docs/developer'],
 ];
 

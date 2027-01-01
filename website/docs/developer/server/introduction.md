@@ -2,7 +2,7 @@
 title: AYON server repositories and stack
 sidebar_label: Introduction
 description: "The two code bases of the AYON server, ayon-backend (FastAPI, Strawberry GraphQL, PostgreSQL, Redis) and ayon-frontend (React, TypeScript, Vite, RTK Query, with the shared package), running them for development with ayon-docker and yarn dev, the frontend environment file, recommended VS Code extensions, and the AYON React Component Library."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/pyproject.toml
   - https://github.com/ynput/ayon-backend/blob/develop/start.sh

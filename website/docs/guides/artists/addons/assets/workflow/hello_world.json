@@ -1,0 +1,47 @@
+{
+    "__type__": "ayon_workflow.workflow_editor.workflow.Workflow",
+    "name": "Hello World",
+    "description": "",
+    "execution_graph": {
+        "__type__": "ayon_workflow.workflow_editor.graph.Graph",
+        "name": "Hello World",
+        "description": "",
+        "all_nodes": [
+            {
+                "__type__": "ayon_workflow.workflow_editor.node.Node",
+                "plugin_ref": {
+                    "__type__": "ayon_workflow.workflow_editor.node.PluginRef",
+                    "name": "NoOp",
+                    "version": "0.0.1"
+                },
+                "name": "NoOp1",
+                "label": "NoOp1",
+                "static_values": {
+                    "input_data": "Hello World!"
+                },
+                "input_connections": {
+                    "input_data": null
+                },
+                "ui": {
+                    "position": [
+                        464.00068441278165,
+                        403.93490383903884
+                    ],
+                    "color": null,
+                    "size": null
+                },
+                "metadata": {}
+            }
+        ],
+        "ui": {
+            "viewport_framing": {
+                "x": 0,
+                "y": 0,
+                "zoom": 1
+            }
+        },
+        "metadata": {}
+    },
+    "dispatch_graphs": [],
+    "metadata": null
+}

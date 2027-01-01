@@ -15,7 +15,7 @@ default inputs, so the page HTML holds a real table of templates with their defa
 without JavaScript); React state updates it in the browser.
 
 Files: `index.js` (UI), `resolve.js` (formatter, plain CommonJS), `resolve.test.js` (run
-`node src/components/TemplateExplorer/resolve.test.js`: checks the worked examples of `docs/pipeline/naming-conventions.md`).
+`node src/components/TemplateExplorer/resolve.test.js`: checks the worked examples of `docs/reference/pipeline/naming-conventions.md`).
 
 ## Template syntax
 

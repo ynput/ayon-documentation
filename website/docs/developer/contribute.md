@@ -2,7 +2,7 @@
 title: Contribute to AYON development
 sidebar_label: Contribute
 description: "How to contribute to AYON: where to start a discussion or report a bug, and the branch, pull request and commit conventions of the addon repositories and of the server repositories."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/.pre-commit-config.yaml
   - https://github.com/ynput/ayon-core/blob/develop/.github/pull_request_template.md

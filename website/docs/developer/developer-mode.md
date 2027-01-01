@@ -2,7 +2,7 @@
 title: Developer mode
 sidebar_label: Developer mode
 description: "Developer mode in AYON: the Addon slots tools in the web app for addons that extend it, and dev bundles that load the client code of addons from a local folder instead of downloading it, enabling developer mode for a user, creating and assigning a dev bundle, and working with live client code, with the addon outside or inside the server's addons folder."
-verified: 2026-11-24
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/api/bundles/bundles.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/entities/user.py
@@ -30,8 +30,10 @@ The steps:
 
 ## Enable developer mode for a user
 
-1. An admin turns on **Developer** for the user on the Users page. Only admins can set it, and only for users with the **Admin** access level.
-2. The user picks **Developer** in **Set bundle mode** at the top right of the web app. Once switched, the selector reads **Developer Mode**, dev bundles are visible on the Bundles page, the web actions icon turns purple and the App header gets the **Addon slots** button.
+1. An admin turns on **Developer** for the user on the [Users](../reference/web-ui/studio/users.md) page. Only admins can set it, and only for users with the **Admin** access level.
+2. The user turns on **Developer Mode** at the top right of the web app, or picks **Developer** in **Set bundle mode** when they also have **Staging access**, see [App header](../reference/web-ui/app-header.md). The web actions and addon pages then come from the user's dev bundle, the web actions icon turns purple and the App header gets the **Addon slots** button.
+
+Dev bundles are shown to every user with the **Developer** switch, on the Bundles page and in the settings, also while developer mode is off.
 
 Developer mode only affects the user who turned it on. A user with **Staging access** can pick **Staging** in the same selector instead, to test staging bundles before they go to production.
 
@@ -53,9 +55,9 @@ How slots work, the manifest, the tools and the inspector are described in [Web 
 
 ## Create a dev bundle and assign it
 
-On the Bundles page, in developer mode:
+On the [Bundles](../reference/web-ui/studio/bundles.md) page:
 
-1. Create a bundle, or duplicate one, and turn on **Dev bundle**.
+1. Create a bundle, or duplicate one, and turn on **Dev bundle**. In developer mode, a new bundle starts as a dev bundle.
 2. Assign a developer with **Assigned dev**, or **Assign to me**.
 3. Choose the addons and their versions.
 
@@ -63,7 +65,7 @@ On the Bundles page, in developer mode:
 
 A dev bundle has one assigned developer, and a developer has one dev bundle: assigning a developer to a bundle takes them off the dev bundle they had. Unlike production and staging bundles, a dev bundle can change its addon versions after it is created.
 
-The launcher uses the dev bundle of the logged-in user when it starts with `--use-dev`. Another dev bundle can be used with `--use-dev --bundle <bundle name>`. See [Launcher command line](../pipeline/launcher-command-line.md#arguments).
+The launcher uses the dev bundle of the logged-in user when it starts with `--use-dev`. Another dev bundle can be used with `--use-dev --bundle <bundle name>`. See [Launcher command line](../reference/pipeline/launcher-command-line.md#arguments).
 
 ## Addon client code
 
@@ -106,6 +108,6 @@ After a server restart, the server code and the settings of the clone are live, 
 
 ## Related
 
-- [Bundles](../ayon/how-ayon-works/bundles.md)
-- [Launcher command line](../pipeline/launcher-command-line.md)
+- [Bundles](../reference/server/bundles.md)
+- [Launcher command line](../reference/pipeline/launcher-command-line.md)
 - [Addon development](addon-development/overview.md)

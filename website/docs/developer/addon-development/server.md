@@ -2,7 +2,7 @@
 title: Addon server side
 sidebar_label: Server side
 description: "The server code of an AYON addon: the BaseServerAddon class and its hooks (initialize, pre_setup, setup), loading a new version without a server restart, settings models with SettingsField, scopes and enums, default settings and conversion between versions, reading settings in server code, REST endpoints, web actions and their response types, and events."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/addon.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/definition.py
@@ -52,7 +52,8 @@ The server sets `name`, `version`, `title`, `services`, `app_host_name` and `pro
 | `settings_model` | `None` | Model of the studio, project and project site settings. See [Settings](#settings). |
 | `site_settings_model` | `None` | Model of the studio site settings. |
 | `frontend_scopes` | `{}` | Where the addon's frontend shows in the web app. See [Frontend](frontend.md). |
-| `addon_type` | `"pipeline"` | With `"server"`, the addon's version can be changed in an existing production or staging bundle, and its settings are migrated automatically when that happens. The versions of `"pipeline"` addons can only be changed in dev bundles. |
+| `frontend_modules` | `{}` | The modules that add to the screens of the web app. See [Web app slots](web-app-slots.md). |
+| `addon_type` | `"pipeline"` | With `"server"`, the addon's version can be changed in an existing production or staging bundle, and its settings are migrated automatically when that happens. Ynput Cloud can also update such an addon, see [Automatic updates of server addons](../../reference/server/bundles.md#automatic-updates-of-server-addons). The versions of `"pipeline"` addons can only be changed in dev bundles. |
 | `system` | `False` | `True` hides the addon's settings from non-admins and adds the addon to every new bundle. |
 
 ### Lifecycle hooks
@@ -74,12 +75,13 @@ From server 1.17.9, a new addon version installed from the Market or by upload i
 The server falls back to asking for a restart (**Restart Required** in the web app) when:
 
 - the version calls `request_server_restart()` in one of its hooks;
-- a hook raises an error; the version is then unloaded and shows as broken;
+- the version cannot be loaded or a hook raises an error; the version is then unloaded and shows as broken;
+- the addon is a legacy one, with an `__init__.py` instead of a `package.py` in its version folder;
 - the same version is uploaded again: loaded Python modules cannot be replaced, so a changed package under an existing version number needs a restart. Raise the version number while developing to avoid it.
 
 ## Settings
 
-Settings are [Pydantic](https://docs.pydantic.dev/) models built from `BaseSettingsModel` and `SettingsField`. The server builds the settings forms of the web app from them. What the scopes are and how overrides and variants work is described in [Settings](../../ayon/how-ayon-works/settings.md).
+Settings are [Pydantic](https://docs.pydantic.dev/) models built from `BaseSettingsModel` and `SettingsField`. The server builds the settings forms of the web app from them. What the scopes are and how overrides and variants work is described in [Settings](../../reference/server/settings.md).
 
 ```python title="server/settings.py"
 from ayon_server.settings import BaseSettingsModel, SettingsField, task_types_enum
@@ -251,7 +253,7 @@ Clients call these endpoints with the [Python API](../api/python.md), for exampl
 
 ## Web actions
 
-Web actions are the actions shown for selected entities in the web app, for example in the details panel. The server collects them from the addons of the user's bundle: the production bundle, or the user's dev bundle in [developer mode](../developer-mode.md) (the web actions icon turns purple there).
+Web actions are the actions shown for selected entities in the web app, for example in the [details panel](../../reference/web-ui/details-panel.md). The server collects them from the addons of the bundle of the user's bundle mode: production, staging, or the user's dev bundle in [developer mode](../developer-mode.md) (the web actions icon turns purple there).
 
 An addon lists **simple actions** in `get_simple_actions(project_name, variant)` and runs them in `execute_action(executor)`:
 
@@ -293,10 +295,11 @@ class MyAddon(BaseServerAddon):
 | `entity_subtypes` | Folder types, task types and so on that the action is limited to. |
 | `allow_multiselection` | Show the action when several entities are selected. |
 | `admin_only`, `manager_only` | Limit the action to admins or managers. |
+| `client_types` | `["web"]` or `["desktop"]` limits the action to the web app or to the desktop tools. It has no effect for a client that does not send its type. |
 
 Simple actions are cached per addon version, project and variant. The cache is cleared when the project or the addon settings change. Actions that depend on the selected entities themselves go to `get_dynamic_actions(context, variant)`, which returns `DynamicActionManifest` items and is called for each context.
 
-`executor` holds `identifier`, `user`, `variant`, `addon_name`, `addon_version` and `context`. `context` has `project_name`, `entity_type`, `entity_ids`, `entity_subtypes` and `form_data`.
+`executor` holds `identifier`, `user`, `variant`, `addon_name`, `addon_version` and `context`. `context` has `project_name`, `entity_type`, `entity_ids`, `entity_subtypes`, `client_type` and `form_data`.
 
 ### Responses
 
@@ -345,7 +348,7 @@ The older `on_settings_changed(old_settings, new_settings, ...)` hook is still c
 - [Frontend](frontend.md)
 - [Services](services.md)
 - [Files](files.md)
-- [Settings](../../ayon/how-ayon-works/settings.md)
+- [Settings](../../reference/server/settings.md)
 - [Event system](../server/event-system.md)
 - [Developer mode](../developer-mode.md)
 - [Example addon](https://github.com/ynput/ayon-example-addon)

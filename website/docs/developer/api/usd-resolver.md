@@ -3,6 +3,7 @@ title: AYON USD Resolver
 sidebar_label: USD Resolver
 description: Information about AYON USD Resolver.
 toc_max_heading_level: 5
+verified: 2026-12-31
 ---
 
 The Ayon USD Resolver enables resolution of Ayon URIs and pinning files using Pixar's Open USD.
