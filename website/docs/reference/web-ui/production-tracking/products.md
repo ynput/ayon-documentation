@@ -114,7 +114,7 @@ These settings, the filters and the view mode are part of the page's view, see [
 - **Open details panel:** click a row or card; double-click, or **Show details**, also opens a closed panel.
 - **Play:** `Spacebar` opens the selected version in the [web viewer](../web-viewer.md); for a product, its featured version.
 - **Cards from the keyboard:** the arrow keys move the selection, with `Shift` they extend it; `Home` and `End` jump to the first and last card. With a product selected, `Tab` moves to the Versions panel.
-- **Right-click menu:** **Show details**, **Open in viewer**, **Open in overview** (the folder of the product on the [Overview](overview.md)), **Product data** or **Version data** (the raw data), **Add to list** (see [Lists](lists.md)), **Review** (review session actions), **Upload version** (see [Upload version](../dialogs/upload-version.md)), and, on the name, **Delete product** or **Delete version**.
+- **Right-click menu:** **Show details**, **Open in viewer**, **Open in overview** (the folder of the product on the [Overview](overview.md)), **Product data** or **Version data** (the raw data), **Add to list** (see [Lists](lists.md)), **Review** (review session actions), **Upload version** (see [Upload version](../dialogs/upload-version.md)), and, on the name, **Delete product** or **Delete version**. Deleting removes them from AYON only, the published files stay on the storage. **Delete Versions** in the tray's Browser deletes the files too, see [Delete versions](../../pipeline/loader.md#delete-versions).
 
 </Column>
 <Column>

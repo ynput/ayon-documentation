@@ -120,7 +120,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
   - **Extract HDA**: the `.hda`, with the version of the publish set on the definition.
   - **Extract Active View Thumbnail**: a thumbnail of the `workfile` grabbed from the active viewport, unless a thumbnail was set in the Publisher. On by default.
   - **Extract Last Published**: copies the files of the last published version into the staging directory, for frames to fix.
-- **Integrate**: after a publish of a workfile or a render, **Increment current file**, which is optional, saves the workfile as the next version.
+- **Integrate**: after a publish of a workfile or a render, **Increment current file** saves the workfile as the next version.
 
 ### Validators
 

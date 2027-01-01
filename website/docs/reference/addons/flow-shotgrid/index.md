@@ -159,7 +159,7 @@ Under `/api/addons/shotgrid/<version>`:
 
 <SettingLocation uri="ayon+settings://shotgrid" scope="studio project" />
 
-The Flow site, project code field, local storage and service settings are studio settings; the SSL validation, anatomy preset, entity mapping, folder attributes, re-parenting and publish settings can be overridden per project. See the [settings page](settings.md).
+The Flow site, SSL validation, project code field, local storage and service settings are studio settings; the anatomy preset, entity mapping, folder attributes, re-parenting and publish settings can be overridden per project. The sync from Flow to AYON reads the enabled entities and the folder attributes map from the studio settings only; their project overrides apply to the sync from AYON to Flow. See the [settings page](settings.md).
 
 ## Related
 

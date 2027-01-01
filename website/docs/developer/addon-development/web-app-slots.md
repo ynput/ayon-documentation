@@ -30,7 +30,7 @@ A contribution has two parts:
 - **The description**: the slot, an `id` and fields such as a label, an icon or where it shows. AYON reads it when the web app starts, without loading any of the addon's code.
 - **The pieces**: the code, loaded only when the slot needs it. A piece is a `component` (drawn in the slot), `run` (a function, for menu items), `dialog`, `menu`, `popover`, `cell` or `fetchValues` (for table columns).
 
-The `id` starts with a letter and holds letters, digits and `_`, unique within the slot. AYON keeps the contribution as `<addon name>.<id>`. An optional `minExposureLevel` (guest 100, user 500, manager 700, admin 900) hides it from lower roles; it only hides the interface and does not protect data.
+The `id` starts with a letter and holds letters, digits and `_`, unique within the slot. AYON keeps the contribution as `<addon name>.<id>`. An optional `minExposureLevel` hides it from lower roles: set it with `EXPOSURE.user`, `EXPOSURE.manager` or `EXPOSURE.admin`, imported from `@ynput/ayon-addon`; it only hides the interface and does not protect data.
 
 Every slot passes a context: the `slot`, the `user` (name, full name, email, admin, manager, guest, service and developer flags), and the values of that place. A component gets the context as props, and components below it call `useSlot()`; a `run` or `menu` piece gets it as its argument.
 

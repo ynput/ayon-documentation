@@ -94,6 +94,8 @@ The rules of storage per addon version and variant are explained in [Settings](s
 
 ### Automatic updates of server addons
 
+Since AYON server `1.18.0`, the whole update happens during the daily maintenance, without a server restart. Earlier versions downloaded the new addon versions during the maintenance, and set them in the Production bundle at the next server start.
+
 A server connected to Ynput Cloud asks it for new versions of server addons during its daily maintenance, at 3:00 server time. The versions that Ynput Cloud names are installed, loaded without a restart and set in the Production bundle itself, with the production settings of the previous version migrated. An addon that the bundle does not have yet can be added the same way.
 
 - **What stays as it is:** the Staging and Dev bundles, and the previous version, which stays installed.

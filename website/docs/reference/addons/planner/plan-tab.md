@@ -127,7 +127,9 @@ Scenarios are separate versions of a plan. Events without a scenario are shared 
 | Action | Who |
 |---|---|
 | List scenarios | Everyone |
-| Create, rename, reorder, duplicate, set live, delete | Admins and managers |
+| Create, rename, set live, delete on the Plan | Admins |
+| Create, rename, duplicate, set live, delete on the Schedule | Admins and managers |
+| Reorder | Admins and managers |
 
 The scenario menu offers **Delete**, **Details**, **Rename** and **Make Live**, and on the Schedule also **Duplicate** and **Sync**. Making a scenario live asks for confirmation and applies to all users; **Ctrl/Cmd**-click skips the confirmation. On the Plan, the live scenario cannot be deleted, and deleting another scenario requires typing its name. See [Synchronization with tasks](schedule-tab.md#synchronization-with-tasks) for the **Sync** action.
 
