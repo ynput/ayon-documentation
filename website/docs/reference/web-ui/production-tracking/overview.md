@@ -2,7 +2,7 @@
 title: Project overview
 sidebar_label: Overview
 description: "The Overview page of a project, a spreadsheet of its folders and tasks: editing cells, inherited values, copy and paste, columns and the column menu, sorting, grouping, the slicer, search and filters, creating folders, sequences and tasks, moving and deleting, undo and redo, exporting to Excel or CSV, importing CSV, the context menu, keyboard shortcuts and the Power Pack features of the page."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The spreadsheet of a project's folders and tasks, to view, create and edit them. The default project page."
 ui_location: "Project tab row > Overview"
 ui_url: "/projects/<project>/overview"
@@ -38,11 +38,11 @@ With **Group by** set to **Hierarchy** (the default), folders are shown with the
 | Action | How |
 |---|---|
 | Edit a cell | Double-click it. Cells with options, such as status or assignees, open their menu with one click on the arrow |
-| Select cells | `Shift` + click selects a range, `Ctrl`/`Cmd` + click adds cells, dragging selects a block. Clicking the row selector at the left selects whole rows |
-| Move between cells | Arrow keys, `Tab` and `Shift` + `Tab` |
+| Select cells | `Shift` + click selects a range, `Ctrl`/`Cmd` + click adds cells, dragging selects a block. The first column shows the row numbers and, on hover, a checkbox that selects the whole row; the checkbox in its header selects all rows or clears the selection |
+| Move between cells | Arrow keys, `Tab` and `Shift` + `Tab`; `Enter` edits the cell |
 | Copy and paste | `Ctrl`/`Cmd` + `C` and `Ctrl`/`Cmd` + `V`, also to and from other spreadsheet software |
 | Undo and redo | The arrows in the toolbar, `Ctrl`/`Cmd` + `Z` and `Ctrl`/`Cmd` + `Shift` + `Z` |
-| Delete | The bin in the toolbar (**Delete selected**), or **Delete** in the right-click menu |
+| Delete | The bin in the toolbar (**Delete selected**), or **Delete** in the right-click menu. A folder that contains products can be deleted only with the **Allow force delete folders** [permission](../studio/permissions.md) |
 
 All attributes of the selected entity can also be edited in the [details panel](../details-panel.md).
 
@@ -51,7 +51,7 @@ All attributes of the selected entity can also be edited in the [details panel](
 <Columns widths="55 45">
 <Column>
 
-Clicking a header sorts by that column, clicking again reverses the order. Columns can be reordered by dragging. The `...` button on a header opens the column menu: **Pin column** (keeps it at the left while scrolling), **Sort ascending**, **Sort descending**, **Add to sort** (sorts by several columns), **Group by** the column, and **Hide column**.
+Clicking a header sorts by that column, clicking again reverses the order. Columns can be reordered by dragging. The `...` button on a header opens the column menu: **Pin column** (keeps it at the left while scrolling), **Sort ascending**, **Sort descending**, **Add to sort** (sorts by several columns), **Group by** the column (**Ungroup** when the table is grouped by it), and **Hide column**.
 
 The `+` at the end of the headers, or **Add column** in **Customize** > **Columns**, adds a column: built-in fields such as **Entity type**, **Created at**, **Updated by**, **Subtasks**, **Latest comments** and **Lists**, any attribute under **Attributes**, and link columns under **Links**, see [Links manager](../links-manager.md).
 
@@ -101,14 +101,15 @@ The `+` at the end of the headers, or **Add column** in **Customize** > **Column
 
 The entries depend on the cell and the selection:
 
-- **Copy** (`Ctrl`+`C`), **Copy row**, **Paste**.
-- **Show details** (double-click), **Rename** (`R`), **Open in viewer** (`Spacebar`).
-- **Add to list** (see [Lists](lists.md)), **Review** (review session actions).
-- **Export** (Power Pack), see [Export](#export).
-- **Upload Version**, see [Upload version](../dialogs/upload-version.md).
+- **Copy** (`Ctrl`+`C`), **Copy row**, **Paste** (`Ctrl`+`V`).
+- **Show details** (double-click), **Open in viewer** (`Spacebar`).
+- **Expand children** / **Collapse children** on folders (`Alt` + click on the arrow does the same), **Expand** / **Collapse** and **Ungroup** on group rows.
+- **Rename** (`R`), **Inherit from parent** on own values.
 - **Move**: moves the selected folders and tasks to another folder through a destination dialog. A folder with published versions cannot be moved.
+- **Add to list** (see [Lists](lists.md)), **Review** (review session actions).
+- **Export** (Power Pack), see [Export](#export). Without the Power Pack it is **Export selection**, which saves the selected cells as a `.csv` or `.tsv` file.
+- **Upload version**, see [Upload version](../dialogs/upload-version.md).
 - **Create folder**, **Create root folder**, **Create task**.
-- **Expand children** / **Collapse children** on folders (`Alt` + click on the arrow does the same), **Expand** / **Collapse** and **Ungroup** on group rows, **Inherit from parent** on own values.
 - **Delete**.
 
 </Column>
@@ -140,11 +141,11 @@ Without the Power Pack, **Exclude** and **Match all** and these options are mark
 
 ### Column summaries
 
-The table gets a summary footer. It counts the folders, tasks and selected rows, and shows a calculation for each column, such as **Sum**, **Average**, **Min** and **Max** for numbers, or how many cells are filled. Without the Power Pack, the footer is not shown.
+The table gets a summary footer. It counts the folders, tasks and selected rows, and shows a calculation for each column, such as **Sum**, **Average**, **Min** and **Max** for numbers, or how many cells are filled. Columns with a fixed set of values, such as status or assignee, show a breakdown by value; clicking it chooses which values the breakdown shows. Without the Power Pack, the footer is not shown.
 
 ### Export
 
-**Import / Export** > **Export** (or **Export** in the right-click menu) opens the export dialog. Without the Power Pack, **Export** is marked with a lightning symbol and opens the Power Pack dialog.
+**Import / Export** > **Export** (or **Export** in the right-click menu) opens the export dialog. Without the Power Pack, **Export** in the toolbar is marked with a lightning symbol and opens the Power Pack dialog.
 
 <Columns widths="50 50">
 <Column>

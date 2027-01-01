@@ -10,7 +10,7 @@ addon_version: 0.1.1
 addon_surfaces: [pipeline, services, server, settings]
 addon_requires: {server: ">=1.0.7", launcher: ">=1.0.2"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-airtable/tree/0.1.1
   - https://github.com/ynput/ayon-airtable/releases
@@ -20,7 +20,7 @@ sources:
 
 <AddonInfo />
 
-The Airtable addon provides a two-way sync of version statuses between one table of an [Airtable](https://www.airtable.com/) base and AYON, for studios that track versions in Airtable: a status change on either side updates the other, see [What it synchronizes](#what-it-synchronizes). Its publish plugins also write an editorial return back into the table.
+The Airtable addon provides a two-way sync of version statuses between one table of an [Airtable](https://www.airtable.com/) base and AYON, for studios that track versions in Airtable: a status change on either side updates the other, see [What it synchronizes](#what-it-synchronizes). Its publish plugins are meant to write an editorial return back into the table, but don't work in 0.1.1, see [What a publish does](#what-a-publish-does).
 
 ## Requirements
 
@@ -31,7 +31,7 @@ The Airtable addon provides a two-way sync of version statuses between one table
 
 - **Version status synchronization**: version statuses kept in step between AYON and Airtable in both directions, see [What it synchronizes](#what-it-synchronizes).
 - **Version records**: an Airtable record created for each new AYON version, see [What it synchronizes](#what-it-synchronizes).
-- **Editorial return**: editorial publishes write their name into the Airtable records of the products picked in the Publisher, see [What a publish does](#what-a-publish-does).
+- **Editorial return**: meant for editorial publishes to write their name into the Airtable records of the products picked in the Publisher; it doesn't work in 0.1.1, see [What a publish does](#what-a-publish-does).
 - **Token check**: the tray shows whether the Airtable token is valid, see [Tray menu](#tray-menu).
 
 ## Pipeline
@@ -44,12 +44,16 @@ Applications launched from AYON get the token, the base and table names and the 
 
 ### What a publish does
 
-How a publish runs is described in [Publishing](../../pipeline/publishing.md). For `editorial` and `editorial_pkg` instances, the Airtable addon writes the editorial return into Airtable:
+How a publish runs is described in [Publishing](../../pipeline/publishing.md). For `editorial` and `editorial_pkg` instances, the Airtable addon is meant to write the editorial return into Airtable:
 
 - **Collect**:
   - **Collect Airtable API** collects the token, base and table names and the mapped fields from the environment set by the addon.
   - **Collect Product Name For Editorial Return (Airtable)** reads the product names of the current project from the Airtable table and offers them in the [Publisher](../../pipeline/publisher.md) as the multi-selection **Product Name for Editorial Return**. The publish fails when the table can't be reached.
 - **Integrate**: after core's integration, **Collect Editorial Return** writes the name of the instance into the field `Editorial_Return` of the Airtable record of each selected product name. The field name is fixed: the table must have a field with this name.
+
+:::warning Editorial publishes fail
+In 0.1.1 **Collect Product Name For Editorial Return (Airtable)** stops with an error, so publishing an `editorial` or `editorial_pkg` instance fails while the addon is in the bundle, and no editorial return is written. No setting turns the plugin off: publish editorial products with a bundle without the Airtable addon.
+:::
 
 ## Services
 
@@ -85,6 +89,10 @@ Only versions are synchronized. The Airtable fields are the ones of the [attribu
 | AYON to Airtable | `entity.version.created` and `entity.version.status_changed`, for projects with `airtablePush` on | Creates or updates the record that matches the project, the product name and, for a status change, the version id. It writes the project, version id, status, version number (three digits, such as `001`), the task type as tag, and the product name. |
 | Airtable to AYON | The Airtable webhook for table data updates | For each changed record with the mapped project, status and version id fields, sets the status of the AYON version when the project has that status, and writes the base id and URL to `airtableId` and `airtablePath`. |
 
+:::caution Other fields of the record are cleared
+An update from AYON replaces the whole Airtable record: the fields that are not in the [attribute mapping](settings.md#airtable--ayon-attributes-mapping) lose their value. Keep other data in another table.
+:::
+
 Immutable versions are not changed in either direction. Changes made by the services themselves are ignored in the AYON to Airtable direction, so updates do not loop.
 
 :::note Not synchronized
@@ -99,7 +107,7 @@ Under `/api/addons/airtable/<version>`:
 |---|---|
 | `GET /AirtableBase` | Checks the Airtable token of the service settings of a settings variant against the Airtable API. |
 
-The endpoint needs no sign-in, and returns only whether the token is valid.
+The endpoint needs no sign-in. In 0.1.1 it always answers with an error; the tray menu shows whether the token is valid.
 
 ### Events
 

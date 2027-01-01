@@ -2,7 +2,7 @@
 title: Inbox and notifications
 sidebar_label: Inbox
 description: "The AYON inbox: the activity that concerns the signed-in user across projects, in the Important, Other and Cleared tabs; the message list with grouping, unread counts and day dividers; the details panel; project mode and filters; clearing and marking messages read; keyboard shortcuts; watchers; and real-time notifications with toasts, desktop notifications and a chime."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The activity that concerns the user across all projects, as a list of items still needing attention: mentions, assignments, publishes, reviews and status changes on their work."
 ui_location: "Inbox button in the App header"
 ui_url: /inbox/important
@@ -50,19 +50,19 @@ Each activity reaches a user at most once, through one reference: a mention, wat
 
 Messages come from the projects where the user has an access group; managers and admins get messages from all projects. Users who are not managers do not see, and are not notified about, activity with a comment category they cannot access. Guests get no messages.
 
-Messages are listed newest first, 100 at a time; scrolling to the end loads more (**Load more**). On **Important** and **Other**, day dividers separate the days. With nothing to show, the list reads **All caught up! No messages to show.** Unread messages are highlighted.
+Messages are listed newest first, 100 at a time; scrolling to the end loads more (**Load more**). On **Important** and **Other**, day dividers separate the days. With nothing to show, the list reads **All caught up, no messages to show**. Unread messages are highlighted, with their text in bold.
 
 ![A message row: the task thumbnail, the path 060_0060 - lighting, the assignment icon and text, the author's avatar, and the Clear button with its C shortcut shown on hover](../assets/inbox/message-hover.png)
 
 | Part | What it shows |
 |---|---|
-| Thumbnail | The thumbnail or icon of the entity. The tooltip gives the entity type and its subtype. |
+| Icon | The icon of the entity type. The tooltip gives the entity type and its subtype. |
 | Path | The parents and name of the entity, separated by ` - `, for example `060_0060 - lighting`. |
 | Unread count | The number of unread messages in a group, when there are two or more. |
 | Type icon | The activity type, with a tooltip such as **Comment**, **Version published**, **Reviewable uploaded**, **Approved**, **Changes requested**, **Assigned**, **Unassigned** or **Reassigned**. |
 | Category dots | The comment categories of the messages. |
 | Text | The author and text of the newest message; comments are cut after 75 characters. For status changes, the first and last status of the group. |
-| Author, date | The author's avatar and the date: relative for today, otherwise month, day and time. |
+| Author, date | The author's avatar and the date: relative for today, otherwise the time under a day divider, or the date and time without dividers. |
 | **Clear** / **Unclear** | Shown on hover and on the selected row. With several rows selected: **Clear selection** / **Unclear selection**. |
 
 ### Grouping

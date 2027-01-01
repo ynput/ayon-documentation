@@ -7,7 +7,7 @@ addon_repo: ayon-cloud-addon
 addon_version: 1.1.1
 addon_flags: [licensed, power-feature, cloud-only]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-cloud-addon/tree/1.1.1/server/settings.py
 ---

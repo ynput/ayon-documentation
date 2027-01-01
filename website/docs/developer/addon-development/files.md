@@ -2,7 +2,7 @@
 title: Addon files
 sidebar_label: Files
 description: "Files of an AYON addon: the private and public folders shipped in the package (the URLs the server serves them at, who can access each, the client code package private/client.zip, downloading private files with ayon_api, serving them from another location), and addon data, files uploaded to the addon that every version uses, usually stored in /storage/addons/<addon name> (for example Slater templates and registered workflows)."
-verified: 2026-11-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/api/static.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/addon.py

@@ -4,11 +4,11 @@ sidebar_label: Rendering
 description: "How the AYON Maya addon handles rendering: the supported renderers, creating render instances and applying the render settings, local and farm renders, the render validators, and the products and loaders of Arnold, V-Ray and Redshift."
 addon: maya
 addon_repo: ayon-maya
-addon_version: 0.6.16
+addon_version: 0.6.17
 addon_flags: []
-verified: 2026-12-04
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-maya/tree/0.6.16
+  - https://github.com/ynput/ayon-maya/tree/0.6.17
 ---
 
 # Maya rendering and renderers
@@ -40,8 +40,8 @@ The **Render** creator (`renderlayer`) in the [Publisher](../../pipeline/publish
 - **Review**: marks the render as reviewable.
 - **Extend Frames**: renders and publishes only the frames after those of the previous publish, and publishes them together with the frames rendered before.
 - **Override Existing Frame**: renders frames again even when they exist.
-- **Enable tiled rendering**, **Tiles X**, **Tiles Y**: split the frame in tiles for the render farm.
-- **Convert to Scanline**: converts the output images to scanline images.
+- **Render Frames In Tiles**, **Tiles X**, **Tiles Y**: split each frame in regions that Deadline renders as separate tasks and assembles into full frames. It has nothing to do with tiled EXR files.
+- **Convert EXR To Scanline**: converts the rendered EXRs from tiled to scanline when they are published on the farm. Compositing applications such as Nuke read scanline EXRs faster.
 - **Use Referenced AOVs**: includes the AOVs from referenced scenes.
 - **Render Setup Include Lights**: includes all lights in the render layer. The default comes from the render settings.
 
@@ -72,7 +72,7 @@ The cache products (`ass`, `animation`, `pointcache`, `oxcache`, `proxyAbc`, `re
 - **No Default Cameras Renderable**: fails when a default (startup) camera is set to render.
 - **Render Single Camera**: fails when the layer has more than one renderable camera and the image prefix has no `<Camera>` token.
 - **Render Passes / AOVs Are Registered**: fails when a created AOV or render element is not registered in the database as a product of the layer.
-- **Validate Render Settings**: fails when the global render settings don't match the attributes configured for the renderer, for example the image prefix, the frame padding or the AOV separator.
+- **Validate Render Settings**: fails when the render settings of the scene can't be published: animation is off, the image prefix lacks a needed token or has an AOV token where the renderer doesn't want one, the frame padding isn't 4, the V-Ray AOV separator differs from the project settings, or an attribute listed in the settings has another value. An image prefix that only differs from the project settings is a warning. The repair action applies the prefix, the separator and the attributes of the project settings.
 - **Validate Resolution**: fails when the render resolution doesn't match the AYON context.
 - **Current Render Layer Has Renderable Camera**: fails when the current render layer has no renderable camera, which makes Redshift abort the render even for another layer.
 - **Validate Existing Frames**: fails when a file of the representations is missing on disk, for a local render that uses existing frames.

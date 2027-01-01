@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON SSO addon with their default values: the Authentik, Discord, Microsoft Entra, Google and Okta providers, new users, permission sync and role mappings."
 addon: sso
 addon_repo: ayon-sso
-addon_version: 1.1.2
+addon_version: 1.2.1
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-sso/tree/1.1.2/server/settings.py
+  - https://github.com/ynput/ayon-sso/tree/1.2.1/server/settings.py
 ---
 
 # SSO addon settings

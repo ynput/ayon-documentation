@@ -2,13 +2,13 @@
 title: Core UI tests
 sidebar_label: UI tests
 description: "Visual regression tests of the core addon's UI library (ayon_core.ui): running them headless, how test classes and steps become snapshots, writing a test for a component, updating reference images, and the viewers for failed comparisons and reference images."
-verified: 2026-12-10
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-core/tree/1.10.13/tests/client/ayon_core/ui
-  - https://github.com/ynput/ayon-core/blob/1.10.13/tests/client/ayon_core/ui/widget_test.py
-  - https://github.com/ynput/ayon-core/blob/1.10.13/tests/client/ayon_core/ui/test_visual.py
-  - https://github.com/ynput/ayon-core/blob/1.10.13/tests/client/ayon_core/ui/visual_utils.py
-  - https://github.com/ynput/ayon-core/blob/1.10.13/pyproject.toml
+  - https://github.com/ynput/ayon-core/tree/1.11.0/tests/client/ayon_core/ui
+  - https://github.com/ynput/ayon-core/blob/1.11.0/tests/client/ayon_core/ui/widget_test.py
+  - https://github.com/ynput/ayon-core/blob/1.11.0/tests/client/ayon_core/ui/test_visual.py
+  - https://github.com/ynput/ayon-core/blob/1.11.0/tests/client/ayon_core/ui/visual_utils.py
+  - https://github.com/ynput/ayon-core/blob/1.11.0/pyproject.toml
 ---
 
 # Core UI tests

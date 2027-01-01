@@ -6,13 +6,13 @@ description: "The AYON HiBob addon: it synchronizes time off from the HiBob HR s
 addon: hibob
 addon_repo: ayon-hibob
 addon_category: integrations
-addon_version: 1.1.3
+addon_version: 1.2.0
 addon_surfaces: [services, settings]
 addon_compatible: {ftrack: ">1.1.4", planner: ">1.0.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-hibob/tree/1.1.3
+  - https://github.com/ynput/ayon-hibob/tree/1.2.0
   - https://github.com/ynput/ayon-hibob/releases
 ---
 
@@ -38,13 +38,13 @@ The HiBob addon connects the HR system [HiBob](https://www.hibob.com/) to AYON, 
 
 ### `ayon_sync`
 
-Started on the [Services](../../web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **HiBob** and service **ayon_sync** (image `ynput/ayon-hibob-sync`). The service reads the Planner addon version from the bundle of its settings variant (the production or staging bundle, otherwise the bundle named like the variant) and the studio settings of the HiBob addon. A sync fails with a logged error when that bundle has no `planner` addon or when the credentials are not set.
+Started on the [Services](../../web-ui/services.md#spawn-a-new-service) page with **Spawn a new service**: addon **HiBob** and service **ayon_sync** (image `ynput/ayon-hibob-sync`). The service reads the Planner addon version from the bundle of its settings variant (the production or staging bundle, otherwise the bundle named like the variant) and the studio settings of the HiBob addon. A sync fails with a logged error when that bundle has no `planner` addon, when the credentials are not set, or when the Plan has no live scenario.
 
 The `ayon_sync` service starts a sync every 10 minutes. Each run covers the period from 7 days in the past to 365 days in the future, and:
 
 - reads the employees and their time off from the HiBob REST API (`people/search` and `timeoff/whosout`); hourly time off is not requested;
 - matches people by email address: the HiBob employee email against the email attribute of the AYON user. Employees without a matching user are skipped, and only Planner resources of type person that are linked to an AYON user are written;
-- writes absence events (event type `absence`) on the Planner resource of each user, each with the HiBob request id in its data.
+- writes absence events (event type `absence`) on the Planner resource of each user, each with the HiBob request id in its data. The events belong to the live [scenario](../planner/plan-tab.md#scenarios) of the Plan; earlier synced events in another scenario, or without one, are moved to it.
 
 | Case | Result in Planner |
 |---|---|

@@ -19,7 +19,7 @@ The Web Publisher needs a subscription that includes it, and an admin has to [se
 
 ## Publish something
 
-Open the project in the web app and go to **Web Publisher**.
+Open the project in the web app and go to **Webpublisher**. Or right-click your task and choose **Publish to Web Publisher**.
 
 ![The Web Publisher tab](assets/web-publisher/web-publisher-02.webp)
 
@@ -36,7 +36,8 @@ Open the project in the web app and go to **Web Publisher**.
 The list on the right shows what's happening to your files.
 
 ![A publish in progress](assets/web-publisher/web-publisher-06.webp)
- When it says it's finished, your version is in the project, and your supervisor can review it. It has the right name, and it's on the studio's storage like any other publish.
+
+When it says it's finished, your version is in the project, and your supervisor can review it. It has the right name, and it's on the studio's storage like any other publish.
 
 **It failed?** Open it in the list to see why. Often it's a missing frame, or a frame range that doesn't fit the shot. Correct it, and publish again. If you don't understand the message, send it to the studio.
 

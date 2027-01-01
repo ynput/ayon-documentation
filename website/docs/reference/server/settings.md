@@ -1,7 +1,7 @@
 ---
 title: Settings
 description: "The four settings scopes of AYON addons (studio, project, studio site, project site), who edits each, how overrides are layered and shown in the editor, why settings belong to an addon version and variant rather than to a bundle, what happens to settings when addon versions change, copying settings, and project bundles."
-verified: 2026-11-15
+verified: 2026-12-31
 ---
 
 # Settings
@@ -21,7 +21,7 @@ Notes on the table:
 
 - **Studio site settings and project site settings are two different things that share a name.** Studio site settings are their own set of fields, defined by the addon separately from its normal settings. Project site settings are not an extension of them. They are per-workstation overrides of the addon's normal settings fields that the addon marks as site-capable, applied on top of the studio and project values. Neither scope reads the other.
 - Both site scopes are stored per site ID and per user name. The same workstation used by two users has two independent sets of site values.
-- Studio, project and project site settings exist per variant (see [Variants](#variants)). Studio site settings have no variant: one set of values per addon version, site and user.
+- Studio and project settings exist per variant (see [Variants](#variants)). The site settings of both scopes have no variant: one set of values per addon version, site and user, and for project site settings also per project.
 - An addon decides which of its fields belong to which scope. A field can be limited to studio, project, site or a combination. By default a field is available at the studio and project levels. A field that is not in the scope of the open page is not shown on that page. An addon only appears in the addon list of a page when it has at least one field in that scope.
 - Studio site settings appear for the addons of the Production bundle only.
 - Users with the **User** access level see **Site Settings** instead of **Studio Settings** in the App menu. Project settings are shown to them when an access group of the project grants read or write access to **Project addon settings**; see [Permissions](permissions.md).
@@ -150,7 +150,7 @@ A variant is a named copy of the values of an addon version.
 |---|---|---|
 | `production` | The addon is read through the Production bundle | The default variant of every settings call |
 | `staging` | The addon is read through the Staging bundle | Independent of `production` even when one bundle holds both states |
-| Dev bundle name | The addon is read through a Dev bundle | Created on demand. Available to the developer who owns the Dev bundle; the **Dev** variant button is shown when the **Developer mode** attribute is on |
+| Dev bundle name | The addon is read through a Dev bundle | Created on demand. Available to the developer who owns the Dev bundle; the **Dev** variant button is shown to users with the **Developer** switch, also outside developer mode |
 
 The factory defaults are not a stored variant. They are built into the addon version.
 
@@ -166,7 +166,8 @@ A new addon version starts with no values of its own and uses its built-in defau
 |---|---|
 | A bundle is switched to another version of an addon | The addon reads the values stored for the new version and variant. The old version's values stay unchanged and return when that version is used again |
 | Production or Staging is set on a bundle | A dialog offers to copy settings from another bundle and variant into the bundle's variant. Skipping it leaves the target variant as it was |
-| The version of a server addon is changed in a bundle that holds Production | The studio, project and project site settings of the old version's `production` variant are converted and copied to the new version automatically. Other states and other addon types are not migrated automatically |
+| The version of a server addon is changed in the Production or Staging bundle | The studio and project settings of the old version are converted and copied to the new version automatically, in the variant of the bundle. In the Production bundle, the project site settings are too. Dev bundles and other addon types are not migrated automatically |
+| Ynput Cloud updates a server addon | The same as above, for the Production bundle, see [Automatic updates of server addons](bundles.md#automatic-updates-of-server-addons) |
 | Settings are copied from another version | Overrides are converted to the structure of the target version. Overrides of fields that still exist and whose values still validate are carried over, the others are dropped, and every other field uses the target version's default. An addon can supply its own conversion |
 | A staging bundle is promoted to production | The `staging` values of every addon in the bundle replace the `production` values, for the studio and for every project. Production values of addons that have no staging values are deleted. The server offers this as an admin-only bundle action; the web app does not expose a control for it |
 | A project bundle is frozen or unfrozen | See [Project bundles](#project-bundles-and-settings) |
@@ -183,7 +184,7 @@ Only some bundle edits are possible after a bundle is created (see [Bundles](../
 | Copy settings from another addon | Addon list context menu **Copy settings from...**, which opens the same [settings copy dialog](../web-ui/dialogs/copy-settings.md#settings-copy-dialog) | Per addon, from any installed addon version, variant and (on the project page) project, regardless of bundles. Loaded as unsaved edits |
 | Copy a single value | Right-click menu **Copy** and **Paste** on a field | One value, as JSON |
 
-Copies made in the editor change nothing until **Save Changes** is used. **Clear Changes** discards them.
+Copies made in the editor change nothing until **Save changes** is used. **Clear all** discards them.
 
 Each save of studio or project settings creates a `settings.changed` event in the [Event Viewer](../web-ui/event-viewer.md).
 

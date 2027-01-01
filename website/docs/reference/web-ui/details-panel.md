@@ -1,7 +1,7 @@
 ---
 title: Details panel
 description: "The details panel of the AYON web app, the side panel that opens for a selected folder, task, version or representation on most pages: where it appears, the header with status, assignees, priority and tags, the tabs, the More actions menu, the watchers, the activity feed with its filters, comments, mentions, checklists, attachments, frame links, reactions and comment categories, the Details tab with the attributes, picture in picture, slide-out panels and keyboard behavior."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Shows the selected folders, tasks, versions or representations, edits their main fields and attributes, and holds their comments and activity."
 ui_location: "Right side of the project pages, Home tasks, the Inbox and the web viewer, when an entity is selected"
 ui_access: "Users who can open the project; editing follows the user's access groups"
@@ -63,7 +63,7 @@ A shared link or an `ayon+entity://` URI typed in the [URI bar](app-header.md#ur
 |---|---|
 | Path | The project and parents of the entity. |
 | Thumbnail | The entity thumbnail. With exactly one entity shown, a click opens the [web viewer](web-viewer.md). An entity with reviewables shows a play badge, and moving the mouse over the thumbnail scrubs through the reviewable. |
-| Title and subtitle | Depends on the entity: a folder shows its name and folder type; a task shows its folder and below it **Task -** and the task name; a version shows its product and **Version -** and the version name, plus a **Task** row that opens the task; a representation shows its version and the representation name. |
+| Title and subtitle | Depends on the entity: a folder shows its name and folder type; a task shows its folder and below it the task name; a version shows its product and the version name, plus a **Task** row that opens the task; a representation shows its version and the representation name. |
 | Tags | The tags of the entity. New tags are added to the project anatomy. |
 | Status | Shows and changes the status. The statuses depend on the project and the entity type. |
 | Assignees | For tasks, the assigned users, editable. For versions, the author, read-only. |
@@ -79,13 +79,13 @@ Files dropped on the header can be used as a new thumbnail (**Upload thumbnail**
 
 | Tab | Button | Shown for | Content |
 |---|---|---|---|
-| Activity feed | Speech bubble icon, tooltip **Activity Feed** | Folders, tasks, versions | Comments and activity, see [Activity feed](#activity-feed). |
+| Activity feed | Speech bubble icon, tooltip **Activity** | Folders, tasks, versions | Comments and activity, see [Activity feed](#activity-feed). |
 | Subtasks | Checklist icon, tooltip **Subtasks** | Tasks | The task's subtasks, see [Subtasks](../addons/planner/subtasks.md). |
 | Addon tabs | The addon's icon | Entity types the addon chooses | Content added by an addon. |
-| Version files | Playlist icon, tooltip **Version files** | Versions | **Reviewables** and **Representations** of the version, see [Version files tab](#version-files-tab). |
+| Version files | Playlist icon, tooltip **Files** | Versions | **Reviewables** and **Representations** of the version, see [Version files tab](#version-files-tab). |
 | **Details** | Text button | All | Description and attributes, see [Details tab](#details-tab). |
 
-When the next selected entity does not have the open tab, the panel switches to the activity feed, or to **Details** for a representation.
+The open tab shows its name at the top, and a search button (**Search and filter**) that shows or hides its search bar. When the next selected entity does not have the open tab, the panel switches to the activity feed, or to **Details** for a representation.
 
 ### Activity feed
 
@@ -140,7 +140,7 @@ A mention notifies the mentioned users and shows the comment in the feed of the 
 
 #### Checklists, attachments and frame links
 
-- **Checklists:** everyone who can see a comment can check and uncheck its items; only the author can change their text. The **Checklists** button at the top of the feed shows the progress, for example `1/2`. Checking items does not change the task status.
+- **Checklists:** everyone who can see a comment can check and uncheck its items; only the author can change their text. The **Checklists** button in the search bar of the feed shows the progress, for example `1/2`. Checking items does not change the task status.
 - **Attachments:** files are added with the attach button, by dragging them onto the editor or by pasting them. Images are previewed in the feed.
 - **Frame links:** a comment on a single version can carry a frame number or a frame range. In the [web viewer](web-viewer.md), the comment shows the frame as a chip, and clicking it jumps to that frame.
 
@@ -190,29 +190,30 @@ The edit button and the `...` button appear when hovering a comment.
 |---|---|
 | **Description** | The description of the entity, with mentions. Empty, it reads **Add a description...**; a click opens an editor with **Save** and **Cancel**. |
 | **Attributes** | Name, Label, Folder type or Task type, Status, Tags, and every attribute that applies to the entity type, see [Attributes](studio/attributes.md). |
-| **Details** | Read-only: ID, Entity Type, Project Name, Path, Created at, Created by, Updated at, Updated by. Each row has a copy button. |
+| **Details** | Read-only: ID, Entity type, Project name, Path, Created at, Created by, Updated at, Updated by. Each row has a copy button. |
 
+- The search bar of the tab finds attributes and details by name or value.
 - With several entities selected, differing values show **Multiple values**.
 - The folder type of a folder that has published versions is locked.
-- For versions, only the status, the tags and attributes that are not built in can be changed.
+- For versions, the status, the tags, the description and attributes that are not built in can be changed. The other built-in attributes, such as the frame range, describe what was published: only admins can change them, after a warning (**Change published version data?**).
 - Attributes the user's access group cannot read are hidden; attributes it cannot write are read-only (see [Users](studio/users.md)).
 
 ### Version files tab
 
 A reviewable is a video or image file attached to a version for review in the browser. A version can have any number of them, for example a model under several lighting setups or an animation from several angles. The tab lists the reviewables and the representations of a version.
 
-The **Reviewables** part of the tab shows one card per reviewable with a thumbnail, the file name or label and its state. An upload area at the end of the list reads **Drop or click to upload**.
+The **Reviewables** part of the tab shows one card per reviewable with a thumbnail, the file name or label and its state. Hovering a card shows the full label and file name. An upload area at the end of the list reads **Drop or click to upload**.
 
 | Item | Description |
 |---|---|
-| Upload area | Takes any number of video or image files, by dropping them on the tab or by choosing them with a file picker. A full-tab drop zone (**Upload reviewable**) appears while files are dragged over the panel. |
+| Upload area | Takes any number of files, by dropping them on the tab or by choosing them with a file picker. A full-tab drop zone (**Upload reviewable**) appears while files are dragged over the panel. |
 | Reviewable card | Click opens the reviewable in the viewer. Cards can be dragged to change the order of the reviewables of the version. |
 | Edit button on a card | Opens the **Editing label** dialog (**Enter a new label**, **Save**, **Cancel**) to give the reviewable a label. |
-| Card menu | **Download original** downloads the uploaded file. **Delete** removes the reviewable after a confirmation. The menu also shows the author of the reviewable. |
+| Card menu | **Download original** downloads the uploaded file. **Delete** removes the reviewable after a confirmation; it is shown to the author of the reviewable and to admins. The menu also shows the author of the reviewable. |
 
 Files dropped before the version exists are held as waiting cards and uploaded as soon as the version is created, for example in the [Upload version](dialogs/upload-version.md) dialog.
 
-The server accepts files whose content type is a video type, an image type or `application/mxf`. Other types are rejected.
+Any file type can be uploaded. A file the browser cannot play is listed as **Unsupported** and can still be downloaded.
 
 #### Progress states
 
@@ -223,7 +224,7 @@ The server accepts files whose content type is a video type, an image type or `a
 | Importing, Validating | The file is being processed after the upload. |
 | Queued - waiting to be transcoded | The file waits for a transcoding service. |
 | Transcoding | A transcoding service is converting the file. |
-| Unsupported - conversion required | The browser cannot play the file and no converted file exists. |
+| Unsupported | The browser cannot play the file and no converted file exists. |
 
 Uploaded files are not transcoded or converted by the AYON server itself.
 
@@ -247,7 +248,7 @@ The `...` button at the top of the panel, tooltip **More actions**, opens this m
 | Entry | Shown when | What it does |
 |---|---|---|
 | **Open in viewer** | A folder, task or version is shown, on pages that have the viewer | Opens the [web viewer](web-viewer.md) on the entity. |
-| **Picture in picture** | Always | Opens the panel in a floating window, see [Picture in picture](#picture-in-picture). |
+| **Picture in picture** | Always, except in the picture-in-picture window itself | Opens the panel in a floating window, see [Picture in picture](#picture-in-picture). |
 | **Upload thumbnail** | Always | Sets a chosen image as the thumbnail. |
 | **Upload version** | One entity that is not a representation, on the project pages and in the Inbox | Opens the [Upload version](dialogs/upload-version.md) dialog. |
 | **Add to list** | Pages that have lists | Adds the selection to a [list](production-tracking/lists.md). |
@@ -271,7 +272,7 @@ Addons can add entries of their own, and can pin them as buttons next to `...`.
 <Columns widths="55 45">
 <Column>
 
-The **Search and filter** field at the top of the feed searches the comment text and adds filters:
+The search button at the top of the feed (**Search and filter**) shows the search bar, which searches the comment text and adds filters:
 
 | Filter | Shows |
 |---|---|
@@ -280,7 +281,8 @@ The **Search and filter** field at the top of the feed searches the comment text
 | **Updates** | Status, assignee, attribute, tag and type changes, without folding |
 | **Checklists** | Comments with checklist items |
 | **Attachments** | Comments with attached files |
-| **Review session** | Activity from review sessions. Folders and versions only. |
+| **Reason** | How the activity belongs to the entity: **Made here**, **Related** (from a related entity, such as a version of the task; not on versions) or **Mentioned** |
+| **Review session** | Activity by review session: **Any review session**, **This review session** (in an open session) or **No review session**. Folders and versions only. |
 | **Category** | Comments of a comment category, or with **No category** |
 | **User** | Activity by or assigned to a user |
 | **Posted date** | Activity in a date range |
@@ -310,11 +312,15 @@ Opening an entity from inside the panel, such as a published version in the feed
 
 ### Picture in picture
 
-**Picture in picture** keeps the panel open in a small window while moving to other pages. Where the browser supports it, this is a separate always-on-top window; otherwise a floating panel on the right of the page. It shows the thumbnail, title, status, assignees and the feed.
+**Picture in picture** keeps the panel open in a small window while moving to other pages. Where the browser supports it, this is a separate always-on-top window; otherwise a floating panel on the right of the page. It holds the full panel, with all its tabs and editing. The web viewer and links to other pages open in the main window.
 
 ## <Icon name="power-pack" /> Power features
 
 These features need the [Power Pack](../addons/power-pack/index.md) and a license.
+
+### Export comments
+
+The export button (**Export comments**) at the top of the activity feed saves the feed as an Excel or CSV file, with the filter that is set in the feed. Without a filter, it exports the comments. A preview shows what the file will contain.
 
 ### Comment categories
 

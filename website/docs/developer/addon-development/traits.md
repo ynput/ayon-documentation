@@ -2,7 +2,7 @@
 title: Representation traits
 sidebar_label: Traits
 description: "Trait-based representations of ayon-core for addon developers: what a trait is, the Representation class, the traits shipped with ayon-core by namespace, trait ids and versions, persistent and transient representations, publishing them with add_trait_representations and the Integrate Traits plugin, storage on the server, reading them in loaders, and traits defined by addons through ITraits."
-verified: 2026-12-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/traits/README.md
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/traits/representation.py
@@ -21,7 +21,7 @@ A representation is the lowest entity of a publish: one form of a version, such 
 
 Traits are meant for what can't be read cheaply from the file or from the AYON context, such as the units and axis of an Alembic file, for content made of several files that must stay together, and for data that plugins can check and rely on. Some of them follow [OpenAssetIO MediaCreation](https://github.com/OpenAssetIO/OpenAssetIO-MediaCreation), so that they can be converted between the two.
 
-Traits come with ayon-core 1.4.0 and newer. The server stores them on the representation from AYON server 1.17.0. Classic and trait-based representations work side by side: the classic integrator still handles most publishes, and few integrations publish traits so far, for example the [Deadline Cloud](../../reference/addons/deadline-cloud/pipeline.md) file publish.
+Traits come with ayon-core 1.4.0 and newer. The server stores them on the representation from AYON server 1.17.0. Classic and trait-based representations work side by side: the classic integrator still handles most publishes, and few integrations publish traits so far, for example the point caches of [Marvelous Designer](../../reference/addons/marvelous-designer/pipeline.md).
 
 ## Representation and traits
 
@@ -97,7 +97,7 @@ representation = Representation(
 add_trait_representations(instance, [representation])
 ```
 
-The **Integrate Traits of an Asset** plugin of ayon-core integrates them, next to the classic integrator. It skips instances that go to the farm or have `integrate` set to `False`, and instances without trait-based representations. It keeps only the representations with the `Persistent` trait, creates or reuses the product and the version, copies the files to the publish template, and creates the representation entities with their files and their traits. The published representations are passed on in `instance.data["publishedRepresentationsWithTraits"]`, which **Integrate Hero Version** uses to make the hero version of trait-based publishes.
+The **Integrate Traits of an Asset** plugin of ayon-core integrates them, next to the classic integrator. It skips instances that go to the farm or have `integrate` set to `False`, and instances without trait-based representations. It keeps only the representations with the `Persistent` trait, creates or reuses the product and the version, copies the files to the publish template, and creates the representation entities with their files and their traits. Later plugins find the published representations in `instance.data["publishedRepresentationsWithTraits"]`. **Integrate Hero Version** also makes hero versions of trait-based publishes, and stops the publish with an error when an instance has both classic and trait-based representations.
 
 ## Reading traits
 

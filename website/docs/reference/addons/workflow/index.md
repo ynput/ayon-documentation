@@ -11,7 +11,7 @@ addon_surfaces: [frontend, pipeline, services, server, settings]
 addon_compatible: {core: ">=1.7.0", deadline: ">=0.5.2", royalrender: ">=0.4.0"}
 addon_flags: [licensed, studio-only]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-workflow/tree/0.4.7
 ---
@@ -63,8 +63,8 @@ The [Workflow editor](workflow-editor.md) builds workflows in the browser, runs 
 |---|---|
 | In memory | The whole workflow runs in one process on the machine that starts it (`execute`). |
 | From backend | A workflow is split by a dispatch graph into slices. The slices run as separate jobs that share a backend directory (`execute-slice-flow`). |
-| Farm submission | The dispatch graph is submitted to a farm (`submit`). Supported managers in the dispatch nodes are Deadline Thinkbox and RoyalRender. |
-| From event | An event, cron tick or simple action starts a registered workflow (`process-event` or the event processor). |
+| Farm submission | The dispatch graph is submitted to a farm (`submit`). Supported managers in the dispatch nodes are Deadline Thinkbox and RoyalRender. Nodes in no group, such as trigger nodes, run first on the submitting machine. |
+| From event | An event, cron tick or simple action starts a registered workflow (`process-event` or the event processor). A workflow with a dispatch graph is submitted to the farm through its first one, except in [Light Server Mode](#workfloweventprocessor), where every workflow runs in memory. |
 
 The execution engine is based on TaskFlow. The engine provides revert handling for failed workflows: when a node fails, the nodes that already ran undo their work where they support it, for example `SetStatus` restores the previous status. The run log is made of the log messages of the nodes, including the output of the applications that the application nodes start.
 
@@ -100,7 +100,7 @@ The files in `demo/workflow_from_events/` are trigger templates: they show how a
 To try a trigger template:
 
 1. In the editor, open it with **File > Load...**.
-2. Register it with **File > Registered Workflows > Register Current Workflow...** and give it a name. From then on the event processor runs it when its trigger fires.
+2. Register it with **File > Registered workflows > Register current workflow…** and give it a name. From then on the event processor runs it when its trigger fires.
 3. For the action demos, add an entry in the [Simple actions settings](settings.md#simple-actions): a label, the registered workflow, and **Execute Locally** on for the folder demo and off for the version demo. Entries are disabled when added, so enable the entry. The action then appears in the actions menu of folders or versions.
 
 The Python scripts in `demo/` are examples for developers rather than editor graphs. Each one builds a workflow in code and runs it, started with `ayon run <script>`:
@@ -184,7 +184,7 @@ The endpoints need a signed-in user or a service; registering and deleting need 
 
 <SettingLocation uri="ayon+settings://workflow" scope="studio project" />
 
-The Workflow settings hold the dispatch directory and the simple actions that expose registered workflows in the web app. The simple actions are read from the project settings when the action is started in a project, and from the studio settings otherwise. See the [settings page](settings.md).
+The Workflow settings hold the dispatch directory and the simple actions that expose registered workflows in the web app. The simple actions are read from the project settings when the action is started in a project, and from the studio settings otherwise; the dispatch directory is read from the studio settings only. See the [settings page](settings.md).
 
 ## Related
 

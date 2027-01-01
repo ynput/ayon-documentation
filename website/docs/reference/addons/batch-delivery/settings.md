@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Batch delivery addon with their default values: transcoding presets, publish plugins, delivery presets, the ftrack delivery action and the Deadline submitter."
 addon: batchdelivery
 addon_repo: ayon-batch-delivery
-addon_version: 0.5.0
+addon_version: 0.5.1
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-batch-delivery/tree/0.5.0/server/settings
+  - https://github.com/ynput/ayon-batch-delivery/tree/0.5.1/server/settings
 ---
 
 # Batch delivery addon settings

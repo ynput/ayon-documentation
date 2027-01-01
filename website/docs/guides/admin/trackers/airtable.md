@@ -64,7 +64,12 @@ The host needs access to the internet. To only send versions to Airtable, withou
 
 The project attribute `airtablePush` is on by default. Turn it off in the anatomy of the projects that shouldn't be sent.
 
+:::caution Before you turn it on
+- An update from AYON replaces the whole Airtable record. Fields that are not in the attribute mapping lose their value, so keep other data in another table.
+- Publishing editorial products fails while the Airtable addon 0.1.1 is in the bundle.
+:::
+
 ## Learn more
 
-- [Airtable addon](../../../reference/addons/airtable/index.md): what is synced, and the editorial return.
+- [Airtable addon](../../../reference/addons/airtable/index.md): what is synced, and its limits.
 - [Airtable addon settings](../../../reference/addons/airtable/settings.md)

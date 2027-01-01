@@ -6,14 +6,14 @@ description: "The AYON integration for Nuke: requirements, the AYON menu, the pr
 addon: nuke
 addon_repo: ayon-nuke
 addon_category: compositing-editorial-applications
-addon_version: 0.4.24
+addon_version: 0.5.2
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}
 addon_compatible: {deadline: ">=0.7.0"}
 addon_flags: []
-verified: 2026-11-28
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-nuke/tree/0.4.24
+  - https://github.com/ynput/ayon-nuke/tree/0.5.2
   - https://github.com/ynput/ayon-nuke/releases
 ---
 

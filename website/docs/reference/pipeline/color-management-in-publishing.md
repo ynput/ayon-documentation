@@ -1,7 +1,7 @@
 ---
 title: Color management in publishing
 description: "How color data is detected, stored and converted while publishing: colorspaceData on representations, file rules, OIIO transcoding, review and thumbnail extraction, upload of reviewables, loading, and the limits of each step."
-verified: 2026-11-18
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/colorspace.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/extract_colorspace_data.py
@@ -53,7 +53,7 @@ Plain-text equivalent:
 
 | Key | Meaning |
 |---|---|
-| `colorspace` | Name of the colorspace of the files, as it exists in the config. |
+| `colorspace` | Name of the colorspace of the files, as it exists in the config. Left out when only a display and view describe the images, as after a transcode into a display and view. |
 | `config` | The OCIO config that defines the colorspace: `path` (absolute path on the publishing machine) and `template` (path with anatomy root tokens such as `{root[work]}`, or `{BUILTIN_OCIO_ROOT}` for built-in configs, which another machine can resolve). |
 | `display`, `view` | Optional. Present when the images are display-referred, set by the host or by a transcode into a display and view. |
 
@@ -67,7 +67,7 @@ Rules for setting it:
 
 ### Display and view
 
-A representation can be described by a colorspace alone, or by a colorspace plus a display and view when its images are display-referred. Display and view appear in three places.
+A representation can be described by a colorspace alone, or by a display and view, with or without a colorspace, when its images are display-referred. When it has both, the display and view are used as the source of a conversion. Display and view appear in three places.
 
 | Place | Meaning |
 |---|---|
@@ -153,10 +153,10 @@ How the conversion is built:
 |---|---|---|
 | Colorspace | Colorspace | Colorspace-to-colorspace conversion. |
 | Colorspace | Display and view | Display and view transform. |
-| Display and view | Colorspace | The display and view is inverted into `scene_linear`, then converted to the target colorspace. |
+| Display and view | Colorspace | The display and view is inverted directly into the target colorspace. |
 | Display and view | Another display and view | Inverted, then re-applied with the target pair. Identical source and target pairs need no conversion. |
 
-After conversion, the new representation's `colorspaceData` is updated with the target colorspace, display and view. Only the RGBA channels (or the reviewable layer chosen by **Default reviewable layers**) are converted and written. Other channels are not carried to the transcoded file.
+After conversion, the new representation's `colorspaceData` holds only the target: the colorspace, or the display and view. Only the RGBA channels (or the reviewable layer chosen by **Default reviewable layers**) are converted and written. Other channels are not carried to the transcoded file.
 
 ### Limits
 
@@ -189,7 +189,7 @@ Review media is made by **Extract Review** from representations that have the ta
 | Profile | Matched by host name, product base type and task type ([Core addon settings](../addons/core/settings.md#extract-review)). |
 | Outputs | One new representation per output definition that passes its filters (families, product names, custom tags of the representation, single-frame or multi-frame input). |
 | Encoding | FFmpeg, driven by the output definition: filters, input and output arguments, size, overscan, letter box, background, missing-frame handling. |
-| Color | No OCIO transform. With the default definitions, the movie output uses the FFmpeg input argument `-apply_trc gamma22` and BT.709 flags (`-color_range tv`, `-colorspace bt709`, `-color_primaries bt709`, `-color_trc bt709`); the single-image output (`png`) does no color conversion. |
+| Color | No OCIO transform. The default movie output only tags the file as BT.709 (`-color_range tv`, `-colorspace bt709`, `-color_primaries bt709`, `-color_trc bt709`), and the single-image output (`png`) has no color arguments. |
 | EXR pre-conversion | EXR inputs that FFmpeg cannot read as they are (several subimages, DWAA or DWAB compression, unsupported or too long attributes) are first rewritten with `oiiotool` in a temporary folder. This keeps the colors and only selects the reviewable channels. |
 | Outputs inherit | The new representations are copies of the input, so `colorspaceData` is the input's, and tags of the output definition are added. The `delete` tag of the source is not copied. |
 | Burnins | Output definitions tagged `burnin` are passed on to **Extract burnins**. |
@@ -207,7 +207,7 @@ Review output is intended to be display-referred. There are three ways that the 
 |---|---|
 | OIIO transcode with the `review` tag | A transcode output definition converts the scene-referred render to a display and view (or an output colorspace such as Rec.709). The `review` tag moves the review to the converted files. |
 | The DCC bakes it | The host writes display-referred images or a movie. Nuke bakes a movie with an `OCIODisplay` or `OCIOColorSpace` node, using **Baking Target Colorspace** of the Nuke ImageIO settings (default colorspace `Output - Rec.709`) or an override of the review plugin. Houdini OpenGL review uses **Review colorspace** of its ImageIO settings. |
-| Approximation | The default FFmpeg input argument `-apply_trc gamma22` applies a 2.2 gamma to linear input. It does not use the OCIO config. |
+| Approximation | The FFmpeg input argument `-apply_trc gamma22`, added to an output definition by hand, applies a 2.2 gamma to linear input. It does not use the OCIO config. |
 
 An image encoded without one of these routes shows the scene-referred values as they are.
 
@@ -219,7 +219,7 @@ An image encoded without one of these routes shows the scene-referred values as 
 |---|---|
 | Hosts | Shell, Fusion, Resolve, TrayPublisher, Substance 3D Painter, Substance 3D Designer, Nuke, After Effects, Photoshop, Unreal, Houdini, batch delivery and workflow. |
 | Families | Image sequence, render, render2d, prerender, source, clip, take, online, image, editorial package. |
-| Source | Representations tagged `need_thumbnail`, else representations tagged `review`, else other image or video representations. A movie is converted into a frame first. For a sequence the frame at **Duration split** (default 0.5) is used. Crypto passes are skipped. |
+| Source | Representations tagged `need_thumbnail`, else representations tagged `review`, else other image or video representations. A movie is converted into a frame first. The frame at **Duration split** (default 0.5) is used, never the slate. Crypto passes are skipped. |
 | Skipped | Instances with the instance value `review` set to `False`; instances that already have a thumbnail. |
 | Color, with `colorspaceData` and `oiiotool` | Converts from the representation colorspace (or display and view) to the target. If the representation has display and view, they are used as target. Otherwise the profile's **OIIOtool defaults** apply: **Use Colorspace** (default `color_picking`) or **Use Display&View** (default display `default`, view `sRGB`). |
 | Color, otherwise | FFmpeg is used with the profile's FFmpeg arguments (default input argument `-apply_trc gamma22`); if FFmpeg fails and `oiiotool` exists, `oiiotool` converts without color management. |

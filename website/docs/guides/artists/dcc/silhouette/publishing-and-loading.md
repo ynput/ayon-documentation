@@ -25,7 +25,7 @@ Say the hero is cut out, and comp wants the shapes.
 
 ## Publish a render
 
-Create a **Render**. AYON adds an output node, and you connect it to your graph. When you publish, AYON renders it and publishes the frames.
+Select the last node of your graph and create a **Render**. AYON adds an output node and connects it. When you publish, AYON renders it and publishes the frames.
 
 ## Load a plate
 
@@ -37,7 +37,7 @@ If you remove it from the sources, its nodes disappear from the graph too.
 
 ## Load someone's roto
 
-With nothing selected, shapes and trackers come in as a new node. With a Roto node selected, they're added to it.
+With nothing selected, shapes and trackers come in as a new node. With a Roto node selected, they're added to it, unless that node already holds something you've loaded.
 
 :::caution Updating replaces everything
 

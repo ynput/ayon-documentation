@@ -1,7 +1,7 @@
 ---
 title: Views
 description: "Views in the AYON web app save the layout of a page (filters, sorting, grouping, columns and other display settings): the pages that have views, the views button and menu, the Working view and its reset, saved views with their scope and sharing, the access levels, studio and project default views, the settings each page stores, and what needs the Power Pack."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Saves the layout of a page under a name, to switch between layouts, share them with other users, or set the default layout of a project or the studio."
 ui_location: "Views button on the page tab of the project pages, and on the Projects page of Home, the Inbox and the Event Viewer"
 ui_access: "Everyone; saved views and sharing need the Power Pack; default views are managed by admins"
@@ -57,12 +57,13 @@ On the project pages, the views button is the small layout icon on the tab of th
 | Entry | Description |
 |---|---|
 | **Working view** | The user's own working layout. Without the Power Pack it is called **Personal view** and is the only entry. The reset button (tooltip **Reset to Default**) replaces it with the project default view, otherwise the studio default view, otherwise an empty layout. |
-| **My views** | Saved views the user owns that are shared with nobody. |
-| **Shared views** | Saved views shared with the user, including the user's own views that are shared with others. |
+| **My views** | Saved views the user owns, private or shared. |
+| **Shared with me** | Saved views of other users that are shared with the user. |
+| **All views (admin only)** | For managers and admins: shared views of other users that are not shared with them. Collapsed at first. |
 | **Default view** | The **Studio** and **Project** buttons, see [Default views](#default-views). Shown to admins. |
 | **Create new view** | Opens the **Create new view** dialog with the current layout, see [View dialog](#view-dialog). Needs the Power Pack. |
 
-Sections without views are hidden and can be collapsed. A saved view row shows two buttons on hover: a save button (tooltip **Save view settings from current view**) that overwrites the view with the layout on screen after a **Confirm save** dialog, and `...` (tooltip **Edit view**) that opens the view dialog. They are shown to users who may edit the view.
+Sections without views are hidden and can be collapsed. A saved view row shows two buttons on hover: a save button (tooltip **Save view settings from current view**) that overwrites the view with the layout on screen after a **Confirm save** dialog (not on the view that is loaded), and `...` (tooltip **Edit view**) that opens the view dialog. They are shown to users who may edit the view.
 
 </Column>
 <Column>
@@ -90,7 +91,7 @@ A default view is the standard layout of a page. The **Default view** section of
 | Button state | Click |
 |---|---|
 | Plus icon: no default yet | Saves the current layout as the default view of that scope. |
-| Close icon: a default exists | The button loads the default layout into the Working view. The close icon removes the default after a confirmation (**Remove Default View**). |
+| Close icon: a default exists | The button loads the default layout into the Working view. The close icon removes the default after a confirmation (**Remove Default view**). |
 
 ## Controls and interactions
 
@@ -105,16 +106,16 @@ A default view is the standard layout of a page. The **Default view** section of
 
 | Page | Stored in a view |
 |---|---|
-| Overview | Hierarchy, row height, grouping, empty groups, sorting, filters, folder filter, slicer type, columns |
-| Task progress | Filters, slicer type, columns |
-| Products | Products shown, row height, grid display and height, featured version order, slicer type, grouping, empty groups, latest per folder, sorting, filters, columns |
+| Overview | Hierarchy, row height, grouping, empty groups, sorting, filters, folder filter, [slicer](slicer.md) settings, columns |
+| Task progress | Filters, slicer settings, columns |
+| Products | Products shown, row height, grid display and height, featured version order, slicer settings, grouping, empty groups, latest per folder, sorting, filters, columns |
 | Lists | Row height, sorting, filters, columns |
 | Review | Row height, sorting, filters, columns, grid height, display style (cards, table, playlist) |
 | Projects on Home | Filters, columns, grouping, sorting |
 | Inbox | Filter, unread only |
 | Event Viewer | Filters, layout (table or timeline) |
 
-Columns are stored with their visibility, pinning and width.
+Columns are stored with their visibility, pinning and width. The slicer settings are its slice types and panels, sorting, **Filter folders** and **Hide empty rows**.
 
 ## <Icon name="power-pack" /> Power features
 
@@ -159,6 +160,5 @@ Only the owner of a view and admins of the server can change who has access, del
 ## Related
 
 - [Slicer](slicer.md)
-- [Power Pack](../addons/power-pack/index.md)
 - [Power Pack](../addons/power-pack/index.md)
 - [Overview](production-tracking/overview.md)

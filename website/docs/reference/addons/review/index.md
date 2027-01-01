@@ -6,14 +6,14 @@ description: "The AYON Review addon (review sessions): requirements, the Review 
 addon: review
 addon_repo: ayon-review
 addon_category: production-tracking
-addon_version: 1.0.16
+addon_version: 1.1.4
 addon_surfaces: [frontend, server, settings]
-addon_requires: {server: ">=1.17.6"}
+addon_requires: {server: ">=1.17.9"}
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-review/tree/1.0.16
+  - https://github.com/ynput/ayon-review/tree/1.1.4
 ---
 
 # Review addon
@@ -27,7 +27,7 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 - The [Power Pack](../power-pack/index.md) in the production bundle.
 - A subscription that includes the addon, linked to the server on [Ynput Cloud](../../ynput-cloud/index.md). Without it, a screen with the text "Your license to the Review addon has expired." replaces the session.
 - A secure connection: the browser only allows video decoding (WebCodecs) over HTTPS or on localhost. Over plain HTTP the session shows "Review needs a secure connection".
-- Versions with a reviewable file: only those can be added. Media the GPU cannot decode is decoded in software.
+- Versions with a reviewable file: only those can be added. Media the GPU cannot decode is decoded in software. Reviewables in a format the browser can't show (PDF, archives, text, audio, EXR or TIFF images) show "File not supported".
 - Mailing enabled on the AYON server, for guest invitations by email.
 
 ## Features
@@ -44,8 +44,8 @@ The Review addon (named **Review**, also called review sessions) adds a review p
 - [Review tab](review-tab.md), in the project tab row: the review sessions of the project and the session window.
 - **Review** submenu of the context menu of folders, tasks and versions: **Open in review**, **Create new session**, **Add to review list**. The submenu is disabled, with the note "need reviewable", when a selected entity is known to have no reviewable.
 - **Create review** in the context menu of a list, which turns the list into a review session.
-- **Additions from other addons**: other addons can add small controls to the header of a saved session.
-- **Web actions** (category `review`) on folders, tasks, versions and lists:
+- **Additions from other addons**: other addons can add controls to the header of a saved session, items to the menus of its playlist, tabs next to **Feedback**, **Share** and **People**, controls around the player, and viewers for more file formats. Review shows them only for AYON's own addons.
+- **Web actions** (category `review`) on folders, tasks, versions and lists, in the web app only:
 
 | Action | Appears on | Result |
 |---|---|---|
@@ -111,9 +111,10 @@ Under `/api/addons/review/<version>`:
 | `GET`, `POST`, `PATCH`, `DELETE /{project}/sessions/{id}/public-links[/{link id}]` | Manages open links. |
 | `GET /{project}/public-links-status` | Whether guest links are allowed in the project. |
 | `PATCH /{project}/items/{id}` | Not implemented (returns "Not implemented"). |
+| `GET`, `PUT /brushes`, `GET`, `DELETE /brushes/{id}` | The custom brushes of the annotation tools, stored per user. |
 | `/ws` | Session synchronization. |
 
-The endpoints need a signed-in user; guests may only load the sessions shared with them. The Review addon emits no events of its own.
+The endpoints need a signed-in user, except for `GET /brushes/{id}`; guests may only load the sessions shared with them. The Review addon emits no events of its own.
 
 ## Settings
 

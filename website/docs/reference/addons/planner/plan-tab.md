@@ -4,16 +4,16 @@ sidebar_label: Plan tab
 description: "The Plan tab that the Planner addon adds to the AYON dashboard: the studio timeline of bookings, capacity, time off and milestones, workload against capacity, recurring events, time zones and scenarios, and the shortcuts, context menus and display settings of the Planner timelines."
 addon: planner
 addon_repo: ayon-server-production-planner
-addon_version: 2.4.0
+addon_version: 2.5.0
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 ui_purpose: "A studio-level timeline of bookings that put people, rooms, hardware and software licences on work across all projects, with their capacity, time off and workload."
 ui_location: "Home > Plan"
 ui_url: /dashboard/bookings
 ui_access: "Every user, with a license that includes the Planner; what each user sees and edits of an event follows Event access"
 sources:
-  - https://github.com/ynput/ayon-server-production-planner/tree/2.4.0/frontend/src/Pages/Bookings
+  - https://github.com/ynput/ayon-server-production-planner/tree/2.5.0/frontend/src/Pages/Bookings
 ---
 
 # Plan tab
@@ -54,7 +54,7 @@ A booking event has a label, a status, a time range with its hours, an optional 
 |---|---|
 | Creation | **Ctrl/Cmd**-drag creates a booking, **Ctrl/Cmd+Alt**-drag a time off and **Ctrl/Cmd**+double-click a milestone; `S` toggles creation mode. Right-clicking empty space offers **Create** > **Booking**, **Time off**, **Milestone** or **Capacity**, which switch to that creation mode. A new event in a group row takes the group's value; in a group without a single resource (such as a resource type or attribute group), the resource picker opens filtered to that group. |
 | Fields | Label, type, status, time, repeat, duration, resources (with unit count), project, track and the attributes scoped to the event type. Each event records who created and last updated it, and when. |
-| Form | The booking form opens as a popover, or docked next to the timeline. The docked form has an **Overview** tab with the fields, a **Details** tab with the attributes and the record data, searchable, and the tabs other addons add, see [Frontend](index.md#frontend). |
+| Form | The booking form opens as a popover, or docked next to the timeline. The docked form has an **Overview** tab with the fields, a **Details** tab with the attributes and the record data, searchable, where the **Scenario** of a booking can be changed, and the tabs other addons add, see [Frontend](index.md#frontend). |
 | Project | A booking can be assigned to an AYON project. The project selector, and the **+** button of the sidebar when the Plan is grouped by **Project**, can create a new project; it is created as a skeleton project (name, code, label and color, default anatomy preset). An event's track and project must match: a track bound to a project accepts only events of that project, and a track without project accepts only events without one. |
 | Status | New events take the default status. The status's **confirmed** flag decides whether the event counts as confirmed or unconfirmed workload. |
 | Hours | An event has a start, an end and an optional net duration in seconds. In the form the duration is **hours total** or **hours per day** (a total is spread evenly over the days of the event: 8 hours over two days count 4 hours per day); the mode is saved with the event, and in hours per day, changing the dates keeps the hours per day. All-day events without hours are not counted in the workload. A time off has no net duration: an all-day time off shows the days it covers, a time off with hours the hours between its start and end. |
@@ -75,7 +75,7 @@ Capacity events are shown in a capacity row above each resource; a workload indi
 | Workload color | Grey to green with the booked share of capacity; full green at exactly 100 percent. Orange when over capacity by up to one hour per day. Red when over by more than one hour, including bookings on days without capacity. |
 | Graph | Clicking the workload strip of a row shows that row's workload graph; **Workload** in the toolbar shows it for every row. Capacity is a dashed line and booked hours a solid line, per timeline unit. |
 | Tooltip | Booked hours over capacity, and the hours **Left** or **Over**. |
-| **Match capacity** | Event context menu action on bookings: creates capacity events equal to the booked hours. Useful for bookings made before capacity was set, which show red because their resources have no capacity. |
+| **Match capacity** | Event context menu action on bookings: creates capacity events equal to the booked hours, for each booked resource and every day of the bookings. Useful for bookings made before capacity was set, which show red because their resources have no capacity. |
 
 ### Time off
 
@@ -122,7 +122,7 @@ An event keeps the time zone it was planned in. The viewing time zone switcher c
 
 ![The scenario bar below the Plan: the live scenario and two other scenarios, each with its menu, and the button to add one](assets/scenarios.png "Scenarios")
 
-Scenarios are separate versions of a plan. Events without a scenario are shared by every scenario. There is always at least one scenario: the studio plan starts with a live scenario named **Live**, the Schedule of a project with one named **Scenario 1**, and the last scenario can't be deleted.
+Scenarios are separate versions of a plan. Events without a scenario are shared by every scenario. A booking is moved to another scenario in the **Details** of its form, also for several selected bookings at once. There is always at least one scenario: the studio plan starts with a live scenario named **Live**, the Schedule of a project with one named **Scenario 1**, and the last scenario can't be deleted.
 
 | Action | Who |
 |---|---|
@@ -139,6 +139,7 @@ Shortcuts work in the Plan and [Schedule](schedule-tab.md) timelines when no dia
 
 | Action | Control |
 |---|---|
+| Move through time | The scrollbar under the timeline; held at either end, it keeps moving. |
 | Jump to today | `T` |
 | Zoom | `+`, `-`; `H` hour, `D` day, `W` week, `M` month, `Q` quarter, `Y` year (default week). Clicking a period in the header zooms into it, **Alt**-click zooms out. |
 | Fit item, go to off-screen events | Hover an item and press `F`; `G` or the arrows at the timeline edges jump to events outside the view. |
@@ -186,7 +187,7 @@ The display settings of the Plan and [Schedule](schedule-tab.md) timelines; they
 | Color by | Plan: **Event Type**, **Resource Type**, **Project**, **Status** and attributes with options. Schedule: **Default**, **Status** and task attributes with colored options. |
 | Event sorting (Plan) | **Auto** stacks events compactly; otherwise one row per event, sorted by **Start Date**, **Duration**, **Name**, **Task Type** or **Resource Count**. |
 | **Snap to events** | On by default: a dragged event snaps to the edges of nearby events. Times snap to the grid of the zoom level: hours in day view, days in week view. |
-| Event preview | Hover preview, on by default. |
+| Event preview | Hover preview, off by default. |
 | [Views](../../web-ui/views.md) | Filters, grouping, sorting, zoom and the settings above are saved in views. |
 | **Export** (Plan only) | **Export** in the menu of the sidebar header (all groups) or of a group row. Exports the bookings of a date range and selected groups as CSV (spreadsheet) or ICS (calendar), or copies them to the clipboard. On the Schedule, tasks can only be copied as tab-separated rows. |
 

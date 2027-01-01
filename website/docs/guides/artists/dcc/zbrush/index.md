@@ -18,11 +18,11 @@ AYON adds a menu to ZBrush, so you can save your sculpts, bring in base meshes a
 
 Start ZBrush from the AYON launcher, on the asset you want to sculpt. AYON remembers that task, and calls it your **context**. You can drag the **AYON** menu to wherever it suits you.
 
-Open **Workfiles** and click **Save As**. The name, the version and the folder are filled in for you.
+Open **Work Files...** and click **Save as**. The name, the version and the folder are filled in for you.
 
-Is there a base mesh? Open **Load**, right-click it and choose **Mesh Loader**. Then sculpt.
+Is there a base mesh? Open **Load...**, right-click it and choose **MeshLoader**. Then sculpt.
 
-To share it, select the subtool, create a **Model** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
+To share it, select the subtool, open **Publish...**, create a **Model** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
 
 </Column>
 <Column>
@@ -34,7 +34,7 @@ To share it, select the subtool, create a **Model** and click **Publish**. What 
 
 :::tip Does AYON need a specific way of doing things?
 
-Yes: always open and save with **Workfiles**, not with ZBrush's File menu. AYON keeps what it knows about your sculpt in a folder next to the file, called `.zbrushmetadata`. If you save another way, or delete that folder, AYON forgets your products.
+Yes: always open and save with **Work Files...**, not with ZBrush's File menu. AYON keeps what it knows about your sculpt in a folder next to the file, called `.zbrushmetadata`. If you save another way, or delete that folder, AYON forgets your products.
 
 :::
 

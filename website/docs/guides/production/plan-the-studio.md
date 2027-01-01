@@ -26,9 +26,9 @@ A booking isn't a task. It says *Mia lights for the robot film for two weeks*. W
 
 ## Add who and what you plan
 
-On **Home → Resources**, click **Create new resource** for each person. Give them a department and a location, so you can group by them later.
+Everyone with an AYON account is already on **Home → Resources**. Give them a department and a location, so you can group by them later.
 
-A resource doesn't have to be a person with an AYON account. It can be:
+For anything else you plan, click **Create new resource**. It can be:
 
 - **A room or a machine:** the grading suite, the Flame.
 - **A license** that only two people can use at a time.
@@ -52,15 +52,15 @@ Read the line above each person:
 - **Orange:** a little too much.
 - **Red:** they're booked twice, or on a day off.
 
-For work that isn't certain, set the status of the booking to **Tentative**. If you win the job, change it to **Confirmed**. If not, delete it, and you never lost track of your real plan.
+A new booking is **Tentative**. When the work is certain, set its status to **Confirmed**. If you don't win a job, delete its bookings, and you never lost track of your real plan.
 
 ## Don't forget the meetings
 
-Dailies take half an hour a day from everybody. Create the event once and let it repeat. If one of them is canceled, delete **Only this event**, and the rest stays.
+Dailies take half an hour a day from everybody. Create the event once and let it repeat. If one of them is canceled, delete **This event** only, and the rest stays.
 
 ## Try things out
 
-What if the client moves the deadline? What if you add two animators? Duplicate the plan as a **scenario** and find out. Nobody else is affected.
+What if the client moves the deadline? What if you add two animators? Click **+** below the plan to add a **scenario**, and plan in it. The live plan stays as it is. To move a booking to another scenario, open its details and change **Scenario**.
 
 When you've decided, right-click the scenario and choose **Make Live**. It replaces the current plan, and you're asked to confirm.
 

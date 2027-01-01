@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Review addon with their default values: whether review sessions can be shared through guest links."
 addon: review
 addon_repo: ayon-review
-addon_version: 1.0.16
+addon_version: 1.1.4
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-review/tree/1.0.16/server/settings.py
+  - https://github.com/ynput/ayon-review/tree/1.1.4/server/settings.py
 ---
 
 # Review addon settings

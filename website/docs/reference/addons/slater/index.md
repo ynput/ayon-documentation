@@ -6,14 +6,14 @@ description: "The AYON Slater addon: the Slate Editor web action and desktop too
 addon: slater
 addon_repo: ayon-slater
 addon_category: pipeline-features
-addon_version: 1.0.7
+addon_version: 1.0.8
 addon_surfaces: [frontend, pipeline, server, settings]
 addon_requires: {core: ">=1.8.2"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-slater/tree/1.0.7
+  - https://github.com/ynput/ayon-slater/tree/1.0.8
 ---
 
 # Slater addon
@@ -55,7 +55,7 @@ The extractor **Generate slates** (`ExtractGeneratedSlates`) runs after the revi
 2. **Slates**: every slate of the profile whose **Families** filter matches the families of the instance is generated (an empty filter always matches).
 3. **Rendering**: the layout is filled with the publish data, with the studio logo of the slate definition, and rendered to an EXR image by a headless launcher process.
 4. **Merging**: for an image sequence the slate is added as a frame before the first frame; for a video it is joined in front, keeping the source audio.
-5. **Timecode**: when the source has a start timecode, the slate gets that timecode minus one frame, and the result keeps the timecode.
+5. **Timecode**: the slate gets the start timecode of the source minus one frame, or a timecode made from the first frame when the source has none, and the result starts with it.
 
 The new representations are placed first, and the instance gets the `slate` family. The **Representation Flow** of each slate decides what happens to the source representation:
 

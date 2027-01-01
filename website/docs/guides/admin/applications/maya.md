@@ -12,7 +12,7 @@ To use Maya with AYON:
 
 1. [Add the Maya addon to the production bundle](#add-the-maya-addon-to-the-production-bundle).
 2. [Set the Maya versions in the Applications addon](#set-the-maya-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer Maya](#choose-the-tasks-that-offer-maya) in the Applications Filters.
+3. [Choose the tasks that offer Maya](#choose-the-tasks-that-offer-maya) in the Applications Filters. By default, every task does.
 4. [Check the Maya render settings](#check-the-maya-render-settings) of the renderer that the studio uses.
 5. [Render Maya on Deadline](#render-maya-on-deadline), if you use it.
 
@@ -61,7 +61,7 @@ To add a version, for example Maya 2027:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 `MAYA_VERSION` in the environment has to be the version of the variant. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -69,13 +69,13 @@ To add a version, for example Maya 2027:
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Maya variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Maya. Maya isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Maya variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Maya. Without a matching profile, Maya isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Check the Maya render settings
 
 <SettingLocation uri="ayon+settings://maya/render_settings" scope="studio project" />
 
-AYON applies these settings to the scene when an artist creates a render instance, for example the image format and the AOVs. Check the ones of your renderer, see [Render settings](../../../reference/addons/maya/settings.md#render-settings).
+AYON applies these settings to the scene when an artist creates its first render instance, for example the image format and the AOVs. Check the ones of your renderer, see [Render settings](../../../reference/addons/maya/settings.md#render-settings).
 
 ## Render Maya on Deadline
 

@@ -6,7 +6,7 @@ addon: equalizer
 addon_repo: ayon-equalizer
 addon_version: 0.2.3
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-equalizer/tree/0.2.3
 ---
@@ -86,7 +86,7 @@ The extractors add these options to the Publisher. They have no settings and sta
   - **Export Point Sets** and **Export 2.5D Points**: include point sets and 2.5D points. On by default.
 - **Extract Lens Distortion Nuke node**: **FOV Mode**, `legacy` (the default) or `new (v8+)`, the FOV mode added in 3DE 8.
 
-The published `matchmove` scripts are run in Nuke by its **Run matchmove script** loader, see [Nuke pipeline](../nuke/pipeline.md#loading).
+The Maya script is run in Maya by its **Run matchmove script** loader, see [Maya pipeline](../maya/pipeline.md#loading). In Nuke, the matchmove script is imported with **Import Nuke Nodes** and the lens distortion node loaded with **Load Gizmo**, see [Nuke pipeline](../nuke/pipeline.md#loading).
 
 ## Loading
 

@@ -1,7 +1,7 @@
 ---
 title: Site IDs
 description: "Site IDs in AYON: the ID of one workstation that ties site settings to a machine, how the AYON launcher creates and stores it, the AYON_SITE_ID override, how it is sent to and registered on the server, where it is listed in the web app, and how sites are deleted."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-launcher/blob/develop/common/ayon_common/utils.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/api/dependencies.py

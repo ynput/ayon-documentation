@@ -10,7 +10,7 @@ addon_version: 0.4.2
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-zbrush/tree/0.4.2
   - https://github.com/ynput/ayon-zbrush/releases

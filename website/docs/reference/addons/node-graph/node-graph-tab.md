@@ -7,7 +7,7 @@ addon_repo: ayon-nodegraph
 addon_version: 0.3.0
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 ui_purpose: "Draws the folder hierarchy and the entity links of a project as a node graph, and creates and deletes links between entities."
 ui_location: "Project tab row > Node Graph"
 ui_url: /projects/<project_name>/addon/nodegraph
@@ -22,7 +22,7 @@ sources:
 
 <!-- screenshot: the Node Graph tab in Links mode, with the hierarchy sidebar, the side panel and a few linked nodes -->
 
-The Node Graph tab draws the entities of a project as nodes, connected either by the hierarchy or by the entity links of the project, and creates and deletes links by connecting nodes. The folder hierarchy of the project is on the left, and the folders selected there become the focus of the graph; the graph is rebuilt whenever that selection changes. The tab has no entry points in other pages of the web app. The same links can also be edited in the link columns of the Overview and Lists tables, see [Links manager](../../web-ui/links-manager.md).
+The Node Graph tab draws the entities of a project as nodes, connected either by the hierarchy or by the entity links of the project, and creates and deletes links by connecting nodes. The folder hierarchy of the project is on the left, and the folders selected there are added to the graph as pinned nodes. The graph grows from there with the [node tools](#node-tools); deselecting a folder doesn't remove its node. The tab has no entry points in other pages of the web app. The same links can also be edited in the link columns of the Overview and Lists tables, see [Links manager](../../web-ui/links-manager.md).
 
 ## Graph
 
@@ -30,8 +30,8 @@ The Node Graph tab draws the entities of a project as nodes, connected either by
 
 | Mode | What the graph shows |
 |---|---|
-| **Hierarchy** | The selected folders with their parent folder and their children. Folders have folders, products and tasks as children, products have versions, tasks have versions and workfiles, versions have representations. Edges are drawn parent to child. This is the default mode. |
-| **Links** | The same nodes connected by the entity links of the project instead of the hierarchy. Each edge is drawn in the color and line style (solid or dashed) of its link type. |
+| **Hierarchy** | The nodes connected by the project structure. Folders have folders, products and tasks as children, products have versions, tasks have versions and workfiles, versions have representations. Edges are drawn parent to child. This is the default mode. |
+| **Links** | The nodes connected by the entity links of the project instead of the hierarchy. Pinned nodes are in both modes. Each edge is drawn in the color and line style (solid or dashed) of its link type. |
 
 ### Nodes
 
@@ -39,7 +39,7 @@ The Node Graph tab draws the entities of a project as nodes, connected either by
 |---|---|
 | Entity node | Label of the entity with an icon taken from the project anatomy (folder type, task type) or from the product type. Selecting or hovering a node shows the names of its parent entities in a tooltip. |
 | Leaf nodes | Representations and workfiles end the hierarchy and cannot be expanded. |
-| Pinned node | A node that stays visible when the entity filters hide its type. A pin icon marks it. The focus nodes of a rebuilt graph are pinned. |
+| Pinned node | A node that stays visible when the entity filters hide its type. A pin icon marks it. Folders added from the hierarchy and the nodes a graph is rebuilt around are pinned. |
 
 ### Side panel
 
@@ -57,8 +57,8 @@ Links are stored in the AYON server, so they are the same links that the [links 
 
 | Action | Behavior |
 |---|---|
-| Create a link | Connecting the output handle of one node to the input handle of another creates a link if the project has a link type whose input and output types match the two entity types. Connecting nodes of several selected entities creates a link for each valid pair. |
-| Choosing the link type | With a link type chosen in the top bar, that type is used. Otherwise a menu offers the matching link types, or reports that no link type matches. |
+| Create a link | Connecting the output handle of one node to the input handle of another creates a link if the project has a link type whose input and output types match the two entity types. Connecting nodes of several selected entities creates a link for each valid pair. Without a matching link type, nothing happens. |
+| Choosing the link type | With a link type chosen in the top bar that fits the two entity types, that type is used. Otherwise a menu offers the matching link types. |
 | Connecting in Hierarchy mode | The page switches to Links mode first, and the link type has to be chosen again. |
 | Failed or duplicate link | A short error message appears at the target node. A link that already exists is not created twice. |
 | Delete a link | The close button on a link edge deletes the link on the server. If the server rejects the deletion, the edge is restored and an error message is shown. |
@@ -80,7 +80,7 @@ Managers and admins can create and delete any link.
 |---|---|
 | Mode switch | Switches between **Hierarchy** and **Links**, see [Modes](#modes). |
 | Link type selector | The link type used for new links, see [Managing links](#managing-links). |
-| **Share** | Opens a URL that restores the current graph, see [Sharing a graph](#sharing-a-graph). |
+| **Share** | Shows a URL that restores the current graph, see [Sharing a graph](#sharing-a-graph). |
 
 ### Node tools
 
@@ -89,7 +89,7 @@ Selected nodes show a toolbar with four tools. Each tool also has a keyboard sho
 | Tool | Key | What it does |
 |---|---|---|
 | Upstream | `A` | Toggles the nodes that feed into the selected nodes (their inputs in the current mode). |
-| Regraph | `S` | Rebuilds the Hierarchy and Links graphs around the selected nodes. |
+| Regraph | `S` | Rebuilds the Hierarchy and Links graphs around the selected nodes, with their parents, children and linked entities. |
 | Pin | `W` | Pins or unpins the selected nodes. |
 | Downstream | `D` | Toggles the nodes that the selected nodes feed into (their outputs in the current mode). |
 

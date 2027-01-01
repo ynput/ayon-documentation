@@ -10,7 +10,7 @@ addon_version: 1.2.2
 addon_surfaces: [pipeline]
 addon_requires: {core: ">=0.3.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-ocio/tree/1.2.2
   - https://github.com/ynput/ayon-ocio/releases

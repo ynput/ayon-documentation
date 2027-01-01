@@ -6,14 +6,14 @@ description: "The AYON integration for Adobe After Effects: requirements, the AY
 addon: aftereffects
 addon_repo: ayon-aftereffects
 addon_category: compositing-editorial-applications
-addon_version: 0.3.10
+addon_version: 0.3.12
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.10.0"}
 addon_compatible: {deadline: ">=0.7.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-aftereffects/tree/0.3.10
+  - https://github.com/ynput/ayon-aftereffects/tree/0.3.12
   - https://github.com/ynput/ayon-aftereffects/releases
 ---
 

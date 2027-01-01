@@ -12,7 +12,7 @@ To use ZBrush with AYON:
 
 1. [Add the ZBrush addon to the production bundle](#add-the-zbrush-addon-to-the-production-bundle).
 2. [Set the ZBrush versions in the Applications addon](#set-the-zbrush-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer ZBrush](#choose-the-tasks-that-offer-zbrush) in the Applications Filters.
+3. [Choose the tasks that offer ZBrush](#choose-the-tasks-that-offer-zbrush) in the Applications Filters. By default, every task does.
 
 ## Add the ZBrush addon to the production bundle
 
@@ -55,7 +55,7 @@ To add a version, for example ZBrush 2025:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -63,7 +63,7 @@ The fields are described in [Variant](../../../reference/addons/applications/set
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the ZBrush variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use ZBrush. ZBrush isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the ZBrush variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use ZBrush. Without a matching profile, ZBrush isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Learn more
 

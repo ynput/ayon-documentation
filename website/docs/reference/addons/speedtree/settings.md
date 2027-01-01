@@ -1,12 +1,12 @@
 ---
 title: SpeedTree addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON SpeedTree addon with their default values: the Pipeline SDK directory, the custom workfile template and the Model creator."
+description: "Reference of the settings of the AYON SpeedTree addon, not released yet, with their default values: the Pipeline SDK directory, the custom workfile template and the Model creator."
 addon: speedtree
 addon_repo: ayon-speedtree
 addon_version: 0.2.1
-addon_flags: []
-verified: 2026-12-01
+addon_flags: [unreleased]
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-speedtree/tree/0.2.1/server
 ---
@@ -30,7 +30,7 @@ The two paths that the launch hooks use when the AYON launcher starts SpeedTree.
 
 The folder of the Python bindings of the SpeedTree Pipeline SDK, the one that contains the `speedtree` package (`bindings/python/python3.9` in the SDK). The default is a placeholder and must be replaced.
 
-At launch, a hook reads the SDK version from this folder, copies the folder into the addon (under `api/sdk/speedtree/<version>`, updating it when it is out of date) and adds that copy to `PYTHONPATH`. When the Perforce addon is installed, the folder is synced from Perforce first.
+At launch, a hook reads the SDK version from this folder, copies the folder into the addon (under `api/sdk/speedtree/<version>`) and adds that copy to `PYTHONPATH`. An existing copy of the same version is not updated: to replace it, delete that folder. When the Perforce addon is installed, the folder is synced from Perforce first.
 
 </Setting>
 <Setting name="Custom Template Path">

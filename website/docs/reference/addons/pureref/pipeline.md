@@ -1,12 +1,12 @@
 ---
 title: PureRef pipeline
 sidebar_label: Pipeline
-description: "How AYON works with PureRef, not released yet: how the integration works, the AYON tools window, the image and workfile products, what a publish does, loading, and workfiles with their AYON metadata."
+description: "How AYON works with PureRef: how the integration works, the AYON tools window, the image and workfile products, what a publish does, loading, and workfiles with their AYON metadata."
 addon: pureref
 addon_repo: ayon-pureref
 addon_version: 0.1.0
-addon_flags: [unreleased]
-verified: 2026-12-04
+addon_flags: []
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-pureref/tree/0.1.0
 ---

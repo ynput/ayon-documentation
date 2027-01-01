@@ -19,13 +19,13 @@ There isn't just one AYON menu. You'll find it **where you right-click**: on a s
 
 ![The AYON menu of a segment](assets/flame-timeline-menu.webp)
 
-Let's turn one segment into a shot. Give it a name, for example `0010`. Right-click it, open **AYON → Create...** and choose **Create Publishable Clip**. Click **Create**, and the segment gets a comment with AYON's data.
+Let's turn one segment into a shot. Give it a name, for example `0010`. Right-click it, open **AYON → Create...** and choose **Create Publishable Clip**. Click **Create**, and the segment gets a marker with AYON's data.
 
 Right-click it again, open **AYON → Publish...** and click **Publish**. Your project now has a new shot with its plate. What you publish is called a **product**, and each publish adds a new version of it.
 
 :::tip Does AYON need a specific way of doing things?
 
-Only when you publish shots: the **names of your segments and tracks** become the names of your shots and plates. Also, leave the comments that AYON writes on your segments alone.
+Only when you publish shots: the **names of your segments and tracks** become the names of your shots and plates. Also, leave the markers that AYON puts on your segments alone.
 
 :::
 

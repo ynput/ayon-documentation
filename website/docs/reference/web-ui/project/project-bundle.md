@@ -1,7 +1,7 @@
 ---
 title: Project bundle
 description: "Project bundles in the AYON web app: locking the launcher version, the dependency packages and the addon versions of one project with the freeze dialog of Project settings, the Inherit, Disable and explicit version choices, Freeze, Update Freeze and Unfreeze, how a frozen project shows in Project settings and on the Bundles page, and what freezing and unfreezing do to the project's settings."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Locks the launcher, dependency packages and addon versions of one project, so a long-running production is not changed by updates of the studio bundles."
 ui_location: "App menu > Projects Settings > Project settings, lock button in the addon list toolbar"
 ui_access: "Managers and admins"
@@ -85,7 +85,7 @@ In **Project settings**, the bundle field above the addon list shows the project
 </Column>
 </Columns>
 
-On the [Bundles](../studio/bundles.md) page, admins see project bundles when the **Project** switch is on, with a **Project** badge. The addon list of a project bundle shows:
+On the [Bundles](../studio/bundles.md) page, admins see project bundles when the **Project bundles** switch is on, with a **Project** badge. The addon list of a project bundle shows:
 
 | Shown as | Meaning |
 |---|---|

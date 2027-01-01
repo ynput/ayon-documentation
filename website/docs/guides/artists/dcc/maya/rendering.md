@@ -11,7 +11,7 @@ AYON follows your **render layers**. Each layer in Render Setup becomes a produc
 
 ## Publish a render
 
-**Match the scene to the shot.** **AYON → Set Frame Range** and **AYON → Set Resolution** take both from your task.
+**Match the scene to the shot.** **Frame Range** and **Resolution** under **AYON → Set workfile attributes** take both from your task.
 
 **Create the product.** Open **AYON → Create...** and choose **Render**. You get a set with one entry for each render layer. If you had no layers, AYON makes one called `Main`. New layers show up in the set by themselves.
 
@@ -34,7 +34,7 @@ Two errors are common in a new scene, and neither takes long:
 
 ## Split a heavy frame
 
-If one frame takes hours, turn on **Tile Rendering** on the render product and choose how many tiles you want in X and Y. The farm renders the tiles on different machines and puts them back together before publishing.
+If one frame takes hours, turn on **Render Frames In Tiles** on the render product and choose how many tiles you want in X and Y. The farm renders the tiles on different machines and puts them back together before publishing.
 
 ## Attach a render to a model
 

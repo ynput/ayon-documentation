@@ -6,13 +6,13 @@ description: "The TrayPublisher addon (traypublisher): the standalone Tray Publi
 addon: traypublisher
 addon_repo: ayon-traypublisher
 addon_category: essentials
-addon_version: 0.4.9
+addon_version: 0.5.0
 addon_surfaces: [frontend, pipeline, settings]
-addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
+addon_requires: {server: ">=1.1.2", core: ">=1.9.5"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-traypublisher/tree/0.4.9
+  - https://github.com/ynput/ayon-traypublisher/tree/0.5.0
   - https://github.com/ynput/ayon-traypublisher/releases
 ---
 
@@ -29,7 +29,7 @@ The TrayPublisher addon (`traypublisher`) adds the Tray Publisher, a standalone 
 
 ## Features
 
-- **Simple creators**: one creator per product type, set up in the settings, for files dropped into the Publisher, see [Simple creators](pipeline.md#simple-creators).
+- **Simple creators**: one creator per product base type, set up in the settings, for files dropped into the Publisher, see [Simple creators](pipeline.md#simple-creators).
 - **Editorial**: shots and their products created from an EDL, XML, AAF or FCPXML edit file, see [Editorial workflows](pipeline.md#editorial-workflows).
 - **CSV ingest**: many products published from one CSV file, in the Publisher or on the command line, see [CSV ingest](pipeline.md#csv-ingest).
 - **Other creators**: batch movies, online files, textures, PSD workfiles, color looks and editorial packages, see [Products](pipeline.md#products).

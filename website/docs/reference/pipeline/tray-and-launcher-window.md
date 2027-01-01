@@ -1,7 +1,7 @@
 ---
 title: Tray and Launcher window
 description: "The tray menu of the AYON launcher with its Console, Publish report viewer and AYON info window, and the Launcher window that lists the actions for a project, folder, task or workfile: selection pages, workfiles list, actions pane, application actions, local actions and the responses of server actions."
-verified: 2026-11-23
+verified: 2026-12-31
 ui_purpose: "The tray menu opens the AYON desktop tools. The Launcher window starts applications and other actions for the selected project, folder, task or workfile."
 ui_location: "AYON icon in the system tray; tray menu entry Launcher, or a double click on the tray icon"
 sources:
@@ -67,6 +67,7 @@ The **AYON Console** is a Python scripting window that runs code inside the AYON
 | **Add tab...** | Adds a tab and asks for its name. The tab menu also has **Rename...**, **Duplicate...** and **Close**. |
 | **Execute** | Runs the code of the tab. Shortcut `Ctrl+Enter`. |
 | **Clear log** | Context menu entry of the output pane. |
+| **Wrap lines** | Context menu entry of the output pane. Long lines wrap to the width of the window; turning it off gives a horizontal scroll bar instead. |
 
 ### Publish report viewer
 
@@ -98,10 +99,10 @@ The project list shows active projects only. Library projects are marked with a 
 | Back button | Returns to the project list and clears the selection. |
 | Project combobox | Switches the project without leaving the page. |
 | Refresh button | Refreshes projects, hierarchy, workfiles and actions. |
-| **Folder name filter...** input | Filters the folder tree by name. |
+| **Filter folders...** input | Filters the folder tree by name. |
 | My tasks toggle | Limits the folders and tasks to the ones with a task assigned to the signed in user. Tooltip: "Only show folders that have a task assigned to you." |
 | Folders tree | Folders of the project with a status column. |
-| Tasks list | Tasks of the selected folder with a status column. Order follows the task type order of the anatomy when the core setting **Use task type sorting** is on (default). |
+| Tasks list | Tasks of the selected folder with a status column. The last picked task is selected again in the next folder that has it. Order follows the task type order of the anatomy when the core setting **Use task type sorting** is on (default). |
 | Workfiles list | Workfiles of the selected task. |
 
 Selecting a folder, task or workfile updates the actions pane. Focusing the folder tree or the task list clears the workfile selection.
@@ -112,14 +113,14 @@ The list shows the workfile entities that the server holds for the selected task
 
 | Column | Content |
 |---|---|
-| **Workfiles** | File name, with the icon of the application that saved the file. |
+| **Workfiles** | File name, with the icon of the application that saved the file. An icon at the right marks a workfile that versions were published from: pointing at it shows the first five of them, and a click keeps the list open with all the versions and a filter, as in the [Workfiles](workfiles.md#file-list) tool. |
 | **Modified** | Modification time of the file, or the update time of the entity when the file is missing. The avatar of the user who updated the workfile is shown next to it; the tooltip holds the full name. |
 | **Size** | File size. Empty when the file is missing. |
 
 | Row state | Meaning |
 |---|---|
 | Disabled row | The file does not exist at the path resolved from the project roots. It cannot be selected. |
-| `< No workfiles >`, `< Select a project >`, `< Select a folder >`, `< Select a task >` | Placeholder rows for the current selection. |
+| Empty list | A hint in the middle of the list says what to do, such as "Select a task to see its workfiles", or why it is empty: "No workfiles", "This folder has no tasks" or "Failed to load workfiles". |
 | Host group | The context menu of a file has **Group by host** (or **Ungroup by host** when its host is grouped), which nests the files of that application (host) under one row. Grouped hosts are listed on top. The context menu of a host row has **Ungroup**. The groups are remembered in the local launcher settings. |
 
 ### Actions pane
@@ -130,7 +131,7 @@ The pane shows the actions that are available for the current selection as a gri
 |---|---|
 | Click on an action | Runs it with the selected context. |
 | Click on an action with variants | Marked with a dots symbol. Opens a popup with the variants (for example several versions of one application). |
-| Right click on an action | Opens the **Action Config** dialog for actions that have options. A gear icon appears at the top left of such actions while the pointer is over them (tooltip **Right click for options**). The dialog saves the values with **Save**. |
+| Right click on an action | Opens the dialog **Configure action** for actions that have options. A gear icon appears at the top left of such actions while the pointer is over them (tooltip **Right click for options**). The dialog saves the values with **Save action config**. |
 
 There are two kinds of actions.
 
@@ -141,7 +142,7 @@ There are two kinds of actions.
 
 #### Application actions
 
-The Applications addon provides one action per application variant that is allowed for the task type of the selected task. Variants of the same application group appear as one action with variants. They need a selected task. The actions open the application in the context of the task and prepare the environment, work directory and last workfile, as described in [Launching in context](launcher.md#launching-in-context).
+The Applications addon provides one action per application variant that is allowed for the task type of the selected task. The window leaves out variants whose executable does not exist on the machine, unless **Show only available applications** is off in the [Applications addon settings](../addons/applications/settings.md#general). Variants of the same application group appear as one action with variants. They need a selected task. The actions open the application in the context of the task and prepare the environment, work directory and last workfile, as described in [Launching in context](launcher.md#launching-in-context).
 
 | Selection | Behavior |
 |---|---|
@@ -158,7 +159,7 @@ The Applications addon provides one action per application variant that is allow
 
 | Action | Shown when | What it does |
 |---|---|---|
-| **Explore here** | A folder is selected | Opens the work directory of the selected folder or task in the file explorer. Holding `Ctrl` copies the path to the clipboard instead. A task directory that does not exist falls back to the folder directory. |
+| **Explore here** | A folder is selected | Opens a directory in the file explorer: the one of the selected workfile, otherwise the one of the most recently updated workfile of the task, otherwise the work directory of the folder or task. Holding `Ctrl` copies the path to the clipboard instead. A task directory that does not exist falls back to the folder directory. |
 | **Show in AYON** | Always | Opens the AYON web app at the project overview, focused on the selected folder or task. Without a selected project, it opens the server address. |
 
 Other addons add local actions, for example the integrations for Kitsu, ftrack and Clockify.

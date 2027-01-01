@@ -11,7 +11,7 @@ In Wrap, loading happens before you start, and publishing after you've saved.
 
 ## Check what was loaded
 
-When you start Wrap, the list shows every file that AYON put into your script. Right-click a line to use another version.
+When you start Wrap, the list shows every file that AYON put into your script. To use another version of a file, type its [placeholder](prepare-a-template.md#build-the-script) with the version number in the read node, for example `AYON.{currentFolder}.modelMain.3.abc`, save, and start Wrap again. Changing the version in the list doesn't work yet.
 
 ![The loaded products](../assets/wrap/wrap-03.webp)
 
@@ -36,6 +36,12 @@ Leave the node called `AYON_NODE_METADATA` where it is. Without it, AYON doesn't
 :::
 
 ## Publish
+
+:::warning
+
+With Core 1.11.0, the Publisher doesn't list the **Wrap** product. To publish, your studio needs a bundle with Core 1.10.
+
+:::
 
 Save your script, open the Publisher from AYON, and choose your asset and task on the left. Drop the script into the middle, click **Create**, then **Publish**.
 

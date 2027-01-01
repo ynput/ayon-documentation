@@ -1,7 +1,7 @@
 ---
 title: OpenUSD
 description: "How AYON uses OpenUSD: the contribution workflow that builds asset and shot USD files from department publishes, the structure of the published layers, the AYON USD resolver for ayon:// entity URIs, and USD support per application."
-verified: 2026-11-18
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/extract_usd_layer_contributions.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/extract_usd_parent_contributions.py
@@ -174,7 +174,7 @@ Default to `{layer}` and `{variant}`: the variant set is named after the departm
 </Setting>
 </Settings>
 
-**Department layer profiles** in the Core settings prefill these options per product type, task type and task name. With the default settings, `model`, `look`, `groom` and `rig` products contribute to `usdAsset` as variants of the department layer of the same name, and `animation` products contribute to the `animation` layer of `usdShot` without a variant. A product type without a profile starts with contribution enabled, target `usdAsset`, no department layer selected and no variant.
+**Department layer profiles** in the Core settings prefill these options per product type, task type and task name. With the default settings, `model`, `look`, `groom` and `rig` products contribute to `usdAsset` as variants of the department layer of the same name, and `animation` products contribute to the `animation` layer of `usdShot` without a variant. `usd` products contribute to `usdShot` without a variant too; their default profile names the `assembly` layer, which has only the asset scope, so the Publisher preselects the first shot layer, `layout`. A product type without a profile starts with contribution enabled, target `usdAsset`, the first asset layer (`model`) and no variant. In both cases the department layer has to be checked before publishing.
 
 ### How layers stack
 
@@ -384,7 +384,7 @@ The contribution options and their behavior are the same everywhere, because the
 
 Houdini has the most complete support, since Solaris works natively with USD layers.
 
-- **Creators.** The generic **USD** creator publishes any LOP output with no contribution defaults. The dedicated **USD Asset Model**, **USD Asset Look**, **USD Asset Groom** and **USD Asset Assembly** creators give their products the matching product type, so the department layer profiles prefill the options and type-specific plugins run (a USD look, for example, collects and publishes the textures it uses). **USD Component Builder LOPs** publishes a SideFX Component Builder asset, which may contain more than the selected department needs. **USD Render** publishes renders from a USD ROP, locally or on the farm, with the export and the render split into separate farm jobs if wanted.
+- **Creators.** The generic **USD** creator publishes any LOP output; its contribution defaults to `usdShot`. The dedicated **USD Asset Model**, **USD Asset Look**, **USD Asset Groom** and **USD Asset Assembly** creators give their products the matching product type, so the department layer profiles prefill the options and type-specific plugins run (a USD look, for example, collects and publishes the textures it uses). **USD Component Builder LOPs** publishes a SideFX Component Builder asset, which may contain more than the selected department needs. **USD Render** publishes renders from a USD ROP, locally or on the farm, with the export and the render split into separate farm jobs if wanted.
 - **Explicit layers.** Layers given a save path in the LOP network (with a Configure Layer LOP) are detected on publish and published as extra `usd` products named after the instance variant and the layer file, and the main layer's paths are remapped to them. Implicit layers are flattened into the main layer, as set by the USD ROP's save style.
 - **Validation.** For contributions initialized as an asset, a validator requires the ROP's default prim to be set, and another checks that the default prim exists.
 - **AYON LOP nodes.** **Load Asset (LOPs)** references a product with root prim presets: the folder name, for continuing work on that asset, or the folder path with the node name, for clean hierarchies in shots and assemblies. **Load Shot (LOPs)** sublayers a shot. **Mute Layers** mutes chosen department layers in the viewer, for example the previous looks while a new look is made; it does not change what is published. Further loaders are **Reference USD**, **Sublayer USD**, **Load USD to SOPs**, **Load filepath to node** and **Show in usdview**. The loaders can write entity URIs instead of paths.

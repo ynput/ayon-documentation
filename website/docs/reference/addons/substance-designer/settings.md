@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Substance Designer addon with their default values: color management, project creation templates and the Textures and Sbsar creators."
 addon: substancedesigner
 addon_repo: ayon-substance-designer
-addon_version: 0.2.1
+addon_version: 0.2.2
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-substance-designer/tree/0.2.1/server/settings
+  - https://github.com/ynput/ayon-substance-designer/tree/0.2.2/server/settings
 ---
 
 # Substance Designer addon settings
@@ -95,12 +95,12 @@ Where the graph comes from: **Default Substance Template**, **Custom Template** 
 </Setting>
 <Setting name="Template" default="Empty">
 
-For **Default Substance Template**: the template of Substance Designer to build the graph from. The options are **Empty**, **Metallic Roughness**, **Metallic Roughness - Anisotropy**, **Metallic Roughness - Coated**, **Metallic Roughness - SSS**, **Metallic Roughness - Sheen**, **Adobe Standard Material**, **Specular Glossiness**, **Blinn**, **Scan Processing - Metallic Roughness**, **Scan Processing - Specular Glossiness**, **AxF to Metallic Roughness**, **AxF to Specular Glossiness**, **AxF to AxF**, **Studio Panorama**, **Painter Filter (generic)**, **Painter Filter (specific)**, **Painter Filter (specific w/ mesh maps)**, **Painter Generator (w/ mesh maps)**, **Sample Filter** and **CLO Metallic Roughness**.
+For **Default Substance Template**: the template of Substance Designer to build the graph from. The options are **Empty**, **OpenPBR - Base**, **OpenPBR - Anisotropy**, **OpenPBR - Coat**, **OpenPBR - Subsurface**, **OpenPBR - Fuzz**, **OpenPBR - Complete**, **Metallic Roughness**, **Metallic Roughness - Anisotropy**, **Metallic Roughness - Coated**, **Metallic Roughness - SSS**, **Metallic Roughness - Sheen**, **Adobe Standard Material**, **Specular Glossiness**, **Blinn**, **CLO Metallic Roughness**, **USD Preview Surface**, **Material Sample - Wood**, **Material Sample - Metal**, **Material Sample - Brick Wall**, **Material Sample - Recycled Plastic**, **Material Sample - Stylized Mosaic**, **Material Sample - Stone Ground**, **Material Sample - Leather**, **Material Sample - Quilted Satin**, **Material Sample - Abstract Fabric**, **Material Sample - Rusty Bolts**, **Studio Panorama**, **Painter Filter (generic)**, **Painter Filter (specific)**, **Painter Filter (specific w/ mesh maps)**, **Painter Generator (w/ mesh maps)**, **Painter Pipes Ribbon**, **Painter Leather Strap Ribbon**, **Sampler Filter**, **AxF to Metallic Roughness**, **AxF to Specular Glossiness**, **AxF to AxF**, **Advanced Sample - Convolution**, **Advanced Sample - Loop**, **Advanced Sample - Grid**, **Advanced Sample - Noise**, **Scan Processing - Metallic Roughness** and **Scan Processing - Specular Glossiness**. An entry whose template isn't in the installed Substance Designer version is skipped.
 
 </Setting>
 <Setting name="Custom Template">
 
-For **Custom Template**: a graph from a studio `.sbs` file. When either field is empty, or the file does not exist, the entry is skipped.
+For **Custom Template**: a graph from a studio `.sbs` file. When either field is empty, or the file or its graph does not exist, the entry is skipped.
 
 <Settings>
 <Setting name="Custom Template Graph Name" default="Empty">
@@ -123,7 +123,7 @@ For **Template By Task Types**: a `.sbs` file for some task types. The graph use
 <Settings>
 <Setting name="Task types" default="Empty list">
 
-Task types the template is meant for.
+Task types the graph is created for. With an empty list, it is created for every task.
 
 </Setting>
 <Setting name="Path to template" default="Empty">

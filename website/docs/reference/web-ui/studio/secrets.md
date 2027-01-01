@@ -1,7 +1,7 @@
 ---
 title: Secrets
 description: "The Secrets tab of the AYON Studio Settings: storing named secrets such as API keys and passwords, adding, changing, copying and deleting them, the names that are hidden, how addon settings refer to secrets by name, and who can read the values."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Stores API keys and passwords that addon settings refer to by name."
 ui_location: "Studio Settings > Secrets"
 ui_url: /settings/secrets

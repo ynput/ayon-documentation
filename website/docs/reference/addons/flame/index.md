@@ -10,7 +10,7 @@ addon_version: 1.5.0
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-flame/tree/1.5.0
   - https://github.com/ynput/ayon-flame/releases
@@ -24,7 +24,7 @@ The Flame addon connects Autodesk Flame to AYON, for editors and finishing artis
 
 ## Requirements
 
-- <Icon name="flame" /> Flame, <Icon name="flame-assist" /> Flame Assist and <Icon name="flare" /> Flare, added in the [Applications addon](../applications/index.md). Flame Assist and Flare need the Applications addon 1.4.10 or newer.
+- <Icon name="flame" /> Flame, <Icon name="flame-assist" /> Flame Assist and <Icon name="flare" /> Flare, added in the [Applications addon](../applications/index.md). Flame Assist and Flare need the Applications addon 1.4.10 or newer, and the launch hooks skip them, so the project setup and the bookmarks are only for Flame.
 - Flame runs on Linux and macOS; the addon launches it on the local machine only.
 - Wiretap environment variables on the Flame application variant, for the project setup, see [Project setup](pipeline.md#project-setup).
 

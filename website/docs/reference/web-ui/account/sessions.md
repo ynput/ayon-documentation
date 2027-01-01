@@ -1,7 +1,7 @@
 ---
 title: Sessions
 description: "The Sessions page of the AYON web app's Account: the signed-in user's sessions in browsers, the launcher and other clients, with IP address, platform, client, device, location and last activity, how to invalidate one, and how long sessions last."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Lists the user's sessions on the server, in browsers, the launcher and other clients, and ends any of them."
 ui_location: "User menu > Account > Sessions"
 ui_url: /account/sessions
@@ -39,7 +39,7 @@ One row per session. The session of the current browser is highlighted.
 
 ### Session lifetime
 
-A session ends by itself when it has not been used for the session lifetime of the server, 72 hours by default (the `AYON_SESSION_TTL` setting, see [Server configuration](../../server/configuration.md#environment-variables)). Each use extends it. A session used from a different public IP address than the one it was created from is ended, unless the server sets `AYON_DISABLE_CHECK_SESSION_IP`. Signing out ends the session of the current browser only. Changing the password or the profile keeps all sessions; a user who is deactivated loses all of them.
+A session ends by itself when it has not been used for the session lifetime of the server, 72 hours by default (the `AYON_SESSION_TTL` setting, see [Server configuration](../../server/configuration.md#environment-variables)). Each use extends it. A session used from a different public IP address than the one it was created from is ended, unless the address is in the same range of **Allowed Session IP Ranges** or **Check Session IP** is off, both in the [server configuration](../studio/global.md). Signing out ends the session of the current browser only. Changing the password or the profile keeps all sessions; a user who is deactivated loses all of them.
 
 ## Controls and interactions
 

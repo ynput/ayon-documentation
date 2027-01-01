@@ -2,7 +2,7 @@
 title: Testing the AYON pipeline
 sidebar_label: Pipeline testing
 description: "Automated tests of the AYON pipeline code: unit tests of addons with pytest following the ayon-core pattern, the pytest-ayon plugin, integration tests that publish in an application with the ayon-pipeline-tests addon, and where the server tests are."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/pyproject.toml
   - https://github.com/ynput/ayon-core/blob/develop/tools/manage.sh
@@ -109,16 +109,17 @@ The [pr_unittests.yaml](https://github.com/ynput/ayon-core/blob/develop/.github/
 
 ### pytest-ayon
 
-[pytest-ayon](https://github.com/ynput/pytest-ayon) is a pytest plugin with fixtures for AYON tests. ayon-core installs it with the `test` extra. pytest loads it automatically (entry point `pytest11`). Its fixtures that talk to a server read `AYON_SERVER_URL` and `AYON_API_KEY` from the environment.
+[pytest-ayon](https://github.com/ynput/pytest-ayon) is a pytest plugin with fixtures for AYON tests. ayon-core installs it with the `test` extra. pytest loads it automatically (entry point `pytest11`), except for the fixtures that build and install an addon package, which a test imports from `pytest_ayon`. The fixtures that talk to a server read `AYON_SERVER_URL` and `AYON_API_KEY` from the environment.
 
 | Fixture | Provides |
 |---|---|
 | `ayon_connection_env` | The server URL and API key from the environment |
 | `ayon_server_session` | A `requests.Session` with the API key header |
 | `project` | A temporary project with a folder, a task, a product, a version, representations and links, deleted after the test (`ProjectInfo`) |
-| `empty_project` | A temporary project with only the given folder types, task types and statuses |
+| `empty_project` | A temporary project with only the given folder types, task types and statuses. Fails in version 0.1.1, because it creates its `ProjectInfo` without the required values |
 | `project_root_path`, `addon_version` | The repository root and the addon name and version read from its `package.py` |
-| `imprint_test_version`, `build_addon_package`, `installed_addon` | A test version written to `package.py`, the addon package built with `create_package.py`, and that package installed on the server and removed after the test |
+| `imprint_test_version`, `build_addon_package` | To import: a test version written to `package.py` during the tests, and the addon package built with `create_package.py` |
+| `installed_addon` | To import: installs the built package on the server. Not usable in version 0.1.1: it is written for the USD addon only, its checks of the server answers always fail, and it doesn't remove the addon after the test |
 | `tmp_path` | A temporary folder shared by the whole session (overrides the pytest fixture) |
 
 ## Integration tests
@@ -131,27 +132,15 @@ The [ayon-pipeline-tests](https://github.com/ynput/ayon-pipeline-tests) addon ru
 - `AYON_SERVER_URL` and `AYON_API_KEY` in the environment of the process. Without them the test project cannot be restored.
 - The API key belongs to a service user: the server endpoint that restores the test project (`/api/dbimport`) refuses other users.
 - The tested application installed and configured in the Applications addon, which launches it (`ApplicationManager`).
+- Windows, with a folder `C:\projects`: the tests write a small log file to it when they finish, and the comparison of the published files uses Windows paths, so it finds no files on Linux and macOS.
 
 ### Run the tests
 
 The addon adds the `runtests` command to the AYON launcher:
 
-<Tabs groupId="os">
-<TabItem value="windows" label="Windows" default>
-
 ```powershell
 ayon_console.exe addon pipeline_tests runtests <path>/client/ayon_pipeline_tests/tests/integration
 ```
-
-</TabItem>
-<TabItem value="unix" label="Linux/Mac">
-
-```bash
-ayon addon pipeline_tests runtests <path>/client/ayon_pipeline_tests/tests/integration
-```
-
-</TabItem>
-</Tabs>
 
 Adding `hosts/<app>` to the path limits the run to one application, for example `.../tests/integration/hosts/maya`.
 
@@ -160,7 +149,7 @@ Adding `hosts/<app>` to the path limits the run to one application, for example 
 | `-m`, `--mark` | Run only tests with this pytest marker |
 | `-p`, `--pyargs` | Run tests from a Python package |
 | `--test_data_folder` | Use an already unzipped test data folder |
-| `-s`, `--persist` | Keep the test data and published files after the run, for example `--persist True` |
+| `-s`, `--persist` | Keep the test data and published files after the run, for example `--persist True`. Only needed for test classes that set `PERSIST` to `False` |
 | `-a`, `--app_variant` | Application variant, empty for the latest installed |
 | `--app_group` | Application group, empty for the default of the test |
 | `--timeout` | Timeout of a test case, in seconds |
@@ -177,7 +166,7 @@ A test class extends `PublishTest` from `tests/lib/testing_classes.py`, usually 
 | `TEST_FILES` | Test data as `(file_id, file_name, md5)`: a folder or zip next to the test file, a local path, or a Google Drive file id |
 | `APP_GROUP`, `APP_VARIANT` | Application to launch; command line arguments take precedence |
 | `TIMEOUT` | Publish timeout in seconds (default `120`) |
-| `PERSIST` | Keep the temporary folder after the run |
+| `PERSIST` | Keep the temporary folder after the run (default `True`; it is also kept when the test fails) |
 | `TEST_DATA_FOLDER` | Use an already unzipped test data folder |
 
 A run goes through these steps:

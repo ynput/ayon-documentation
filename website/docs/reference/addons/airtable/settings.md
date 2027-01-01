@@ -6,7 +6,7 @@ addon: airtable
 addon_repo: ayon-airtable
 addon_version: 0.1.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-airtable/tree/0.1.1/server/settings
 ---

@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON ftrack addon with their default values: server and service credentials, server actions and events, status automation, application launch status, user actions, publish plugins and custom attributes."
 addon: ftrack
 addon_repo: ayon-ftrack
-addon_version: 1.6.10
+addon_version: 1.6.11
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-ftrack/tree/1.6.10/server/settings
+  - https://github.com/ynput/ayon-ftrack/tree/1.6.11/server/settings
 ---
 
 # ftrack addon settings
@@ -28,9 +28,9 @@ The ftrack server the addon, its services and the artists' machines connect to.
 <!-- screenshot: settings editor, General -->
 
 <Settings prefix="general">
-<Setting name="Enabled" default="Enabled">
+<Setting name="Enabled" default="Enabled" scope="studio project">
 
-Enables the addon.
+Enables the addon. In project settings, turning it off stops the synchronization, the status automation and the publishing to ftrack for that project.
 
 </Setting>
 <Setting name="ftrack server url" default="Empty">
@@ -88,7 +88,7 @@ The synchronization from ftrack to AYON, as an action and on ftrack events.
 <Setting name="Enabled" default="Enabled" />
 <Setting name="Sync version statuses" default="Disabled">
 
-Also synchronizes the statuses of versions from ftrack. This can slow down the synchronization.
+The **Sync to AYON** action also synchronizes the statuses of versions. This can slow down the synchronization. Status changes that come as ftrack events are synchronized without it.
 
 </Setting>
 <Setting name="Sync Link Type" default="< Skip >">
@@ -164,13 +164,13 @@ The defaults of the release do not set roles for this action, so every user can 
 
 <SettingLocation uri="ayon+settings://ftrack/service_event_handlers/thumbnail_updates" />
 
-Pushes the thumbnail of a new version up through the hierarchy.
+Pushes the thumbnail of a new version to its task and up through the hierarchy.
 
 <Settings prefix="update-hierarchy-thumbnails">
 <Setting name="Enabled" default="Enabled" />
 <Setting name="Levels" default="1">
 
-How many hierarchy levels above the version the thumbnail goes up. `0` skips the update.
+How many hierarchy levels above the version the thumbnail goes up. `0` turns the update off, also for the task.
 
 </Setting>
 </Settings>
@@ -226,13 +226,13 @@ The task statuses that trigger the change.
 
 <SettingLocation uri="ayon+settings://ftrack/service_event_handlers/status_task_to_version" />
 
-Copies a new task status to the versions of the task.
+Sets the status of the latest versions of a task when the task status changes. Changes made by the ftrack user of the services are ignored.
 
 <Settings prefix="task-to-version">
 <Setting name="Enabled" default="Enabled" />
 <Setting name="Status mapping" default="Empty list">
 
-Each item has a version status (name) and the task statuses (value) that set it. A version status can appear once.
+Each item has a task status (name) and the version statuses (value) to set: the first one that is available for versions is used. A task status can appear once. Nothing happens without a mapping.
 
 </Setting>
 <Setting name="Asset types Allow/Deny" default="Allow list">
@@ -242,7 +242,7 @@ Each item has a version status (name) and the task statuses (value) that set it.
 </Setting>
 <Setting name="Asset types (short)" default="Empty list">
 
-Short names of ftrack asset types, such as `img`.
+Short names of ftrack asset types, such as `img`. With **Allow list** and an empty list, which is the default, no version is changed.
 
 </Setting>
 </Settings>
@@ -251,7 +251,7 @@ Short names of ftrack asset types, such as `img`.
 
 <SettingLocation uri="ayon+settings://ftrack/service_event_handlers/status_version_to_task" />
 
-Copies a new version status to the task of the version.
+Sets the status of a task when the status of one of its versions changes.
 
 <Settings prefix="version-to-task">
 <Setting name="Enabled" default="Enabled" />
@@ -262,7 +262,7 @@ Changes the task status only when the version is the latest version of its asset
 </Setting>
 <Setting name="Status mapping" default="Empty list">
 
-Each item has a task status (name) and the version statuses (value) that set it. A task status can appear once.
+Each item has a version status (name) and the task statuses (value) to set: the first one that is available for the task is used. A version status can appear once. When no mapping applies, the task gets the status with the same name as the version status, if it has one.
 
 </Setting>
 <Setting name="Asset types Allow/Deny" default="Deny list">
@@ -498,7 +498,7 @@ Publish plugins that send published versions, statuses and notes to ftrack. An i
 
 <SettingLocation uri="ayon+settings://ftrack/publish/CollectFtrackFamily" />
 
-Adds the `ftrack` family to instances, so that they are uploaded to ftrack. The first profile that matches an instance decides; empty filters match everything.
+Adds the `ftrack` family to instances, so that they are uploaded to ftrack. The profile that matches an instance most specifically decides; empty filters match everything.
 
 <Settings prefix="collect-ftrack-family">
 <Setting name="Enabled" default="Enabled" />
@@ -507,7 +507,11 @@ Adds the `ftrack` family to instances, so that they are uploaded to ftrack. The 
 <Settings>
 <Setting name="Host names" default="Empty list" />
 <Setting name="Product base types" default="Empty list" />
-<Setting name="Task types" default="Empty list" />
+<Setting name="Task types" default="Empty list">
+
+Not used: the plugin doesn't compare the task type.
+
+</Setting>
 <Setting name="Task names" default="Empty list" />
 <Setting name="Add ftrack Family" default="Enabled">
 
@@ -516,7 +520,7 @@ Adds the `ftrack` family to matching instances.
 </Setting>
 <Setting name="Advanced adding if additional families present" default="Empty list">
 
-Overrides **Add ftrack Family** when the instance has one of the listed families.
+Overrides **Add ftrack Family** when the instance has all the listed families. When several items apply, the one with the most families wins.
 
 <Settings>
 <Setting name="Additional Families" default="Empty list" />
@@ -533,7 +537,7 @@ The default profiles, in order:
 
 - `traypublisher`, all product base types: added.
 - `traypublisher`, `matchmove` and `shot`: not added.
-- `traypublisher`, `plate`, `review` and `audio`: not added, unless the instance has the family `clip` or `review`.
+- `traypublisher`, `plate`, `review` and `audio`: not added, unless the instance has the families `clip` and `review`.
 - `maya`, `model`, `setdress`, `animation`, `look`, `rig`, `camera` and `review`: added.
 - `blender`, `houdini` and `max`, all product base types: not added, unless the instance has the family `review`.
 - `tvpaint`, `renderPass`: not added.

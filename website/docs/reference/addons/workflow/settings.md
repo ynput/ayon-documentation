@@ -7,7 +7,7 @@ addon_repo: ayon-workflow
 addon_version: 0.4.7
 addon_flags: [licensed, studio-only]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-workflow/tree/0.4.7/server/settings.py
 ---
@@ -22,8 +22,11 @@ The settings of the [Workflow addon](index.md) are in **Studio settings > Workfl
 
 <SettingLocation uri="ayon+settings://workflow/dispatch_directory" scope="studio project" />
 
-Where the backend directory of a dispatched workflow is created when the workflow is dispatched without a project context. The location must be reachable from the machine that dispatches and from the farm machines that run the jobs.
+Where the backend directory of a dispatched workflow is created when none is given for the submission. The location must be reachable from the machine that dispatches and from the farm machines that run the jobs.
 
+:::note Project settings have no effect
+The dispatch directory is read from the studio settings only.
+:::
 <!-- screenshot: settings editor, Dispatch Directory -->
 
 <Settings>

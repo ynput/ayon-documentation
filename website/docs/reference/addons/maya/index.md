@@ -6,14 +6,14 @@ description: "The AYON integration for Autodesk Maya: requirements, the AYON men
 addon: maya
 addon_repo: ayon-maya
 addon_category: 3d-applications
-addon_version: 0.6.16
+addon_version: 0.6.17
 addon_surfaces: [pipeline, settings]
-addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}
+addon_requires: {server: ">=1.16.7", core: ">=1.9.9"}
 addon_compatible: {deadline: ">=0.7.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-maya/tree/0.6.16
+  - https://github.com/ynput/ayon-maya/tree/0.6.17
   - https://github.com/ynput/ayon-maya/releases
 ---
 

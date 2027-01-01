@@ -6,7 +6,7 @@ addon: syncsketch
 addon_repo: ayon-syncsketch
 addon_version: 0.4.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-syncsketch/tree/0.4.1/server
 ---

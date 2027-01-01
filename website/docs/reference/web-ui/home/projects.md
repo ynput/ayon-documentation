@@ -2,7 +2,7 @@
 title: Home projects
 sidebar_label: Projects
 description: "The Projects page of the AYON web app's Home: the table of all projects with thumbnail, activity heartbeat, code, active and library state, dates and project attributes, search and filters, grouping by project folder or attribute, the project details panel with dates, attributes and teams, creating projects and project folders, and the right-click menu to open, manage, move, archive and delete projects."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "All projects of the server in one table, where producers and managers get an overview of the productions, create, archive and delete projects and organize them into folders."
 ui_location: "Home > Projects"
 ui_url: /dashboard/projects
@@ -128,7 +128,7 @@ Entries that do not apply to the selection are hidden.
 |---|---|---|
 | **Open** | Opens the project's pages. One project. | Everyone except guests |
 | **Manage** | Opens the project's **Anatomy** page in [Project settings](../project/index.md). One project. | Everyone except guests |
-| **Create folder** (`F`) | Creates a folder for the selected projects, see [Project folders](#project-folders). Without the Power Pack, it opens the Power Pack dialog. | Admins and managers |
+| **Create folder** | Creates a folder for the selected projects, see [Project folders](#project-folders). Without the Power Pack, it opens the Power Pack dialog. | Everyone except guests; only admins and managers can save a folder |
 | **Archive** / **Activate** | Sets one project inactive, or active again. | Admins and managers |
 | **Archive to delete** / **Delete** | Only archived projects can be deleted: an active project shows **Archive to delete**, disabled. **Delete** asks for confirmation and removes the project with all its data. | Admins and managers |
 
@@ -155,7 +155,7 @@ Creating, editing, moving and deleting folders is for admins and managers. Folde
 | Entry | What it does |
 |---|---|
 | **Edit folder** | Edits the label, icon and color of a folder row. |
-| **Create folder** (`F`) / **Create subfolder** | Creates a folder for the selected projects, or inside the selected folder. |
+| **Create folder** / **Create subfolder** | Creates a folder for the selected projects, or inside the selected folder. |
 | **Move project** / **Move folder** | A submenu with the folder tree. **Unset folder** takes projects out of their folder; **Make root folder** moves a folder to the top level. |
 | **Delete (only folder)** | Deletes the selected folders. Their projects stay. |
 

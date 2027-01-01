@@ -33,8 +33,8 @@ At the bottom, there's a number of files that **didn't fit** the preset. Hover o
 
 **The marks mean:**
 
-- **Red text:** this shot or task doesn't exist yet and will be created. That's fine for a new shot, but not for `sh0100` instead of `sh010`.
-- **Red background:** it doesn't exist, and won't be created. Choose another one.
+- **Green text:** this shot or task doesn't exist yet and will be created. That's fine for a new shot, but not for `sh0100` instead of `sh010`.
+- **Red background:** the shot or task doesn't exist, and won't be created. Choose another one. On other columns, the value differs from the one the shot already has.
 - **Red icon:** this can't be published. Hover over it to see why.
 - **Yellow icon:** an expected file is missing. You can still publish the rest.
 

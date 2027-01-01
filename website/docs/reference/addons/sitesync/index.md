@@ -8,10 +8,10 @@ addon_repo: ayon-sitesync
 addon_category: pipeline-features
 addon_version: 1.4.4
 addon_surfaces: [frontend, pipeline, server, settings]
-addon_requires: {core: ">=1.10.0"}
+addon_requires: {server: ">=1.17.0-dev", launcher: ">=1.4.3", core: ">=1.10.0"}
 addon_compatible: {applications: ">=0.2.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-sitesync/tree/1.4.4
   - https://github.com/ynput/ayon-sitesync/releases
@@ -28,7 +28,6 @@ The SiteSync addon (Site Sync) keeps published files in step between storage loc
 
 ## Requirements
 
-- AYON server 1.17.0 or newer and AYON launcher 1.4.3 or newer.
 - The [Applications addon](../applications/index.md), for the launch hook that copies the last published workfile.
 - For a cloud or remote site: the credentials of its provider, and for Rclone the `rclone` command line tool, see [Sites](settings.md#sites).
 
@@ -56,7 +55,7 @@ The providers:
 
 - **Local Drive**: any storage mounted as a directory: an external disk, a network share, a VPN drive. The `studio` and `local` sites use it.
 - **Google Drive**: through a service account.
-- **Dropbox**: with an access token.
+- **Dropbox**: a team folder of a Dropbox team, with an access token.
 - **SFTP**: with a user and a password or an SSH key.
 - **Rclone**: any storage that the `rclone` command line tool supports; the addon runs `rclone` as a subprocess.
 
@@ -153,7 +152,7 @@ The state of each file on each site is one of:
 - **N/A**: the file is not on the site.
 - **In progress**: a transfer is running.
 - **Queued**: the file waits for transfer.
-- **Failed**: the transfer failed; it is retried up to the **Retry Count**.
+- **Failed**: the transfer failed as many times as the **Retry Count** allows, and is not tried again by itself.
 - **Paused**: the transfer is paused.
 - **Synced**: the file is on the site.
 
@@ -176,7 +175,7 @@ On representations in the [Loader](../../pipeline/loader.md#site-sync), for proj
 
 - **Download**: on representations that are on the remote site, marks them for download to the active site.
 - **Upload**: on representations that are on the active site, marks them for upload to the remote site.
-- **Remove from local**: on representations that are on the active site, removes the active site from them, files included.
+- **Remove from local**: on representations that are on the active site, removes the active site from them. The files are deleted too when the active site is `local`; the files of the `studio` site are kept.
 
 For a published workfile, **Download** and **Upload** also mark the representations it references (its input links), unless they are already synced there. The transfer itself is done by the sync.
 
@@ -186,7 +185,7 @@ The publish plugin **Integrate Site Sync state** runs after integration. It reco
 
 ### Copy last published workfile
 
-When an application starts for a task without a workfile in the work area, the launch hook downloads the last published workfile from the active site, copies it into the work area with the version number incremented and opens it. It does nothing when a workfile path was given, or when SiteSync is not enabled for the project. It applies to Blender, Photoshop, TVPaint, After Effects, Nuke, NukeAssist, NukeX, Nuke Studio and Hiero, Maya, Harmony, CelAction, Flame, Fusion and Houdini.
+When an application starts for a task without a workfile in the work area, the launch hook downloads the last published workfile from the remote site, with the versions it references, copies it into the work area with the version number incremented and opens it. The launch waits for the workfile, so the sync has to run in the AYON launcher. The hook does nothing when a workfile path was given, when the workfile isn't on the remote site, when SiteSync is not enabled for the project, or when [Open last workfile on launch](../core/settings.md#workfiles) is off for the application and task. It applies to Blender, Photoshop, TVPaint, After Effects, Nuke, NukeAssist, NukeX, Nuke Studio and Hiero, Maya, Harmony, CelAction, Flame, Fusion and Houdini.
 
 ### Command line
 
@@ -214,7 +213,7 @@ Under `/api/addons/sitesync/<version>`:
 | `POST /{project_name}/add_site` | Queues representations for sync to a site, optionally with the representations referenced by selected workfiles. Used by the Loader actions. |
 | `POST /{project_name}/remove_site` | Removes a site from representations. Used by **Remove from local**. |
 
-Listing states and adding or removing sites skip representations in folders the user can't read.
+`GET /{project_name}/state`, `add_site` and `remove_site` skip representations in folders the user can't read.
 
 ## Settings
 

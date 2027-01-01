@@ -12,8 +12,8 @@ help_article: 0910045
 
 There are two actions, and they put the result in different places:
 
-- **Submit Batch Delivery** makes a **new version** somewhere else, for example in a folder for the client. Use it for real deliveries.
-- **Submit Batch Transcode** adds **another format to the same version**. Use it if you only need an MP4 of a render, or to try out a preset.
+- **Batch Delivery Submit** makes a **new version** somewhere else, for example in a folder for the client. Use it for real deliveries.
+- **Batch Transcode Submit** adds **another format to the same version**. Use it if you only need an MP4 of a render, or to try out a preset.
 
 ![A delivery and a transcode](assets/user-guide/user-guide-01.webp)
 

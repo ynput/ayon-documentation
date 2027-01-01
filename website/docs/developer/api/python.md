@@ -9,6 +9,8 @@ A Python client for connecting to AYON server using `requests` module. Wraps RES
 
 The module supports singleton connection which is using `AYON_SERVER_URL` and `AYON_API_KEY` environment variables as source for connection. But you can create multiple connection to different servers using `ServerAPI` class.
 
+For a server with a certificate signed by the studio's own certificate authority, set `AYON_CA_FILE` to the CA certificate file. It is trusted in addition to the default certificates (ayon-python-api 1.2.28 and newer).
+
 ## Get Started 
 You only need to get the python module to get started.
 ```

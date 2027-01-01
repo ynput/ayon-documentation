@@ -2,7 +2,7 @@
 title: AYON web viewer
 sidebar_label: Web viewer
 description: "The AYON web viewer, also called the player or review player, which plays the reviewables of a version over the current page: where it opens, the version toolbar with previous, next, latest, approved and hero versions, the reviewables column, the video player and its controls, theater and full screen modes, comments linked to frames, annotations, and the keyboard shortcuts."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Plays the reviewables of a version, compares versions at the same frame and takes comments, over the current page."
 ui_location: "Spacebar or Open in viewer on the project pages and Home tasks, and Open in viewer or the thumbnail in the details panel"
 ui_shortcut: "Space"
@@ -49,16 +49,16 @@ The web viewer, also called the player or review player, plays the [reviewables]
 | Version toolbar (top left) | Moves between the versions of the product, see [Version toolbar](#version-toolbar). |
 | Top right | The **Theater** button and the close button. |
 | Player | The selected reviewable: the [video player](#video-player), an image, or a message. |
-| Reviewables column | One card per playable reviewable of the version. The **+** button opens the **Version files** tab of the details panel and a file picker to upload more reviewables. Below the cards: the [annotation tools](#annotations). |
+| Reviewables column | One card per playable reviewable of the version. The **+** button opens the **Files** tab of the details panel and a file picker to upload more reviewables. Below the cards: the [annotation tools](#annotations). |
 | Details panel (right) | The [details panel](details-panel.md) of the selected version, with its feed, files and details. It has no close button here. |
 
 Messages in the player area:
 
 | Message | Meaning |
 |---|---|
-| **This task has published no versions.** | Nothing to show for the task or folder. The details panel is hidden. |
-| **This version has no online reviewables.** | The version has no reviewables. The area takes dropped files (**Drop or click to upload**) and uploads them to the version. |
-| **File not supported and needs conversion** | The browser cannot play the reviewables of the version; see [Supported formats](#supported-formats). |
+| **This task has published no versions** | Nothing to show for the task or folder. The details panel is hidden. |
+| **This version has no online reviewables** | The version has no reviewables. The area takes dropped files (**Drop or click to upload**) and uploads them to the version. |
+| **File not supported** | The browser cannot play the reviewables of the version; see [Supported formats](#supported-formats). |
 
 ### Version toolbar
 
@@ -112,6 +112,10 @@ Opened for a folder or task, the viewer shows the versions of the product with t
 
 Mute, loop and the grid overlay are remembered for the browser session. Images are fitted to the player area, without the player controls.
 
+### Thumbnail from a frame
+
+Right-clicking the video offers **Set thumbnail**, which makes the shown frame the thumbnail of the **Version**, its **Folder**, its **Task**, or all three (**Version, Folder and Task**). Uploaded videos get their first frame as thumbnail; the **Thumbnail frame position** of the [project anatomy](project/anatomy.md#reviewables) chooses another one.
+
 ### Comments and frames
 
 <Columns widths="55 45">
@@ -134,13 +138,13 @@ The AYON server inspects each uploaded file and assigns an availability.
 | Availability | Meaning |
 |---|---|
 | `ready` | Plays in the viewer. |
-| `conversionRecommended` | Plays, but playback can be unreliable. Applies to QuickTime (`.mov`) files and to H.264 or VP9 videos that are not encoded with I-frames only. |
+| `conversionRecommended` | Plays, but playback can be unreliable. Applies to QuickTime (`.mov`) files and to H.264, VP9 or AV1 videos that are not encoded with I-frames only. |
 | `conversionRequired` | Cannot be played. Applies to other codecs and containers. |
-| `unknown` | The file has no video track that could be inspected. |
+| `unknown` | The file has no video track that could be inspected, such as a document. It is stored as a reviewable and can be downloaded, but not played. |
 
 | Kind | Played without conversion |
 |---|---|
-| Video | H.264 or VP9 in an MP4 container (`mp42` or `isom` brand), encoded with I-frames only. |
+| Video | H.264, VP9 or AV1 in an MP4 container (`mp42` or `isom` brand), encoded with I-frames only. |
 | Image | PNG, JPEG, WebP. |
 
 Recommended encoding for videos: MP4, `yuv420p`, H.264, `qtfaststart` flag enabled, I-frames only. Reviewables that need conversion are converted by a transcoding service when one is installed.
@@ -159,7 +163,7 @@ Recommended encoding for videos: MP4, `yuv420p`, H.264, `qtfaststart` flag enabl
 | [Home tasks](home/tasks.md) | Selected task | `Spacebar` |
 | [Browser](production-tracking/browser.md) and [Workfiles](production-tracking/workfiles.md) | Right-click **Open in viewer** | `Spacebar` |
 | [Details panel](details-panel.md) | **More actions** > **Open in viewer**, or a click on the thumbnail | none |
-| Details panel, **Version files** tab | A click on a reviewable card | none |
+| Details panel, **Files** tab | A click on a reviewable card | none |
 
 The open viewer is kept in the URL (`viewer_product`, `viewer_task`, `viewer_folder`, `viewer_version`, `reviewable_id` and others), so reloading the page or opening a copied link shows the same version and reviewable.
 

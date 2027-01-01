@@ -29,15 +29,15 @@ The options are in the Publisher, when you select your render. Which ones you se
 ![The Deadline options in the Publisher](assets/deadline/deadline-04.webp)
 
 - **Priority:** a higher number goes first. Be nice.
-- **Group and pool:** which machines may take it, for example only those with a GPU.
-- **Chunk size:** how many frames a machine renders in one go. Use more for quick frames, and fewer for slow ones.
+- **Group** and **pool:** which machines may take it, for example only those with a GPU.
+- **Frames Per Task:** how many frames a machine renders in one go. Use more for quick frames, and fewer for slow ones.
 
 ## Render only some frames
 
 Under **Use Custom Frames**, you can choose:
 
-- **Custom frames only**, for a test. Type `1001, 1050, 1100`, or `1001-1100x10` for every tenth frame.
-- **Reuse from last version**, for a repair. Type the broken frames. AYON renders those and takes the others from the last version, so your new version is complete.
+- **Custom Frames Only**, for a test. Type `1001, 1050, 1100`, or `1001-1100x10` for every tenth frame.
+- **Reuse from Last Version**, for a repair. Type the broken frames. AYON renders those and takes the others from the last version, so your new version is complete.
 
 ![Repairing frames of the last version](assets/deadline/deadline-08.webp)
 

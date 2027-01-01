@@ -13,11 +13,11 @@ In Solaris, you rarely publish a finished asset or shot. You publish **your laye
 So for each publish, the Publisher asks two questions:
 
 - **Target product:** what do you add to? `usdAsset` for an asset, `usdShot` for a shot.
-- **Department layer:** as which department? For example `model`, `look` or `lighting`.
+- **Add to department layer:** as which department? For example `model`, `look` or `lighting`.
 
 ![The USD options in the Publisher](../../openusd/assets/houdini/houdini-16.webp)
 
-The creators **USD Asset Model**, **USD Asset Look**, **USD Asset Groom** and **USD Asset Assembly** fill these in for you. With **USD**, you choose them yourself.
+The creators **USD Asset Model**, **USD Asset Look** and **USD Asset Groom** fill these in for you. With **USD Asset Assembly**, choose the `assembly` layer yourself. With **USD**, check both, and set **Initialize as** to `asset` or `shot` first, since it decides which layers you can choose.
 
 ## The one rule for assets
 
@@ -33,7 +33,7 @@ Shots don't have this rule. Use as many root prims as you need.
 
 Build the geometry under the root prim, and create a **USD Asset Model**.
 
-To offer several versions of the model side by side, such as a clean and a damaged one, give each its own branch and turn on **Add as Variant**:
+To offer several versions of the model side by side, such as a clean and a damaged one, give each its own branch and its own product. **Add as variant** is on by default, and the variant of the product becomes the name:
 
 ![Two model variants, each with its own ROP](../../openusd/assets/houdini/houdini-11.webp)
 
@@ -57,7 +57,7 @@ To offer several versions of the model side by side, such as a clean and a damag
 </Column>
 </Columns>
 
-To offer several looks, turn on **Add as Variant** and publish each one.
+To offer several looks, publish each one as its own product, with **Add as variant** on, as it is by default.
 
 ### What you get
 

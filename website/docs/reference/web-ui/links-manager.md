@@ -1,7 +1,7 @@
 ---
 title: Links manager
 description: "Links are typed relationships between entities of an AYON project, such as a breakdown from an asset to a shot; the links manager is the popover that lists and edits the links of one entity for one link type, opened from the link columns of the Overview and list tables: link types, the link columns, the popover, adding links by search or picker, removing and counting links, copy and paste, and who may create links."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Lists and edits the links of one entity for one link type, such as the assets used in a shot or environment."
 ui_location: "Link columns of the Overview table and of list tables, such as Breakdown (in) and Breakdown (out)"
 ui_access: "Users who can open the project; creating links can be limited per link type by the access group"
@@ -29,7 +29,7 @@ sources:
 
 ![The Overview of the AY_CG_demo project scrolled to the Breakdown (in) and Breakdown (out) columns, with the links manager open for the street environment: Breakdown links (in) lists terrain and many props, each with a count, and the Add new link section with a search field and Pick folders](assets/links-manager/page.webp)
 
-A link is a stored relationship between two entities of the same project, for example a breakdown link from a prop asset to the environment or shot that uses it. Links are data on the server, so pipeline tools and addons can read them and act on them. The links manager is the popover that lists the links of one entity for one link type and adds or removes them. It opens from the link columns of the [Overview](production-tracking/overview.md) and [Lists](production-tracking/lists.md) tables.
+A link is a stored relationship between two entities of the same project, for example a breakdown link from a prop asset to the environment or shot that uses it. Links are data on the server, so pipeline tools and addons can read them and act on them. The links manager is the popover that lists the links of one entity for one link type and adds or removes them. It opens from the link columns of the [Overview](production-tracking/overview.md), [Products](production-tracking/products.md) and [Lists](production-tracking/lists.md) tables.
 
 ## Links and the links manager
 
@@ -63,7 +63,7 @@ Each link type adds two columns, named after the link type and the direction:
 The columns are hidden by default. They are turned on in the column menu (the **+** at the end of the column headers) under **Links**, and are kept in the page's [view](views.md).
 
 - The Overview offers the link types whose input or output is a folder or a task. A list offers the link types of its entity type, so version links appear in version lists.
-- The [Products](production-tracking/products.md) page has no link columns.
+- The [Products](production-tracking/products.md) page offers the version link types under **Links**, and those of the folder, product and task under **Folder**, **Product** and **Task**.
 - A cell shows the linked entities as chips, for example **terrain** and **+45** for the others, or a **+** when empty. A cell of an entity of the wrong type is disabled.
 
 </Column>
@@ -145,7 +145,7 @@ These features need the [Power Pack](../addons/power-pack/index.md) and a licens
 
 ### Links dialog
 
-Pressing `G` with an entity selected opens a graph of its links, and `L` opens its links in columns, where they can also be edited. Pressing the same key again closes the dialog; the other key switches between the two. Without the Power Pack, the keys open the Power Pack dialog.
+Pressing `G` with an entity selected in a table or the slicer opens a graph of its links, and `L` opens its links in columns, where they can also be edited. **Links graph** and **Links** in the right-click menu, the `...` menu of the slicer and the **More actions** menu of the details panel do the same. Pressing the same key again closes the dialog; the other key switches between the two.
 
 ## Related
 

@@ -6,13 +6,13 @@ description: "The AYON integration for Autodesk 3ds Max: requirements, the produ
 addon: max
 addon_repo: ayon-3dsmax
 addon_category: 3d-applications
-addon_version: 0.5.4
+addon_version: 0.5.6
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-3dsmax/tree/0.5.4
+  - https://github.com/ynput/ayon-3dsmax/tree/0.5.6
   - https://github.com/ynput/ayon-3dsmax/releases
 ---
 
@@ -32,8 +32,8 @@ The 3ds Max addon (addon name `max`) connects Autodesk 3ds Max to AYON, for arti
 
 - **AYON menu**: the pipeline tools and the task's resolution, frame range, colorspace and unit scale, one menu away, see [AYON menu](pipeline.md#ayon-menu).
 - **Supported products**: cameras, models, point caches, Max scenes, material libraries, tyFlow caches and point clouds, Redshift proxies, render presets, reviews and renders, see [Products](pipeline.md#products).
-- **Renders**: local or farm renders with the passes of V-Ray, Redshift and the 3ds Max standard renderers, see [Publishing](pipeline.md#publishing).
-- **Load and lock versions**: Alembic, FBX, OBJ, USD, VDB and native products, updated, switched or locked in the Scene Inventory, see [Loading](pipeline.md#loading).
+- **Renders**: local or farm renders with the passes of V-Ray, Redshift and the 3ds Max standard renderers, whole or only the frames to fix, see [Publishing](pipeline.md#publishing).
+- **Load and lock versions**: Alembic, FBX, OBJ, USD, VDB and native products, updated, switched or locked in the Scene Inventory, and the frame range of the scene set from loaded versions, see [Loading](pipeline.md#loading).
 - **Workfiles**: scenes opened and saved in their task context, with a prompt to update the scene when saved into another task, see [Workfiles](pipeline.md#workfiles).
 - **Workfile templates**: new scenes built from templates, see [Templated workfile build](pipeline.md#templated-workfile-build).
 - **Scene setup and color management**: unit scale, auto key frame, the 3ds Max project folder and OCIO, see [Scene setup](pipeline.md#scene-setup) and [Color management](pipeline.md#color-management).

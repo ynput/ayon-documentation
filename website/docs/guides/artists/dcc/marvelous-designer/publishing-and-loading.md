@@ -15,11 +15,11 @@ Say the jacket is fitted, and look development wants to start.
 
 **Get it ready.** Lay out the UVs in the UV Editor, because that's what the others will texture.
 
-**Create the product.** Open **Publisher...** and create a **Model**. For a simulated garment, create a **PointCache** instead. Name the variant, for example `Jacket`.
+**Create the product.** Open **Publish...** and create a **Model**. For a simulated garment, create a **Point Cache** instead. Name the variant, for example `Jacket`.
 
 ![The Publisher in Marvelous Designer](../assets/marvelous-designer/marvelous-designer-08.webp)
 
-**Publish.** All the patterns are exported. If you want the body along with it, turn on the avatar in the options.
+**Publish.** All the patterns are exported. If you want the body along with it, turn on **Export Avatar** in the options.
 
 The product stays in your scene. After the next fitting, you only publish again.
 
@@ -38,11 +38,11 @@ Delete the other patterns in each copy, and publish.
 
 A fabric carries its physical properties and its textures, so a silk you've tuned once can be used on every costume.
 
-Create a **Zfab** and name the variant after the material, for example `Silk`. Then select the fabric in the **Fabric List** and turn on **Selection** in the Publisher.
+Create a **Zfab** and name the variant after the material, for example `Silk`. Before you click **Create**, select the fabric in the **Fabric List** and turn on **Use selection**.
 
 :::caution
 
-Without **Selection**, AYON takes the first fabric in the list, which may not be yours.
+Without **Use selection**, AYON takes the first fabric in the list, which may not be yours.
 
 :::
 
@@ -65,7 +65,7 @@ When animation publishes a new version of your character, open **Manage...** and
 AYON adds it when it starts Marvelous Designer: it's under **Plugins → Plug-in**. If it isn't there, or you work in CLO, add it once on your machine:
 
 1. Open **Plugins → Plug-in Manager** and click **+**.
-2. Browse to the `ayon_plugins` script in the AYON addons folder. On Windows, that's `%LOCALAPPDATA%\Ynput\AYON\addons\marvelousdesigner_X.X.X\ayon_marvelousdesigner\deploy`.
+2. Browse to the `ayon_plugins` script in the AYON addons folder. On Windows, that's `%LOCALAPPDATA%\Ynput\AYON\addons\marvelous_designer_X.X.X\ayon_marvelousdesigner\deploy`.
 3. Click **OK**.
 
 ![Adding the plug-in](../assets/marvelous-designer/marvelous-designer-02.webp)

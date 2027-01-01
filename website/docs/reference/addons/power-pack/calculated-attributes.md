@@ -4,10 +4,10 @@ sidebar_label: Calculated attributes
 description: "Calculated attributes of the AYON Power Pack: attributes whose value is computed by a Jinja2 formula, the formula settings and calculation modes, the formula syntax, variables and functions, examples, and the recalculate actions."
 addon: powerpack
 addon_repo: ayon-power-pack
-addon_version: 1.8.3
+addon_version: 1.10.1
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-30
+verified: 2026-12-31
 ---
 
 # Calculated attributes
@@ -41,7 +41,11 @@ An attribute that is changed explicitly in the same save is not recalculated for
 
 ## Formulas
 
-Formulas use the Jinja2 template language. The formula always renders to text; the AYON server strips surrounding whitespace and converts the text to the type of the attribute (string, integer, float, boolean, list of strings, list of integers, date and time).
+Formulas use the Jinja2 template language. The formula always renders to text; the AYON server strips surrounding whitespace and converts the text to the type of the attribute (string, integer, float, boolean, list of strings, list of integers). The items of a list are separated by commas.
+
+:::warning Date and time attributes
+A formula for a date and time attribute does not work: the value is never accepted and the attribute keeps its previous one. Use a string attribute instead.
+:::
 
 | Syntax | Description |
 |---|---|
@@ -96,7 +100,7 @@ The following formula writes the share of finished tasks below a folder, with a 
 
 ## Recalculate actions
 
-The actions are server actions in the actions menu. They send an empty update for each affected entity, which makes the AYON server evaluate the formulas, including **Manual** formulas and formulas that read other entities.
+The actions are server actions in the actions menu of the web app. They send an empty update for each affected entity, which makes the AYON server evaluate the formulas, including **Manual** formulas and formulas that read other entities.
 
 | Action | Entity | What it does |
 |---|---|---|

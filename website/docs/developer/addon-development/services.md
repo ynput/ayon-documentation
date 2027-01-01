@@ -2,7 +2,7 @@
 title: Addon services
 sidebar_label: Services
 description: "Services of an AYON addon: programs that run outside the server as Docker containers run by ASH, the services key of package.py, connecting with ayon_api.init_service, the environment variables, the settings variant (AYON_DEFAULT_SETTINGS_VARIANT), taking jobs with enroll, the usual layout with a Dockerfile and a way to run from code (ftrack, ShotGrid and Kitsu as examples), and the ways to ship the image: a public registry, a private registry with credentials, or a local image for development and air-gapped studios."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ash/blob/develop/ash/services.py
   - https://github.com/ynput/ayon-python-api/blob/develop/ayon_api/_api.py
@@ -15,7 +15,7 @@ sources:
 
 A service is a program that runs outside the server, usually as a Docker container, for example to sync with another tracker. The addon lists the image of each service in the `services` key of [`package.py`](overview.md#packagepy). The [AYON Service Host (ASH)](../../guides/admin/set-up-ayon/service-host.md) pulls and runs the images; how a service is started, and the environment variables and mounts it gets, are described in [Addon services](../../reference/server/services.md).
 
-In the service, `ayon_api.init_service()` connects to the server from `AYON_SERVER_URL` and `AYON_API_KEY`, and reads `AYON_ADDON_NAME`, `AYON_ADDON_VERSION` and `AYON_SERVICE_NAME`. `ayon_api.get_service_addon_settings()` then returns the addon's settings, in the settings variant named by `AYON_DEFAULT_SETTINGS_VARIANT`, or `production` when it is not set. ASH does not set this variable; it is added to the environment of the service definition for a service that should use staging or a dev bundle. Services usually take jobs with the [enroll endpoint](../server/event-system.md#enroll-taking-jobs).
+In the service, `ayon_api.init_service()` connects to the server from `AYON_SERVER_URL` and `AYON_API_KEY`, and reads `AYON_ADDON_NAME`, `AYON_ADDON_VERSION` and `AYON_SERVICE_NAME`. `ayon_api.get_service_addon_settings()` then returns the addon's settings, in the settings variant named by `AYON_DEFAULT_SETTINGS_VARIANT`, or `production` when it is not set. ASH does not set this variable itself; the **Settings variant** chosen for the service on the Services page adds it to the environment of the service, for staging together with `AYON_USE_STAGING=1`, which the AYON launcher reads. Services usually take jobs with the [enroll endpoint](../server/event-system.md#enroll-taking-jobs).
 
 There is no required folder layout. The convention is:
 

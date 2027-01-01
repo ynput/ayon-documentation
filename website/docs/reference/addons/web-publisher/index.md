@@ -6,15 +6,15 @@ description: "The AYON Web Publisher addon: what it needs, the Web Publisher pro
 addon: webpublisher
 addon_repo: ayon-webpublisher
 addon_category: pipeline-features
-addon_version: 1.2.5
+addon_version: 1.2.6
 addon_surfaces: [frontend, pipeline, services, server, settings]
-addon_requires: {core: ">=1.8.0", applications: ">=0.2.0"}
+addon_requires: {server: ">=1.8.4", core: ">=1.8.0", applications: ">=0.2.0"}
 addon_compatible: {tvpaint: ">=0.2.0"}
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-webpublisher/tree/1.2.5
+  - https://github.com/ynput/ayon-webpublisher/tree/1.2.6
 ---
 
 # Web Publisher addon
@@ -25,7 +25,6 @@ The Web Publisher addon lets users publish files from the AYON web app, without 
 
 ## Requirements
 
-- AYON server 1.8.4 or newer.
 - A subscription that includes the addon, linked to the server on [Ynput Cloud](../../ynput-cloud/index.md). Without it, the Web Publisher tab can't list or create batches, and the server answers with "Webpublisher is unlicensed."
 - An [ASH worker hosted in the studio network](../../../guides/admin/set-up-ayon/service-host.md#run-the-ayon-service-host-in-a-separate-stack), with the studio storage mounted, to run the `Webpublisher` service, also when the AYON server is on Ynput Cloud. See [Services](#services).
 - The TVPaint [publish plugins](#publish-plugins) require the [TVPaint addon](../tvpaint/index.md).
@@ -49,14 +48,14 @@ The Web Publisher addon lets users publish files from the AYON web app, without 
 
 For each finished upload, the service downloads the files into the **Upload directory**, checking their sizes, and starts a launcher process with the `publish` command. The publish runs with the targets `filespublish` and `webpublish` under the host `webpublisher`, as the user who uploaded. A batch can also carry a `studio_processing` flag, which switches to a TVPaint (`.tvpp` files) or Photoshop (`.psd`, `.psb` files) processing path; the web form doesn't set it.
 
-The service also cleans up: uploaded files and batch records older than the **Retention time** are removed, uploads left unfinished for eight hours are marked failed, and the files of successfully published batches are deleted from the server storage. Logs of failed publishes can be copied to a studio folder with **Copy failed logs to studio drive**.
+The service also cleans up: uploaded files and batch records older than the **Retention time** are removed, uploads left unfinished for eight hours are marked failed, with the number of missing files, and the files of successfully published batches are deleted from the server storage. Logs of failed publishes can be copied to a studio folder with **Copy failed logs to studio drive**.
 
 ### Publish plugins
 
 For every batch:
 
 - **Collect batch data**: loads the batch information from the batch folder.
-- **Collect uploaded files**: creates an instance per uploaded job from the task type mapping, with its product base type, families and tags. With **Sync next publish version**, all products get the same next version. See [Collect published files](settings.md#collect-published-files).
+- **Collect uploaded files**: creates an instance per uploaded job from the task type mapping, with its product base type, families and tags. A job with several image sequences creates one instance per sequence, with the variant taken from the file name (`beauty.####.exr` gives `beauty`); sequences that differ only in their extension stay in one product and must have the same frame range. With **Sync next publish version**, all products get the same next version. See [Collect published files](settings.md#collect-published-files).
 - **Collect fps**: copies the fps of the context to each instance, for the review.
 - **Clean Up Job Root**: removes the staging folder of the job after a successful publish. Optional, on by default.
 
@@ -119,6 +118,7 @@ Under `/api/addons/webpublisher/<version>`:
 | `POST /create_batch` | Creates a batch for a task, with its files and jobs. |
 | `POST /upload` | Uploads one file of a batch, named by `X-Ayon-Publishing-*` headers, and checks its size. |
 | `GET /download/{batch_id}/{job_id}/{file_name}` | Downloads an uploaded file, for a service without direct access to the upload storage. |
+| `POST /batches/{project_name}/{batch_id}/upload_failed` | Marks an unfinished upload as failed, with the reason; called by the web page. Users report their own batches, managers any batch. |
 | `DELETE /batches/{project_name}/{batch_id}` | Deletes a batch and its uploaded files. Users delete their own batches, managers any batch and its processing events. |
 | `DELETE /batches/{project_name}/{batch_id}/files` | Deletes the uploaded files of a successfully published batch and keeps its record. For managers and services. |
 

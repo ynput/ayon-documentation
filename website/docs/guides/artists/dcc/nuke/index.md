@@ -20,7 +20,7 @@ Start Nuke from the AYON launcher, on the shot you want to comp. AYON remembers 
 
 Save your script with **AYON → Work Files...**. The name and the folder are filled in for you.
 
-Open **AYON → Load...**, find the plate, right-click it and choose **Load Image Sequence**. You get a Read node, and it's green as long as it's the latest version.
+Open **AYON → Load...**, find the plate, right-click it and choose **Load Clip**. You get a Read node, and it's green as long as it's the latest version.
 
 Do your comp. Then select the last node, open **AYON → Create...**, choose **Render (write)** and click **Create**. AYON adds a group with a Write node in it, and that's what gets published. Click **Publish**, and you have version 1 of your comp. What you publish is called a **product**, and each publish adds a new version of it.
 

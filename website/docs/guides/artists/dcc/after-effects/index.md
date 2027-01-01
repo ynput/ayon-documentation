@@ -18,11 +18,11 @@ AYON adds a panel to After Effects, where you save your projects, load footage a
 
 Start After Effects from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**. If you don't see the AYON panel, open **Window → Extensions → AYON**.
 
-The Workfiles window opens first. Use **Save As** there the first time, and the name and the folder are filled in for you.
+The Workfiles window opens first. Use **Save as** there the first time, and the name and the folder are filled in for you.
 
 Click **Load...**, find your footage and right-click it. It lands in the Project panel, ready to use.
 
-When your composition is ready, add it to the **Render Queue** and choose the output format. Then select the composition, open **Publish...**, create a **render** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
+When your composition is ready, select it and open **Publish...**. On the **Create** tab, choose **Render** and click **Create**. AYON adds the composition to the **Render Queue**, where you choose the output format. Then click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
 
 </Column>
 <Column>
@@ -34,7 +34,7 @@ When your composition is ready, add it to the **Render Queue** and choose the ou
 
 :::tip Does AYON need a specific way of doing things?
 
-Two things. Every composition you publish has to be in the **Render Queue**, exactly once, because AYON renders with those settings. And keep only one After Effects open at a time.
+Two things. Every composition you publish has to stay in the **Render Queue**, exactly once, because AYON renders with those settings. And keep only one After Effects open at a time.
 
 :::
 

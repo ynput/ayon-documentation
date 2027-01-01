@@ -7,7 +7,7 @@ addon_repo: ayon-premium-burnins
 addon_version: 0.2.6
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-premium-burnins/tree/0.2.6/server/settings
 ---
@@ -99,7 +99,7 @@ Bar at the bottom of the frame.
 </Setting>
 <Setting name="Margins" default="0.0">
 
-Margin ratio of the elements drawn in the items, 0 to 1.
+Margin around the elements drawn in the items, as a ratio of the bar height, 0 to 1.
 
 </Setting>
 <Setting name="Background color enabled" default="Enabled">
@@ -124,7 +124,7 @@ Font size as a ratio of the bar height, 0 to 1.
 </Setting>
 <Setting name="Font filepath" default="Empty">
 
-Absolute path to a font file on shared storage, with separate paths for Windows, Linux and macOS.
+Absolute path to a font file on shared storage, with separate paths for Windows, Linux and macOS. Without it, or when the file doesn't exist, the default font of AYON is used.
 
 </Setting>
 <Setting name="Text shadow">

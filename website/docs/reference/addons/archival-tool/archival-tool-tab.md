@@ -1,54 +1,56 @@
 ---
 title: ArchivalTool tab
 sidebar_label: ArchivalTool tab
-description: "The ArchivalTool tab that the ArchivalTool addon adds to AYON projects: the list of reports with their status, and the report page with the configuration, the collected paths, the delete switches, Run and the delete results."
+description: "The ArchivalTool tab that the ArchivalTool addon adds to AYON projects: the list of analyses with their status, what an analysis would delete and keep and why, the switches for deleting, the delete run and its results."
 addon: archival_tool
 addon_repo: ayon-archival-tool
-addon_version: 0.1.2
+addon_version: 0.1.3
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
-ui_purpose: "Lists the archival reports of a project, and changes and runs a report."
+verified: 2026-12-31
+ui_purpose: "Analyses folders of a project for old versions and work files, shows what can be deleted, and deletes it."
 ui_location: "Project tab row > ArchivalTool"
 ui_access: "Administrators"
 sources:
-  - https://github.com/ynput/ayon-archival-tool/tree/0.1.2/frontend/src
+  - https://github.com/ynput/ayon-archival-tool/tree/0.1.3/frontend/src
 ---
 
 # ArchivalTool tab
 
 <PageInfo />
 
-<!-- screenshot: ArchivalTool tab with the report list -->
+<!-- screenshot: ArchivalTool tab with an analysis selected -->
 
-The ArchivalTool addon adds this tab to every project. It lists the reports made by the **Analyse in Archival Tool** web action and runs them. How the analysis and the delete run work is described on the [addon page](index.md#analysis). Users who are not administrators see **Not available for non admins**.
+The ArchivalTool addon adds this tab to every project. It starts analyses, lists them, shows what each would delete and keep, and deletes. How the analysis and the delete run work is described on the [addon page](index.md#analysis). Users who are not administrators see **Only administrators can use Archival Tool**.
 
-## Report list
+## List of analyses
 
-One row per report of the project, newest first, with the columns **Report ID**, **User name**, **Context Paths** (the analysed folders), **Report**, **Status**, **Updated At** and **Action**.
+The list on the left has the analyses of the project, newest first, each with its folders, its status, the user and the time of the last change. An analysis that can still be deleted also shows the space it would free. The page updates by itself while the launcher works.
 
-## Report page
+## Analysis
 
-<!-- screenshot: report page of the ArchivalTool tab -->
+The selected analysis shows its totals (**Space to free**, **Files to delete**, **Published versions to delete** and **Kept by protection**), then one card per profile, under **Published versions** and **Work files**:
 
-The page of a report shows its configuration, what the analysis collected and, after a delete run, what was processed.
+- **To delete**, **To keep**: the number of versions and files and their size. **View files** lists the paths.
+- **Kept by protection**: older versions that are kept, with the reasons. **See why** lists them, filtered by reason, see [Protection](index.md#protection).
+- **When deleting**: the switches **Delete the files from disk**, **Remove the versions from AYON**, **Remove their reviewables** and **Copy the kept files to a backup folder** with its folder. Work files have only the first. They start with the values of the settings at the time of the analysis.
 
-- **Configuration**: one panel per profile, with its product type and product name patterns and **Keep versions** for the published area, or its **Directory regex** for the work area. **View Config** shows the full profile.
-- **Collected items**: per profile, the paths to keep and to remove, with **Show all paths**.
-- **Delete switches**: per profile, **Delete in DB**, **Delete reviewables** (both published area only) and **Delete files on disk**, and **Copy files to destination** with its directory. They start with the values of the settings at the time of the analysis.
-- **Delete results**: after a delete run, per profile, **Successfully processed** and **Failed**.
+An analysis made by a version of the addon older than 0.1.3 can't be used to delete; it has to be made again.
+
+## Results
+
+After a delete run, the page shows the space freed, an estimate, and per profile how many files, versions, representations and reviewables were deleted, and what failed.
 
 ## Controls and interactions
 
 | Control | What it does |
 |---|---|
-| **Details** | In the **Action** column of the report list, opens the report page. |
-| **Back** | Returns from the report page to the report list. |
-| **Update config** | Saves the changed switches into the report. |
-| **Run** | Starts the delete run of the report on the workstation, through the AYON launcher, see [Delete run](index.md#delete-run). |
-| **Download report** | Downloads the result of the delete run as `report.json`. |
-
-**Update config** and **Run** are available only for a report in the `analyse_finished` state.
+| **New analysis** | Asks for a folder and analyses it with its subfolders, on the workstation through the AYON launcher. |
+| **Analyse again** | Analyses the same folders again, with the current settings. |
+| **Remove this analysis from the list** | Removes the analysis for everyone. No files or versions are touched. |
+| **Download the report (JSON)** | Downloads the analysis and the results. |
+| **Save changes**, **Undo changes** | Save the changed switches into the report, or discard them. |
+| **Delete…** | Shows what will be deleted, and after the confirmation starts the delete run on the workstation, through the AYON launcher, see [Delete run](index.md#delete-run). |
 
 ## Related
 

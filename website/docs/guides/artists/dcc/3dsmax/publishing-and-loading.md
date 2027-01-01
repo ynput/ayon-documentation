@@ -13,11 +13,11 @@ In 3ds Max, publishing always starts with a selection. You pick the objects, tel
 
 Say you've animated a flag, and it has to go to lighting.
 
-**Create the product.** Select the flag, open **AYON → Create** and choose **Point Cache**. Give it a variant, for example `Flag`.
+**Create the product.** Select the flag, open **AYON → Publish...** and choose **Point Cache** on the **Create** tab. Give it a variant, for example `Flag`.
 
-**Publish.** Keep the flag selected, open **AYON → Publish**, write what changed and click **Publish**. AYON exports an Alembic for the frame range of your shot.
+**Publish.** Go to the **Publish** tab, write what changed and click **Publish**. AYON exports an Alembic for the frame range of your shot.
 
-**Check that it's there.** Open **AYON → Load** and look at your shot. Your cache is there as `v001`.
+**Check that it's there.** Open **AYON → Load...** and look at your shot. Your cache is there as `v001`.
 
 The product stays in your scene. After the next change, you only publish again.
 
@@ -45,8 +45,8 @@ Sometimes the others need your objects as they are, with modifiers and materials
 
 ## Load what others published
 
-Open **AYON → Load**, find the product and right-click it to see how it can be loaded.
+Open **AYON → Load...**, find the product and right-click it to see how it can be loaded.
 
 ![Loading a camera](../assets/3dsmax/3dsmax-09.webp)
 
-Everything you load comes in under a container object. Keep the container, because it's how AYON knows which version you have. **AYON → Manage** lists them all, marks the outdated ones and updates them.
+Everything you load comes in under a container object. Keep the container, because it's how AYON knows which version you have. **AYON → Manage...** lists them all, marks the outdated ones and updates them.

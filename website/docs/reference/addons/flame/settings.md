@@ -6,7 +6,7 @@ addon: flame
 addon_repo: ayon-flame
 addon_version: 1.5.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-flame/tree/1.5.0/server/settings
 ---
@@ -372,7 +372,7 @@ Restrict the collection of instances to the clips selected in the active sequenc
 
 <SettingLocation uri="ayon+settings://flame/create/CreateBatchRender" />
 
-Presets applied to the Write File node that the **Batch Render** creator creates. In Flame 2026 and later, a preset attribute that the node does not support is logged as a warning.
+Presets applied to the Write File node of a new **Batch Render** product, also when an existing node is selected. In Flame 2026 and later, a preset attribute that the node does not support is logged as a warning.
 
 <Settings prefix="create-batch-render">
 <Setting name="Node name" default="RenderFlame">
@@ -683,7 +683,7 @@ Make the loader available.
 </Setting>
 <Setting name="Product types" default="Empty list">
 
-Not used in version 1.4.5: the loader is offered for the product base types `render2d`, `source`, `plate`, `render` and `review`.
+Not used in version 1.5.0: the loader is offered for the product base types `render2d`, `source`, `plate`, `render` and `review`.
 
 </Setting>
 <Setting name="Reel group name" default="AYON_Reels">
@@ -726,7 +726,7 @@ Make the loader available.
 </Setting>
 <Setting name="Product types" default="Empty list">
 
-Not used in version 1.4.5, as for **Load Clip**.
+Not used in version 1.5.0, as for **Load Clip**.
 
 </Setting>
 <Setting name="Reel name" default="AYON_LoadedReel">
@@ -758,7 +758,7 @@ Layer names that are renamed with the layer name template.
 
 <SettingLocation uri="ayon+settings://flame/custom_menu" scope="studio project" />
 
-A script menu added to the AYON menus of Flame.
+A script menu added to the right-click AYON menus of Flame.
 
 <!-- screenshot: settings editor, Custom Menu -->
 

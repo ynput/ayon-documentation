@@ -14,7 +14,7 @@ AYON adds a sidebar and a few nodes to ComfyUI, so what goes into your graph and
 
 Start ComfyUI from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**. If it asks for a profile, choose whether ComfyUI should run on your machine or on a server your studio has set up.
 
-Open the **AYON** sidebar and save your graph with **Workfiles**.
+Open the **AYON** sidebar and save your graph with **Workfiles**. With Core 1.11.0, the graph itself isn't published yet, only what you make with it.
 
 To use an image from your project, open **Loader** and right-click it. A load node appears in your graph, and you connect it like any other.
 

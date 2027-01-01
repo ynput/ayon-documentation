@@ -1,10 +1,11 @@
 ---
 title: Server configuration
 description: "Reference of a self-hosted AYON server: the environment variables of the Compose file and the server, email, the helper commands of ayon-docker, the command-line tools, and the folders where the server keeps addons, installers, thumbnails and reviewables."
-verified: 2026-11-05
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-docker
-  - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/config/ayonconfig.py
+  - https://github.com/ynput/ayon-backend/blob/1.18.3/ayon_server/config/ayonconfig.py
+  - https://github.com/ynput/ayon-backend/blob/1.18.3/start.sh
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/background/log_collector.py
 ---
 
@@ -33,7 +34,6 @@ The server itself reads variables with the `AYON_` prefix. The name of each is t
 
 | Variable | Default | Description |
 |---|---|---|
-| `AYON_HTTP_LISTEN_ADDRESS`, `AYON_HTTP_LISTEN_PORT` | `0.0.0.0`, `5000` | Address and port the API server listens on. |
 | `AYON_POSTGRES_URL` | `postgres://ayon:ayon@postgres/ayon` | Postgres connection string. |
 | `AYON_POSTGRES_POOL_SIZE`, `AYON_POSTGRES_POOL_TIMEOUT` | `64`, `20` | Size and timeout of the Postgres connection pool. |
 | `AYON_REDIS_URL` | `redis://redis/` | Redis connection string. |
@@ -41,8 +41,11 @@ The server itself reads variables with the `AYON_` prefix. The name of each is t
 | `AYON_AUTH_PASS_PEPPER` | `supersecretpasswordpepper` | Secret string used to salt password hashes. It should be changed for a server that is reachable from outside. |
 | `AYON_AUTH_PASS_MIN_LENGTH`, `AYON_AUTH_PASS_COMPLEX` | `8`, `True` | Minimum password length and complexity requirement. |
 | `AYON_SESSION_TTL` | `259200` (72 hours) | Session lifetime in seconds. |
+| `AYON_DISABLE_CHECK_SESSION_IP` | `False` | `True` keeps a session valid when the public IP address of its client changes. It is the default of **Check Session IP** in the [Global settings](../web-ui/studio/global.md): a value saved there wins. |
+| `AYON_SESSION_IP_ALLOWED_RANGES` | none | IP ranges, separated by commas, for example `198.51.100.0/24,2001:db8::/32`. A session stays valid when the IP address changes within one of them. The default of **Allowed Session IP Ranges** in the Global settings: a value saved there wins. |
+| `AYON_TRUSTED_PROXY_HOPS` | `1` | Number of reverse proxies in front of the server, used to read the IP address of the client. `0` when the server is reached directly. |
 | `AYON_MAX_FAILED_LOGIN_ATTEMPTS`, `AYON_FAILED_LOGIN_BAN_TIME` | `10`, `600` | Failed logins allowed before an IP address is banned, and the ban in seconds. |
-| `AYON_MOTD`, `AYON_MOTD_PATH` | none, `/storage/motd.md` | Message shown on the login page, as text or as a file. |
+| `AYON_MOTD`, `AYON_MOTD_PATH` | none, `/storage/motd.md` | Message shown on the login page, as text or as a file, while **Login Page Message** in the Global settings is empty. |
 | `AYON_LOG_LEVEL` | `DEBUG` | Console log level: `TRACE`, `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`. |
 | `AYON_LOG_LEVEL_DB` | `INFO` | Lowest level of the log messages stored as events and shown in the [Event Viewer](../web-ui/event-viewer.md). |
 | `AYON_LOG_RETENTION_DAYS` | `7` | Days the log messages are kept in the Event Viewer. |
@@ -73,11 +76,10 @@ The `ayon-docker` repository has helper commands, run from its folder: `make <ta
 | Target | What it does |
 |---|---|
 | `setup` | Applies `settings/template.json`: server settings, and users such as a service account with a fixed API key. |
-| `dbshell` | Opens a Postgres shell (`docker compose exec postgres psql -U ayon`). |
+| `dbshell` | Opens a Postgres shell (`docker compose exec postgres psql -U ayon ayon`). |
 | `reload` | Reloads the running server. |
-| `demo` | Creates the demo projects of the `demo` directory: `demo_Commercial`, `demo_Big_Episodic` and `demo_Big_Feature`. They hold fake data for evaluation. |
-| `dump projectname=<name>` | Writes the database of a project to `dump.<name>.sql`. |
-| `restore projectname=<name>` | Restores a project from `dump.<name>.sql`. |
+| `dump projectname=<name>`, on Windows `dump <name>` | Writes the database of a project to `dump.<name>.sql`. |
+| `restore projectname=<name>`, on Windows `restore <name>` | Restores a project from `dump.<name>.sql`. |
 | `update` | Pulls the server image and rebuilds the `server` container. |
 
 :::danger Default API key on a server reachable from the internet
@@ -110,6 +112,7 @@ This is where the server keeps the installed addons, as `addons/<addon name>/<ad
 - Removing an addon version from this directory removes it from the server. Removing it on the [Addons](../web-ui/studio/addons.md) page of the web UI is safer, because the web UI does not remove a version that a bundle uses.
 - Adding an addon version requires the contents of the **addon's release `.zip` package, not the repository,** in a folder named after the version.
 - A clone of an addon repository in this directory is used for development, see [Developer mode](../../developer/developer-mode.md#addon-code-inside-the-server).
+
 ### Storage directory
 
 ```text
@@ -123,6 +126,7 @@ storage/
   │     ├── avatars
   │     └── projects
   │           └── <project name>
+  │                 ├── filmstrips
   │                 ├── thumbnails
   │                 └── uploads    reviewables, comment attachments
   └── static

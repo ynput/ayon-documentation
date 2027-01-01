@@ -18,7 +18,7 @@ AYON adds a small window to SpeedTree, where you save your trees and publish the
 
 Start SpeedTree from the AYON launcher, on the asset you want to work on. AYON remembers that task, and calls it your **context**. The AYON window opens next to SpeedTree and stays there.
 
-**Save first.** You may already have a tree open, but it's a temporary file. Click the Workfiles button and choose **Save As** before you start working on it.
+**Save first.** You may already have a tree open, but it's a temporary file. Click **Workfile...** and choose **Save as** before you start working on it.
 
 Grow your tree. When it's ready, open the Publisher, create the model and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it. The others can now load your tree.
 

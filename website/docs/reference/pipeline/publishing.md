@@ -1,7 +1,7 @@
 ---
 title: Publishing
 description: "How a publish works in the AYON pipeline and why it matters: instances and creators, the Collect, Validate, Extract and Integrate stages, products, versions and representations, review media, where published files go, and publishing on the farm."
-verified: 2026-11-23
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/tree/develop/client/ayon_core/pipeline/publish
   - https://github.com/ynput/ayon-core/tree/develop/client/ayon_core/pipeline/create
@@ -57,7 +57,7 @@ Selecting a stage shows what it does, what remains afterwards and whether it run
 
 <FlowTrace data={trace} />
 
-The integrator writes the product and version records to the server before it copies any file, so parallel publishes do not take the same version number. If a copy fails, the files already copied are rolled back.
+The integrator writes the product and version records to the server before it copies any file, so parallel publishes do not take the same version number. If a copy fails, the files already copied are rolled back. A publish whose resources, such as textures, would be copied outside the project roots stops with an error.
 
 ### What exists where
 
@@ -129,7 +129,7 @@ Heavy outputs, such as renders, caches or long playblasts, can be produced on a 
 
 | Mechanism | Effect |
 |---|---|
-| Optional plugin | A plugin marked optional shows a checkbox in the instance's publish attributes. When it is off, the plugin does nothing for that instance. Integrate Hero Version is an example. |
+| Optional plugin | A plugin marked optional shows a checkbox in the instance's publish attributes. When it is off, the plugin does nothing for that instance and the log says that it was skipped. Integrate Hero Version is an example. |
 | Disabled plugin | A plugin switched off in the addon settings is skipped and reported as skipped. |
 | Targets | A plugin limited to targets runs only for those, for example the collector of farm-rendered files only for `farm`. |
 | Instance data | `publish` false skips an instance. `integrate` false extracts it without registering it. `farm` true defers integration to the farm job. |

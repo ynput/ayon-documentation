@@ -42,4 +42,4 @@ Open **Customize → List attributes** to add one.
 
 With the Power Pack, you decide who can see a list and who can change it, in its **Share** tab. A vendor list doesn't have to be visible to the other vendors. Without it, everyone in the project can see and edit every list.
 
-If you have many, put them in folders. Press `F` while they're selected.
+If you have many, put them in folders, also with the Power Pack. Press `F` while they're selected.

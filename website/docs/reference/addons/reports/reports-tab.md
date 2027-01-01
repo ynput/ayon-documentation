@@ -7,7 +7,7 @@ addon_repo: ayon-reports
 addon_version: 1.0.0
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-11-30
+verified: 2027-01-01
 ui_purpose: "Dashboards of charts and text cards that count and measure the folders, tasks and versions of a project, now or over time."
 ui_location: "Project tab row > Reports"
 ui_access: "Users of the project, with a license that includes Reports"
@@ -63,7 +63,8 @@ A dashboard holds two kinds of cards:
 Selecting a bar, slice or point, or **Show data** in the card menu, opens a window next to the chart with the tasks or folders that the chart counts.
 
 - **Table**: the project table of the [Overview](../../web-ui/production-tracking/overview.md), with its columns, sorting, summary row and grouping, and the rows grouped like the chart.
-- **Conditions**: read-only filter chips at the top show what the rows are filtered by: the selected point, the chart filter and the dashboard filter.
+- **Filter**: the bar at the top has the selected point as chips that can be removed, and the filter of the chart, which can be edited: **Apply to chart** saves the change to the chart, **Reset** drops it. A note counts the conditions that come from the dashboard filter.
+- **Open in Overview**: for task charts, shows the same tasks in the Overview, in the working view.
 - **Window**: can be moved and enlarged, and closes with **Esc**.
 - **Limit**: the first 10,000 entities; the window says when the chart counts more.
 - **Not available** for historical timelines, version charts and calculated metrics.
@@ -124,14 +125,14 @@ The menu of a text card has **Edit**, **Rename**, **Hide background** (or **Show
 
 ### Chart editor
 
-The editor opens from **Edit**, by double-clicking a chart, or for a new chart. It shows the chart on the left and its settings on the right; **Save Chart** keeps the changes and **Discard Changes** drops them. A toggle above the preview switches between the chart and [its data](#the-data-behind-a-chart), and the filter bar next to it is the chart's own filter.
+The editor opens from **Edit**, by double-clicking a chart, or for a new chart. It shows the chart on the left and its settings on the right; **Save Chart** (**Save Changes** for an existing chart) keeps the changes and **Discard Changes** drops them. A toggle above the preview switches between the chart and [its data](#the-data-behind-a-chart), and the filter bar next to it is the chart's own filter.
 
 ![The chart editor with the Days overdue by assignee chart: the chart on the left, Data Source, Metric and Aggregation, Group by, Chart Type and the display toggles on the right](assets/chart-editor.webp)
 
 #### Data types
 
 - **Current state**: the data as it is now, one value per group. Grouped by a date field, such as created at, updated at, or a date attribute like start, end or due date, the same chart shows that date over time. For versions, the dates of the task, folder or product can be used too.
-- **Historical timeline**: how the data changed, from the daily history of the project, over 7 days, 1 month, 3, 6 or 12 months or all, per day, week, month or year.
+- **Historical timeline**: how the data changed, from the daily history of the project, over 7 days, 1 month, 3, 6 or 12 months, all, or between two dates, per day, week, month or year.
 
 A chart of current data spread over a date shows where today's entities fall in time; only a historical timeline shows how a state changed. Charts made with the former **Attribute based timeline** data type keep working and open in their own editor.
 
@@ -142,8 +143,8 @@ A chart of current data spread over a date shows where today's entities fall in 
 | Data Source | Tasks, Folders or Versions. Tasks can also be grouped by fields of their folder, and versions by fields of their product, task and folder. |
 | Metric | **Count** of the entities, a numeric attribute, or for tasks a calculated metric: **cycle time**, the days from the first start of work to the last move to done, and **days overdue**, the days past the end date of tasks that are not done or blocked. |
 | Aggregation | Sum, average, minimum or maximum, for every metric other than Count. |
-| Group by | One or more fields, with a sort of Default, Name (A-Z), Name (Z-A), Value (Ascending) or Value (Descending), and a choice of the groups to show. Statuses, types, tags and users keep the colors and icons of the project anatomy. |
-| Segment | **Add segment**: a second level that splits each group, for example task types by status. Sorted and chosen like groups. |
+| Group by | One field, with a sort of Project order, Name (A-Z), Name (Z-A), Value (Ascending) or Value (Descending). The groups to show are limited with the chart's filter. Statuses, types, tags and users keep the colors and icons of the project anatomy. |
+| Segment | **Add segment**: a second level that splits each group, for example task types by status, with the same sort options and a choice of the segments to show. |
 | Chart Type | Bar, Line (with or without area) and Pie, and Card (one number) for current state. Pie charts and cards have no segments. |
 | Display | Show axis labels, legend, count labels, graph total count, horizontal or stacked bars, line style (smooth, linear or stepped), a logarithmic scale, show empty groups, and a top and bottom description. |
 

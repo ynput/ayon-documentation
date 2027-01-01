@@ -1,14 +1,14 @@
 ---
 title: Houdini addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON Houdini addon with their default values: general, color management, shelves, creator, publish and loader plugins, and templated workfile build."
+description: "Reference of the settings of the AYON Houdini addon with their default values: general, color management, shelves, creator, publish and loader plugins, templated workfile build and the update mode on launch."
 addon: houdini
 addon_repo: ayon-houdini
-addon_version: 0.10.12
+addon_version: 0.10.13
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-houdini/tree/0.10.12/server/settings
+  - https://github.com/ynput/ayon-houdini/tree/0.10.13/server/settings
 ---
 
 # Houdini addon settings
@@ -466,7 +466,7 @@ Regular expressions matched, from the start, against the file name of the first 
 </Setting>
 <Setting name="Disable CPU (Karma XPU)" default="Enabled, optional, not active">
 
-Adds a **Disable CPU (Karma XPU)** toggle to Karma ROP and USD Render instances. When it is on, farm renders get `KARMA_XPU_DISABLE_EMBREE_DEVICE=1` in their job environment, so Karma XPU renders on GPU devices only. Local renders and other renderers are not affected. **Active** is the default state of the toggle in the Publisher.
+Adds a **Disable CPU (Karma XPU)** toggle to Karma ROP and USD Render instances that render with Karma XPU. When it is on, farm renders get `KARMA_XPU_DISABLE_EMBREE_DEVICE=1` in their job environment, so Karma XPU renders on GPU devices only. Local renders are not affected. After the renderer of the node is changed, the Publisher has to be refreshed to show or hide the toggle. **Active** is the default state of the toggle in the Publisher.
 
 </Setting>
 </Settings>
@@ -541,6 +541,11 @@ USD schema types not allowed in a look product: `UsdGeomBoundable` for meshes, l
 <Setting name="Validate USD Render Resolution" default="Enabled, optional, active">
 
 The render resolution and pixel aspect of USD render products match the context resolution.
+
+</Setting>
+<Setting name="Validate USD Render Tiles" default="Enabled, optional, active">
+
+A USD Render ROP that renders tiles writes EXR files without a denoiser, and uses a split farm render when it doesn't stitch the tiles itself.
 
 </Setting>
 </Settings>
@@ -655,6 +660,42 @@ Applies the template when Houdini starts and no workfile exists yet.
 <Setting name="Save first workfile version" default="Enabled">
 
 Saves the first workfile version after the build.
+
+</Setting>
+</Settings>
+
+</Setting>
+</Settings>
+
+## Set Update Mode on launch
+
+<SettingLocation uri="ayon+settings://houdini/update_mode_on_launch" scope="studio project" />
+
+Whether Houdini starts in **Manual** or **Auto Update** mode when it is launched from AYON. In **Manual** mode, heavy scenes don't cook when they open.
+
+<Settings prefix="update-mode">
+<Setting name="Enabled" default="Disabled">
+
+Sets the update mode from the profiles.
+
+</Setting>
+<Setting name="Profiles" default="Empty list">
+
+The profile that best matches the context is used. Empty filters match everything. When no profile matches, Houdini starts as usual.
+
+<Settings>
+<Setting name="Task types" default="Empty list" />
+<Setting name="Task names" default="Empty list" />
+<Setting name="Folder types" default="Empty list" />
+<Setting name="Folder paths" default="Empty list" />
+<Setting name="Update mode" default="Manual">
+
+**Manual** or **Auto Update**, which is Houdini's own default.
+
+</Setting>
+<Setting name="Also apply when opening a workfile" default="Disabled">
+
+Sets the mode again every time a workfile is opened from the Workfiles tool. When disabled, the session keeps the mode it is in.
 
 </Setting>
 </Settings>

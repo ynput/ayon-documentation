@@ -11,7 +11,7 @@ addon_surfaces: [pipeline, settings]
 addon_requires: {core: ">=1.8.2"}
 addon_compatible: {deadline: ">=0.7.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-cinema4d/tree/0.2.2
   - https://github.com/ynput/ayon-cinema4d/releases

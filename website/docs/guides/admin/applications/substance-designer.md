@@ -12,7 +12,7 @@ To use Substance Designer with AYON:
 
 1. [Add the Substance Designer addon to the production bundle](#add-the-substance-designer-addon-to-the-production-bundle).
 2. [Set the Substance Designer executable in the Applications addon](#set-the-substance-designer-executable-in-the-applications-addon).
-3. [Choose the tasks that offer Substance Designer](#choose-the-tasks-that-offer-substance-designer) in the Applications Filters.
+3. [Choose the tasks that offer Substance Designer](#choose-the-tasks-that-offer-substance-designer) in the Applications Filters. By default, every task does.
 4. [Add the Substance Designer templates of the studio](#add-the-substance-designer-templates-of-the-studio), if you have any.
 
 ## Add the Substance Designer addon to the production bundle
@@ -35,7 +35,7 @@ Check that this path exists on the workstations, and change it if yours is diffe
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Substance Designer variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Substance Designer. Substance Designer isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Substance Designer variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Substance Designer. Without a matching profile, Substance Designer isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Add the Substance Designer templates of the studio
 

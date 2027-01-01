@@ -14,7 +14,7 @@ To use Fusion with AYON:
 2. [Install Python 3 for Fusion](#install-python-3-for-fusion) on every workstation. Fusion doesn't ship with one.
 3. [Set the Fusion versions in the Applications addon](#set-the-fusion-versions-in-the-applications-addon): one variant per version, with the version number in its name.
 4. [Set the Python folder of Fusion](#set-the-python-folder-of-fusion) in the environment of the application. Fusion doesn't launch without it.
-5. [Choose the tasks that offer Fusion](#choose-the-tasks-that-offer-fusion) in the Applications Filters.
+5. [Choose the tasks that offer Fusion](#choose-the-tasks-that-offer-fusion) in the Applications Filters. By default, every task does.
 6. [Check PySide2 in Fusion's Python](#check-pyside2-in-fusions-python). A launch hook installs it when it's missing.
 7. [Render Fusion on Deadline](#render-fusion-on-deadline), if you use it.
 
@@ -72,7 +72,7 @@ To add a version, for example Fusion 21:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 Name the variant with the major version only, such as `21`. AYON reads the Fusion version from the name: it knows 9 and 16 to 21, and the launch stops when the name has none of these numbers. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -100,7 +100,7 @@ Older versions use another variable, set in the environment of their variant: `F
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Fusion variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Fusion. Fusion isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Fusion variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Fusion. Without a matching profile, Fusion isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Check PySide2 in Fusion's Python
 

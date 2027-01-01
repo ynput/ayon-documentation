@@ -18,7 +18,7 @@ The Loader gives you two choices:
 
 ## Publish tracks
 
-**Create the product.** Open the Publisher and create **Track points**.
+**Create the product.** Open the Publisher and create **Track Points**.
 
 **Choose the layers.** Use the selected layers, or all of them.
 
@@ -28,7 +28,7 @@ The Loader gives you two choices:
 
 ## Publish shapes
 
-Shapes work exactly like tracks. Create the shape product, choose the layers and the exporters, and publish.
+Shapes work exactly like tracks. Create **Shape Data**, choose the layers and the exporters, and publish.
 
 :::tip AYON windows feel slow?
 

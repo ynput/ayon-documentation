@@ -16,14 +16,14 @@ With the MCP server, an AI assistant such as Claude can read and change data in 
 
 :::danger Try it on a test server first
 
-The addon is experimental. An assistant can make mistakes, and it works with the **real permissions** of the person who connects it. Begin with a user who can only read.
+The addon is not recommended for production use yet. An assistant can make mistakes, and it works with the **real permissions** of the person who connects it. Begin with a user who can only read.
 
 :::
 
 ## Start the MCP server of AYON
 
-1. Add the **MCP server** addon to the production bundle. It runs on the server only, so its version can be set there directly, see [Update or add a single addon](../install-and-update-addons.md#update-or-add-a-single-addon).
-2. On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create the service `mcp` of the **AYON MCP server** addon, with the same version. It runs on an [AYON Service Host](../set-up-ayon/service-host.md).
+1. Add the **MCP Server** addon to the production bundle. It runs on the server only, so its version can be set there directly, see [Update or add a single addon](../install-and-update-addons.md#update-or-add-a-single-addon).
+2. On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create the service `mcp` of the **MCP Server** addon, with the same version. It runs on an [AYON Service Host](../set-up-ayon/service-host.md).
 
 Restart the service after an update of the AYON server, since it reads the API of the server when it starts. After an update of the addon, create it again with the new version: the service and the addon have to have the same version.
 

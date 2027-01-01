@@ -1,7 +1,7 @@
 ---
 title: Automations
 description: "Automating production work in AYON: workflows of the Workflow addon that run on events, on a schedule or as actions, the server events they react to, custom automations on the AYON APIs as standalone scripts or addons with commands, actions, event handlers and services, and changes made on request by an AI assistant through MCP."
-verified: 2026-11-20
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-workflow/blob/develop/client/ayon_workflow/event_processor.py
   - https://github.com/ynput/ayon-workflow/blob/develop/server/actions.py

@@ -16,13 +16,13 @@ AYON adds a menu to 3ds Max, so you can save your scenes, publish your work and 
 <Columns widths="68 32">
 <Column>
 
-Start 3ds Max from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**. You can always see it in the title bar and the **AYON** menu.
+Start 3ds Max from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**. You can always see it at the top of the **AYON** menu.
 
-Open **AYON → Workfiles** and click **Save As**. The name, the version and the folder are filled in for you. After that, Ctrl+S is fine for quick saves.
+Open **AYON → Work Files...** and click **Save as**. The name, the version and the folder are filled in for you. After that, Ctrl+S is fine for quick saves.
 
-Now publish something. Make a teapot, select it, open **AYON → Create** and choose **Model**. Then click **Publish**, and you have version 1 of your model. What you publish is called a **product**, and each publish adds a new version of it.
+Now publish something. Make a teapot, select it and open **AYON → Publish...**. On the **Create** tab, choose **Model** and click **Create**. Then click **Publish**, and you have version 1 of your model. What you publish is called a **product**, and each publish adds a new version of it.
 
-To see what the others see, open **AYON → Load**, find your model and right-click it. **AYON → Manage** then shows which version you're using, and lets you update it.
+To see what the others see, open **AYON → Load...**, find your model and right-click it. **AYON → Manage...** then shows which version you're using, and lets you update it.
 
 </Column>
 <Column>

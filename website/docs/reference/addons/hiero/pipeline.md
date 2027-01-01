@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Hiero and Nuke Studio: the AYON menu and the custom tools menu, editorial publishing of shots, plates, audio, effects and editorial packages from a timeline, loading clips, timelines and effects, path mapping, color management and troubleshooting."
 addon: hiero
 addon_repo: ayon-hiero
-addon_version: 0.6.7
+addon_version: 0.7.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-hiero/tree/0.6.7
+  - https://github.com/ynput/ayon-hiero/tree/0.7.0
 ---
 
 # Hiero pipeline
@@ -63,12 +63,13 @@ Products are created on the [create tab](../../pipeline/publisher.md#create-tab)
 
 ### Preparing the timeline
 
-Media isn't converted during the publish, so raw camera sources and other formats that 2D and 3D work can't use are best converted first and the converted media used in the timeline. Then:
+By default, media isn't converted during the publish (see [Extract Product Resources](settings.md#publish-extract-product-resources) for rendered plates), so raw camera sources and other formats that 2D and 3D work can't use are best converted first and the converted media used in the timeline. Then:
 
 1. Merge tracks that can be one, so there are as few as possible.
 2. Name the tracks after the plates they hold, without spaces or the characters `[-/_.,%&*]`: the track name becomes part of the product name, for example `plateMain` or `plateFg01` from the tracks `main` and `fg01`.
 3. Set the **Set Media Color Transform** of every clip. It is published with the plate and used to load it with the right colorspace.
 4. Put the reviewable media, such as an offline edit, on a track named `review`. It can match the clips of the main track or be one long clip below them, since the publish trims it to each shot.
+5. Drop task tags from the **[Tasks]** bin of the project's tags on the clips that become shots. The tasks are created with the shot; the label of a tag is the name of its task.
 
 ### Create Publishable Clip
 
@@ -83,6 +84,8 @@ The creator tags the selected clips. Its options cover the shot hierarchy and na
 
 **Reviewable Source** is none, **[ Clip's media ]**, **[ Review track regex pattern ]** or a named track. The regex pattern matches track names, so vertically aligned clips can have several review tracks.
 
+Plate and audio instances have a **Task** attribute with the tasks of the task tags on the shot's clip. A product with a task, and the effects of a plate, are published to that task of the shot; with **&lt; No task &gt;** they are published to the shot folder only. The [Product task assignment](settings.md#create-shot-clip) setting preselects a task when the clip is created.
+
 Each plate instance has its own attributes in the Publisher: **Review**, **Reviewable Source**, and **Publish clip effects**, with the values **Ignore Effects**, **Publish Effects** and **Publish Only Effects**; the last one publishes the effects without integrating a new plate version. Shot instances have **Set shot resolution from plate**.
 
 ### Editorial Package
@@ -95,9 +98,10 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 
 ### What a publish does
 
-- **Collect**: the current project and its OpenTimelineIO timeline; shot, plate and audio instances; tasks from the tags of the clips; comments from the tags of clips and their sources; frames marked by tags as `frame` products; the soft effects of each clip, not of audio clips, as `effect` products; editorial package instances and the workfile.
-- **Validate**: **Validate Collected Timeline Clip** fails when a `shot`, `audio`, `plate` or `take` instance isn't linked to a clip of the active timeline, which happens when a clip was copied from another sequence. Its repair action relinks the instance. Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
+- **Collect**: the current project and its OpenTimelineIO timeline; shot, plate and audio instances; tasks from the tags of the clips; handles, shortened with a warning when the clip has less media than they ask for; comments from the tags of clips and their sources; frames marked by tags as `image` products; the soft effects of each clip, not of audio clips, as `effect` products; editorial package instances and the workfile.
+- **Validate**: **Validate Collected Timeline Clip** fails when a `shot`, `audio`, `plate` or `take` instance isn't linked to a clip of the active timeline, which happens when a clip was copied from another sequence. Its repair action relinks the instance. **Validate Clip Task** fails when the task of a plate, audio or effect product is neither a task tag on the shot's clip nor a task of the shot in AYON. Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
 - **Extract**:
+  - **Extract Product Resources**: with a matching profile in the [settings](settings.md#publish-extract-product-resources), renders the outputs of the profile from the source range of each plate, with a progress dialog that can cancel the render. They replace the original media of the clip unless the profile keeps it. Retimes are not baked. Without a profile, the original media is published.
   - **Export Clip Effects**: the effects of a clip as JSON, which the Nuke loaders can recreate.
   - **Extract Editorial Package**: the intermediate media of the package.
   - **Extract Frames**: frames of the source media, with OpenImageIO.
@@ -146,6 +150,7 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
 
 - **Validate Collected Timeline Clip fails**: the clip was copied from another sequence and its tag points to a clip that is not in the active timeline. The repair action relinks the instance.
 - **No Editorial Package creator**: the creator needs Hiero 16.0 or newer.
+- **Validate Clip Task fails**: the task tag was removed from the shot's clip. Put it back, or pick another task or **&lt; No task &gt;** in the **Task** attribute of the product.
 - **Old projects**: instances and containers stored in legacy `openpypeData` tags are read, and converted to AYON data when something is written.
 
 ## Related

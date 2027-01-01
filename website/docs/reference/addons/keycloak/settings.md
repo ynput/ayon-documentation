@@ -7,7 +7,7 @@ addon_repo: ayon-keycloak
 addon_version: 1.0.2
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-keycloak/tree/1.0.2/server/settings.py
 ---

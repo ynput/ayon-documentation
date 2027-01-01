@@ -1,7 +1,7 @@
 ---
 title: GraphQL Explorer
 description: "The GraphQL Explorer page of the AYON web app: the GraphiQL editor for running read-only GraphQL queries against the server as the signed-in user, with the run button, Prettify, History, the Explorer query builder, the Documentation Explorer, query variables, the result pane, keyboard shortcuts and the standalone /graphiql address."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "An editor for the server's GraphQL API, to try out queries, look up the fields of entities and copy working queries into scripts and tools."
 ui_location: "Help menu > GraphQL Explorer (opens in a new tab)"
 ui_url: /explorer

@@ -13,7 +13,7 @@ To use ComfyUI with AYON:
 
 1. [Add the ComfyUI addon to the production bundle](#add-the-comfyui-addon-to-the-production-bundle).
 2. [Add ComfyUI to the Applications addon](#add-comfyui-to-the-applications-addon). It isn't one of the default applications.
-3. [Choose the tasks that offer ComfyUI](#choose-the-tasks-that-offer-comfyui) in the Applications Filters.
+3. [Choose the tasks that offer ComfyUI](#choose-the-tasks-that-offer-comfyui) in the Applications Filters. By default, every task does.
 4. [Add a local ComfyUI profile](#add-a-local-comfyui-profile), when ComfyUI runs on the workstation of the artist.
 5. [Connect to a remote ComfyUI server](#connect-to-a-remote-comfyui-server), when it runs on another machine. An artist who has both profiles chooses at launch.
 6. [Share the ComfyUI models](#share-the-comfyui-models) between the workstations.
@@ -69,7 +69,7 @@ ComfyUI is added as an [additional application](../../../reference/addons/applic
 
 2. Under **Additional Applications**, click the **+** button (**Add item**).
 3. Right-click the title of the new application, **Unnamed item**, and choose **Paste**.
-4. Click **Save Changes**.
+4. Click **Save changes**.
 
 The name and the host name have to be `comfyui`, in lowercase. The executables are only placeholders that exist on every workstation: AYON launches an application only when it finds its executable, and the launch hook of the ComfyUI addon then replaces it with its own launch script. Where ComfyUI is, is set in the profiles below.
 
@@ -77,7 +77,7 @@ The name and the host name have to be `comfyui`, in lowercase. The executables a
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the ComfyUI variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use ComfyUI. ComfyUI isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the ComfyUI variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use ComfyUI. Without a matching profile, ComfyUI isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Add a local ComfyUI profile
 
@@ -90,7 +90,7 @@ With a local profile, AYON starts ComfyUI on the workstation of the artist and a
 
 The paths can use the roots of the project, for example `{roots[work]}/tools/comfyui/ComfyUI`.
 
-On Windows, the portable build brings its own Python. On Linux and macOS, AYON uses the `python3` of the workstation: keep **Use managed virtual environment with python** on, so that it installs the requirements of ComfyUI into an environment of their own. The other fields are described in [Local configuration entry](../../../reference/addons/comfyui/settings.md#local-configuration-entry).
+On Windows, the portable build brings its own Python. For a ComfyUI that isn't the portable build, turn off **Is windows path a 'portable windows' build?** under **Launch configuration**. On Linux and macOS, AYON uses the `python3` of the workstation: keep **Use managed virtual environment with python** on, so that it installs the requirements of ComfyUI into an environment of their own. AYON opens ComfyUI in `x-terminal-emulator` on Linux, so the workstation needs that command. Local profiles haven't been tested on Linux and macOS: when one doesn't start, use a remote profile. The other fields are described in [Local configuration entry](../../../reference/addons/comfyui/settings.md#local-configuration-entry).
 
 ## Connect to a remote ComfyUI server
 

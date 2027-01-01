@@ -1,8 +1,8 @@
 ---
 title: Project configuration
 sidebar_label: Project configuration
-description: "The Projects Manager of the AYON web app, opened from App menu > Projects Settings: how it opens (menu, p+p and a+a shortcuts, URL), its project list and the Create a new project dialog, and its tabs Anatomy, Project settings, Project permissions, Project access, Site settings, Roots and Teams with who sees each one."
-verified: 2026-11-15
+description: "The Project manager of the AYON web app, opened from App menu > Projects Settings: how it opens (menu, p+p and a+a shortcuts, URL), its project list and the Create a new project dialog, and its tabs Anatomy, Project settings, Project permissions, Project access, Site settings, Roots and Teams with who sees each one."
+verified: 2026-12-31
 ui_purpose: "Configures projects one at a time: anatomy, addon settings, permissions, access, site settings, roots and teams."
 ui_location: "App menu > Projects Settings"
 ui_url: "/manageProjects/<tab>"
@@ -23,7 +23,7 @@ sources:
 
 <PageInfo />
 
-The project configuration, called **Projects Manager** in the [URI bar](../app-header.md#uri-bar) (its App menu entry reads **Projects Settings**), configures projects one at a time: their anatomy, addon settings, access groups, user access, per-site settings and roots, and teams. It has a [project list](../project-list.md) on the left and a row of tabs at the top; each tab works on the project selected in the list. The server-wide configuration is in [Studio configuration](../studio/index.md).
+The project configuration, called **Project manager** in the [URI bar](../app-header.md#uri-bar) (its App menu entry reads **Projects Settings**), configures projects one at a time: their anatomy, addon settings, access groups, user access, per-site settings and roots, and teams. It has a [project list](../project-list.md) on the left and a row of tabs at the top; each tab works on the project selected in the list. The server-wide configuration is in [Studio configuration](../studio/index.md).
 
 ## Opening it
 

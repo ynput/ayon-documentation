@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Web Publisher addon with their default values: upload directory, retention, maintenance mode, OCIO config, timeout profiles and the publish plugins."
 addon: webpublisher
 addon_repo: ayon-webpublisher
-addon_version: 1.2.5
+addon_version: 1.2.6
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-webpublisher/tree/1.2.5/server/settings
+  - https://github.com/ynput/ayon-webpublisher/tree/1.2.6/server/settings
 ---
 
 # Web Publisher addon settings
@@ -101,7 +101,7 @@ Each rule has a name, a regex pattern, a colorspace name and a file extension.
 
 <SettingLocation uri="ayon+settings://webpublisher/timeout_profiles" scope="studio project" />
 
-Meant to limit how long a publish may run per host and task type. In version 1.2.5 the profiles have no effect, because no publish path reads them.
+Meant to limit how long a publish may run per host and task type. In version 1.2.6 the profiles have no effect, because no publish path reads them.
 
 <!-- screenshot: settings editor, Timeout profiles -->
 
@@ -169,7 +169,7 @@ At least one file must be uploaded.
 </Setting>
 <Setting name="Require sequence" default="Disabled">
 
-The uploaded files must be a sequence.
+The uploaded files must be sequences. Several sequences in one box become separate products.
 
 </Setting>
 <Setting name="Allow any" default="Disabled">
@@ -200,6 +200,17 @@ Product base type of the published instance.
 <Setting name="Additional instances product base type" default="Empty list">
 
 Product base types of extra instances created from the same upload, for example a `workfile` and an `image` from one `.psd`.
+
+</Setting>
+<Setting name="Sequence name regex" default="Empty">
+
+Reads the render layer and render pass from the names of uploaded sequences, like the render layers and passes of TVPaint. It is searched in the file name without the frame number and extension, and has these named groups:
+
+- `layer`, required: the render layer, such as `G010`.
+- `pass`, optional: the render pass, such as `L020`. Without it, the sequence is the beauty of the render layer.
+- `name`, optional: the rest of the name, such as `Person_Action`.
+
+For example, `_(?P<layer>G\d+)(?:_(?P<pass>L\d+))?(?:_(?P<name>.+?))??(?:_v\d+)?$` gives `xxx_sh080_render_G010_L020_Person_Action.0001.png` the variant `G010_L020_Person_Action`. Sequences that don't match use their file name. The publish fails when the regex is invalid or has no `layer` group.
 
 </Setting>
 <Setting name="Color of upload box" default="#4d7650">

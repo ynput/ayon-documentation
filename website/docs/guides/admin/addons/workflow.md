@@ -18,7 +18,7 @@ To let people build and run workflows in AYON:
 
 ## Add the Workflow addon to the production bundle
 
-Install the **Workflow** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md). People then open **Workflow Editor** from the tray menu of the AYON launcher. The guide for them is [Your first workflows](../../artists/addons/workflow.md).
+Install the **Workflow** addon from the Market. Then set its version in the bundle, see [Install and update addons](../install-and-update-addons.md). The addon needs a subscription that includes it, and the server has to be connected to [Ynput Cloud](ynput-cloud.md). People then open **Workflow editor** from the tray menu of the AYON launcher. The guide for them is [Your first workflows](../../artists/addons/workflow.md).
 
 ## Set up Blender and Nuke for the Workflow nodes
 
@@ -34,7 +34,7 @@ A workflow can be sent to [Deadline](deadline.md) or [Royal Render](royal-render
 
 <SettingLocation uri="ayon+settings://workflow/simple_actions" scope="studio project" />
 
-Register the workflow in the Workflow Editor first, with **File > Registered Workflows > Register Current Workflow...**. It has to have the node `OnActionFromFolder` or `OnActionFromVersion`. Then add it under **From Folder** or **From Version**, with a label, and turn on **Enabled**.
+Register the workflow in the Workflow Editor first, with **File > Registered workflows > Register current workflow…**. It has to have the node `OnActionFromFolder` or `OnActionFromVersion`. Then add it under **From Folder** or **From Version**, with a label, and turn on **Enabled**.
 
 - **Execute Locally** on: it runs on the workstation of the person, through the AYON launcher. Rendering and publishing need this.
 - **Execute Locally** off: the event processor runs it.

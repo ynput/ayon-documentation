@@ -6,7 +6,7 @@ addon: perforce
 addon_repo: ayon-perforce
 addon_version: 0.1.0
 addon_flags: []
-verified: 2026-12-02
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-perforce/tree/0.1.0/server/settings
 ---

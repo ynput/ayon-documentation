@@ -2,7 +2,7 @@
 title: AYON frontend API layer
 sidebar_label: Frontend API layer
 description: "How the AYON web app (ayon-frontend) calls the server: the shared RTK Query API, generating REST and GraphQL endpoints from the server schemas, where query code lives, enhancing generated endpoints with tags and transforms, injecting custom endpoints, and overriding result types."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-frontend/blob/develop/package.json
   - https://github.com/ynput/ayon-frontend/blob/develop/README.md

@@ -10,7 +10,7 @@ addon_version: 1.1.1
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.13.0", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-mocha/tree/1.1.1
   - https://github.com/ynput/ayon-mocha/releases

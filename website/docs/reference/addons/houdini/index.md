@@ -6,14 +6,14 @@ description: "The AYON integration for SideFX Houdini: requirements, the ROP-bas
 addon: houdini
 addon_repo: ayon-houdini
 addon_category: 3d-applications
-addon_version: 0.10.12
+addon_version: 0.10.13
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}
 addon_compatible: {deadline: ">=0.7.6"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-houdini/tree/0.10.12
+  - https://github.com/ynput/ayon-houdini/tree/0.10.13
   - https://github.com/ynput/ayon-houdini/releases
 ---
 
@@ -38,7 +38,7 @@ The Houdini addon connects [Houdini](https://www.sidefx.com/products/houdini/) t
 - **Renders and AOVs**: Arnold, Karma, Mantra, Redshift, V-Ray and USD Render ROPs, rendered locally or on the farm and published as one product per AOV, see [Render products and AOV names](pipeline.md#render-products-and-aov-names).
 - **USD in Solaris**: USD assets, looks, assemblies, Component Builder output and value clips, see [Products](pipeline.md#products) and [Loading](pipeline.md#loading).
 - **Loader HDAs**: nodes that pick an AYON product, version and representation inside a network, see [Loader HDAs](pipeline.md#loader-hdas).
-- **Workfiles**: scenes opened and saved in their task context with the extension of the Houdini license, see [Workfiles](pipeline.md#workfiles).
+- **Workfiles**: scenes opened and saved in their task context with the extension of the Houdini license, in **Manual** update mode where a profile says so, see [Workfiles](pipeline.md#workfiles).
 - **Workfile templates**: new scenes built from templates, see [Templated workfile build](pipeline.md#templated-workfile-build).
 - **Houdini variables and color management**: `$JOB` and other variables per task, and OCIO displays and views from the project, see [Scene setup](pipeline.md#scene-setup) and [Color management](pipeline.md#color-management).
 
@@ -50,7 +50,7 @@ How AYON works in Houdini, from the AYON menu to publishing, renders, USD, loadi
 
 <SettingLocation uri="ayon+settings://houdini" scope="studio project" />
 
-The Houdini settings cover the Houdini variables and general options, color management, shelves, the creators and the defaults of their ROPs, the publish plugins, the loaders and workfile templates. They are studio settings with project overrides, described on the [settings page](settings.md).
+The Houdini settings cover the Houdini variables and general options, color management, shelves, the creators and the defaults of their ROPs, the publish plugins, the loaders, workfile templates and the update mode on launch. They are studio settings with project overrides, described on the [settings page](settings.md).
 
 ## Related
 

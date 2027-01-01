@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Blender addon with their default values: unit scale, startup, handles, hooks, color management, render settings, creator, loader and publish plugins, and the templated workfile build."
 addon: blender
 addon_repo: ayon-blender
-addon_version: 1.1.13
+addon_version: 1.1.14
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-blender/tree/1.1.13/server/settings
+  - https://github.com/ynput/ayon-blender/tree/1.1.14/server/settings
 ---
 
 # Blender addon settings
@@ -454,6 +454,16 @@ Checks that all object transforms are zero.
 <Setting name="Validate No Colons In Name" default="Disabled, optional, active">
 
 Checks for names containing `:`, mostly an issue when exporting to Unreal Engine.
+
+</Setting>
+</Settings>
+
+### USD validators
+
+<Settings prefix="publish">
+<Setting name="Validate USD No Packed Images" default="Enabled, optional, active">
+
+Checks that materials of USD products don't use packed images, which the USD export can't reference.
 
 </Setting>
 </Settings>

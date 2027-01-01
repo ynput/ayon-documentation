@@ -33,11 +33,11 @@ You can load textures, Yeti caches and Unreal's own assets too.
 
 Select your asset in the Content Browser, open the Publisher and create the product that fits:
 
-- **Static Mesh**, exported as FBX, to use it in another application.
+- **Static Mesh (FBX)**, to use it in another application.
 - **Camera** or **Layout**, to hand your staging back to the shot.
 - **Level** or **UAsset**, for other Unreal artists.
 
-The products are kept in `/Content/AYON/PublishInstances`, so next time you only publish again.
+The products are kept in `/Content/Ayon/AyonPublishInstances`, so next time you only publish again.
 
 :::caution
 

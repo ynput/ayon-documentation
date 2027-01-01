@@ -6,7 +6,7 @@ addon: wrap
 addon_repo: ayon-wrap
 addon_version: 0.0.3
 addon_flags: [unreleased]
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-wrap/tree/develop
 ---
@@ -57,6 +57,10 @@ The **Wrap** creator of the [Tray Publisher](../traypublisher/index.md) makes th
 
 Publishing is semi-manual: the artist saves the Wrap workfile, then, in the Tray Publisher, selects the context, drops the workfile on the **Wrap** creator and creates the instances. The creator reads the workfile and makes one instance for each write node whose name starts with `AYON_`, plus one workfile instance. Write nodes without the prefix aren't published.
 
+:::warning Not listed with Core 1.11.0
+With Core 1.11.0, the Publisher doesn't list the creators of this version: they lack the product base type that Core now requires. Publish from Wrap with a bundle that has Core 1.10.
+:::
+
 A write node name has the form `AYON_<productName>_<extension>`, for example `AYON_modelMain_abc`. The name must have exactly three parts separated by `_`, and the product name must start with one of the product types in [Products](#products), which decides the product type of the instance.
 
 ## Publishing
@@ -89,7 +93,11 @@ Each placeholder is replaced by the path of the representation when the workfile
 
 ### Scene Inventory
 
-The addon has one loader, **Load file**, for `image`, `plate`, `render`, `prerender`, `review` and `model` products. It doesn't load products by itself, since loading is done by the placeholders. It serves the [Scene Inventory](../../pipeline/scene-inventory.md) shown before Wrap opens, where the artist changes the version of a loaded item with the right-click menu.
+The addon has one loader, **Load file**, for `image`, `plate`, `render`, `prerender`, `review` and `model` products. It doesn't load products by itself, since loading is done by the placeholders. It serves the [Scene Inventory](../../pipeline/scene-inventory.md) shown before Wrap opens, which lists the loaded items.
+
+:::warning Changing the version fails
+With the current Core addon, changing the version of a loaded item in the Scene Inventory stops with an error. To use another version, change the placeholder in the node.
+:::
 
 ## Workfiles
 
@@ -108,7 +116,7 @@ It holds the loaded items of the workfile. Without it, AYON can't update the loa
 ## Troubleshooting
 
 - **Wrap doesn't open after the launch**: the Scene Inventory is still open. Close it, and Wrap starts.
-- **A placeholder keeps its `AYON.` value**: the product, version or representation it names is missing in the current folder. Check the placeholder against the published products, or change the version in the Scene Inventory before Wrap opens.
+- **A placeholder keeps its `AYON.` value**: the product, version or representation it names is missing in the current folder. Check the placeholder against the published products.
 - **A write node isn't published**: its name doesn't follow `AYON_<productName>_<extension>`, or the product name doesn't start with a supported product type.
 
 ## Related

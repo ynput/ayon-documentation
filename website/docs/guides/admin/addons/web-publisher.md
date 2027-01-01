@@ -41,8 +41,10 @@ Each task type has its own upload boxes. Four entries are there by default, and 
 
 | Box | Resulting product base type | Extensions | Require sequence |
 |---|---|---|---|
-| Work file | `workfile` | `nk` | Off |
-| Render | `render` | `exr`, `png` | On |
+| Work file | `workfile` | `aep` | Off |
+| Render | `render` | `png`, `exr`, `tiff`, `tif` | On |
+
+So a studio that comps in Nuke has to add `nk` to the extensions of the work file.
 
 ![The upload boxes of a task](../../artists/addons/assets/web-publisher/web-publisher-03.webp)
 

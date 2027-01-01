@@ -12,7 +12,7 @@ To use After Effects with AYON:
 
 1. [Add the After Effects addon to the production bundle](#add-the-after-effects-addon-to-the-production-bundle).
 2. [Set the After Effects versions in the Applications addon](#set-the-after-effects-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer After Effects](#choose-the-tasks-that-offer-after-effects) in the Applications Filters.
+3. [Choose the tasks that offer After Effects](#choose-the-tasks-that-offer-after-effects) in the Applications Filters. By default, every task does.
 4. [Check the AYON extension in After Effects](#check-the-ayon-extension-in-after-effects). It's installed at launch.
 5. [Render After Effects on Deadline](#render-after-effects-on-deadline), if you use it.
 
@@ -59,7 +59,7 @@ To add a version, for example After Effects 2027:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -67,13 +67,13 @@ The fields are described in [Variant](../../../reference/addons/applications/set
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the After Effects variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use After Effects. After Effects isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the After Effects variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use After Effects. Without a matching profile, After Effects isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Check the AYON extension in After Effects
 
 <SettingLocation uri="ayon+settings://aftereffects" scope="studio project" />
 
-The AYON tools in After Effects open from a panel, which is an Adobe extension. When After Effects is launched from AYON, a launch hook installs the extension for the user, and replaces it when the addon has another version.
+The AYON tools in After Effects open from a panel, which is an Adobe extension. When After Effects is launched from AYON, a launch hook installs the extension for the user, and replaces it when the addon has another version. The panel then opens at every launch, unless **Auto-open AYON Panel** is off.
 
 To deploy the extension in another way, turn off **Install AYON Extension**. It's the file `extension.zxp` in the addon, see [the After Effects settings](../../../reference/addons/after-effects/settings.md#general).
 

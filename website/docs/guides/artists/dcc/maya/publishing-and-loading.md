@@ -51,11 +51,11 @@ It works on many assets at once, so dressing a whole shot takes a minute.
 
 For geometry that moves without a rig, such as a simulation, select the top group and create a **Pointcache**. It's published as Alembic. For the animation of a rig, see [Rigging and animation](rigging-and-animation.md).
 
-If the viewport is going to struggle, put a light version of the mesh in the `proxy` set inside your product. That's what the others will see until they render.
+If the viewport is going to struggle, put a light version of the mesh in the `proxy` set inside your product. That's what the others see until they render, when they load the cache as an Arnold standin.
 
 :::tip Normals look frozen?
 
-A published cache keeps its normals, and Maya locks them when it's loaded again. If someone needs to deform it further, turn off **writeNormals** in the Publisher.
+A published cache keeps its normals, and Maya locks them when it's loaded again. If someone needs to deform it further, turn off **Write Normals** in the Publisher.
 
 :::
 

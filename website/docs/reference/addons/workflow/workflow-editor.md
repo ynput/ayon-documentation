@@ -7,7 +7,7 @@ addon_repo: ayon-workflow
 addon_version: 0.4.7
 addon_flags: [licensed, studio-only]
 addon_private: true
-verified: 2026-12-05
+verified: 2027-01-01
 ui_purpose: "Builds workflows as node graphs, runs them on the local machine, submits them to a farm through dispatch graphs, and registers them on the AYON server for the event processor."
 ui_location: "Workflow editor in the AYON tray menu, or the command ayon addon workflow editor; opens in the browser at http://127.0.0.1:8079"
 ui_access: "Every user who runs the AYON launcher with the Workflow addon in the bundle"
@@ -71,7 +71,7 @@ A dispatch graph splits a workflow into jobs for a farm. Each job is a group: a 
 
 The **Dispatch Graph** menu in the header switches between them, and has **New...**, **Rename...** and **Delete**. **New...** asks for a name and a dispatcher type:
 
-- **GenericDispatchTask**: jobs run by AYON.
+- **GenericDispatchTask**: groups for no farm in particular, for running the slices from a script. **Submit** fails with it, since it has no farm manager.
 - **DeadlineThinkbox**: Deadline jobs, with job name, priority, pool, group, limit groups, task failure detection, user name and comment. It needs the [Deadline addon](../deadline/index.md).
 - **RoyalRender**: Royal Render jobs, with job name, priority, user name, required license and required plugin. It needs the [Royal Render addon](../royal-render/index.md).
 
@@ -85,7 +85,7 @@ The **Dispatch Graph** menu in the header switches between them, and has **New..
 
 ### Groups
 
-A group is added like a node, from the palette, with <kbd>Tab</kbd>, or with <kbd>Ctrl</kbd>+<kbd>G</kbd>, which offers only the dispatcher types. The selected nodes become its members, and the frame wraps them. Nodes dropped into a frame join the group; <kbd>Ctrl</kbd>+drag pulls a node out of it. The inspector of a group sets its label and its job parameters, including the chunking of one node input, which splits a job into chunks of frames, see [Execution modes](index.md#execution-modes).
+A group is added like a node, from the palette, with <kbd>Tab</kbd>, or with <kbd>Ctrl</kbd>+<kbd>G</kbd>, which offers only the dispatcher types. The selected nodes become its members, and the frame wraps them. Nodes dropped into a frame join the group; <kbd>Ctrl</kbd>+drag pulls a node out of it. The inspector of a group sets its label and its job parameters, including the chunking of one node input, which splits a job into chunks of frames, see [Execution modes](index.md#execution-modes). A node can be in one group only, and trigger nodes can't be in a group; the nodes outside the groups run on the submitting machine before the jobs are sent.
 
 ### Submitting to a farm
 

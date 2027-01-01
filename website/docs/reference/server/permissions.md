@@ -1,7 +1,7 @@
 ---
 title: Permissions
 description: "How the AYON server decides what a user may do: the access level of the account (admin, manager, user, service, guest) and how a manager differs from an admin, the access groups that apply to the User level only, assigned per project, how several groups combine, how default access groups and project overrides work, and where to check the result."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/api/attributes/attributes.py
   - https://github.com/ynput/ayon-backend/blob/develop/api/system/secrets.py
@@ -94,6 +94,7 @@ A user can hold several groups in one project. The server merges them into one s
 | Restrictions (folder, attribute, activity, action and link restrictions) | A restriction applies only if it is enabled in every group. If any group leaves it disabled, the user is unrestricted for it. When it is enabled everywhere, the allowed items of all groups are added together for the folder creation, read, update and delete lists, the attributes and the REST endpoints; for publishing, activities, actions and links, only the list of the first group is used. |
 | Studio permissions (**Create projects**, **List all users**) | On if any group has it on. |
 | Project permissions (**Project anatomy**, **Project access**, **Project addon settings**) | The highest level of any group: **Read & Write** over **Read only** over **No access**. |
+| **Allow force delete folders** | On if any group has it on. |
 | **Show sibling tasks** | On if any group has it on. |
 
 An assigned group name that no longer exists is ignored.
@@ -109,6 +110,7 @@ Each setting of an access group has a key. The keys appear in the API (`/api/acc
 | `project.anatomy` | **Project anatomy** | Reading (level 1) or saving (level 2) the project anatomy. |
 | `project.access` | **Project access** | Reading or changing the project's user assignments, its access group overrides and its guest list. |
 | `project.settings` | **Project addon settings** | Reading or saving project addon settings. |
+| `project.force_delete` | **Allow force delete folders** | Deleting a folder that contains products, together with its products and versions. **Restrict folder delete** still decides which folders the user can delete. |
 | `create` | **Restrict folder creation** | Creating folders, tasks and other entities below the allowed folders. |
 | `read` | **Restrict folder read** | Which folders, with their tasks and contents, are returned at all. The parents of an allowed folder are readable so that the tree can be navigated. |
 | `update` | **Restrict folder update** | Changing entities in the allowed folders. |

@@ -12,7 +12,7 @@ To use Houdini with AYON:
 
 1. [Add the Houdini addon to the production bundle](#add-the-houdini-addon-to-the-production-bundle).
 2. [Set the Houdini versions in the Applications addon](#set-the-houdini-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer Houdini](#choose-the-tasks-that-offer-houdini) in the Applications Filters.
+3. [Choose the tasks that offer Houdini](#choose-the-tasks-that-offer-houdini) in the Applications Filters. By default, every task does.
 4. [Render Houdini on Deadline](#render-houdini-on-deadline), if you use it.
 
 ## Add the Houdini addon to the production bundle
@@ -60,7 +60,7 @@ To add a version, for example Houdini 21.0:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The paths contain the exact build, such as `21.0.440`, so the defaults rarely match. When the workstations have different builds of a version, add the path of each to the same list: AYON starts the first one that exists. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -68,7 +68,7 @@ The paths contain the exact build, such as `21.0.440`, so the defaults rarely ma
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Houdini variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Houdini. Houdini isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Houdini variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Houdini. Without a matching profile, Houdini isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Render Houdini on Deadline
 

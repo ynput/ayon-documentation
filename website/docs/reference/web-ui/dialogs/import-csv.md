@@ -1,7 +1,7 @@
 ---
 title: Import CSV
 description: "The Import CSV dialog of the AYON web app: importing folders and tasks, list items or users from a CSV file, an Excel sheet or pasted cells, the import options, the five stages from upload to import (map columns, review values, preview result, import data), the columns of each import kind, how existing entities are matched, mapping presets, where it opens and who can run it."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Creates or updates folders and tasks, list items or users in bulk from a CSV or Excel file, with each column and value mapped to an AYON field."
 ui_location: "Import / Export > Import on the Overview, Lists and Users pages; Create list from CSV in Lists"
 ui_access: "Users who can open the project; admins for users"
@@ -40,7 +40,7 @@ sources:
 
 ![The Import folders and tasks dialog at its first stage, Upload file: the stage bar, the Import and Entity type options, and the drop area with Download template and Choose a CSV or Excel file with folders and tasks](../assets/import-csv/upload.webp)
 
-The import dialog creates or updates folders and tasks, list items and users in bulk from a CSV file, a sheet of an Excel file, or cells pasted from a spreadsheet. The columns of the file do not have to match the AYON names: each column and each value is mapped to an AYON field in the dialog, so exports from other production trackers or vendor spreadsheets can be used as they are. Every import is checked by the AYON server and previewed before anything is written. Exporting the same tables is described on [Project overview](../production-tracking/overview.md), [Lists](../production-tracking/lists.md) and [Users](../studio/users.md).
+The import dialog creates or updates folders and tasks, list items and users in bulk from a CSV file, a sheet of an Excel file, or cells pasted from a spreadsheet. Addons can add file types of their own. The columns of the file do not have to match the AYON names: each column and each value is mapped to an AYON field in the dialog, so exports from other production trackers or vendor spreadsheets can be used as they are. Every import is checked by the AYON server and previewed before anything is written. Exporting the same tables is described on [Project overview](../production-tracking/overview.md), [Lists](../production-tracking/lists.md) and [Users](../studio/users.md).
 
 ## Import stages
 
@@ -86,7 +86,7 @@ Each column of the file is a row of the table.
 | **File column** | The column header from the file. A coloured bar marks its state: red for unresolved, another colour for mapped or skipped. |
 | Action | **Map** or **Skip**. A skipped column is left out of the import, for example an id from another system. |
 | **Target** | The AYON field the column is mapped to, with its data type, picked from a searchable list. Unmapped required fields are marked **(required)**, or **(required, or &lt;other field&gt;)** when one of several fields is enough. A field that is already used shows **mapped to "&lt;column&gt;"**; choosing it again asks to move the mapping. |
-| **On error** | What happens when a value cannot be imported: **Skip Row**, **Set to default value** or **Abort Import**. The choices depend on the field; a required field has no default and starts with **Abort Import**. |
+| **On error** | What happens when a value cannot be imported: **Skip Row**, **Set to default value** or **Abort Import**. Starts with **Abort Import** for **Path**, **Entity type**, **Folder or Task type** and **Entity Id**, and with **Skip Row** for the other fields. |
 
 | Element | Description |
 |---|---|
@@ -119,7 +119,7 @@ The **Columns** list on the left shows the target field of each mapped column, w
 Other rules:
 
 - True or false fields recognize `true`, `yes`, `1`, `on` and `false`, `no`, `0`, `off`; other values are skipped.
-- Dates are converted to ISO dates. When the values can be read both ways, a **Day and month order** bar with **Day first** and **Month first** sets the order. Dates from Excel cells are read as dates.
+- Dates are converted to ISO dates. When the column has dates such as `10/1/2026`, a **Day and month order** bar with **Day first** and **Month first** sets how they are read. It starts with the order the values show, or with the one of the browser's language when they can be read both ways. Dates from Excel cells are read as dates.
 - Values of **Folder type**, **Task type** and **Folder or Task type** can only be reviewed after the values of **Entity type** are mapped, because the offered types depend on it.
 
 Footer: **&lt;n&gt; / &lt;m&gt; columns resolved.**, **Back** and **Continue**.
@@ -190,7 +190,7 @@ The template has the columns `folder_path` and `entity_id`.
 | **Name** (`name`) | Yes | User name. |
 | Attributes (`attrib.<name>`) | No | User attributes such as `attrib.fullName` and `attrib.email`. |
 | **Admin**, **Developer** (`data.isAdmin`, `data.isDeveloper`) | No | Access flags. Default `False`. |
-| Active (`active`) | No | Whether the user can log in. Applied only to users the import creates. |
+| Active (`active`) | No | Whether the user can log in. |
 
 A user created by the import gets the user name as password. The template has the columns `name`, `attrib.fullName`, `attrib.email`, `data.isAdmin` and `active`.
 
@@ -226,7 +226,7 @@ With **Update only**, a file needs only the path or name and the columns to chan
 | [Lists](../production-tracking/lists.md), toolbar of the selected list | **Import / Export**, **Import** | Items into the selected list | Users who can open the project |
 | Lists, menu of the lists panel | **Create list from CSV** | Items into a new list | Users who can open the project |
 | Lists, right-click menu of a list folder | **Create list from CSV** | Items into a new list in that folder | Users who can open the project |
-| Lists, empty list area (**Start by selecting or importing a list.**) | **Import** | Items into a new list | Users who can open the project |
+| Lists, empty list area (**Select a list to see its items**) | **Import** | Items into a new list | Users who can open the project |
 | [Users](../studio/users.md), toolbar | **Import / Export**, **Import** | Users | Managers and admins |
 
 The close button at the top right closes the dialog at any stage before the import.
@@ -243,7 +243,7 @@ The column and value mappings of an import can be saved as a preset, for repeate
 |---|---|
 | **Mapping presets** (button) | Opens the preset menu. Shows the name of the selected preset instead when one is selected. |
 | **Working preset** (**Personal preset** without the Power Pack) | The current mapping, kept without a name. |
-| **My presets**, **Shared presets** | Saved presets. |
+| **My presets**, **Shared with me** | Saved presets of the user, and those shared by others. |
 | **Default preset** | **Studio** and **Project** defaults. Shown to admins. |
 | **Create new preset** | Saves the current mapping as a preset. |
 

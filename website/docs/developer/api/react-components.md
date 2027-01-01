@@ -3,6 +3,7 @@ title: AYON Frontend React Components
 sidebar_label: Frontend React Components
 description: Information about AYON frontend react components
 toc_max_heading_level: 5
+verified: 2026-12-31
 ---
 
 The [AYON Component Library](https://github.com/ynput/ayon-react-components) is a collection of components for the AYON project. It's extensively used in our [ayon-frontend](https://github.com/ynput/ayon-frontend), the React frontend code for the Ayon server.

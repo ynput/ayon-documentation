@@ -1,7 +1,7 @@
 ---
 title: Experimental tools
 description: "The Experimental tools window of the AYON core addon, which lists tools not yet in the standard menu, and the Pyblish Debug Stepper, its one tool, which pauses a publish after every plugin and shows the publish data."
-verified: 2026-11-23
+verified: 2026-12-31
 ui_purpose: "Lists tools that are not in the standard AYON menus yet, such as the Pyblish Debug Stepper."
 ui_location: "AYON menu of the host application > Experimental tools..."
 sources:

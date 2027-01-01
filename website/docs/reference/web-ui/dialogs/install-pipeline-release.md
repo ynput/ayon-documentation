@@ -1,7 +1,7 @@
 ---
 title: Install pipeline release
 description: "The Install pipeline release dialog of the AYON web app: where it opens, the release, addon and launcher cards, how addons and platforms are preselected, the addon and platform selection, the download progress and restart, the bundle it creates, the errors it shows and who can use it."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Downloads a pipeline release from Ynput Cloud to the server and creates a bundle from it."
 ui_location: "App menu > Update Pipeline; Setup pipeline in the App header; Market > release details > Install release bundle"
 ui_access: "Admins"
@@ -149,6 +149,7 @@ The bundle is created without the [compatibility check](../studio/bundles.md#com
 |---|---|
 | No release can be loaded | **No releases** with **No releases found: &lt;message&gt;** and a **Close** button. |
 | A download cannot be started | **Error installing release: &lt;message&gt;** on the overview. |
+| A started download fails | No message: the progress view does not finish, and the bundle is not created until every download has finished. The failed download can be restarted in the [Event Viewer](../event-viewer.md#restart-an-event). |
 
 ## Controls and interactions
 

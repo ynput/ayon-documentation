@@ -10,7 +10,7 @@ addon_version: 0.2.2
 addon_surfaces: [pipeline, settings]
 addon_requires: {core: ">0.3.2"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-clockify/tree/0.2.2
 ---
@@ -49,7 +49,7 @@ The Clockify addon has no service and no server code besides its settings: every
 | [Workspace name](settings.md#workspace) setting | Clockify workspace the addon works in, also set as the `CLOCKIFY_WORKSPACE` environment variable |
 | Personal API key | Entered by each user in the tray, stored in the AYON secure registry on that machine |
 
-A Clockify project must already exist for a time entry to start. When the project is not found, the timer does not start and the tray shows a message that names the project and the workspace.
+A Clockify project must already exist for a time entry to start. When the project is not found, the timer does not start; the artist gets no message, only the log of the tray has an entry. **Sync to Clockify** creates the missing projects, see [Launcher actions](#launcher-actions).
 
 ### Tray menu
 
@@ -83,7 +83,7 @@ When the [ftrack addon](../ftrack/index.md) is enabled, the Clockify addon provi
 | **Sync To Clockify (server)** | [Server action](../ftrack/index.md#server-actions). Reads the `CLOCKIFY_API_KEY` environment variable. |
 
 :::warning The ftrack actions don't load
-With ftrack addon 1.6.10, neither action appears in ftrack: **Sync To Clockify** fails to load in the action server of the tray, which logs a warning, and the ftrack addon doesn't load server actions from other addons. Use the **Sync to Clockify** launcher action instead, see [Launcher actions](#launcher-actions).
+With ftrack addon 1.6.11, neither action appears in ftrack: **Sync To Clockify** fails to load in the action server of the tray, which logs a warning, and the ftrack addon doesn't load server actions from other addons. Use the **Sync to Clockify** launcher action instead, see [Launcher actions](#launcher-actions).
 :::
 
 ### Timers Manager connection

@@ -60,7 +60,9 @@ Each artist signs in once, with **Perforce** in the tray menu of the AYON launch
 
 ## Prepare the render nodes for Perforce
 
-Unreal renders on [Deadline](deadline.md). On each render node, create a workspace with the name of the **Workspace Name Template**, on the stream of the job. AYON doesn't create or switch it there, it only syncs it to the changelist of the submission.
+Unreal renders on [Deadline](deadline.md). On each render node, sign in to Perforce with `p4 login`, as the user that runs the jobs. The job creates the workspace from the **Workspace Name Template** when it's missing, reverts files that are open in it, and syncs it to the changelist of the submission.
+
+A workspace with this name that exists already has to belong to this Perforce user and this machine, and to be in the work folder of the Unreal template. Otherwise the job fails.
 
 ## Learn more
 

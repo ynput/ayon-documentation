@@ -14,7 +14,7 @@ If you wrap the same base mesh onto every scan, you only need to build that scri
 Make it as usual, with a real asset. When it works, replace the file paths of the read nodes with **placeholders**:
 
 ```
-AYON.{currentAsset}.modelMain.{latest}.abc
+AYON.{currentFolder}.modelMain.{latest}.abc
 ```
 
 Read it from left to right: *for the asset I'm working on, take the product `modelMain`, in its latest version, as Alembic.*
@@ -25,9 +25,9 @@ Read it from left to right: *for the asset I'm working on, take the product `mod
 
 What's in curly brackets changes with the task. What isn't stays the same:
 
-- **The scan** is different for each asset: `AYON.{currentAsset}.modelScan.{latest}.obj`
-- **The base mesh** is always the same: `AYON.basemesh.modelMain.{latest}.abc`
-- **A version that must not change** gets a number: `AYON.basemesh.modelMain.4.abc`
+- **The scan** is different for each asset: `AYON.{currentFolder}.modelScan.{latest}.obj`
+- **A version that must not change** gets a number: `AYON.{currentFolder}.modelMain.4.abc`
+- **The base mesh** is always the same, so keep its normal file path in the read node. A placeholder only finds products of the asset you're working on.
 
 You can also use `{hero}` for the hero version.
 

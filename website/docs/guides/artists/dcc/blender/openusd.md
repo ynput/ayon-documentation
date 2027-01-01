@@ -14,11 +14,11 @@ That's also where it ends. Blender turns USD into its own objects and can't edit
 
 ## Publish a model
 
-**Create the product.** Select your objects and create a **USD** product. Turn on **Create Asset Hierarchy**, and AYON groups them the way a USD asset should be.
+**Create the product.** Select your objects and create a **USD** product. Turn on **Create asset hierarchy**, and AYON groups them the way a USD asset should be.
 
 ![The asset hierarchy in the Outliner](../../openusd/assets/blender/blender-06.webp)
 
-**Say where it goes.** In the Publisher, set the target product to `usdAsset` and the department layer to `model`.
+**Say where it goes.** In the Publisher, set the target product to `usdAsset`, **Initialize as** to `asset` and the department layer to `model`.
 
 ![The USD options in the Publisher](../../openusd/assets/blender/blender-07.webp)
 

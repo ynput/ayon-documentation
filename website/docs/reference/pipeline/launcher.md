@@ -1,7 +1,7 @@
 ---
 title: AYON launcher
 description: "What the AYON launcher brings to a studio and how it works: one install per workstation with everything else delivered by the bundle, self-updates, applications launched in the context of a task, production, staging and development modes, web app actions run on the workstation, and headless use in scripts and on the farm."
-verified: 2026-11-18
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-launcher/blob/develop/start.py
   - https://github.com/ynput/ayon-launcher/blob/develop/common/ayon_common/distribution/control.py

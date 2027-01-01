@@ -47,9 +47,10 @@ In the Deadline Monitor, turn on **Super User Mode**, open **Tools > Configure P
 
 ![The AYON plugin in Deadline](assets/deadline/deadline-02.webp)
 
-- **AYON Executable**: the path of `ayon_console` on the render nodes, one line for each path. Use it rather than `ayon`, which has no console output for the job log on Windows.
+- **AYON Executable**: the path of the launcher on the render nodes, one line for each path. On Windows, use `ayon_console.exe` rather than `ayon.exe`, which has no console output for the job log. On Linux and macOS, it's `ayon`.
 - **AYON Server Url**: the address of the AYON server, as the render nodes reach it.
 - **AYON API key**: the key of a [service user](../service-users-and-secrets.md).
+- **Additional AYON Servers**: only when more than one AYON server uses this Deadline, one line for each, as `<server url>@<API key>`.
 
 ## Set the address of the Deadline web service in AYON
 
@@ -92,7 +93,7 @@ Publish a few frames from one application with the farm as the render target. De
 | *Invalid API key* | **AYON API key** in the `Ayon` plug-in. With Deadline's secrets management, the render node also needs access to the secret. |
 | The render is done, but there is no version in AYON | The log of the publish job. |
 | The jobs stay queued | Whether a Worker belongs to the group and pool of the job. |
-| *ffmpeg not installed* | The settings of the [3rd party binaries addon](../../../reference/addons/3rd-party-binaries/index.md). |
+| *FFmpeg 'ffmpeg' tool not found or failed to run* | The settings of the [3rd party binaries addon](../../../reference/addons/3rd-party-binaries/index.md). |
 
 ## Learn more
 

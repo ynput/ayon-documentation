@@ -1,9 +1,13 @@
 ---
 title: Storage
 description: "Where AYON keeps files: the studio storage for work files and published files, and how their paths are decided (roots per platform and site, the templates of the project anatomy, the Core profiles that pick a template, the context data that fills it, and when files are written); the server storage for records, thumbnails, reviewables, installers, addons and addon data; and Site Sync, which synchronizes published files between sites."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
-  - https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
+  - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/anatomy/anatomy.py
+  - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/anatomy/roots.py
+  - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/integrate.py
+  - https://github.com/ynput/ayon-core/blob/develop/server/settings/tools.py
+  - https://github.com/ynput/ayon-backend/tree/develop/ayon_server/files
 ---
 
 # Storage
@@ -57,6 +61,8 @@ The path used for a root on a workstation is decided in this order:
 | 3 | The project anatomy value for the current platform | Everyone |
 
 The **Roots** page lists the sites registered to the signed-in user, with one field per root. A value saved there replaces the anatomy path for that user on that machine in that project. This covers workstations that mount the storage under another drive letter or mount point.
+
+A root path can start with `~` or contain environment variables as `{NAME}`, which are replaced on the workstation. The forms `$NAME` and `%NAME%` are refused with an error, and so is a root without a path for the current platform.
 
 Published file records store paths with the root replaced by its key, for example `{root[work]}/my_project/shots/sq01/sh010/publish/...`. Each workstation resolves the key with its own root path, so one record works on every platform and site. A publish whose destination is not inside one of the project roots fails.
 

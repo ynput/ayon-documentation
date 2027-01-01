@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How the AYON Tray Publisher works: where it opens, the products it creates with the simple, editorial, CSV ingest, texture and other creators, what a publish does, color management, and its command line."
 addon: traypublisher
 addon_repo: ayon-traypublisher
-addon_version: 0.4.9
+addon_version: 0.5.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-traypublisher/tree/0.4.9
+  - https://github.com/ynput/ayon-traypublisher/tree/0.5.0
 ---
 
 # TrayPublisher pipeline
@@ -27,7 +27,7 @@ How the Tray Publisher of the [TrayPublisher addon](index.md) publishes files th
 
 ## Products
 
-The creators of the Tray Publisher make these products. Which creators appear depends on the project settings.
+The creators of the Tray Publisher make these products. The Publisher lists them alphabetically; which creators appear depends on the project settings.
 
 | Product base type | Creator | What is published |
 |---|---|---|
@@ -55,8 +55,8 @@ Each simple creator comes from one **Simple Create Plugins** item in the setting
 | Label | Product base type | Default variants | Sequences | Multiple items | Extensions |
 |---|---|---|---|---|---|
 | Workfile | `workfile` | Main | No | No | `.ma .mb .nk .hrox .hip .hiplc .hipnc .blend .scn .tvpp .comp .zip .prproj .drp .psd .psb .aep .spm` |
-| Model | `model` | Main, Proxy, Sculpt | No | Yes | `.ma .mb .obj .abc .fbx .bgeo .bgeogz .bgeosc .usd .blend` |
-| Pointcache | `pointcache` | Main | Yes | Yes | `.abc .bgeo .bgeogz .bgeosc` |
+| Model | `model` | Main, Proxy, Sculpt | No | Yes | `.ma .mb .obj .abc .fbx .bgeo .bgeogz .bgeosc .bgeo.gz .bgeo.sc .usd .blend` |
+| Pointcache | `pointcache` | Main | Yes | Yes | `.abc .bgeo .bgeogz .bgeosc .bgeo.gz .bgeo.sc` |
 | Plate | `plate` | Main, BG, Animatic, Reference, Offline | Yes | Yes | `.exr .sxr .png .dng .dpx .jpg .jpeg .tiff .tif .mov .mp4 .avi` |
 | Render | `render` | none | Yes | Yes | same as Plate |
 | Camera | `camera` | none | No | Yes | `.abc .ma .hip .blend .fbx .usd` |
@@ -76,11 +76,13 @@ The editorial creators read an edit file into a timeline (an `.edl` uses the fra
 | Editorial Simple | **Edit Decision List** file (`.edl`, `.xml`, `.aaf`, `.fcpxml`) and the media files | Editorial Shot, Editorial Plate, Editorial Audio and Editorial Review. The products, their review flag and output type come from the **Product Base Type Presets** setting. Clips are trimmed from the source media with ffmpeg (`Extract Trim Video/Audio`) to `.mov`, `.mp4` or `.wav`. |
 | Editorial Advanced | **Edit Project Files** (same extensions) and a **Media Source Folder** | Editorial Shot, Plate product, Image product, Render product, Audio product, Model product, Camera product and Workfile product. The files of each product are found in the media folder with the **Representations** filters (extensions and regular expression patterns) of its preset, and the version can be incremental, taken from the file name, or locked. |
 
+Shots that already exist get the attributes of the edit, such as the frame range, when **Edit shot attributes on update** is on in the Publisher; its default is under [Collect Hierarchy](../core/settings.md#collectors) of the core addon.
+
 Both creators build the shot hierarchy from the **Shot Hierarchy** setting, can rename shots from a template that uses tokens extracted from clip names, and can add tasks to each created shot. Both also offer the available tasks as a creator attribute. With **Use product name templates** on, the product names follow the product name profiles of the core addon and keep the case of the variant; otherwise a name is the product base type with the capitalized variant, such as `reviewEditreference`, see [Editorial simple creator](settings.md#editorial-simple-creator).
 
 ### CSV ingest
 
-CSV Ingest creates and publishes many products from one `.csv` file. The columns are defined by a preset in the settings; the `Default` preset has columns such as **File Path**, **Folder Path**, **Task Name**, **Product Type**, **Variant**, **Version**, **Frame Start**, **Frame End**, **FPS**, **Representation** and **Representation Colorspace**. A preset can also create missing folders and tasks (**Folder creation config**), define entity lists for the published products (**List config**), and set how each prevalidation problem is handled: **Raise Error** or **Ignore and report**. The **Readable Videos (ffprobe)** prevalidation, skipped by default, checks with `ffprobe` that every video can be read before extraction starts. The `Extract CSV Report` plugin writes a report of the ingest.
+CSV Ingest creates and publishes many products from one `.csv` file. Spaces before and after a cell value are ignored. The columns are defined by a preset in the settings; the `Default` preset has columns such as **File Path**, **Folder Path**, **Task Name**, **Product Type**, **Variant**, **Version**, **Frame Start**, **Frame End**, **FPS**, **Representation** and **Representation Colorspace**. A preset can also create missing folders and tasks (**Folder creation config**), define entity lists for the published products (**List config**), and set how each prevalidation problem is handled: **Raise Error** or **Ignore and report**. The **Readable Videos (ffprobe)** prevalidation, skipped by default, checks with `ffprobe` that every video can be read before extraction starts. The `Extract CSV Report` plugin writes a report of the ingest.
 
 Review media made from a CSV ingest, such as review movies and burn-ins, is written to the staging folder of the publish, not next to the source media: **Extract CSV Ingest Staging Dir** links or copies the review sources there first (a hard link on the same volume, otherwise a symbolic link outside Windows, otherwise a copy). For a large ingest, a custom staging dir profile on the volume of the sources avoids copies, see [Publish tool](../core/settings.md#publish-tool). The publish stops when a source file listed in the CSV was moved or renamed after the CSV was read.
 
@@ -91,13 +93,13 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 ### What a publish does
 
 - **Collect**: the files of each instance become its representations. Frame ranges come from the frame numbers in the file names, and missing values from the task or folder. Editorial instances get their shot and parent, and the review input the artist chose. CSV ingests read the rows of the file with the preset's version list.
-- **Validate**: every file in the file field exists, a chosen version is higher than the latest published one (with a repair action that switches back to the next version), image sequences of `render` and `plate` products have as many files as the task's frame range plus handles, an **Online** product doesn't exist yet in the folder, and an editorial package folder holds every media file its `.otio` file references. The colorspace checks are under [Color management](#color-management). Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
+- **Validate**: every file in the file field and every file listed in a CSV exists, a chosen version is higher than the latest published one (with a repair action that switches back to the next version), image sequences of `render` and `plate` products have as many files as the task's frame range plus handles, an **Online** product doesn't exist yet in the folder, and an editorial package folder holds every media file its `.otio` file references. The colorspace checks are under [Color management](#color-management). Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
 - **Extract**: editorial clips are trimmed from the source media with FFmpeg to `.mov`, `.mp4` or `.wav`, using the clip's in and out points and handles. An editorial package publishes its `.otio` file with the media copied into a `resources` folder next to it, and its media paths rewritten to the published files; the media can also be converted. A CSV ingest publishes the CSV file and writes a report.
 - **Thumbnails**: review products get their thumbnail from Core's thumbnail extraction, with its profiles and colorspace handling; other products, such as plates, models and workfiles, use their first reviewable file. A thumbnail dropped in the Publisher is always kept.
 
 ## Color management
 
-- Artists can set the colorspace of each representation of `render`, `plate`, `reference`, `image` and `online` products. The publish checks that the colorspace exists in the OCIO config it refers to.
+- Artists can set the colorspace of each representation of `render`, `plate`, `reference`, `image` and `online` products. The publish checks that the colorspace exists in the OCIO config it refers to. When a representation has a display and view instead of a colorspace, the pair has to exist in the config; having both fails.
 - A **Colorspace Look** product needs a working colorspace, and each look item needs an input colorspace, an output colorspace, a direction and an interpolation.
 
 ## Command line

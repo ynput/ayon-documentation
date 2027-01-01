@@ -1,7 +1,7 @@
 ---
 title: Color management on launch
 description: "How the color management settings of a project turn into an OCIO config for an application at launch: the switches, the config profiles and their sources, the launch hook that sets the OCIO environment variable, file rules, and what host integrations do with the config."
-verified: 2026-11-18
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/colorspace.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/hooks/pre_ocio_hook.py

@@ -11,9 +11,15 @@ In CelAction, submitting is publishing. One command saves the scene, publishes i
 
 ## Submit
 
+:::warning
+
+This needs a publish window that your studio has added, see [Quick Start](index.md#quick-start).
+
+:::
+
 **Open the submit dialog.** The resolution of your shot is already filled in. Depending on your studio's settings, the frame range, the resolution and the chunk size you choose here are used instead of those of the shot. That's handy when you only want a few frames.
 
-**Submit.** CelAction saves the scene, and the AYON Publisher opens.
+**Submit.** CelAction saves the scene, and the publish window opens.
 
 **Publish.** There's nothing to create. You'll find two products:
 

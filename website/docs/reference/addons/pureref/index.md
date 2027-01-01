@@ -2,14 +2,14 @@
 title: PureRef addon
 icon: pureref
 sidebar_label: Overview
-description: "The AYON integration for PureRef, not released yet: requirements, how PureRef is launched with a small AYON process, the AYON tools window, the workfile metadata, the image and workfile products it creates and publishes, the loaders, and where its settings are."
+description: "The AYON integration for PureRef: requirements, how PureRef is launched with a small AYON process, the AYON tools window, the workfile metadata, the image and workfile products it creates and publishes, the loaders, and where its settings are."
 addon: pureref
 addon_repo: ayon-pureref
 addon_category: 3d-applications
 addon_version: 0.1.0
 addon_surfaces: [pipeline, settings]
-addon_flags: [unreleased]
-verified: 2026-12-01
+addon_flags: []
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-pureref/tree/0.1.0
   - https://github.com/ynput/ayon-applications/tree/1.4.6

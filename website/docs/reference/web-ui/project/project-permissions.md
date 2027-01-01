@@ -1,7 +1,7 @@
 ---
 title: Project permissions
-description: "The Project permissions tab of the AYON Projects Manager: overriding the definition of a studio access group for one project, the access group list and its right-click menu, the settings editor, how the override is stored and used, clearing it, and who can save it in the web app and through the API."
-verified: 2026-11-15
+description: "The Project permissions tab of the AYON Project manager: overriding the definition of a studio access group for one project, the access group list and its right-click menu, the settings editor, how the override is stored and used, clearing it, and who can save it in the web app and through the API."
+verified: 2026-12-31
 ui_purpose: "Overrides the studio access groups for one project."
 ui_location: "App menu > Projects Settings > Project permissions"
 ui_url: "/manageProjects/permissions"
@@ -23,13 +23,13 @@ sources:
 
 ![The Project permissions tab for wing_it: the project list, the access groups artist, Client_A, freelancer and supervisor with artist selected, and its settings with Project permissions expanded (Project anatomy, Project access and Project addon settings set to No access) and the Restrict switches below, with Clear project overrides and Save Changes at the top right](../assets/project-permissions/page.webp)
 
-The **Project permissions** tab of the [Projects Manager](index.md) overrides the settings of the studio [access groups](../studio/permissions.md) for the selected project. A project override replaces the whole definition of the group in that project; it is not merged with the studio definition. Groups without an override keep following the studio definition. Which users have which group in a project is set on the [Project access](project-access.md) tab. How overrides fit into permission checks is explained in [Permissions](../../server/permissions.md#studio-definition-and-project-overrides).
+The **Project permissions** tab of the [Project manager](index.md) overrides the settings of the studio [access groups](../studio/permissions.md) for the selected project. A project override replaces the whole definition of the group in that project; it is not merged with the studio definition. Groups without an override keep following the studio definition. Which users have which group in a project is set on the [Project access](project-access.md) tab. How overrides fit into permission checks is explained in [Permissions](../../server/permissions.md#studio-definition-and-project-overrides).
 
 The tab is shown to managers and admins only. Other users who open its URL are sent to the first tab they can open.
 
 ## Access groups
 
-The page has the [project list](../project-list.md) on the left, the list of access groups in the middle and the settings of the selected group on the right. **No access group selected** is shown until a group is selected.
+The page has the [project list](../project-list.md) on the left, the list of access groups in the middle and the settings of the selected group on the right. **Select an access group to see its permissions** is shown until a group is selected.
 
 ### Access group list
 
@@ -40,7 +40,7 @@ The list has one column, **Access group**, with every group defined at the studi
 | Control | What it does |
 |---|---|
 | **Clear project overrides** | Deletes the group's override in the selected project after a confirmation (**Clear project overrides**, button **Clear**). Disabled when the group has no override in the project. |
-| **Save Changes** | Saves the edited settings as the group's override in the selected project and shows **Project access group settings saved**. Active when something changed. |
+| **Save changes** | Saves the edited settings as the group's override in the selected project and shows **Project access group settings saved**. Active when something changed. |
 | Settings editor | For a group without an override it shows the studio definition; for a group with an override it shows the override. |
 
 The settings are the same as on the studio level and are described on the [Permissions](../studio/permissions.md#permission-settings) page, except that **Studio permissions** (**Create projects**, **List all users**) are not shown: they are studio-scoped and are read from the groups in the user's **Default projects access**.
@@ -69,7 +69,7 @@ Right-clicking a group in the list offers:
 
 | Entry | What it does |
 |---|---|
-| **Clear Overrides** | Same as **Clear project overrides**. Disabled when the group has no override in the project. |
+| **Clear overrides** | Same as **Clear project overrides**. Disabled when the group has no override in the project. |
 | **Delete** | Deletes the access group itself at the studio level, for every project, after a confirmation. The group is removed from all users' assignments and default access lists. |
 
 </Column>

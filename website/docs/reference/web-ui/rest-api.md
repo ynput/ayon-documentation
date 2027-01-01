@@ -2,7 +2,7 @@
 title: REST API reference
 sidebar_label: REST API
 description: "The REST API page of the AYON web app: the Redoc reference generated from the running server's OpenAPI specification, with the endpoint groups, search, request and response samples, the specification download, the reference of server addon endpoints, and the server settings that decide who can open it."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The reference of the server's REST API, generated from the running server, so it always matches the server version in use."
 ui_location: "Help menu > REST API (opens in a new tab)"
 ui_url: /doc/api
@@ -35,7 +35,7 @@ The page keeps the [App header](app-header.md); the [URI bar](app-header.md#uri-
 | Part | What it shows |
 |---|---|
 | Left column | **Search...** and the endpoints grouped by tag, such as **Access**, **Actions**, **Activity feed**, **Addons**, **Bundles**, **Folders** or **Tasks**. |
-| Top | The title with the server version, for example **Ayon server (1.17.4)**, and **Download** for the OpenAPI specification. |
+| Top | The title with the server version, for example **Ayon server (1.18.3)**, and **Download** for the OpenAPI specification. |
 | Middle column | For the selected endpoint: its description, path and query parameters, request body fields and responses. |
 | Right column | The method and path, request samples and response samples, with **Copy**, **Expand all** and **Collapse all**. |
 
@@ -49,7 +49,7 @@ The page keeps the [App header](app-header.md); the [URI bar](app-header.md#uri-
 
 ### Addon references
 
-Each addon version that has endpoints has its own reference at `/api/addons/<addon name>/<version>/api-docs`. On the [Addons](studio/addons.md) page, **API Docs** in the right-click menu of a version opens it in a dialog, with **Open in new tab**; a version without endpoints shows **This addon version has no API documentation**.
+Each addon version that has endpoints has its own reference at `/api/addons/<addon name>/<version>/api-docs`. On the [Addons](studio/addons.md) page, **API docs** in the right-click menu of a version opens it in a dialog, with **Open in new tab**; a version without endpoints shows **This addon version has no API documentation**.
 
 This documentation site has a REST API reference at [/api](/api) as well. It is built from Ynput's public playground server, so its version and addon endpoints can differ from a studio's server.
 

@@ -66,6 +66,8 @@ One machine in the studio copies the files between the studio storage and the re
 ayon_console addon sitesync syncservice --active_site studio
 ```
 
+On Linux and macOS, use `ayon` instead of `ayon_console`.
+
 See [Run sync host service](../../../reference/addons/sitesync/index.md#run-sync-host-service).
 
 ## Set up Site Sync for a remote artist

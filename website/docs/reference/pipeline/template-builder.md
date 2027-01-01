@@ -1,7 +1,7 @@
 ---
 title: Templated workfile builder
 description: "The templated workfile builder fills a new workfile from a template scene with placeholders that load published products and create publish instances: how a template is chosen, the placeholder types, the build flow, the placeholder manager and the differences between hosts."
-verified: 2026-11-18
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/workfile/workfile_template_builder.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/tools/workfile_template_build/window.py
@@ -54,7 +54,7 @@ The context the profile matches, see [Profile matching](#profile-matching). Empt
 </Setting>
 <Setting name="Folder types, Folder paths">
 
-Further filters, only in the hosts whose settings offer them, such as Blender.
+Further filters, in all hosts except Silhouette.
 
 </Setting>
 <Setting name="Path to template" id="template-path">
@@ -76,7 +76,7 @@ Keep the placeholders in the scene after the build, so it can be [repopulated](#
 </Setting>
 <Setting name="Apply on launch, Apply to New Scene">
 
-Build the template when the application starts without a workfile, or in every new scene, see [When a build happens](#when-a-build-happens).
+Build the template when the application starts without a workfile, or in every new scene, see [When a build happens](#when-a-build-happens). After Effects and Silhouette don't have these options.
 
 </Setting>
 <Setting name="Save first workfile version">
@@ -88,7 +88,7 @@ Save the built scene as the first version of the workfile when none exists yet.
 
 ### Profile matching
 
-The profile for the current context is chosen with the common AYON profile filter. The context values are the task type, task name, folder type and folder path of the current task (the folder filters exist only in the hosts whose settings offer them). For each filter that a profile defines, a matching value scores one point, an empty filter scores nothing, and a non-matching filter excludes the profile. The profile with the highest score wins; with equal scores the profile that is first in the list wins. If no profile matches, no template is applied, and a build started from the menu reports that no matching profile was found.
+The profile for the current context is chosen with the common AYON profile filter. The context values are the task type, task name, folder type and folder path of the current task (Silhouette has no folder filters). For each filter that a profile defines, a matching value scores one point, an empty filter scores nothing, and a non-matching filter excludes the profile. The profile with the highest score wins; with equal scores the profile that is first in the list wins. If no profile matches, no template is applied, and a build started from the menu reports that no matching profile was found.
 
 ## The template workfile
 
@@ -165,7 +165,7 @@ A build has three steps: select the profile, import the template, populate the p
 | Trigger | Condition |
 |---|---|
 | Application launch | The profile enables the build on launch, the host started without opening a workfile, and the template path exists. A workfile is opened at launch when one exists and the launch is not set to skip opening the last workfile; the builder does not run then. |
-| New scene | The profile enables the build on a new scene, a new scene is created in a running session (not the start-up scene), and the template path exists. |
+| New scene | The profile enables the build on a new scene, a new scene is created in a running session (not the start-up scene), and the template path exists. In Nuke, **File > New Comp** counts as a new scene; **File > Close Comp** does so only with **Build Workfile Template on Close Comp** on in the Nuke settings. |
 | Menu | An artist builds from the host's template menu, into the current scene whatever its state; see the tip below. |
 
 After a launch or new-scene build, the builder saves the scene as the first workfile version when the profile enables it and no workfile exists yet for the context.
@@ -173,8 +173,8 @@ After a launch or new-scene build, the builder saves the scene as the first work
 :::tip Building from the menu
 The host's template menu runs the build by hand:
 
-- **Build Workfile from template** (in Maya **Build Workfile (Templates)**) runs the same build as on launch, but into the scene that is open, even a saved workfile, and does not save a first version. It uses the profile of the current context: when no profile matches, nothing is built and an error says that no matching profile was found.
-- **Update Workfile from template** (Maya, Houdini, 3ds Max) does not import the template again: it runs the placeholders kept in the scene once more, for example to load products published since the build, see [Repopulating](#repopulating).
+- **Build Workfile from template** (in Maya **Build Workfile (Templates) > Build from Template**) runs the same build as on launch, but into the scene that is open, even a saved workfile, and does not save a first version. It uses the profile of the current context: when no profile matches, nothing is built and an error says that no matching profile was found.
+- **Update Workfile from template** (Houdini, 3ds Max; in Maya **Update from Template**) does not import the template again: it runs the placeholders kept in the scene once more, for example to load products published since the build, see [Repopulating](#repopulating).
 - **Create First Workfile from Template** (Blender, 3ds Max) builds the template and saves the first workfile version, like a build on launch.
 - **Load as template** in the Maya Loader builds a published `workfile` or `mayaScene` product (`.ma`, `.mb`) as the template, without a profile. Its options keep the placeholders and create the first workfile version.
 :::
@@ -232,7 +232,7 @@ In Nuke and Silhouette, loaded content takes over the position and connections o
 
 ### Repopulating
 
-**Update from template** (in the Maya, Houdini and 3ds Max menus) runs the placeholders that already exist in the scene again, without importing the template. Load placeholders in Maya, Nuke, 3ds Max and Silhouette skip representations that are already loaded as containers; load placeholders in Houdini and the create placeholders run their population again. Repopulation only works for placeholders that were kept in the scene.
+**Update Workfile from template** (in the Houdini and 3ds Max menus, **Update from Template** in Maya) runs the placeholders that already exist in the scene again, without importing the template. Load placeholders in Maya, Nuke, 3ds Max and Silhouette skip representations that are already loaded as containers; load placeholders in Houdini and the create placeholders run their population again. Repopulation only works for placeholders that were kept in the scene.
 
 ## Placeholder manager
 
@@ -253,7 +253,7 @@ The menu entries (**Build Workfile from template**, **Update Workfile from templ
 
 | Host | Template import | Placeholder object | Notes |
 |---|---|---|---|
-| Maya | Imported into the current scene with references preserved. Refused when the scene already has a `PLACEHOLDERS_SET` set. Default cameras are made non-renderable and imported instances get the current folder. | A locator, parented under the selected node (script and assign look types use an object set). | Loaded content is parented to the place of the placeholder and added to the sets that contain it. No create placeholder. |
+| Maya | Imported into the current scene with references preserved. Refused when the scene already has a `PLACEHOLDERS_SET` set. Default cameras are made non-renderable and imported instances get the current folder. | A locator, parented under the selected node. The assign look type uses an object set, the script type an object set or, with **Nodetype**, a locator. | Loaded content is parented to the place of the placeholder and added to the sets that contain it. No create placeholder. |
 | Houdini | The hip file is merged into the current scene. | A null node in `/out`, or a node type chosen by the loader, with the options in an **AYON Placeholder** parameter folder. | Loaded content takes over the connections of the placeholder; an object merge is created when the placeholder is a SOP node. |
 | Nuke | The template nodes are pasted into the current script. | A NoOp node named `PLACEHOLDER`. | Placeholders can be nested in groups; a kept load placeholder tracks sibling nodes so repopulation keeps loaded nodes laid out. |
 | Blender | The template file is opened as the current scene, replacing it; instances get the current folder. | A collection. | A launch build is skipped when the profile builds on new scene. No load or create placeholder. |

@@ -1,9 +1,12 @@
 ---
 title: Bundles
 description: "How bundles affect the AYON server and the pipeline: what a bundle holds, the bundle modes (Production, Staging, Developer) and how they decide what the web app and the launcher use, how a workstation picks and downloads its bundle, what changes when a bundle becomes Production, the usual way to roll out an addon, and project bundles that lock a bundle for one production."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
-  - https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
+  - https://github.com/ynput/ayon-backend/blob/1.18.3/api/bundles/bundles.py
+  - https://github.com/ynput/ayon-backend/blob/1.18.3/ayon_server/installer/__init__.py
+  - https://github.com/ynput/ayon-backend/blob/1.18.3/maintenance/tasks/auto_update.py
+  - https://github.com/ynput/ayon-launcher/blob/1.7.1/start.py
 ---
 
 # Bundles
@@ -30,8 +33,8 @@ The bundle mode decides which of them is used. In the web app, each user picks i
 
 | Bundle | Used by the launcher when | Used by the web app when | Settings variant |
 |---|---|---|---|
-| Production | No other mode is requested. The default for every workstation and farm machine. | The default bundle mode. Single sign-on options and the addon pages of Studio settings always use it, whatever the user's mode. | `production` |
-| Staging | The launcher is started with `--use-staging` or with `AYON_USE_STAGING=1` | The user picks **Staging** as bundle mode: web actions, and the addon pages of projects and Home, come from the Staging bundle | `staging` |
+| Production | No other mode is requested. The default for every workstation and farm machine. | The default bundle mode. Single sign-on options always use it, whatever the user's mode. | `production` |
+| Staging | The launcher is started with `--use-staging` or with `AYON_USE_STAGING=1` | The user picks **Staging** as bundle mode: web actions, and the addon pages of projects, Home and Studio settings, come from the Staging bundle | `staging` |
 | Dev | The launcher is started with `--use-dev` (or `AYON_USE_DEV=1`) and the signed-in user is the developer assigned to a Dev bundle, or with `--bundle` and the name of a Dev bundle | The user picks **Developer** as bundle mode: web actions and addon pages come from the user's Dev bundle | The bundle name |
 | A named bundle | The launcher is started with `--bundle` and the bundle name (or `AYON_STUDIO_BUNDLE_NAME`) | | The variant of the bundle's state |
 | Project bundle | The launcher works for a project that has a project bundle for its mode | | `production` or `staging` |
@@ -65,7 +68,7 @@ In detail:
 
 ## What changes when a bundle becomes Production
 
-The server loads every installed addon version when it starts, whether or not a bundle uses it. Setting a bundle to Production does not load or unload code and does not restart the server. It changes which versions count as the production ones.
+The server loads every installed addon version, when it starts or when the version is installed, whether or not a bundle uses it. Setting a bundle to Production does not load or unload code and does not restart the server. It changes which versions count as the production ones.
 
 | Area | Effect |
 |---|---|
@@ -83,13 +86,19 @@ Settings for the new bundle come from one of these:
 
 | Path | What happens |
 |---|---|
-| **Copy all settings** in the dialog shown when the state is set | Studio, project and project site settings of every addon in both bundles are copied from the chosen source bundle and variant, converted to the new addon versions. |
+| **Copy settings** in the dialog shown when the state is set | Studio, project and project site settings of every addon in both bundles are copied from the chosen source bundle and variant, converted to the new addon versions. |
 | **Do not copy** | Addon versions that already have values in the variant keep them. New versions use their defaults. |
-| Changing the version of a server addon inside the Production bundle | That addon's production settings are migrated to the new version automatically. |
+| Changing the version of a server addon inside the Production bundle | That addon's production settings are migrated to the new version automatically. In the Staging bundle, its staging settings are. |
 
 The rules of storage per addon version and variant are explained in [Settings](settings.md).
 
-On a server connected to Ynput Cloud, addons that the subscription requires are added to the Production bundle at server start once they are installed, with the settings of the previous version migrated.
+### Automatic updates of server addons
+
+A server connected to Ynput Cloud asks it for new versions of server addons during its daily maintenance, at 3:00 server time. The versions that Ynput Cloud names are installed, loaded without a restart and set in the Production bundle itself, with the production settings of the previous version migrated. An addon that the bundle does not have yet can be added the same way.
+
+- **What stays as it is:** the Staging and Dev bundles, and the previous version, which stays installed.
+- **Where it shows:** in the [Event Viewer](../web-ui/event-viewer.md), as a `bundle.updated` event that starts with **Addon updates in** and lists the new versions.
+- **When it does not run:** on a server that is not connected to Ynput Cloud, with `AYON_OFFLINE_MODE` on, or on a server instance with `AYON_RUN_MAINTENANCE` off, see [Server configuration](configuration.md#environment-variables). There is no setting to leave out a single addon.
 
 ## Adding an addon to production
 
@@ -110,14 +119,14 @@ In detail:
 
 | Step | Action | Effect |
 |---|---|---|
-| 1 | Install the addon from the [Market](../web-ui/market.md) or upload its package | The addon version is placed on the server and is loaded after a server restart. Nothing changes for users yet. |
+| 1 | Install the addon from the [Market](../web-ui/market.md) or upload its package | The addon version is placed on the server and loaded, usually without a restart, see [When changes take effect](index.md#when-changes-take-effect). Nothing changes for users yet. |
 | 2 | **Duplicate and edit** the Production bundle and select the new version, or create a bundle from a pipeline release | A new bundle without a state. The compatibility check runs. |
-| 3 | **Set Staging** on the new bundle, with **Copy all settings** from the Production bundle | The new addon versions receive the production values as their staging values. The Production bundle is unchanged. |
+| 3 | **Set Staging** on the new bundle, with **Copy settings** from the Production bundle | The new addon versions receive the production values as their staging values. The Production bundle is unchanged. |
 | 4 | Configure the new addon in the staging variant of the studio settings and test with launchers started in staging mode, and in the web app with the **Staging** bundle mode | Only staging machines and users see the change. |
 | 5 | **Set Production** on the bundle, copying settings from the staging variant | The bundle becomes Production for everyone. |
 | 6 | Users restart from the tray prompt or at their next start | Workstations download the new client code. |
 
-A server addon that has no client part can also be updated in place: its version can be changed directly in the Production bundle, and its settings are migrated. Admins perform all bundle operations.
+A server addon that has no client part can also be updated in place: its version can be changed directly in the Production or Staging bundle, and its settings are migrated. Admins perform all bundle operations.
 
 ## Project bundles
 

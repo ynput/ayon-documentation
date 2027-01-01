@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON core addon with their default values: general studio settings, tools (creator, workfiles, loader, publish, delivery), version start, color management, the publish plugins and the workfile actions."
 addon: core
 addon_repo: ayon-core
-addon_version: 1.10.10
+addon_version: 1.11.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-core/tree/1.10.10/server/settings
+  - https://github.com/ynput/ayon-core/tree/1.11.0/server/settings
 ---
 
 # Core addon settings
@@ -102,14 +102,13 @@ Product naming and the creators offered in the [Publisher](../../pipeline/publis
 <!-- screenshot: settings editor, Creator -->
 
 <Settings prefix="creator">
-<Setting name="Create Smart Select" default="5 items">
-
-Pairs of **Product type** and **Task names**. No code of the core addon uses it in this version. Defaults: `Render` for tasks `light` and `render`; `Model` for `model`; `Layout` for `layout`; `Look` for `look`; `Rig` for `rigging` and `rig`.
-
-</Setting>
-<Setting name="Use legacy product names for renders" default="Enabled">
+<Setting name="Use legacy product names for renders" default="Disabled">
 
 Keeps the legacy naming of render products. While enabled, templates for renders in **Product name profiles** are ignored.
+
+:::caution Changed default
+Up to Core 1.10 this was enabled by default. A studio that never set it gets the render names of the **Product name profiles** after the update, so renders can continue as new products.
+:::
 
 </Setting>
 <Setting name="Product name profiles" default="10 profiles">
@@ -124,7 +123,7 @@ Templates that build product names.
 <Setting name="Task names" default="Empty list" />
 <Setting name="Template" default="Empty">
 
-Template of the product name. Only letters, digits, `_`, `.`, braces, square brackets and angle brackets are allowed. A key written with a capital first letter, such as `{Task[name]}`, capitalizes the first letter of the value; a fully capitalized key capitalizes every letter. A part in angle brackets, such as `<_{Aov}>`, is left out when its key has no value.
+Template of the product name. Only letters, digits, `_`, `.`, braces, square brackets and angle brackets are allowed. The keys are listed in [Product naming](../../pipeline/naming-conventions.md#product-naming). A key written with a capital first letter, such as `{Task[name]}`, capitalizes the first letter of the value; a fully capitalized key capitalizes every letter. A part in angle brackets, such as `<_{Aov}>`, is left out when its key has no value.
 
 </Setting>
 </Settings>
@@ -196,7 +195,7 @@ Opens the last workfile when an application starts. The default profile has no f
 <Setting name="Enabled" default="Enabled" />
 <Setting name="Use last published workfile" default="Enabled">
 
-When the task has no local workfile yet, copies the last published workfile as the first workfile, with the next version. Needs the Site Sync addon enabled for the project. The shipped profile has it disabled.
+Has no effect: neither Core nor the Site Sync addon reads it. With Site Sync enabled for the project, the last published workfile is copied as the first workfile of a task when **Enabled** is on. The shipped profile has it disabled.
 
 </Setting>
 </Settings>
@@ -246,7 +245,7 @@ Workfile locking per host. While enabled, an integration that supports locks wri
 
 <SettingLocation uri="ayon+settings://core/tools/loader" scope="studio project" />
 
-The interface of the [Loader](../../pipeline/loader.md) (also opened from the tray as the Browser), the core loader actions it shows, and the product type filter of its legacy interface.
+The interface of the [Loader](../../pipeline/loader.md) (also opened from the tray as the Browser), the core loader actions it shows, its default actions, and the product type filter of its legacy interface.
 
 <!-- screenshot: settings editor, Loader -->
 
@@ -314,6 +313,36 @@ Presets the product type filter of the Loader interface per host and task type. 
 <Setting name="Product types" default="Empty list">
 
 Product types picked from a fixed list.
+
+</Setting>
+</Settings>
+
+</Setting>
+<Setting name="Default action profiles" default="1 profile">
+
+The actions that run when a version is double-clicked or the space bar is pressed, see [Default actions](../../pipeline/loader.md#default-actions). It does not apply to the legacy interface. The default profile runs **Open file** on the space bar for `image`, `plate`, `prerender`, `render`, `review`, `texture` and `textures`, and nothing for a double click.
+
+<Settings>
+<Setting name="Host names" default="Empty list" />
+<Setting name="Task types" default="Empty list">
+
+Type of the task the artist works in, for example the task of the open workfile, not the task of the version. The same goes for **Task names**.
+
+</Setting>
+<Setting name="Task names" default="Empty list" />
+<Setting name="Product base types" default="Empty list">
+
+Product base type of the version.
+
+</Setting>
+<Setting name="Double click actions" default="Empty list">
+
+Actions to try, in order of preference: the first one available for the version runs. An action is written as in the context menu of the version, such as `Open file`. An entry of a submenu is written `Submenu / Entry`, such as `Open file / h264_mp4` or `Load image / exr`; the name of the submenu alone uses its first entry. Upper and lower case don't matter. Empty does nothing.
+
+</Setting>
+<Setting name="Space bar actions" default="Empty list">
+
+The same for the space bar on a selected version.
 
 </Setting>
 </Settings>
@@ -661,9 +690,9 @@ Product name of the audio to collect.
 Reads the version number from the workfile name, for example `v012` from `sh010_lighting_v012.ma`. Needed by **Follow workfile version**.
 
 <Settings>
-<Setting name="Host names" default="13 hosts">
+<Setting name="Host names" default="14 hosts">
 
-Hosts that read the version from the workfile name. Default: `aftereffects`, `blender`, `celaction`, `fusion`, `harmony`, `hiero`, `houdini`, `maya`, `nuke`, `photoshop`, `resolve`, `tvpaint`, `substancepainter`.
+Hosts that read the version from the workfile name. Default: `aftereffects`, `blender`, `celaction`, `fusion`, `harmony`, `hiero`, `houdini`, `max`, `maya`, `nuke`, `photoshop`, `resolve`, `tvpaint`, `substancepainter`.
 
 </Setting>
 <Setting name="Skip for host if headless publish" default="Empty list">
@@ -995,26 +1024,6 @@ Fails when the version to publish is not newer than the latest version in AYON. 
 Fails when the scene has loaded containers that are not the latest version; its failure offers **Show Inventory**. The same structure as **Validate Version**. The first default profile has no host names and enables it, optional and active, for all hosts; the plugin skips hosts that cannot load containers. The second profile disables it for `unreal`.
 
 </Setting>
-<Setting name="Validate Intent" default="Disabled">
-
-Requires an intent for the publish.
-
-<Settings>
-<Setting name="Profiles" default="Empty list">
-
-Switch the validation per context.
-
-<Settings>
-<Setting name="Host names" default="Empty list" />
-<Setting name="Task types" default="Empty list" />
-<Setting name="Task names" default="Empty list" />
-<Setting name="Validate" default="Enabled" />
-</Settings>
-
-</Setting>
-</Settings>
-
-</Setting>
 </Settings>
 
 ### Extract Thumbnail and Thumbnail from source
@@ -1307,7 +1316,7 @@ How gaps in a frame range are filled: **Use closest existing**, **Generate blank
 
 The shipped outputs:
 
-- **`png`** (extension `png`): tags `ftrackreview`, `kitsureview`, `webreview`; families `render`, `review`, `ftrack`; only if the input has one image frame; 1920 x 1080.
+- **`png`** (extension `png`): tags `ftrackreview`, `kitsureview`, `webreview`; families `render` and `review`; only if the input has one image frame; 1920 x 1080.
 - **`h264`** (extension `mp4`): tags `burnin`, `ftrackreview`, `kitsureview`, `webreview`; the same families; only if the input is a video or sequence; source size; no input arguments; output arguments `-pix_fmt yuv420p`, `-crf 18`, `-c:a aac`, `-b:a 192k`, `-g 1`, `-movflags faststart`, `-color_range tv`, `-colorspace bt709`, `-color_primaries bt709` and `-color_trc bt709`.
 
 </Setting>
@@ -1518,7 +1527,7 @@ Copies the selected workfile of the work area to another version or comment, wit
 **Copy file path** and **Copy file** copy the path of the selected workfile, or the file itself, to the clipboard.
 
 :::caution
-In 1.10.7 this switch has no effect: the two actions are always shown.
+In 1.11.0 this switch has no effect: the two actions are always shown.
 :::
 
 </Setting>
@@ -1601,7 +1610,7 @@ Text that replaces the matches.
 </Settings>
 
 :::caution
-In 1.10.7 the replacement does not work as described: the code swaps the arguments, so the variable is set to the **Replacement** text, in which matches of its old value are replaced with **Pattern**. A variable listed in **Skip environment variables** that is missing from the environment raises an error in the launch hook.
+In 1.11.0 the replacement does not work as described: the code swaps the arguments, so the variable is set to the **Replacement** text, in which matches of its old value are replaced with **Pattern**. A variable listed in **Skip environment variables** that is missing from the environment raises an error in the launch hook.
 :::
 
 ## Related

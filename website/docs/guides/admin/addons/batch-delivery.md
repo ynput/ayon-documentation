@@ -63,7 +63,7 @@ Add a preset, for example `prores_rec709`, with one job:
 
 ![A transcoding preset](assets/batch-delivery/batch-delivery-04.webp)
 
-Test it with **Submit Batch Transcode** on one shot: it uses only this preset. The fields are in [Transcoding presets](../../../reference/addons/batch-delivery/settings.md#transcoding-presets).
+Test it with **Batch Transcode Submit** on one shot: it uses only this preset. The fields are in [Transcoding presets](../../../reference/addons/batch-delivery/settings.md#transcoding-presets).
 
 ## Add a delivery preset to Batch Delivery
 

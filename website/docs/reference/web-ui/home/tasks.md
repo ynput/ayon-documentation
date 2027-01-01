@@ -2,7 +2,7 @@
 title: Home tasks
 sidebar_label: Tasks
 description: "The Tasks page, the landing page of the AYON web app: the tasks assigned to a user across projects, shown as a status board or a list, with sorting, grouping, filtering and the tasks of other users."
-verified: 2026-11-07
+verified: 2026-12-31
 ui_purpose: "The landing page of the web app. Lets users see the tasks assigned to them in one or more projects and update their statuses. Producers and coordinators can do the same for one, several or all users."
 ui_location: "Home > Tasks"
 ui_url: /dashboard/tasks
@@ -110,7 +110,7 @@ The [project list](../project-list.md) on the left chooses the projects whose ta
 
 ### Filter tasks
 
-**Filter tasks...** shows only the tasks that match the typed text. It searches the task name, folder name, folder path, status, task type and assignees. Words separated by a space must all match; words separated by a comma match any of them, for example `anim, layout`.
+**Filter tasks** shows only the tasks that match the typed text. It searches the task name, folder name, folder path, status, task type and assignees. Words separated by a space must all match; words separated by a comma match any of them, for example `anim, layout`.
 
 ### Assignees
 
@@ -147,11 +147,11 @@ These features need the [Power Pack](../../addons/power-pack/index.md) and a lic
 
 ![The Related panel open below the board, showing the lighting tasks of the previous and next shots](../assets/home-tasks/related-panel.webp)
 
-The Related panel shows the selected task next to the tasks around it, for example the previous and next shots. It is a bar at the bottom of the page; expanded, it shows thumbnails of the selected task and up to five related tasks. The two buttons at its top left switch between two modes, **Timeline** and **Workflow**.
+The Related panel shows the selected task next to the tasks around it, for example the previous and next shots. It is a bar at the bottom of the page; expanded, it shows the selected task and its related tasks with their thumbnails. The two buttons at its top left switch between two modes, **Timeline** and **Workflow**.
 
 Without the Power Pack, the panel is not shown.
 
-- **Timeline**, the default, shows the tasks of the same task type in the sibling folders, such as the lighting tasks of the previous and next shots. It helps to check continuity across a sequence.
+- **Timeline**, the default, shows the tasks of the same task type in the sibling folders, such as the lighting tasks of the two previous and the two next shots. It helps to check continuity across a sequence.
 - **Workflow** shows the other tasks of the same folder, ordered as in the project anatomy. It helps to check the upstream and downstream work of a shot, such as layout before lighting.
 
 <Gallery columns={1} rows={2} more="show-all" fit="contain">

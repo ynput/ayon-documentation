@@ -1,7 +1,7 @@
 ---
 title: Permissions
 description: "The Permissions tab of the AYON Studio Settings: the access groups of the server and the three default groups, creating, editing and deleting access groups, and their settings: studio and project permissions, folder restrictions with assigned, hierarchy and children access lists, attribute, activity, action, link and endpoint restrictions, and sibling tasks."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Defines the access groups of the server, which decide what users with the User level can see and do in each project."
 ui_location: "Studio Settings > Permissions"
 ui_url: /settings/accessGroups
@@ -50,13 +50,14 @@ These act outside of projects, so they are read from the access groups in the us
 
 ### Project permissions
 
-Each has three levels: **No access**, **Read only** and **Read & Write**.
+The first three have three levels: **No access**, **Read only** and **Read & Write**.
 
 | Setting | Allows |
 |---|---|
 | **Project anatomy** | Viewing or editing the project anatomy. |
 | **Project access** | Viewing or assigning the access groups of the project's users, on the **Project access** tab, and with **Read & Write** the project overrides of the groups. |
 | **Project addon settings** | Viewing or editing the project's addon settings. |
+| **Allow force delete folders** | A switch, off by default. Deleting folders that contain products, together with the products and their versions. Without it, only folders without products can be deleted. |
 
 ### Restrictions
 
@@ -100,9 +101,9 @@ Read access to a path includes its parent folders, so the tree stays navigable. 
 |---|---|
 | **New access group** | Opens **New access group** with **Access group name** and **Create access group**. Names use letters, digits, `_`, `.` and `-`, and start and end with a letter, digit or `_`. The new group starts without restrictions. |
 | **Delete access group** | Deletes the selected group after a confirmation. It is also removed from the users it was assigned to. |
-| **Save Changes** | Saves the settings of the selected group. Active once a setting has changed. |
+| **Save changes** | Saves the settings of the selected group. Active once a setting has changed. |
 
-- Right-click a group for **Clear Overrides** (removes a project's overrides of the group; used on the [Project permissions](../project/project-permissions.md) tab) and **Delete**.
+- Right-click a group for **Clear overrides** (removes a project's overrides of the group; used on the [Project permissions](../project/project-permissions.md) tab) and **Delete**.
 - Right-click a setting for **Copy** and **Paste** of its value as JSON; a pasted value must have the same structure.
 - Click the arrow of a section, or double-click its header, to expand or collapse it.
 

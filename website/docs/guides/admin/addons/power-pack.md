@@ -14,8 +14,9 @@ To use the power features of AYON:
 2. [Set the comment categories of the Power Pack](#set-the-comment-categories-of-the-power-pack). Three are there by default.
 3. [Add calculated attributes with the Power Pack](#add-calculated-attributes-with-the-power-pack), if you need any.
 4. [Turn on the status sync of the Power Pack](#turn-on-the-status-sync-of-the-power-pack). It's off by default.
-5. [Save hierarchy templates with the Power Pack](#save-hierarchy-templates-with-the-power-pack), if you need any.
-6. [Limit the personal API keys of the Power Pack](#limit-the-personal-api-keys-of-the-power-pack), or turn them off.
+5. [Show who works on a task with the Power Pack](#show-who-works-on-a-task-with-the-power-pack). It's off by default.
+6. [Save hierarchy templates with the Power Pack](#save-hierarchy-templates-with-the-power-pack), if you need any.
+7. [Limit the personal API keys of the Power Pack](#limit-the-personal-api-keys-of-the-power-pack), or turn them off.
 
 ## Add the Power Pack addon to the production bundle
 
@@ -40,6 +41,12 @@ A formula fills an attribute from other data, for example the duration of a shot
 Four rules change a status when a related one changes, for example the status of a shot from its tasks. Turn on **Enabled** of each rule that you need, and map the statuses, see [Status sync](../../../reference/addons/power-pack/settings.md#status-sync).
 
 If a tracker such as ftrack syncs statuses too, set the rule up in one of the two only.
+
+## Show who works on a task with the Power Pack
+
+<SettingLocation uri="ayon+settings://powerpack/task_in_use" scope="studio project" />
+
+Artists can be told that somebody else is working on a task before they open its work file. Add a profile for the applications and task types that need it; without a profile, nobody is told. See [Task in-use notification](../../../reference/addons/power-pack/settings.md#task-in-use-notification).
 
 ## Save hierarchy templates with the Power Pack
 

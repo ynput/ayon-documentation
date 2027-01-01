@@ -2,7 +2,7 @@
 title: Workflow scripting and custom nodes
 sidebar_label: Scripting and custom nodes
 description: "Developing with the AYON Workflow addon: a first workflow in Python, saving and loading workflows, running them in memory or on a render farm with task chunking, the command line, and writing custom nodes with examples."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-workflow/blob/develop/client/ayon_workflow/workflow_editor/workflow.py
   - https://github.com/ynput/ayon-workflow/blob/develop/client/ayon_workflow/workflow_execution/__init__.py
@@ -100,8 +100,8 @@ execute_in_memory(
     inputs_data={"NoOp1.input_data": "custom_value"},  # override inputs (dict, path to a JSON file, or None)
     project="my_project_name",            # resolves root paths in a workflow file
     log=log,                              # custom logging.Logger
-    flow_notifier=my_flow_tracking_func,  # callable, notified on flow updates
-    task_notifier=my_task_tracking_func,  # callable, notified on task updates
+    flow_notifier=my_flow_tracking_func,  # func(state, details), called on flow updates
+    task_notifier=my_task_tracking_func,  # func(state, details), called on task updates
 )
 
 # Submit to the render farm
@@ -192,7 +192,8 @@ You can set the variable for the whole studio in
 #### Pathway 2: Packaged addon
 
 Ship your nodes inside your own AYON addon, using this folder layout. The
-Workflow addon finds them automatically:
+Workflow addon finds them automatically, when the name of the client folder
+starts with `ayon_`:
 
 ```text
 ayon_your_addon/
@@ -414,7 +415,7 @@ def get_plugins() -> list[type[WorkflowTaskNode]]:
 - **Event-triggered workflows:** [Event-triggered workflows developer documentation](workflow-events.md)
 - **Node conventions:** [Node Authoring Guide](https://github.com/ynput/ayon-workflow-nodes/blob/develop/docs/node_authoring.md)
 - **API documentation:** [AYON Workflow Addon API Reference](https://docs.ayon.dev/ayon-workflow-docs/latest/)
-- **Demo workflows:** Available in the [`ayon-workflow-nodes` repository](https://github.com/ynput/ayon-workflow-nodes/tree/develop/demo).They also ship with the addon. By default, you can find them at:
-  - Windows: `C:\Users\YOUR_USER\AppData\Local\Ynput\AYON\addons\workflow_X.X.X\ayon_workflow\demo\`
-  - Linux: `~/.local/share/Ynput/AYON/addons/workflow_X.X.X/ayon_workflow/demo/`
-  - macOS: `~/Library/Application Support/Ynput/AYON/addons/workflow_X.X.X/ayon_workflow/demo/`
+- **Demo workflows:** Available in the [`ayon-workflow-nodes` repository](https://github.com/ynput/ayon-workflow-nodes/tree/develop/demo). They also ship with the addon. By default, you can find them at:
+  - Windows: `C:\Users\YOUR_USER\AppData\Local\Ynput\AYON\addons\workflow_X.X.X\ayon_workflow\plugins\demo\`
+  - Linux: `~/.local/share/AYON/addons/workflow_X.X.X/ayon_workflow/plugins/demo/`
+  - macOS: `~/Library/Application Support/AYON/addons/workflow_X.X.X/ayon_workflow/plugins/demo/`

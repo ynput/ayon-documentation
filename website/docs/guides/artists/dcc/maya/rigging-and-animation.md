@@ -37,7 +37,7 @@ Animate, then open **AYON → Publish...** and click **Publish**. What comes out
 
 :::tip Deleted the animation set by accident?
 
-Open **AYON → Manage...**, right-click the rig and choose **Actions → Recreate Rig Animation Instance**.
+Open **AYON → Manage...**, right-click the rig and choose **Actions → Recreate rig animation instance**.
 
 :::
 

@@ -11,7 +11,7 @@ A new artist needs three things: an account, access to a project, and an invitat
 
 ## Create the account
 
-Press `U` twice to open the **Users** page, and click **Add New User**.
+Press `U` twice to open the **Users** page, and click **Add new user**.
 
 ![The dialog for a new user](../../reference/web-ui/assets/studio-users/new-user.png)
 
@@ -31,13 +31,13 @@ For permanent staff, set **Default projects access** on the Users page. They get
 
 ## Invite them
 
-Select the user on the Users page and click **Invite**. They get an email with a link to choose their password. It's valid for seven days, and you can send it again.
+Select the user on the Users page and click **Send invite**. They get an email with a link to choose their password. It's valid for seven days, and you can send it again.
 
 If you host the server yourself, [email has to be set up](set-up-ayon/on-premise.md#set-up-email-for-the-ayon-server) for that. Without it, set a password for them.
 
 ## Add many at once
 
-Click **Import CSV** on the Users page and drop a spreadsheet with names and emails. Match the columns, check the preview, and import. If somebody already exists, they're updated.
+Click **Import / Export** on the Users page, choose **Import**, and drop a spreadsheet with names and emails. Match the columns, check the preview, and import. If somebody already exists, they're updated.
 
 If your studio uses ftrack, Flow or Kitsu, the [tracker](#learn-more) can bring in your users. With [single sign-on](sign-in/single-sign-on.md), accounts can be created when people sign in for the first time.
 
@@ -51,7 +51,7 @@ When they leave, turn it off again. Don't delete them, since their name is on al
 
 If you have a subscription, every active user needs a seat. AYON assigns a free one when someone signs in. If none is left, they can't get in.
 
-The **Licenses** button on the Users page shows how many you have. To get more, click **Manage Subscriptions**. It takes you to Ynput Cloud.
+The **Licenses** button on the Users page shows how many you have. To get more, click **Manage subscriptions**. It takes you to Ynput Cloud.
 
 ## They can't see the project?
 

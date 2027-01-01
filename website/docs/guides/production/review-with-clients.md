@@ -20,7 +20,7 @@ Review sessions need a subscription that includes them. Comment categories are p
 
 Make a [list](work-with-lists.md) with exactly the versions you want to show, and create a review from it. Keep a separate session for your internal round.
 
-Save it. A temporary session can't be shared.
+A session from a list is saved right away. One you opened from a selection with **Open in review** is temporary, and has to be saved before you can share it.
 
 ## Invite them
 
@@ -61,4 +61,4 @@ On a call, open the session, click **Start presenting** and ask everyone to join
 
 ## When it's over
 
-Remove a guest from the session, or delete the open link, and their access ends immediately.
+Remove a guest from the session, and their access ends. Delete the open link, and nobody can enter with it anymore.

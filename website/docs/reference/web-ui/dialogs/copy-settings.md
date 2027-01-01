@@ -1,7 +1,7 @@
 ---
 title: Copy settings
 description: "The copy settings dialogs of the AYON web app: the settings copy dialog of Studio settings and Project settings, which compares source and target addon settings value by value and loads the chosen ones into the editor, and the bundle dialog of the Bundles page, which copies the studio, project and project site settings of all shared addons from one bundle to another when a state is set or from Copy settings from..., with what each one copies and who can use it."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Copies addon settings across addon versions, variants, bundles and projects, so a new addon version or bundle starts from existing values."
 ui_location: "Copy settings button or right-click menu of the addon list in Studio and Project settings; Bundles when a state is set, or Copy settings from... in the bundle right-click menu"
 ui_access: "Studio settings: managers and admins. Project settings: users who can open them. Bundles: admins"
@@ -41,8 +41,8 @@ Toolbar:
 
 | Control | What it does |
 |---|---|
-| **Source bundle:** | Dropdown of bundles, with badges for **Production**, **Staging** and, in developer mode, **Dev** (**Active** on the user's own dev bundle). Dev bundles are listed in developer mode only; when the source variant is a dev bundle, only dev bundles are listed. Choosing a bundle also sets the source variant to the state of that bundle, or to production for a bundle without a state. Preselected with the bundle that holds the target variant. |
-| **Source variant:** | **Production**, **Staging** and, in developer mode, **Dev**. Choosing one also selects the bundle that holds that state. **Dev** without a dev bundle of the user gives **No dev bundle found for your user. Please create one first.** |
+| **Source bundle:** | Dropdown of bundles, with badges for **Production**, **Staging** and, for users with developer access, **Dev** (**Active** on the user's own dev bundle). Dev bundles are listed only for users with developer access; when the source variant is a dev bundle, only dev bundles are listed. Choosing a bundle also sets the source variant to the state of that bundle, or to production for a bundle without a state. Preselected with the bundle that holds the target variant. |
+| **Source variant:** | **Production**, **Staging** and, for users with developer access, **Dev**. Choosing one also selects the bundle that holds that state. **Dev** without a dev bundle of the user gives **No dev bundle found for your user. Please create one first.** |
 | **Source project:** | Project settings only. Dropdown of the active projects, preselected with the current project. |
 
 **LOADING...** covers the panels while values are read. Then each addon has a panel: the source, an arrow and the target, with a change table under it.
@@ -59,12 +59,12 @@ Toolbar:
 |---|---|
 | Switch | Includes the change. Changes are switched on by default; a change whose structure does not fit the target field is switched off and cannot be switched on. |
 | **Path** | The field address, as `group / field`. |
-| **Current value** | The value in the editor now. |
+| **Current value** | The saved value of the target. |
 | **New value** | The value that would be copied. |
 
 Values are colored by the override level they come from (see [Override states in the editor](../../server/settings.md#override-states-in-the-editor)). Booleans read `true` or `false`, simple lists `[ a, b ]`, and lists of named items show their names. Other values read **no value**, **empty list**, **[ complex list ]** or **[ complex object ]**; hovering a complex value shows it as JSON.
 
-**Copy selected settings** loads the switched-on changes into the editor as unsaved changes, closes the dialog and shows **Settings copied**. It is disabled when no change is switched on. Nothing is stored until **Save Changes**; **Clear Changes** discards the copy. Where the copied value comes from a lower level (a default copied into a studio field, or a studio or default value copied into a project field), the target override is removed on save, and the changes list marks the path `(unpin)`.
+**Copy selected settings** loads the switched-on changes into the editor as unsaved changes, closes the dialog and shows **Settings copied**. It is disabled when no change is switched on. Nothing is stored until **Save changes**; **Clear all** discards the copy. Where the copied value comes from a lower level (a default copied into a studio field, or a studio or default value copied into a project field), the target override is removed on save, and the changes list marks the path `(unpin)`.
 
 #### Which fields are compared
 
@@ -78,7 +78,7 @@ Values are colored by the override level they come from (see [Override states in
 
 ### Compare two variants or projects
 
-The settings copy dialog doubles as a comparison tool: choosing the staging bundle as source on the production variant lists every studio override that differs between the two, field by field, without changing anything until **Copy selected settings** and **Save Changes**. On Project settings, choosing another project as **Source project:** shows how two projects differ.
+The settings copy dialog doubles as a comparison tool: choosing the staging bundle as source on the production variant lists every studio override that differs between the two, field by field, without changing anything until **Copy selected settings** and **Save changes**. On Project settings, choosing another project as **Source project:** shows how two projects differ.
 
 ### Bundle state dialog
 
@@ -91,7 +91,7 @@ The Bundles page opens this dialog when a state is set on a bundle and another b
 | Setting Production, Staging or Dev on a bundle | **Set &lt;bundle&gt; as &lt;state&gt;?** | **Cancel** (the state is not set), **Do not copy** (sets the state without copying), **Copy settings** (sets the state, then copies) |
 | **Copy settings from...** | **Copy settings into &lt;bundle&gt;?** | **Do not copy** (closes the dialog), **Copy settings** |
 
-When no other bundle holds Production, Staging or (in developer mode) Dev, setting a state applies at once without the dialog. **Copy settings from...** is disabled for bundles without a state, for a bundle that holds both Production and Staging, with several bundles selected, and for a Production bundle when no Staging bundle exists (or a Staging bundle when no Production bundle exists), unless dev bundles exist in developer mode.
+When no other bundle holds Production, Staging or (for users with developer access) Dev, setting a state applies at once without the dialog. **Copy settings from...** is disabled for bundles without a state, for a bundle that holds both Production and Staging, with several bundles selected, and for a Production bundle when no Staging bundle exists (or a Staging bundle when no Production bundle exists), unless dev bundles exist and the user has developer access.
 
 The dialog reads **Addon settings are not shared between addon versions. Copy them from another bundle:** followed by **Studio settings** and **Settings of all projects, including their site settings**, and **Only addons in both bundles are copied (show &lt;n&gt;). Their current settings in &lt;bundle&gt; are replaced.**
 
@@ -107,10 +107,10 @@ Clicking outside the dialog does not close it. Results are reported as **Setting
 
 | Source dropdown | Rule |
 |---|---|
-| Listed bundles | Bundles that hold Production or Staging, and in developer mode Dev bundles. Each entry is one bundle and one state; a bundle that holds both Production and Staging is listed twice. |
+| Listed bundles | Bundles that hold Production or Staging, and, for users with developer access, Dev bundles. Each entry is one bundle and one state; a bundle that holds both Production and Staging is listed twice. |
 | Excluded | The target bundle with the state that is being set (or, from **Copy settings from...**, with the states it holds). |
 | Previous holder | When Production or Staging is being set, the bundle that holds that state now is listed with its badge struck through. |
-| Default source | When Production or Staging is being set and another bundle holds it: that bundle, with the same variant. Otherwise the Production bundle, unless it is the target for production; then the Staging bundle, unless it is the target for staging; then, in developer mode, the first dev bundle. |
+| Default source | When Production or Staging is being set and another bundle holds it: that bundle, with the same variant. Otherwise the Production bundle, unless it is the target for production; then the Staging bundle, unless it is the target for staging; then, for users with developer access, the first dev bundle. |
 
 #### What is copied
 
@@ -141,11 +141,11 @@ The variants are `production` or `staging`, or the dev bundle's name for a Dev s
 | Studio settings, addon list right-click menu | **Copy settings from...** | Managers and admins |
 | Project settings, addon list toolbar | Copy settings button (tooltip **Copy settings from another bundle**) | Users who can open the project settings |
 | Project settings, addon list right-click menu | **Copy settings from...** | Users who can open the project settings |
-| Bundles, detail toolbar | **Set Production**, **Set Staging** | Admins |
-| Bundles, right-click menu | **Set production**, **Set staging**, **Set dev** (developer mode) | Admins |
+| Bundles, detail toolbar | **Set production**, **Set staging** | Admins |
+| Bundles, right-click menu | **Set production**, **Set staging**, **Set dev** (users with developer access) | Admins |
 | Bundles, right-click menu | **Copy settings from...** | Admins |
 
-The copy settings button is disabled while the editor has unsaved changes and when no bundle holds the selected variant. The right-click entry of the addon list acts on the selected addons, or on the clicked addon when it is not selected.
+The copy settings button is disabled while the editor has unsaved changes and when no bundle holds the selected variant. The right-click entry of the addon list acts on the selected addons, or on the clicked addon when it is not selected. It also works with unsaved changes, and then replaces the ones of the addons it copies into.
 
 ### Button or right-click entry
 

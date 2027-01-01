@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Nuke: the AYON menu, the studio scripts and gizmo menus, the products Nuke creates and how, render groups and publishing with review and slate, loading and the Scene Inventory, workfile callbacks and templates, directory mapping, color management and troubleshooting."
 addon: nuke
 addon_repo: ayon-nuke
-addon_version: 0.4.24
+addon_version: 0.5.2
 addon_flags: []
-verified: 2026-11-28
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-nuke/tree/0.4.24
+  - https://github.com/ynput/ayon-nuke/tree/0.5.2
 ---
 
 # Nuke pipeline
@@ -46,7 +46,7 @@ Two more menus come from the project settings.
 <Columns widths="60 40">
 <Column>
 
-**Studio scripts menu**: a menu in Nuke's main menu bar, named by the [Scripts menu definition](settings.md#scripts-menu-definition) settings (**Custom Tools** by default), whose entries run Python commands. It is skipped when the definition is empty. The default entries are a link to the AYON Nuke documentation and two tools:
+**Studio scripts menu**: a menu in Nuke's main menu bar, named by the [Scripts menu definition](settings.md#scripts-menu-definition) settings (**Custom Tools** by default), whose entries run Python commands and can have a keyboard shortcut. It is skipped when the definition is empty. The default entries are a link to the AYON Nuke documentation and two tools:
 
 - **Set Frame Start (Read Node)**: a dialog that sets a start frame on all Read nodes, or only on the selected ones.
 - **Set non publish output for Write Node**: sets the knobs of the selected Write or DeepWrite nodes from a write preset of the [Nodes](settings.md#nodes) color settings, and their path from the template of the **Render (write)** creator, for renders that are not published.
@@ -114,9 +114,9 @@ The list replaces the default product type: to keep `render` next to the new typ
 
 Products are created on the [create tab](../../pipeline/publisher.md#create-tab) of the Publisher (**Create...** in the AYON menu). The **Use selection** option is on by default, and decides which nodes a creator works on:
 
-- **Write creators** (render, prerender, image): one selected node of any kind. A render group is connected below it; prerender and image groups are inserted between it and the nodes that followed it. More than one selected node, or none, stops the creator with an error. With **Use selection** off, the group is created on its own.
-- **Source (read)**: the selected Read nodes, each becoming its own `source` product, with the node's name appended to the product name. With **Use selection** off, every Read node in the script does.
-- **Camera (3d)**, **Model (3d)**, **Gizmo (group)**, **Silhouette Shapes**: one selected node of the matching kind, a Camera, a Scene, a Group, or a Roto or RotoPaint node. No such node in the selection, or more than one, stops the creator with an error. With **Use selection** off, the only node of that kind in the script is used, and a new Camera, Scene or Roto node is created when there is none.
+- **Write creators** (render, prerender, image): one selected node of any kind. A render group is connected below it; prerender and image groups are inserted between it and the nodes that followed it. With nothing selected, or with **Use selection** off, the group is created on its own. More than one selected node stops the creator with an error.
+- **Source (read)**: the selected Read nodes, each becoming its own `source` product, with the node's name appended to the product name. No Read node in the selection stops the creator with an error. With **Use selection** off, every Read node in the script does.
+- **Camera (3d)**, **Model (3d)**, **Gizmo (group)**, **Silhouette Shapes**: one selected node of the matching kind, a Camera, a Scene, a Group, or a Roto or RotoPaint node. With nothing selected, a new node is created. A selection without such a node, or with more than one, stops the creator with an error. With **Use selection** off, the only node of that kind in the script is used, and a new one is created when there is none.
 - **Nukenodes (backdrop)**: the selected nodes are wrapped in a new backdrop.
 
 The creator stores the product's data in a hidden knob of the node. The node's name is the product name: renaming the node renames the product, and a disabled node is not listed in the Publisher. The `workfile` product is stored on the script's root.
@@ -131,7 +131,7 @@ A write creator builds a Group node named after the product. Inside are an Input
 
 In the Publisher, each group has these attributes, depending on the creator's [instance attributes](settings.md#write-creator-instance-attributes):
 
-- **Render target**: **Local machine rendering**, **Use existing frames**, and with **Farm rendering** enabled, **Farm rendering** and **Use existing frames - farm**. The default comes from the creator's [Render target](settings.md#write-creator-render-target) setting. **Image (write)** always renders locally, from the frame set in its **Active frame** create option.
+- **Render target**: **Local machine rendering**, **Use existing frames**, and with the **Allow farm rendering (publish)** instance attribute, **Farm rendering** and **Use existing frames - farm**. The default comes from the creator's [Render target](settings.md#write-creator-render-target) setting. **Image (write)** always renders locally, from the frame set in its **Active frame** create option.
 - **Review**: the output gets review media. With **Conditional Reviewable**, the toggle is shown only for the listed task types.
 - **Slate Generation**: a slate frame is added before the sequence; it needs the [Slater addon](../slater/index.md).
 
@@ -143,20 +143,20 @@ The group's properties panel has these buttons:
 - **Render Local**: renders the write node; on an image group it renders the single frame.
 - **Read From Rendered**: creates a Read node (a DeepRead for a DeepWrite) next to the group, with the write node's colorspace and the rendered frame range. When nothing is rendered yet, the Read node points to the render path and a message asks to reload it after rendering.
 - **Clear Rendered**: deletes the files in the render folder of the write node.
-- **Render On Farm**: with the **Render On Farm** instance attribute, submits only this group to the farm without the regular publish: no review, no version check and no workfile version-up. The script is copied to a timestamped file in a `farm_submissions` folder next to it.
+- **Render On Farm**: with the **Render On Farm button (no publish)** instance attribute, submits only this group to the farm without the regular publish: no review, no version check, no new workfile version and no workfile version-up. The script is copied to a timestamped file in a `farm_submissions` folder next to it.
 
-The default render path, `{work}/renders/nuke/{product[name]}/{product[name]}.{frame}.{ext}` from the [Temporary rendering path template](settings.md#write-creator-temporary-rendering-path-template), has no version: each render overwrites the previous one in the work folder, and only a publish copies the frames into a new version. With custom staging directory profiles of the core addon, the render path follows the staging directory and its version is synced to the workfile version; the optional **Increment path in Write node** plugin in the [Integrators](settings.md#integrators) settings updates it after the workfile version-up.
+The default render path, `{work}/renders/nuke/{product[name]}/{product[name]}.{frame}.{ext}` from the [Temporary rendering path template](settings.md#write-creator-temporary-rendering-path-template), has no version: each render overwrites the previous one in the work folder, and only a publish copies the frames into a new version. With custom staging directory profiles of the core addon, the render path follows the staging directory and its version is synced to the workfile version, except when existing frames are published; the optional **Increment path in Write node** plugin in the [Integrators](settings.md#integrators) settings updates it after the workfile version-up.
 
 ### What a publish does
 
-- **Collect**: the frame range comes from the write node's limit range, or from the script. For `render` products the script's handles are taken off the range; other products keep the full range. Values of the Nuke metadata stream entering the write node, by default the `camera/` keys, become burnin keys. A TimeWarp node connected directly below the group is stored as retime data of the version. Each publish records which loaded products feed its nodes, and only those are checked by **Validate Outdated Containers**. Products of the base types listed in [Collect Sync Workfile Version](settings.md#collectors), by default `render`, `source`, `nukenodes`, `camera` and `gizmo`, take the workfile's version number.
-- **Validate**: the folder context, knob values (disabled by default), exposed knobs, the write node knobs against the settings, the Reformat inside the group against the script format, the existing frames, proxy mode, the script's frame range, handles, fps and resolution against the task, one output for backdrops and one Output node for gizmos. Most have a repair action; their defaults are in the [Validators](settings.md#validators) settings. Core's [shared validators](../core/pipeline.md#shared-validators), such as **Validate Version**, run as well.
+- **Collect**: the frame range comes from the write node's limit range, or from the script. With both existing-frames targets, it is the range of the frames found on disk. For `render` products the script's handles are taken off the range; other products keep the full range. Values of the Nuke metadata stream entering the write node, by default the `camera/` keys, become burnin keys. A TimeWarp node connected directly below the group is stored as retime data of the version. Each publish records which loaded products feed its nodes, and only those are checked by **Validate Outdated Containers**. Products of the base types listed in [Collect Sync Workfile Version](settings.md#collectors), by default `render`, `source`, `nukenodes`, `camera` and `gizmo`, take the workfile's version number.
+- **Validate**: the folder context, knob values (disabled by default), exposed knobs, the write node knobs against the settings, the Reformat inside the group against the script format, the existing frames, proxy mode, the frame range of the write node against the task or folder of the product, handles included, for `render` and `prerender` products, the script's frame range, handles, fps and resolution against the current task, whichever products are published, one output for backdrops and one Output node for gizmos. Most have a repair action; their defaults are in the [Validators](settings.md#validators) settings. Core's [shared validators](../core/pipeline.md#shared-validators), such as **Validate Version**, run as well.
 - **Extract**: the script is saved, then each render target is processed:
   - **Local machine rendering** renders the frame range with the write node.
   - **Use existing frames** collects the frames already on disk.
   - **Farm rendering** and **Use existing frames - farm** leave the render and the review to the farm.
 - **Review intermediates**: for a reviewable group, each baking stream of [Extract Review Intermediates](settings.md#extract-review-intermediates) reads the frames back, bakes the viewer input process and the baking colorspace, optionally reformats, and writes an intermediate file, by default an Apple ProRes 4444 `.mov` with timecode at the render resolution. The core addon converts it into the review outputs and burnins, see [Review media](../../pipeline/review-generation.md). For local and existing-frames targets this runs on the artist's machine. For both farm targets a baking script is saved and rendered on the farm, so **Use existing frames - farm** makes the review on the farm from frames that are already rendered.
-- **Slate**: for targets that are not farm targets, a node with `slate` in its name connected above the group is rendered as an extra frame before the first frame, with the publish comment and intent filled into its knobs as set in the [Extractors](settings.md#extractors) settings. The **Slate Generation** attribute instead marks the frames for the Slater addon.
+- **Slate**: for targets that are not farm targets, a node with `slate` in its name connected above the group is rendered as an extra frame before the first frame, with the publish comment filled into its knobs as set in the [Extractors](settings.md#extractors) settings. The **Slate Generation** attribute instead marks the frames for the Slater addon.
 - **Other products**: backdrops and gizmos are exported as `.nk`, cameras and models with a WriteGeo node, and Silhouette shapes as `.fxs`.
 - **Integrate**: after a successful publish, the next workfile version is saved, see [Integrators](settings.md#integrators).
 
@@ -177,7 +177,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 | **Load Clip** | `source`, `plate`, `render`, `prerender`, `review` image sequences and movies | A Read node, or a DeepRead; options set the frame range from the version, start at the workfile's start frame, re-create the retime of the version and choose the node type. |
 | **Load Image** | Still images of render, plate, image and other products | A Read node for one frame, chosen in the options. |
 | **Import Nuke Nodes** | Any `.nk` representation | The nodes, on a backdrop. |
-| **Load Precomp** | `workfile`, `nukenodes` | A Precomp node that references the published `.nk`. |
+| **Load Precomp** | `workfile`, `nukenodes` | A Precomp node that references the published `.nk`. With several write nodes in it, a panel asks which one is the output. |
 | **Load Gizmo**, **Load Gizmo - Input Process** | `gizmo` (and `lensDistortion` for the first) | The Group node; the input process variant connects it to `Viewer1` as its input process. |
 | **Load Effects - nodes**, **Load Effects - Input Process** | `effect`, for example from Hiero | A group with the effect's nodes, attached below the plate's Read node or set as the viewer's input process. |
 | **Load Alembic Camera**, **Load FBX Camera**, **Load USD Camera** | Cameras | A Camera node reading the file. |
@@ -185,6 +185,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 | **Load GeoImport**, **Load GeoReference** | Alembic and USD files | A GeoImport or GeoReference node. |
 | **Load OcioLook [nodes]** | `ociolook` | The nodes of the OCIO look. |
 | **Run matchmove script** | `matchmove` | Runs the published Python script. |
+| **Set frame range**, **Set frame range (with handles)** | `camera`, `animation`, `pointcache` and others | Nothing: sets the script's frame range to the one of the version. |
 
 A loaded Read node gets its colorspace from the file rules of the color settings, then from the [Read node rules](settings.md#imageio-assign-colorspace-to-read-nodes-via-rules), then from the colorspace the version was published with. The frame range includes the slate frame of a version that has one.
 
@@ -200,15 +201,15 @@ The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the A
 - **Repair Old Loaders**: converts Read nodes of the old `LoadSequence` and `LoadMov` loaders to **Load Clip** containers.
 - **Select Containers**: selects the nodes in the node graph.
 
-When a script is opened, and again when it is saved, the containers are colored by their state: green for the latest version, orange for an outdated one, red for an invalid container and yellow when the version is not found. On open, a pop-up reports outdated content, unless all outdated containers are locked, with a button that opens the Scene Inventory.
+When a product is loaded or updated, and for all containers when a script is opened or saved, the nodes are colored by their state: green for the latest version, orange for an outdated one, red for an invalid container and yellow when the version is not found. At the latest version, cameras are blue and precomps pink instead. On open, a pop-up reports outdated content, unless all outdated containers are locked, with a button that opens the Scene Inventory.
 
 ## Workfiles
 
-Scripts are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Work Files...**). Whether the last workfile or the tool opens at launch, and how workfiles are named, are core settings, see [Open last workfile on launch](../core/settings.md#workfiles-open-last-workfile-on-launch).
+Scripts are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Work Files...**). With a **Task in-use notification** profile of the [Power Pack](../power-pack/index.md), Nuke tells the artist when somebody else is working on the same task. Whether the last workfile or the tool opens at launch, and how workfiles are named, are core settings, see [Open last workfile on launch](../core/settings.md#workfiles-open-last-workfile-on-launch).
 
 ### New and opened scripts
 
-- **New script**: the [Workfile callbacks](settings.md#workfile-callbacks) settings apply the context's resolution, frame range and colorspace, then the [template builder](#workfile-templates) runs.
+- **New script**: the [Workfile callbacks](settings.md#workfile-callbacks) settings apply the context's resolution, frame range and colorspace, then the [template builder](#workfile-templates) runs. The empty script that **File > Close Comp** leaves gets the settings, and the template only with **Build Workfile Template on Close Comp**.
 - **Opened script**: the same callbacks, with their own switches in the settings, then the version check of the loaded containers. When the Workfiles tool opens a script that has an autosave file, a dialog asks whether to load the autosave instead.
 - **Every script**: Nuke's file browser gets **Project dir**, **Shot dir** and **Work dir** favorites, and when the Workfiles tool saves or opens a script, the script's project directory is set to its folder.
 - **Saved into another folder or task**: a dialog offers to reset the resolution, the frame range and fps, the colorspace, and to move the publish instances to the new context.
@@ -220,7 +221,7 @@ Scripts are opened and saved with the [Workfiles tool](../../pipeline/workfiles.
 The context values are read from the current task's attributes:
 
 - **Set Resolution**: uses a format named after the project, updating its width, height and pixel aspect or creating it, and sets it as the script format. A message lists missing values.
-- **Set Frame Range**: sets the fps and the script range including handles and locks it, sets the frame range of every Viewer to the range without handles and locks it, and stores the handles in the script.
+- **Set Frame Range**: sets the fps and the script range including handles and locks it, sets the frame range of every Viewer to the range without handles and locks it, moves the playhead to the first frame when it is outside that range, and stores the handles in the script.
 - **Set Colorspace**: see [Color management](#color-management).
 - **Apply All Settings**: runs the three.
 
@@ -230,7 +231,7 @@ The context values are read from the current task's attributes:
 
 ### Workfile templates
 
-The [templated workfile builder](../../pipeline/template-builder.md) builds a script from a template set in the [Templated workfile build](settings.md#templated-workfile-build) settings. In Nuke it runs for a new script, once at launch and then for every new script as the profile decides, and from **Build Workfile from template**. After a build, all context settings are applied.
+The [templated workfile builder](../../pipeline/template-builder.md) builds a script from a template set in the [Templated workfile build](settings.md#templated-workfile-build) settings. In Nuke it runs at launch and on **File > New Comp**, as the profile decides, and from **Build Workfile from template**, which applies all context settings after the build.
 
 The **Template Builder** submenu has **Build Workfile from template**, **Open template**, **Create Place Holder**, which opens the placeholder manager, and **Update Place Holder**, which edits the one selected placeholder. Nuke has create, load and Run Python Script placeholders.
 
@@ -250,7 +251,7 @@ When the [Nuke directory mapping](settings.md#nuke-directory-mapping) settings a
 
 How AYON chooses the OCIO config and the colorspaces is described in [Color management on launch](../../pipeline/color-management-on-launch.md) and [Color management in publishing](../../pipeline/color-management-in-publishing.md). **Set Colorspace**, and the workfile callbacks, change the script this way:
 
-- **Project Settings**: with an OCIO config from AYON, color management is set to OCIO and the config path to a custom path, with known root folders written as environment variables. When the path in the settings differs from the `OCIO` environment of the session, a message asks to restart Nuke. Without one, the color management mode and native config of the [Workfile](settings.md#workfile) settings are used. The working space, the 8-bit, 16-bit, log and float LUTs and the monitor LUTs come from the same settings.
+- **Project Settings**: with an OCIO config from AYON, color management is set to OCIO and the config path to a custom path, with known root folders written as environment variables. When the path in the settings differs from the `OCIO` environment of the session, a message asks to restart Nuke. Without one, the color management mode and native config of the [Workfile](settings.md#workfile) settings are used; when this Nuke version does not ship that config, a message lists the ones it has and the color settings of the script stay as they are. The working space, the 8-bit, 16-bit, log and float LUTs, the thumbnails and the monitor output come from the same settings; a colorspace that the current config does not have is skipped.
 - **Viewers**: every Viewer gets the viewer process of the [Viewer](settings.md#imageio-viewer) setting. A Viewer that does not take the value is replaced by a new one with the same inputs and knobs, which also gets the monitor output transform of [Monitor OUT](settings.md#imageio-monitor-out).
 - **Render groups**: the write node of each render group gets the knobs of the [Nodes](settings.md#nodes) settings, matched by creator and optionally by task type and product name; knobs exposed on the group keep their values.
 - **Read nodes**: a Read node whose path matches a [Read node rule](settings.md#imageio-assign-colorspace-to-read-nodes-via-rules) and has another colorspace is listed in a dialog, and the colorspaces are changed after confirmation.
@@ -261,7 +262,9 @@ Review intermediates are baked to the [baking target colorspace](settings.md#bak
 
 - **Validate Outdated Containers fails**: a loaded product that feeds a published node has a newer version. Update it in the Scene Inventory (the **Show Inventory** action opens it), lock its version, or switch the validator off when it is optional.
 - **Validate Version fails**: the product takes the workfile's version number (see [What a publish does](#what-a-publish-does)), and that version already exists. Save a higher workfile version, for example with **Version Up Workfile**, and publish again.
-- **Validate Rendered Frames fails**: **Use existing frames** is set but frames are missing. The repair actions render them locally or on the farm.
+- **Validate Frame Range fails**: the write node renders another range than the task has. The repair action limits the write node to the range of the task; for an intended custom range, switch the validator off on the product.
+- **Nuke reports that the native OCIO config is not available**: Nuke 17 no longer ships `aces_1.2`, the default of **Native OpenColorIO Config**. Choose a config this Nuke version has in the [Workfile](settings.md#workfile) settings, or enable the global color management.
+- **Validate Rendered Frames fails**: **Use existing frames** or **Use existing frames - farm** is set but frames are missing. The repair actions render them locally or on the farm.
 - **An FBX camera does not load**: Nuke 15 can fail to validate an FBX camera when Alembic and FBX cameras are mixed in one script, and the loader stops with an error. Reload the camera node by hand.
 - **Load Gizmo - Input Process or Load Effects - Input Process stops**: the loader needs a Viewer named `Viewer1`.
 

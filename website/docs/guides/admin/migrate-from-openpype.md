@@ -3,7 +3,7 @@ title: Migrating OpenPype projects
 sidebar_label: Migrating OpenPype projects (legacy)
 sidebar_class_name: addon-archived
 description: "Importing finished OpenPype 3 projects into AYON with the legacy OpenPype Import addon (ayon-openpype-import): its limitations, exporting a project with pack-project (from the executable, from source or from OpenPype's console), installing the addon and its service, importing on the OpenPype Import tab, and what is kept and lost, including how MongoDB IDs are converted to AYON IDs."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-openpype-import
   - https://github.com/ynput/ayon-openpype-import/blob/develop/package.py
@@ -90,7 +90,7 @@ Download the addon package from the [releases of ayon-openpype-import](https://g
 <Columns widths="55 45">
 <Column>
 
-Upload the package with **Upload Addons** on the [Bundles](../../reference/web-ui/studio/bundles.md) or [Addons](../../reference/web-ui/studio/addons.md) tab of Studio settings, and restart the server. Then add the addon version to a bundle, and use that bundle as the Production bundle. How a new addon version is put into use is described in [Adding an addon to production](../../reference/server/bundles.md#adding-an-addon-to-production).
+Upload the package with **Upload addons** on the [Bundles](../../reference/web-ui/studio/bundles.md) or [Addons](../../reference/web-ui/studio/addons.md) tab of Studio settings, and restart the server if the web app asks for it. Then add the addon version to a bundle, and use that bundle as the Production bundle. How a new addon version is put into use is described in [Adding an addon to production](../../reference/server/bundles.md#adding-an-addon-to-production).
 
 </Column>
 <Column>

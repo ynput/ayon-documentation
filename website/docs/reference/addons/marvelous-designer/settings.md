@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Marvelous Designer addon with their default values: prelaunch directories, creator plugins, extractors and the point cache loader scale."
 addon: marvelous_designer
 addon_repo: ayon-marvelous-designer
-addon_version: 1.1.4
+addon_version: 1.1.5
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-marvelous-designer/tree/1.1.4/server
+  - https://github.com/ynput/ayon-marvelous-designer/tree/1.1.5/server
 ---
 
 # Marvelous Designer addon settings
@@ -33,7 +33,7 @@ The `site-packages` folder of the Python of Marvelous Designer. The hook install
 </Setting>
 <Setting name="Plugins Directory" default="/Users/Public/Documents/MarvelousDesigner/Configuration/Plugins">
 
-The folder that holds `pluginSettings.json`. The hook adds the AYON plugin entry to that file, so that **ayon_plugins** appears in the plugin system of Marvelous Designer.
+The folder that holds `pluginSettings.json`. The hook adds the AYON plugin entry to that file, or updates an existing one, so that **ayon_plugins** appears in the plugin system of Marvelous Designer. The path can use `~` and environment variables, for example on Linux, where the folder is in the home folder of the user.
 
 </Setting>
 </Settings>

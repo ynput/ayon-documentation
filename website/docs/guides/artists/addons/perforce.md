@@ -30,7 +30,7 @@ You'll do both:
 - **Submit in Perforce** while you work, as often as you like. Only the people in the Unreal project see it.
 - **Publish in AYON** when something is ready for others.
 
-**Submit first, then publish.** If there are changes you haven't submitted, the publish stops. Click **Repair**, and choose for each file whether to submit or revert it.
+**Submit first, then publish.** If there are changes you haven't submitted, the publish stops. Click **Repair**, revert the files you don't want to keep, and submit the others with a message.
 
 ## Rendering on the farm
 

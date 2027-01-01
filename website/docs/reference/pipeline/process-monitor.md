@@ -1,7 +1,7 @@
 ---
 title: Process Monitor
 description: "The AYON Process Monitor of the Applications addon: the window that lists applications launched from AYON, shows their state and displays their redirected console output."
-verified: 2026-11-23
+verified: 2026-12-31
 ui_purpose: "Lists the applications launched through AYON, shows whether they still run, and displays their redirected console output."
 ui_location: "AYON tray menu > Admin > Process Monitor"
 sources:

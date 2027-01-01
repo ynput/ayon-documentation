@@ -35,7 +35,7 @@ The new node takes over the connections of the placeholder, so wire it the way y
 
 ![A placeholder connected in the node graph](assets/workflow-tutorials-06.webp)
 
-If a placeholder finds nothing to load, it stays in the script, so you can see what's still missing.
+If a placeholder finds nothing to load, it's skipped, and stays in the script unless your studio has it removed.
 
 ## Make your own
 

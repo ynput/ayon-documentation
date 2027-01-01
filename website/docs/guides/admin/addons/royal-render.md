@@ -42,7 +42,7 @@ Copy the content of the folder `ayon_royalrender/rr_root` of the addon into `RR_
 %LOCALAPPDATA%\Ynput\AYON\addons\royalrender_<version>\ayon_royalrender\rr_root
 ```
 
-The files add AYON as a render application to Royal Render, see [Files for RR_ROOT](../../../reference/addons/royal-render/index.md#files-for-rr_root). They expect the launcher in its default folder; if yours is somewhere else, change the paths in `Ayon.cfg`.
+The files add AYON as a render application to Royal Render, see [Files for RR_ROOT](../../../reference/addons/royal-render/index.md#files-for-rr_root). They expect the launcher in its default folder; if yours is somewhere else, change the paths in `Ayon.cfg`, in `render_apps/_install_paths`. For Linux nodes, change `ayon_console` to `ayon` there too, since the launcher has `ayon_console` on Windows only.
 
 Updating the addon in the bundle doesn't update these files. Copy them again when they have changed.
 

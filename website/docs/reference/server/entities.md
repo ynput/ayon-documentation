@@ -1,7 +1,7 @@
 ---
 title: AYON entities
 description: "How AYON entities are structured and relate: the six base entities from folder to representation with an example shot, the project hierarchy, the concepts around the entities, what each entity holds, where attributes live and how folders and tasks inherit them, types, statuses, links, lists and identifiers."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/schemas/schema.project.sql
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/integrate.py
@@ -114,7 +114,7 @@ Most entities share the same fields.
 
 ### Project
 
-A project is identified by its name, which can contain letters, digits and underscores only. It also has a project code and an optional label. A project marked **Library** is a library project that other projects load data from. A project holds its own attribute values, its anatomy and its settings. The anatomy defines the folder types, task types, statuses, tags, link types, roots and templates that the entities of the project can use.
+A project is identified by its name, which can contain letters, digits and underscores only. It also has a project code, which several projects can share, and an optional label. A project marked **Library** is a library project that other projects load data from. A project holds its own attribute values, its anatomy and its settings. The anatomy defines the folder types, task types, statuses, tags, link types, roots and templates that the entities of the project can use.
 
 ### Folder
 
@@ -132,7 +132,7 @@ A product belongs to a folder and has no task; the task is recorded on each of i
 
 ### Version
 
-A version is identified by its number within the product and is shown as `v001`. The number is an integer; a version with a negative number is the hero version of the product, shown as `HERO`. A product has at most one hero version. A version has an author, can refer to the task it was made in, and holds the attributes of the publish, such as `comment`, `intent`, `source` and `families`. See [Publishing](../pipeline/publishing.md).
+A version is identified by its number within the product and is shown as `v001`. The number is an integer; a version with a negative number is the hero version of the product, shown as `HERO`. A product has at most one hero version. A version has an author, can refer to the task it was made in, and holds the attributes of the publish, such as `comment`, `source` and `families`. See [Publishing](../pipeline/publishing.md).
 
 ### Representation
 
@@ -316,7 +316,7 @@ Every entity has an **active** flag. An inactive entity is kept in the project a
 
 ## Deleting
 
-Deleting an entity removes everything below it: a task takes its workfiles, a product its versions and their representations, a version its representations and a folder its child folders and tasks. A folder that still has products is not deleted unless the removal is forced. The task of a version is cleared when the task is deleted.
+Deleting an entity removes everything below it: a task takes its workfiles, a product its versions and their representations, a version its representations and a folder its child folders and tasks. A folder that still has products is not deleted unless the removal is forced, which managers, admins and users with **Allow force delete folders** in an access group of the project can do. The task of a version is cleared when the task is deleted.
 
 ## Related
 

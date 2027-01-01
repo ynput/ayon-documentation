@@ -4,18 +4,18 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Fusion addon with their default values: color management, local Fusion profile, hooks, Saver creators and local rendering."
 addon: fusion
 addon_repo: ayon-fusion
-addon_version: 0.4.4
+addon_version: 0.4.5
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-fusion/tree/0.4.4/server
+  - https://github.com/ynput/ayon-fusion/tree/0.4.5/server
 ---
 
 # Fusion addon settings
 
 <AddonInfo />
 
-The settings of the [Fusion addon](index.md) are in **Studio settings > Fusion**, and can be overridden per project in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The addon has no settings for its validators: which validators are optional is fixed (see the [validator table](pipeline.md#validators)).
+The settings of the [Fusion addon](index.md) are in **Studio settings > Fusion**, and can be overridden per project in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The addon has no settings for its validators: which validators are optional is fixed (see [Validators](pipeline.md#validators)).
 
 ## Color management (ImageIO)
 

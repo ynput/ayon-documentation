@@ -21,7 +21,7 @@ Batch Delivery needs a subscription that includes it, a Deadline farm and Nuke. 
 
 Open a [list](../work-with-lists.md) with the approved versions, or select them on the **Products** page.
 
-In the panel on the right, click **Submit Batch Delivery**.
+In the panel on the right, click **Batch Delivery Submit**.
 
 ![The delivery actions](assets/user-guide/user-guide-03.webp)
 

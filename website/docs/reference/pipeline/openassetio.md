@@ -1,7 +1,7 @@
 ---
 title: OpenAssetIO
 description: "How AYON relates to OpenAssetIO: the experimental AYON manager plugin that resolves ayon+entity:// URIs in applications that support OpenAssetIO, how it compares to the AYON USD resolver, what works today, and how AYON tools could map onto the native actions of an application with full OpenAssetIO support."
-verified: 2026-12-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-openassetio-manager-plugin/blob/develop/README.md
   - https://github.com/ynput/ayon-openassetio-manager-plugin/blob/develop/plugin/ayon_openassetio_manager/manager_interface.py

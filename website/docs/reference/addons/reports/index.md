@@ -11,7 +11,7 @@ addon_surfaces: [frontend, server, settings]
 addon_requires: {server: ">=1.17.3"}
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-11-29
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-reports/tree/1.0.0
 ---

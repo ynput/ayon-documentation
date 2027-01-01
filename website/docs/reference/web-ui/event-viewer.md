@@ -1,7 +1,7 @@
 ---
 title: Event Viewer
 description: "The Event Viewer page of the AYON web app: the stream of server events as a table or a timeline, the filters panel and the search and filter bar (type, severity, status, topic, project, user, date and entity), saved views, the event details with related and surrounding events and the restart action, live updates, keyboard and mouse controls, shareable links and the event statuses."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Shows what happens on the server, as a table or a timeline, so managers and admins can see who changed what and find out why a job or service failed."
 ui_location: "App menu > Event Viewer"
 ui_url: /events
@@ -78,13 +78,14 @@ Selecting an event opens its details on the right.
 | **Status** | The status, see [Statuses](#statuses). **Restart** is shown for finished, aborted and failed events that are not log messages, see [Restart an event](#restart-an-event). |
 | **Project** | The project, with buttons to open it and to filter by it. |
 | **Source** | The user and the sender (the id of the client or service that sent the event), with a button to filter by the user. |
+| **ID** | The id of the event, with a button to copy it. |
 | **Entity** | The folder, task, version or other entity the event is about, with its path. For reviewable events, the version. **Entity timeline** shows all events of this entity (admins only). |
 | **Message**, **Traceback** | Shown when the event carries a message or a traceback, as log errors and failed jobs do. |
 | **Related events** | **Depends on**: the event this one was created for, for example the source event of a service job. **Dependent events**: the events created for this one (admins only). Clicking one selects it. |
 | **Surrounding events** | The events just before and after this one, ignoring the filters. It shows what else happened at the same moment. |
 | **Summary & payload**, **Raw event** | Expandable JSON views of the event data and of the whole event record. |
 
-An event that no longer exists shows **Event not found**.
+An event that no longer exists, or is outside the event history, shows **Event not found**.
 
 ### Restart an event
 
@@ -132,9 +133,9 @@ Type, topic and severity add up: choosing **Entity** and **Error** shows entity 
 
 ![The search and filter bar opened, with Type, Severity, Status, Topic, Project, User, Date, Entity and Hide logs](assets/event-viewer/search-filter.png)
 
-The bar at the top holds the same filters as chips, so they stay visible while the panel is hidden. Clicking it lists **Type**, **Severity**, **Status**, **Topic**, **Project**, **User**, **Date**, **Entity** (admins) and **Hide logs**. **Date** also offers calendar ranges, such as today, yesterday, this week or last month, and a custom range.
+The bar at the top holds the same filters as chips, so they stay visible while the panel is hidden. Clicking it lists **Type**, **Severity**, **Status**, **Topic**, **Project**, **User**, **Date**, **Event ID**, **Entity** (admins) and **Hide logs**. **Date** also offers calendar ranges, such as today, yesterday, this week or last month, and a custom range.
 
-Typed text searches the topic, project, user and description of the events. Words shorter than three characters are ignored; all other words must match.
+Typed text searches the topic, project, user and description of the events. Words shorter than three characters are ignored; all other words must match. An event id typed or pasted into the bar finds that event.
 
 ### Views
 

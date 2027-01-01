@@ -11,7 +11,7 @@ A sculpt usually goes out more than once: a light version for rigging, and a den
 
 ## Publish a model
 
-**Create the product.** Select the subtool, open **AYON → Create** and choose **Model**.
+**Create the product.** Select the subtool, open **AYON → Publish...** and choose **Model** on the **Create** tab.
 
 ![Creating a model](../assets/zbrush/zbrush-07.webp)
 
@@ -27,8 +27,8 @@ The **workfile** is always in the list. Leave it on when someone else needs to c
 
 ## Load a mesh
 
-Open **Load**, find the model and choose **Mesh Loader**. It reads Alembic, FBX, OBJ and Maya files.
+Open **Load...**, find the model and choose **MeshLoader**. It reads Alembic, FBX, OBJ and Maya files.
 
 ![Loading a mesh](../assets/zbrush/zbrush-08.webp)
 
-When modeling publishes a newer base mesh, open **Manage** and update it.
+When modeling publishes a newer base mesh, open **Manage...** and update it.

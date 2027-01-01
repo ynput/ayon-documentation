@@ -19,7 +19,7 @@ To use DaVinci Resolve with AYON:
 3. [Install Python for DaVinci Resolve](#install-python-for-davinci-resolve) on every workstation, with PySide6 and OpenTimelineIO.
 4. [Set the DaVinci Resolve executable in the Applications addon](#set-the-davinci-resolve-executable-in-the-applications-addon).
 5. [Set the Python folder of DaVinci Resolve](#set-the-python-folder-of-davinci-resolve) in the environment of the application. Resolve doesn't launch without it.
-6. [Choose the tasks that offer DaVinci Resolve](#choose-the-tasks-that-offer-davinci-resolve) in the Applications Filters.
+6. [Choose the tasks that offer DaVinci Resolve](#choose-the-tasks-that-offer-davinci-resolve) in the Applications Filters. By default, every task does.
 7. [Allow external scripting in DaVinci Resolve](#allow-external-scripting-in-davinci-resolve) on every workstation.
 
 ## Add the DaVinci Resolve addon to the production bundle
@@ -93,7 +93,7 @@ The [DaVinci Resolve entry](../../../reference/addons/applications/settings.md#r
    ```
 
 2. Right-click the title of the variant **stable** and choose **Paste**.
-3. Change the paths to yours, and click **Save Changes**.
+3. Change the paths to yours, and click **Save changes**.
 
 The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -120,7 +120,7 @@ Change the paths to the Python with PySide6 and OpenTimelineIO: the folder that 
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the DaVinci Resolve variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use DaVinci Resolve. DaVinci Resolve isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the DaVinci Resolve variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use DaVinci Resolve. Without a matching profile, DaVinci Resolve isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Allow external scripting in DaVinci Resolve
 

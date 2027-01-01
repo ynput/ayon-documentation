@@ -3,7 +3,7 @@ title: AYON GraphQL API
 sidebar_label: GraphQL API
 description: "The GraphQL API of the AYON server: what it is for, that it is read-only, trying it in the GraphQL Explorer with its Docs and Explorer panels, and a first query."
 toc_max_heading_level: 5
-verified: 2026-11-12
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/graphql/__init__.py
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ExplorerPage.jsx

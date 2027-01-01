@@ -1,14 +1,14 @@
 ---
 title: Hiero addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON Hiero addon with their default values: path mappings, color management, the Create Shot Clip creator, loaders, clip effects collection and the scripts menu."
+description: "Reference of the settings of the AYON Hiero addon with their default values: path mappings, color management, the Create Shot Clip creator, loaders, clip effects collection, rendered plate outputs and the scripts menu."
 addon: hiero
 addon_repo: ayon-hiero
-addon_version: 0.6.7
+addon_version: 0.7.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-hiero/tree/0.6.7/server/settings
+  - https://github.com/ynput/ayon-hiero/tree/0.7.0/server/settings
 ---
 
 # Hiero addon settings
@@ -210,6 +210,35 @@ Handle at the start of the clip.
 Handle at the end of the clip.
 
 </Setting>
+<Setting name="Product task assignment">
+
+Preselects the task of new plate and audio products from the task tags on the shot's clip. A task picked by the artist is kept.
+
+<Settings>
+<Setting name="Preselect task" default="Disabled">
+
+Without it, no task is preselected, and products are published to the shot folder unless the artist picks a task.
+
+</Setting>
+<Setting name="Default tasks" default="Empty list">
+
+<Settings>
+<Setting name="Product base type" default="Plate (and its effects)">
+
+**Plate (and its effects)** or **Audio**.
+
+</Setting>
+<Setting name="Default task" default="Empty">
+
+A task name, or a regex that matches the whole name, such as `comp.*`, without regard to case. The first task tag that matches is preselected.
+
+</Setting>
+</Settings>
+
+</Setting>
+</Settings>
+
+</Setting>
 </Settings>
 
 ### Collect Shot Clip instances
@@ -294,6 +323,78 @@ Names of the effect tracks that belong to the group.
 </Settings>
 
 </Setting>
+<Setting name="Extract Product Resources" id="publish-extract-product-resources">
+
+Renders representations of plate products during the publish. Without a matching profile, the original media of the clip is published.
+
+<Settings>
+<Setting name="Render with" default="Single Render Process">
+
+**Single Render Process** or **Frame Server**, which renders image sequences in parallel. Movies always use a single render process.
+
+</Setting>
+<Setting name="Profiles" default="Empty list">
+
+Matched by the task the product is published to.
+
+<Settings>
+<Setting name="Task types" default="Empty list" />
+<Setting name="Task names" default="Empty list" />
+<Setting name="Publish clip's original media" default="Disabled">
+
+Publish the original media next to the rendered outputs, instead of replacing it.
+
+</Setting>
+<Setting name="Output definitions" default="Empty list">
+
+One representation is rendered for each output. A profile needs at least one, and the representation names must be unique.
+
+<Settings>
+<Setting name="Representation name" default="Empty">
+
+Empty uses the file extension.
+
+</Setting>
+<Setting name="Tags" default="Empty list">
+
+Tags of the representation. With `review`, the output gets review media.
+
+</Setting>
+<Setting name="Custom tags" default="Empty list">
+
+For filtering in the review outputs of the core addon.
+
+</Setting>
+<Setting name="File type" default="OpenEXR">
+
+**OpenEXR**, **DPX**, **TIFF**, **PNG**, **JPEG** or **QuickTime (mov)**.
+
+</Setting>
+<Setting name="Codec settings" default="Empty list">
+
+A **Key** and a **Value** for each codec setting of the file type, as in the export dialog of Hiero, for example `datatype` `16 bit half` for OpenEXR.
+
+</Setting>
+<Setting name="Output colorspace" default="Empty">
+
+Empty uses the default of the Hiero project for the file type.
+
+</Setting>
+<Setting name="With handles" default="Enabled" />
+<Setting name="Bake soft effects" default="Disabled">
+
+Render the soft effects of the clip into the files. Retimes are never baked.
+
+</Setting>
+</Settings>
+
+</Setting>
+</Settings>
+
+</Setting>
+</Settings>
+
+</Setting>
 </Settings>
 
 ## Scripts menu definition
@@ -341,18 +442,6 @@ A sub-menu with a **Title** and a list of **Items**. Each item is an **Action**,
 
 </Setting>
 </Settings>
-
-</Setting>
-</Settings>
-
-## Filters
-
-<SettingLocation uri="ayon+settings://hiero/filters" scope="studio project" />
-
-<Settings prefix="filters">
-<Setting name="Filters" id="filters-list" default="Empty list">
-
-A list of named filters, each with a **Name** and an **Active** switch (enabled by default). The Hiero integration does not read this setting.
 
 </Setting>
 </Settings>

@@ -1,7 +1,7 @@
 ---
 title: Upload version
 description: "The Create new version dialog of the AYON web app, which creates a version from media files uploaded in the browser: where it opens, the product name, product type, version and task fields and how they are prefilled, the reviewable files, what it creates, the direct upload by dropping files on the details panel, and the permissions it needs."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Creates a version from media files uploaded in the web app, without the pipeline tools."
 ui_location: "Details panel > More actions > Upload version, or dropping files on the details panel; right-click menus of the project pages"
 ui_access: "Users who can open the project and create products and versions in it"
@@ -37,10 +37,10 @@ The title is **Create new version - Folder**, **Create new version - Task** or *
 | Field | Description |
 |---|---|
 | **Product Name** | Name of the product. Typing the name of an existing product of the folder adds the version to that product, and the field shows **Matched existing product (latest: v&lt;nnn&gt;)** or **Matched existing product (no versions)**. Hidden when the dialog is opened for a product or version. |
-| Existing products button | Next to the name (tooltip **Browse existing products**). Lists the products of the folder and fills in the name. Disabled when the folder has none. |
+| Existing products button | Next to the name (tooltip **Browse existing products**). Lists the products of the folder and fills in the name. Disabled when the folder has none (**This folder has no products yet**). |
 | Prefix note | **We recommend prefixing with "&lt;product type&gt;".** with an **Apply prefix** link, shown while the name does not start with the product type and matches no product. **Apply prefix** turns `lightingCheck` into `renderLightingCheck`. Changing **Product Type** also changes a name that starts with the previous type. |
 | **Product Type** | Product type of a new product, from the product types of the project. Hidden when the dialog is opened for a product or version, and while the name matches an existing product. |
-| **Version** | Version number. Cannot be lower than the latest version of the product. |
+| **Version** | Version number. Must be higher than the latest version of the product. |
 | **Task** | Optional task the version is linked to, shown as folder path and task name. Clicking it opens a task picker; the close button removes the link. Without a task, the field shows **Link task**. |
 | **Reviewable files** | Upload area (**Drop or click to upload**) that takes any number of files. Files added before the version exists are listed as cards with **Waiting for upload** and a remove button. |
 
@@ -69,7 +69,7 @@ The title is **Create new version - Folder**, **Create new version - Task** or *
 |---|---|
 | Product | When the name matches no product of the folder, a new product with the name and **Product Type**. Otherwise the existing product is used. A product name may contain letters, digits, underscores, dots and dashes, and must not start or end with a dot or dash. |
 | Version | A new version with the number from **Version**, linked to the **Task** when one is set, with the signed-in user as author. **Created new version** confirms it. |
-| Reviewables | The waiting files are uploaded to the version. Each reviewable gets the file name without its extension as label. An image also becomes the thumbnail of the version. |
+| Reviewables | The waiting files are uploaded to the version. Each reviewable gets the file name without its extension as label. The first image or video also gives the version its thumbnail. |
 
 After the version is created, the fields are locked and the upload area stays active: files added now go straight to the new version. The dialog closes when all uploads have finished, or right away when no files were added. A failed upload is reported in a message and leaves the dialog open. A version without files can get reviewables later in the **Files** tab of its details panel.
 
@@ -80,7 +80,7 @@ After the version is created, the fields are locked and the upload area stays ac
 | Processing | Uploads need no local installation or addon. The files are processed and stored on the AYON server. |
 | Storage location | The files are kept in the storage of the AYON server for the project. They are not written to the local or network storage defined in the project anatomy, so pipeline tools in an application cannot load them. To keep versions in the pipeline storage, publish them with the [Tray Publisher](../../addons/traypublisher/index.md) instead. |
 | Product types | Any product type can be chosen. The default is `review`. |
-| File types | Video or image files. For smooth playback the files must be in a format the browser plays; see [Supported formats](../web-viewer.md#supported-formats). Files are not converted on upload. |
+| File types | Any file; only videos and images can be played in the browser. For smooth playback the files must be in a format the browser plays; see [Supported formats](../web-viewer.md#supported-formats). Files are not converted on upload. |
 
 ## Controls and interactions
 
@@ -94,8 +94,8 @@ After the version is created, the fields are locked and the upload area stays ac
 | [Details panel](../details-panel.md), **More actions** | **Upload version**. Shown when one entity other than a representation is shown. |
 | Details panel, dragging files over it | Drop zone **Upload version**. The dropped files wait in the dialog. |
 | Details panel, right-click on the thumbnail | **Upload version**. Opens a file picker; the chosen files wait in the dialog. |
-| [Project overview](../production-tracking/overview.md), right-click menu of a folder or task | **Upload Version** |
-| [Slicer](../slicer.md), right-click menu of the hierarchy | **Upload version**, for a folder or task |
+| [Project overview](../production-tracking/overview.md), right-click menu of a folder or task | **Upload version** |
+| [Slicer](../slicer.md), right-click menu of the hierarchy | **Upload version**, for a folder |
 | [Products and versions](../production-tracking/products.md), right-click menu in table and grid view | **Upload version**, for one product or version. Disabled with several selected. |
 | [Browser](../production-tracking/browser.md), right-click menu of the folder hierarchy, the task list and the products | **Upload version**, for one selected folder, task or product |
 | [Workfiles](../production-tracking/workfiles.md), right-click menu of the task list | **Upload version**, for one selected task |

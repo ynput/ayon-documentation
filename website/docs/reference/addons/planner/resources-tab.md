@@ -4,16 +4,16 @@ sidebar_label: Resources tab
 description: "The Resources tab that the Planner addon adds to the AYON dashboard: the table of resources that can be booked, person resources and their visibility, filtering and editing, and the attributes, resource types and booking statuses of the Planner with attribute access."
 addon: planner
 addon_repo: ayon-server-production-planner
-addon_version: 2.4.0
+addon_version: 2.5.0
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 ui_purpose: "Manages the resources that can be booked on the Plan, and the attributes, resource types and booking statuses of the Planner."
 ui_location: "Home > Resources"
 ui_url: /dashboard/resources
 ui_access: "Every user, with a license that includes the Planner; admins and managers edit resources and the Attributes mode"
 sources:
-  - https://github.com/ynput/ayon-server-production-planner/tree/2.4.0/frontend/src/Pages/Resources
+  - https://github.com/ynput/ayon-server-production-planner/tree/2.5.0/frontend/src/Pages/Resources
 ---
 
 # Resources tab
@@ -43,7 +43,7 @@ Admins and managers get an **Attributes** mode on the page with lists for attrib
 | Data types | The AYON attribute types: `string`, `integer`, `float`, `boolean`, `datetime`, `list_of_strings`, `list_of_integers`, `list_of_any`, `list_of_submodels` and `dict`. An enum can be fixed options or resolved from a server enum such as `taskTypes`. |
 | Default attributes | **Department** (resource and event scopes, with Animation, Lighting, Layout options), **Task Types**, **Effort**, **Billable** (event scope), **Duration** (resource scope, float). Created only when missing. |
 | Attribute access | In the **Access** section of an attribute: **No access** (hidden), **Viewer** (read-only) or **Editor** for everyone, users or access groups. With no rules, everyone is an editor. Managers and admins always have full access. For example, a rate attribute can be hidden from everyone, visible to supervisors and editable by producers. |
-| Resource types | Label, icon, color, order. Deleting a type that resources use is refused by the database. |
+| Resource types | Label, icon, color, order. A type that resources use can't be deleted: move them to another type first. Deleting a type removes it from the scopes of the attributes. |
 | Booking statuses | Label, color, icon, order, **confirmed** flag (any number of statuses can be confirmed) and one **default** status applied to new events. New installs have **Confirmed** (confirmed), **Tentative** (default), **Pencil** and **Pencil 2**. |
 
 ## Controls and interactions

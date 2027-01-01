@@ -12,7 +12,7 @@ To use 3ds Max with AYON:
 
 1. [Add the 3ds Max addon to the production bundle](#add-the-3ds-max-addon-to-the-production-bundle).
 2. [Set the 3ds Max versions in the Applications addon](#set-the-3ds-max-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer 3ds Max](#choose-the-tasks-that-offer-3ds-max) in the Applications Filters.
+3. [Choose the tasks that offer 3ds Max](#choose-the-tasks-that-offer-3ds-max) in the Applications Filters. By default, every task does.
 4. [Render 3ds Max on Deadline](#render-3ds-max-on-deadline), if you use it.
 
 ## Add the 3ds Max addon to the production bundle
@@ -56,7 +56,7 @@ To add a version, for example 3ds Max 2026:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 `3DSMAX_VERSION` in the environment has to be the version of the variant. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -64,7 +64,7 @@ To add a version, for example 3ds Max 2026:
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the 3ds Max variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use 3ds Max. 3ds Max isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the 3ds Max variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use 3ds Max. Without a matching profile, 3ds Max isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Render 3ds Max on Deadline
 

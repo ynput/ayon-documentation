@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Blender: the AYON menu, the products Blender creates, the extractors and validators, loading, linking and version locks, workfiles and context changes, templated workfile build, scene and render setup, color management and troubleshooting."
 addon: blender
 addon_repo: ayon-blender
-addon_version: 1.1.13
+addon_version: 1.1.14
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-blender/tree/1.1.13
+  - https://github.com/ynput/ayon-blender/tree/1.1.14
 ---
 
 # Blender pipeline
@@ -93,7 +93,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
   - `render`: the rendered images, rendered locally during the publish, or on the farm, see [Farm rendering](#farm-rendering).
   - `review`: a viewport playblast and a thumbnail.
 
-  The images used by materials are packed into the published `.blend`, when [Pack Textures](settings.md#extractors) is on (the default). Only the published file gets them; the open scene is left as it is.
+  The images used by materials are packed into the published `.blend`, when [Pack Textures](settings.md#extractors) is on (the default). Only the published file gets them; the open scene is left as it is. Blender can't pack image sequences and movies, so the published file refers to those on disk.
 - **Integrate**: **Increment Workfile Version** saves the workfile as the next version after a publish, for the product base types and the farm renders it covers.
 
 ### Validators
@@ -107,6 +107,7 @@ Whether a validator runs, can be skipped or is selected by default is set in the
 - **Camera**: **Zero Keyframe** fails when a camera has no keyframe at frame 0.
 - **Action**: **No Action** fails when the objects have no action with animation data.
 - **Look**: **No Material** fails when the objects have no material, and **Validate No Linked Object** when an object is linked from another file.
+- **USD**: **USD No Packed Images** fails when a material uses a packed image, because the published USD would point to a texture file that doesn't exist. Its repair action unpacks the images to a `textures` folder next to the workfile, which has to be saved first.
 - **Render**: **Validate Render Camera Is Set** fails without a renderable camera. **Validate Render Inputs** fails when an image slot of the compositor **File Output** node isn't connected, **Validate Scene Output** when the render output path of the scene is empty, and **Validate Output Paths** when the output paths of the File Output node aren't valid. **Validate Render No Compositing** fails when **Post Processing > Compositing** is off, because the render workflow relies on the compositor nodes. **Validate Renderlayer Active** fails when the view layers aren't in the state the render instances expect. **Validate Existing Frames** fails when files are missing for a local render that uses existing frames.
 
 ### Farm rendering
@@ -131,7 +132,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 | **Load Layout** | Layout, for example published from Unreal | `.json` |
 | **Load Audio** | Audio | `.wav` |
 | **Load in Compositor** | Render, image, plate | Images |
-| **Load to Shader Editor** | Render, texture, image, plate | Images |
+| **Load to Shader Editor** | Render, texture, image, plate; several images loaded at once with **New Material** go into one new material | Images |
 
 ### Scene Inventory and version locks
 
@@ -153,9 +154,9 @@ Scenes are opened and saved with the [Workfiles tool](../../pipeline/workfiles.m
 
 The [templated workfile builder](../../pipeline/template-builder.md) builds a scene from a template set in the [Templated workfile build](settings.md#templated-workfile-build) settings. Profiles select the template by task, folder and other filters. A template can be applied when Blender is launched without an existing workfile, to every new empty scene, or from the **Templated Workfile** menu, and it can save the first workfile version. Placeholders can be created, updated, or kept after the build.
 
-The **Templated Workfile** submenu has **Create First Workfile from Template**, **Build Workfile from Template**, **Open Template**, **Create Placeholder** and **Update Placeholder**. The script fields of the Run Python Script placeholder have Python syntax highlighting with core 1.10.8 or newer.
+The **Templated Workfile** submenu has **Create First Workfile from Template**, **Build Workfile from Template**, **Open Template**, **Create Placeholder** and **Update Placeholder**. The placeholder types are **Run Python Script** and **Set Context Settings**; Blender has none to load or create products. The script fields of the Run Python Script placeholder have Python syntax highlighting with core 1.10.8 or newer.
 
-<!-- screenshot: the placeholder dialog of a Blender load placeholder -->
+<!-- screenshot: the placeholder dialog of a Blender Run Python Script placeholder -->
 
 ## Scene setup
 

@@ -4,15 +4,15 @@ sidebar_label: Slate Editor
 description: "The Slate Editor of the AYON Slater addon: a desktop tool that designs slate layouts on a canvas with text, lines, images, color bars and rectangles, the Selected Item and Preferences panel, template keys with suggestions and preview, the Apply Colorspace option of images, the File, Edit and View menus, the toolbar and the keyboard shortcuts."
 addon: slater
 addon_repo: ayon-slater
-addon_version: 1.0.7
+addon_version: 1.0.8
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-03
+verified: 2026-12-31
 ui_purpose: "Designs slate layouts on a canvas, previews them with the data of a context, and uploads them to the AYON server as slate templates."
 ui_location: "Web action Slate Editor (category Desktop tools) on a project, folder or task; the same action in the Launcher window"
 ui_access: "Every user who can open the project"
 sources:
-  - https://github.com/ynput/ayon-slater/tree/1.0.7/client/ayon_slater/slate_editor
+  - https://github.com/ynput/ayon-slater/tree/1.0.8/client/ayon_slater/slate_editor
 ---
 
 # Slate Editor

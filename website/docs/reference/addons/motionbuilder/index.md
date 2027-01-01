@@ -6,13 +6,13 @@ description: "The AYON integration for Autodesk MotionBuilder: requirements, the
 addon: motionbuilder
 addon_repo: ayon-motionbuilder
 addon_category: 3d-applications
-addon_version: 0.2.2
+addon_version: 0.2.3
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">0.3.2"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-motionbuilder/tree/0.2.2
+  - https://github.com/ynput/ayon-motionbuilder/tree/0.2.3
   - https://github.com/ynput/ayon-motionbuilder/releases
 ---
 

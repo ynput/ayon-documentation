@@ -15,9 +15,9 @@ Open **AYON → Load...**. Find the shot or asset on the left, and the product i
 
 ![The Loader window](../../../reference/pipeline/assets/loader/browser-table.webp)
 
-You normally get the latest version. For another one, double-click the version number and choose it before you load.
+You normally see the latest version of each product. For an older one, remove **Version: Latest** from the filter bar, and all the versions are listed.
 
-**Too much in the list?** Filter it by product type, for example to see only cameras. **Something is missing?** Refresh the list, as it doesn't do that by itself.
+**Too much in the list?** Filter it by product type, for example to see only cameras. **Something is missing?** Check the filter bar first, then click **Refresh**.
 
 You can also load from **library projects**, where studios keep the things that are used in every show.
 
@@ -35,13 +35,13 @@ In a big scene, show only the outdated items, or search by name. Remember to tur
 
 ## Swap one thing for another
 
-To replace the oak with an elm, you don't need to delete and load. Select it in **Manage...** and choose **Switch**. Pick another asset, another product or another format, and it takes the old one's place.
+To replace the oak with an elm, you don't need to delete and load. Right-click it in **Manage...** and choose **Switch Folder**. Pick another asset, another product or another format, and it takes the old one's place.
 
 The other asset must have what you ask for. If the elm was never published as Alembic, AYON won't let you confirm.
 
 ## Follow the hero version
 
-Some studios also keep a **hero** version, shown in square brackets such as `[v003]`. It always points to the version that's considered the good one. Load it if you always want that one, and don't care about the number.
+Some studios also keep a **hero** version. It always points to the version that's considered the good one. To find it, set the **Version** filter to **Hero**: it's shown with a star, such as `★ (v003)`. Load it if you always want that one, and don't care about the number.
 
 ## Dress your models
 

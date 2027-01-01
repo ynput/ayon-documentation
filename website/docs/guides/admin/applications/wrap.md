@@ -12,7 +12,7 @@ To use Wrap with AYON:
 
 1. [Add the Wrap addon to the production bundle](#add-the-wrap-addon-to-the-production-bundle).
 2. [Set the Wrap versions in the Applications addon](#set-the-wrap-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer Wrap](#choose-the-tasks-that-offer-wrap) in the Applications Filters.
+3. [Choose the tasks that offer Wrap](#choose-the-tasks-that-offer-wrap) in the Applications Filters. By default, every task does.
 4. [Add the Tray Publisher addon to the production bundle for Wrap](#add-the-tray-publisher-addon-to-the-production-bundle-for-wrap). Wrap files are published from it.
 5. [Set a Wrap template](#set-a-wrap-template).
 
@@ -57,7 +57,7 @@ To add a version, for example Wrap 2024:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 `WrapCmd` has to be next to the Wrap executable: publishing computes the Wrap file with it. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -65,7 +65,7 @@ To add a version, for example Wrap 2024:
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Wrap variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Wrap. Wrap isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Wrap variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Wrap. Without a matching profile, Wrap isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Add the Tray Publisher addon to the production bundle for Wrap
 
@@ -75,7 +75,7 @@ Wrap files are published with the [Tray Publisher](../../../reference/addons/tra
 
 <SettingLocation uri="ayon+settings://wrap/workfile_builder" scope="studio project" />
 
-[Prepare a template](../../artists/dcc/wrap/prepare-a-template.md), and add it under **Custom Templates** for the task types that use it. See [Workfile builder](../../../reference/addons/wrap/settings.md#workfile-builder).
+[Prepare a template](../../artists/dcc/wrap/prepare-a-template.md), add it under **Custom Templates** for the task types that use it, and turn on **Create first workfile**. Without that switch, the template isn't used. See [Workfile builder](../../../reference/addons/wrap/settings.md#workfile-builder).
 
 ## Learn more
 

@@ -15,7 +15,7 @@ AYON adds a menu to Blender, where you save your files, publish your work and br
 
 Start Blender from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**. It also sets the frame rate, the resolution and the frame range of your shot.
 
-Save your scene with **AYON → Work Files...** and **Save As**. AYON takes care of the folder and the file name. For quick saves in between, Ctrl+S is fine.
+Save your scene with **AYON → Work Files...** and **Save as**. AYON takes care of the folder and the file name. For quick saves in between, Ctrl+S is fine.
 
 Now publish something. Select Suzanne, open **AYON → Create...**, choose **Model** and click **Create**. Then click **Publish**, and you have version 1 of your model. What you publish is called a **product**, and each publish adds a new version of it.
 

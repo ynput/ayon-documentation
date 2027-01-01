@@ -10,7 +10,7 @@ addon_version: 0.3.0
 addon_surfaces: [frontend]
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-nodegraph/tree/0.3.0
 ---

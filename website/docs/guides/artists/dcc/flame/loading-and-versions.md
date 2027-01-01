@@ -13,7 +13,7 @@ Loaded media comes into Flame as an **OpenClip**: one clip that knows all its ve
 
 Open **AYON → Load...** and right-click what you need:
 
-- **Load as clip** puts it in a reel in the **AYON Reels**.
+- **Load as clip** puts it in a reel in the **AYON_Reels**.
 - **Load as clip to current batch** puts it in a reel of the batch you're in.
 
 ![Loading a clip into Flame](assets/flame-08.webp)

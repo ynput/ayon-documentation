@@ -1,7 +1,7 @@
 ---
 title: Addon services
 description: "Addon services in AYON for administrators: what a service is and why some addons need one, where services come from (a Docker image named by the addon), and the ways to run them: from the Services page with the AYON Service Host (ASH), or as a container managed outside AYON, for example with Docker Compose or Portainer, with what such a container needs."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ash/blob/main/ash/services.py
   - https://github.com/ynput/ash/blob/main/ash/config.py
@@ -61,6 +61,7 @@ A studio that already manages its containers, for example with Docker Compose, P
 | `AYON_ADDON_NAME`, `AYON_ADDON_VERSION` | The addon and the addon version the service belongs to |
 | `AYON_SERVICE_NAME` | A name for this service instance |
 | `AYON_DEFAULT_SETTINGS_VARIANT` | Optional: `staging` or a Dev bundle name, to read those settings instead of `production` |
+| `AYON_USE_STAGING` | Optional: `1` together with the `staging` variant, for a service that starts the AYON launcher, which then uses the Staging bundle |
 
 Plus the variables the service itself documents, such as the credentials of a tracker. Such a container does not appear on the Services page, and AYON does not start, stop or update it: the studio's tools do, also when the addon version changes.
 
@@ -79,7 +80,7 @@ Services do not follow the bundle by themselves, whether they run with ASH or ou
 
 ## Settings
 
-A service reads the settings of its addon from the server, in the `production` variant unless another variant is set for it. On the Services page the variant is chosen when the service is created. See [Settings](settings.md#variants).
+A service reads the settings of its addon from the server, in the `production` variant unless another variant is set for it. On the Services page the variant is chosen when the service is created or edited. With **Staging**, the service also gets `AYON_USE_STAGING=1`, so an AYON launcher that it starts uses the Staging bundle. See [Settings](settings.md#variants).
 
 ## Related
 

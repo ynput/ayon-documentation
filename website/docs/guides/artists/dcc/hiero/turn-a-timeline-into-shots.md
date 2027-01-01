@@ -15,7 +15,7 @@ import EditorialIdea from "../../../../_shared/guide-editorial-idea.md";
 
 AYON publishes what you give it, so do the housekeeping first:
 
-- **Convert camera files** before you cut them in. Publishing doesn't change the format.
+- **Convert camera files** before you cut them in. Publishing doesn't change the format, unless your studio has set that up.
 - **Use as few tracks as you can**, and name them: `main`, `bg`, `fg01`.
 - **Set the color transform** of each clip. It's published with the plate, and that's how Nuke knows how to read it. **AYON → Apply Colorspace Clips** can do this for you.
 - **Put the offline** on a track called `review`, as an MP4 or a JPG sequence. It can be one long clip, and AYON cuts it to each shot.
@@ -38,13 +38,15 @@ In the Publisher, there's a shot and a plate for each clip. Select one to change
 
 ![Changing the handles of one shot](../assets/hiero/hiero-09.webp)
 
-For a preview, turn on **review** on the plate and choose the `review` track as its source.
+The plate and the audio have a **Task**. Your studio can choose it for you, or you pick one.
+
+For a preview, turn on **Review** on the plate and choose the `review` track as its source.
 
 Check the names, and click **Publish**.
 
 ## Shots with several plates
 
-Put each plate on its own track, stacked on the main one. In the options, turn on **Enable vertical sync** and choose `main` as the hero track. Everything stacked on a hero clip joins its shot. A stacked clip can be shorter than the hero clip, but not longer.
+Put each plate on its own track, stacked on the main one. In the options, turn on **Enable Vertical Sync** and choose `main` as the hero track. Everything stacked on a hero clip joins its shot. A stacked clip can be shorter than the hero clip, but not longer.
 
 With only a main and a review track, you don't need this.
 

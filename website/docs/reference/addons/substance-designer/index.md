@@ -6,13 +6,13 @@ description: "The AYON integration for Substance Designer: requirements, setup, 
 addon: substancedesigner
 addon_repo: ayon-substance-designer
 addon_category: 3d-applications
-addon_version: 0.2.1
+addon_version: 0.2.2
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-substance-designer/tree/0.2.1
+  - https://github.com/ynput/ayon-substance-designer/tree/0.2.2
   - https://github.com/ynput/ayon-substance-designer/releases
 ---
 

@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with 3ds Max: the AYON menu, the products 3ds Max creates, render targets and review, the extractors and validators, loading and version locks in the Scene Inventory, workfiles and context changes, templated workfile build, scene setup, color management and launch hooks."
 addon: max
 addon_repo: ayon-3dsmax
-addon_version: 0.5.4
+addon_version: 0.5.6
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-3dsmax/tree/0.5.4
+  - https://github.com/ynput/ayon-3dsmax/tree/0.5.6
 ---
 
 # 3ds Max pipeline
@@ -64,7 +64,7 @@ A legacy convertor finds products created by earlier versions of the addon and c
 Products are created on the [create tab](../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON menu). The creators publish the nodes selected when the instance is created:
 
 - **Camera**, **Review**: the selected camera. The **Review** creator shows the width, height, percent of output, image format, visual style, viewport preset, anti-aliasing and texture options as instance attributes, with defaults from the [Create Review](settings.md#create-review) settings.
-- **Render**: the selected camera, with the render settings of the scene. The **Render target** attribute is **Local machine rendering**, **Use existing frames (local)** or **Farm Rendering**, and **Multiple Cameras Submission** renders several cameras. Render instances publish the passes of V-Ray, Redshift and the 3ds Max standard renderers; with Arnold only the beauty pass is published, because of limits of the `pymxs` API.
+- **Render**: the selected camera, with the render settings of the scene. The **Render target** attribute is **Local machine rendering**, **Use existing frames (local)** or **Farm Rendering**, and **Multiple Cameras Submission** renders several cameras. Render instances publish the passes of V-Ray, Redshift and the 3ds Max standard renderers; with Arnold only the beauty pass is published, because of limits of the `pymxs` API. Creating the instance sets the render range of the scene to the frame range of the task with its handles, and the render output and passes to the project settings.
 - **Redshift Proxy**: the selected objects; Redshift has to be installed and be the current renderer.
 - **Point Cloud**, **TyFlow**: the selected tyFlow objects. For **TyFlow**, the tyFlow setup needs an **Export Particles (tyCache)** node with a name of its own: each such operator becomes a product named after the instance and the operator. The channels of a point cloud are set in the [Point Cloud](settings.md#point-cloud) settings.
 
@@ -83,6 +83,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 ### What a publish does
 
 - **Collect**: the current file, the instance members, the frame range, the render layers, local render instances, review data, the tyFlow channel attributes and the workfile. **Collect Render** can sync the render version with the workfile version. A custom frame range on a render instance that lists no frame, or a scene render range whose end is before its start, stops the publish with an error.
+  - **Collect Frames to Fix**, off by default, adds a **Frames to fix** field to render instances, such as `5,10-15`: only those frames are rendered, and the others are copied from the previous version. Frames that the previous version can't provide are rendered too. An optional **Rewrite latest version** toggle publishes into the latest version instead of a new one. It is turned on in the [Collectors](settings.md#collectors) settings.
 - **Validate**: the checks in [Validators](#validators). Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
 - **Extract**: the scene is saved first, for renders once per camera, then each product is written:
   - `camera`: Alembic (`.abc`), FBX and a raw `.max` scene.
@@ -91,7 +92,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
   - `pointcache`: Alembic. `pointcloud`: PRT (`.prt`), through tyFlow operators. `tycache`, `tyspline`: TyCache (`.tyc`), with the tyFlow mesh and material files.
   - `redshiftproxy`: a Redshift proxy (`.rs`).
   - `maxrender`: the rendered images, rendered locally during the publish, or on the farm, see [Farm rendering](#farm-rendering).
-  - `review`: a preview animation, and image sequences when **Keep Image Sequences** is on, plus a thumbnail.
+  - `review`: a preview animation through the camera of the instance, and image sequences when **Keep Image Sequences** is on, plus a thumbnail.
 
   The model and camera extractors are optional, so the artist chooses the formats in the Publisher.
 - **Integrate**: after a publish of a render or the workfile, **Increment Workfile Version** saves the workfile as the next version.
@@ -108,13 +109,13 @@ Whether a validator runs, can be skipped or is selected by default is set in the
 - **Camera and review**: **Camera Contents** fails when the instance holds anything but cameras and their targets. **Validate Camera Attributes** fails when the focal length, near and far range or near and far clip of a camera differ from the configured values (a value of 0 skips that check).
 - **Model**: **Model Contents** fails on cameras, lights or shapes in the instance, **Validate Mesh Has UVs** on meshes without texture vertices, **Validate Model Name** on names that don't match the configured regex, and **Validate No Animation** on animation.
 - **Frame range and resolution**: **Validate Frame Range** fails when the frame range of the instance differs from the folder's, for cameras, renders, point caches, point clouds, reviews and Redshift proxies; **Validate Frame Range (TyCache)** does the same for tyFlow caches. **Validate Resolution Setting** and **Validate Review Resolution Setting** fail when the render or review resolution differs from the folder's.
-- **Render**: **Renderable Camera** fails without a renderable camera. **No Render Active Viewport** fails when **Render active viewport** is off in the render settings; it can't be skipped and has a repair action. **Validate Generic Render Setting**, and its Arnold and V-Ray versions, fail when the render output folder, image extension or render element file names don't match the project settings, for renders and render presets; they can be repaired. **Validate Existing Frames** fails when files are missing for **Use existing frames (local)**.
+- **Render**: **Renderable Camera** fails when the instance has no camera, or a camera that isn't in the scene; its repair action sets the camera of the current viewport. **Validate Frame Range Frames to Fix** fails when the frames to fix are outside the frame range of the instance, or their pattern is invalid. **No Render Active Viewport** fails when **Render active viewport** is off in the render settings; it can't be skipped and has a repair action. **Validate Generic Render Setting**, and its Arnold and V-Ray versions, fail when the render output folder, image extension or render element file names don't match the project settings, for renders and render presets; they can be repaired. **Validate Existing Frames** fails when files are missing for **Use existing frames (local)**.
 - **Review**: **Validate Extended Viewport** fails when no viewport is a regular one.
 - **Redshift proxy**: **Redshift Renderer** fails when Redshift isn't the current renderer.
 - **tyFlow**: **Validate Point Cloud** fails when tyFlow doesn't export PRT, the partition values aren't the defaults, or a configured channel attribute is missing. **TyFlow Data** and **TyFlow Data (TyCache)** fail when the tyFlow operators aren't set up correctly.
 - **Material library**: **Material Library Is Saved** fails when the material library isn't saved. **No Material Library** fails when the material library file is missing or isn't open in 3ds Max; its repair action opens it, or removes the instance when the file is gone.
 - **Workfile**: **Validate Workfile is saved** fails when the workfile isn't saved.
-- **Configurable**: **Validate Loaded Plugins** fails when a 3ds Max plugin configured for the product type isn't loaded, and **Attributes** when properties of scene nodes differ from a configured dictionary.
+- **Configurable**: **Validate Loaded Plugins** fails when a 3ds Max plugin configured for the product type isn't loaded (its repair action loads it), and **Attributes** when properties of scene nodes differ from a configured dictionary.
 
 ### Farm rendering
 
@@ -138,6 +139,8 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 | **Load Render Preset** | Render preset | `.rps` |
 | **Load Image** | Render, image, plate, texture | Images, into the Slate Material Editor |
 
+The **Set frame range** submenu in the actions of the Loader, **Without handles** or **With handles**, sets the timeline and the render range of the scene from the selected versions, without loading anything. With several versions, the range goes from the lowest start frame to the highest end frame.
+
 ### Scene Inventory and version locks
 
 The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded containers, to update or switch them. 3ds Max adds:
@@ -151,7 +154,7 @@ Scenes are opened and saved with the [Workfiles tool](../../pipeline/workfiles.m
 ### New and opened scenes
 
 - **New scene**: the [templated workfile build](#templated-workfile-build) runs when its profile says so, then the task's resolution, frame range and colorspace are applied.
-- **Opened scene**: the 3ds Max project folder is set to the work directory, then the unit scale is checked, see [Scene setup](#scene-setup).
+- **Opened scene**: the 3ds Max project folder is set to the work directory when project creation is on, then the unit scale is checked, see [Scene setup](#scene-setup).
 - **Saved under a new name**: the render output paths are renamed to follow the new scene name.
 - **Saved into another folder or task**: when the Workfiles tool saves the scene into another context, a dialog offers to reset the FPS, the frame range, the resolution and the colorspace, and to move the publish instances to the new folder and task with the task's frame range.
 
@@ -167,7 +170,7 @@ The **Template Builder** submenu has **Create First Workfile from Template**, **
 
 - **Unit scale**: when the [Set Unit Scale](settings.md#set-unit-scale) setting is on, opening a workfile checks the scene's metric unit against the configured one and shows a **Fix** dialog when they differ. When it is off, the display unit is set to Generic.
 - **Auto key**: the default frame for auto keys comes from the [Auto Key Default Value](settings.md#auto-key-default-value) setting.
-- **Workspace**: when project creation is on in the [Max Workspace](settings.md#max-workspace) settings, a `workspace.mxp` with the configured content is created in the work directory at launch, if there is none yet.
+- **Workspace**: when project creation is on in the [Max Workspace](settings.md#max-workspace) settings, a `workspace.mxp` with the configured content is created in the work directory at launch, if there is none yet. The work directory is then set as the 3ds Max project folder, at launch and whenever a workfile is opened.
 
 ## Color management
 

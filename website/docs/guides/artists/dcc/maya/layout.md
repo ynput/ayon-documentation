@@ -23,6 +23,5 @@ If you lay out a sequence in one scene, **Multi-shot Layout** saves you from doi
 
 - **Shot Parent Folder:** the sequence your shots are in.
 - **Associated Task Name:** the task the layouts belong to, for example `layout`. Every shot needs to have it.
-- **Group Loaded Assets:** keeps the assets of a layout together in a group when it's loaded.
 
 AYON creates one layout for each shot, and sets up the Camera Sequencer with the right times. Fill each layout with the assets of its shot, and publish them all together.

@@ -26,11 +26,11 @@ Select the segments, right-click, open **AYON → Create...** and choose **Creat
 
 - **Start frame:** the first frame of every shot, for example `1001`.
 - **Handles:** how many frames to keep before and after the cut.
-- **Vertical sync:** only if a shot has [several plates](#shots-with-several-plates).
+- **Enable Vertical Sync:** only if a shot has [several plates](#shots-with-several-plates).
 
-Click **Create**. Each segment gets a comment, which is how AYON recognizes it.
+Click **Create**. Each segment gets a marker, which is how AYON recognizes it.
 
-![AYON's comment on a segment](assets/editorial-walkthrough-05.webp)
+![AYON's marker on a segment](assets/editorial-walkthrough-05.webp)
 
 ## Publish
 
@@ -38,19 +38,19 @@ Right-click the segments and open **AYON → Publish...**. For each one there's 
 
 ![The shots in the Publisher](assets/editorial-walkthrough-07.webp)
 
-For a preview, turn on **review** on the plate, and choose where it comes from: a track with your offline, or the clip's own media.
+For a preview, turn on **Review** on the plate, and choose where it comes from: a track with your offline, or the clip's own media.
 
 Check the names, and click **Publish**. Shots that already exist aren't created twice. They just get a new version.
 
 ## Check the result
 
-Open **AYON → Load...** and load a shot you've just published. It appears in the **AYON Reels**, and you can compare it with your sequence.
+Open **AYON → Load...** and load a shot you've just published. It appears in the **AYON_Reels**, and you can compare it with your sequence.
 
 ![The published shots in the Loader](assets/editorial-walkthrough-09.webp)
 
 ## Shots with several plates
 
-Stack the extra plates on tracks above the main one. When you create the shots, turn on **vertical sync** and choose your main track as the hero. Everything stacked on a hero segment joins its shot.
+Stack the extra plates on tracks above the main one. When you create the shots, turn on **Enable Vertical Sync** and choose your main track as the hero. Everything stacked on a hero segment joins its shot.
 
 ![Plates stacked on the hero track](assets/flame-06.webp)
 

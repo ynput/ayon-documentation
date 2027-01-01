@@ -6,7 +6,7 @@ addon: celaction
 addon_repo: ayon-celaction
 addon_version: 0.2.5
 addon_flags: []
-verified: 2026-12-04
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-celaction/tree/0.2.5
 ---
@@ -52,7 +52,11 @@ The addon also sets `LOGLEVEL` to `DEBUG` for the application when it is not set
 
 ## Publishing
 
-How a publish runs is described in [Publishing](../../pipeline/publishing.md). The submit command opens the [Publisher](../../pipeline/publisher.md) for the scene, with the host `celaction` and the `local` target.
+How a publish runs is described in [Publishing](../../pipeline/publishing.md). The submit command starts the AYON launcher, which shows a Pyblish GUI for the scene, with the host `celaction` and the `local` target. It doesn't use the AYON [Publisher](../../pipeline/publisher.md).
+
+:::warning Submitting needs a Pyblish GUI
+The Pyblish GUI that the submit command opens is no longer part of the core addon, so by default the submit stops with the error **No Pyblish GUI found** and nothing is published. It works only when the environment variable `PYBLISH_GUI` names a Pyblish GUI module that the studio makes available to the AYON launcher.
+:::
 
 ### What a publish does
 

@@ -2,7 +2,7 @@
 title: Development requirements
 sidebar_label: Requirements
 description: "What developing for AYON needs: the tools for a local AYON server, the live frontend, the AYON launcher and addons, the code style checks with ruff and codespell, and where the dependencies of the server, the launcher and the addons are set."
-verified: 2026-11-12
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/pyproject.toml
   - https://github.com/ynput/ayon-frontend/blob/develop/package.json

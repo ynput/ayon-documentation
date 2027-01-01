@@ -18,7 +18,7 @@ You don't need an editing application for it. If you have one, [Hiero](../../dcc
 
 ![Editorial Simple](../assets/tray-publisher/tray-publisher-03.webp)
 
-**Set the timing.** Enter the frame rate, the first frame of each shot and the handles. If the movie starts at `01:00:00:00`, that's the **timeline offset**.
+**Set the timing.** Enter the frame rate, the first frame of each shot and the handles. If the timecode of the list doesn't match the movie, correct it with **Timeline offset**, in frames.
 
 **Choose what you want for each shot**, such as a plate, a review movie and audio.
 
@@ -42,4 +42,4 @@ How the folder has to be organized is part of the settings, so ask your admin th
 
 ## A finished timeline
 
-If someone gave you an `.otio` file with its media, choose **Editorial Package** and drop the folder. It stays together as one product, and [Resolve](../../dcc/resolve/share-the-edit.md) can open it.
+If someone gave you an `.otio` file with its media, choose **Editorial package** and drop the folder. It stays together as one product, and [Resolve](../../dcc/resolve/share-the-edit.md) can open it.

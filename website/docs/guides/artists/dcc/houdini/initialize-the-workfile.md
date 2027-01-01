@@ -18,7 +18,7 @@ A new scene opened from AYON already has the frame range and FPS of its task. Us
 
 ### Move a scene to another task
 
-Save it to the other task with **Work Files...**. AYON offers to reset the frame range and FPS, and to move your publish instances along. Say yes to both if you want to continue the same work on the new task.
+Save it to the other task with **Work Files...**. AYON offers to reset the FPS and the frame range, and to move your publish instances along. Leave all three on if you want to continue the same work on the new task.
 
 ## Start from a template
 

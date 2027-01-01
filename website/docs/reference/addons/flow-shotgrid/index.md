@@ -6,13 +6,13 @@ description: "The AYON integration for Autodesk Flow Production Tracking (ShotGr
 addon: shotgrid
 addon_repo: ayon-shotgrid
 addon_category: third-party-trackers
-addon_version: 0.6.22
+addon_version: 0.6.23
 addon_surfaces: [frontend, pipeline, services, server, settings]
 addon_requires: {server: ">=1.12.5", core: ">=0.3.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-shotgrid/tree/0.6.22
+  - https://github.com/ynput/ayon-shotgrid/tree/0.6.23
   - https://github.com/ynput/ayon-shotgrid/releases
 ---
 
@@ -25,7 +25,7 @@ The Flow (ShotGrid) addon provides a two-way sync between [Autodesk Flow Product
 ## Requirements
 
 - A Flow site, with admin access to create a script for AYON and to change the tracking settings of the projects.
-- For a manual synchronization from Flow, a Flow project name without spaces and a project code that doesn't start with a number.
+- Flow project names with letters, numbers and underscores only, and a project code that starts with a letter.
 
 ## Features
 
@@ -83,7 +83,7 @@ The addon creates three attributes on the server when it starts, and asks for a 
 - `shotgridId` and `shotgridType`, on projects, folders, tasks and versions: the id and entity type of the matching Flow entity.
 - `shotgridPush`, on projects, off by default: sends the project's AYON changes to Flow.
 
-On a Flow project the synchronization creates the custom fields `sg_ayon_id`, `sg_ayon_sync_status`, `sg_ayon_auto_sync`, `sg_ayon_project_code` and `sg_ayon_server_url`. Imported users keep their Flow user id as `sg_user_id` in the AYON user data.
+In Flow the synchronization creates the custom fields `sg_ayon_id`, `sg_ayon_auto_sync`, `sg_ayon_project_code` and `sg_ayon_server_url` on projects, and `sg_ayon_id` and `sg_ayon_sync_status` on every enabled entity type. Imported users keep their Flow user id as `sg_user_id` in the AYON user data.
 
 ### What it synchronizes
 
@@ -96,15 +96,15 @@ The entity types that take part are chosen with **ShotGrid Enabled Entities** in
 | Task | Task |
 | Version | Version |
 | Note, Reply | Comment |
-| Playlist | List |
+| Playlist | List of versions |
 
 The AYON entities are named after a Flow field:
 
-- **Projects**: the field set in [ShotGrid Project Code field name](settings.md#connection).
+- **Projects**: the name of the Flow project. The AYON project code comes from the field set in [ShotGrid Project Code field name](settings.md#connection).
 - **Tasks**: the **Task Name**, or the pipeline step when it is empty.
 - **Folders, versions and lists**: the code. The folder type is the Flow entity type, for example `Shot`.
 
-The label keeps the Flow value as it is. The name is made valid for AYON:
+For folders and tasks, the label keeps the Flow value as it is, and the name is made valid for AYON:
 
 - accents become plain letters;
 - spaces and characters such as `-`, `.` or `/` become `_`;
@@ -114,14 +114,16 @@ So the shot `SH010-a` gets the name `SH010_a`. Where the folders go in the hiera
 
 | Synchronized data | Direction |
 |---|---|
-| Creation, removal and renaming of folders, tasks and versions | Both directions, except the creation of versions in Flow (see below) |
-| Statuses of folders, tasks and versions | Both directions |
+| Creation and removal of folders and tasks | Both directions; a folder with published products is kept in AYON when it is removed in Flow |
+| Renaming of folders and tasks | Both directions; a rename in Flow changes the label in AYON, not the name |
+| Creation of versions | AYON to Flow (see below) |
+| Statuses of folders, tasks and versions | Both directions, matched by the short name of the status |
 | Task assignees | Both directions, matched through the imported users |
-| Tags | AYON to Flow from the tag changes of folders and tasks; Flow to AYON with the hierarchy |
+| Tags of folders and tasks | Both directions |
 | Folder attributes | Both directions, through the [Folder Attributes Map](settings.md#folder-attributes-map), including date fields |
 | Notes and comments | Both directions, with `Note` enabled; notes from the Flow Review Notes app included |
-| Reviewables | AYON to Flow: a reviewable created in AYON is uploaded to the matching Flow version |
-| Playlists and lists | Both directions |
+| Reviewables | AYON to Flow: when a reviewable is created in AYON, the first reviewable of the version and its thumbnail are uploaded to the matching Flow version |
+| Playlists and version lists | Both directions |
 
 Hero versions are not sent to Flow, and a version created in Flow is not created in AYON, since Flow has no product name or version number for it. A comment that fails to synchronize is logged and skipped, without stopping the others.
 
@@ -150,6 +152,7 @@ Under `/api/addons/shotgrid/<version>`:
 | `shotgrid.event` | The leecher reads a Flow event, or the [Shotgrid tab](shotgrid-tab.md) requests a manual synchronization (`shotgrid.event.project.sync`). | The `ShotgridProcessor`, which applies it to AYON. |
 | `shotgrid.proc` | The processor takes a `shotgrid.event`. | The processor, to track the job. |
 | `shotgrid.push` | The transmitter takes an AYON event. | The transmitter, to track the job. |
+| `shotgrid.sync.comments` | The transmitter sends AYON comments to Flow. | The transmitter, to track which comments were sent. |
 | `flow.version.mediapath` | A publish sends movie paths through `trigger_mediapath`. | The `ShotgridTransmitter`, which writes them to the Flow version. |
 
 ## Settings

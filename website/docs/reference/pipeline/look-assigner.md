@@ -1,7 +1,7 @@
 ---
 title: Look Assigner
 description: "The Look Assigner (Look Manager) of the Maya integration: the window that finds the assets in a Maya scene and assigns the latest published look to their nodes."
-verified: 2026-11-23
+verified: 2026-12-31
 ui_purpose: "Finds the assets in a Maya scene and assigns the latest published look of each to its nodes."
 ui_location: "Maya: AYON menu > Look assigner..., or the Look Manager button in the Maya toolbox"
 sources:
@@ -47,16 +47,17 @@ The window is 750 by 500 pixels and is split into two panels, with a footer.
 
 | Region | Content |
 |---|---|
-| **Assets** panel (left) | Two buttons, **Get All Assets** and **Get Assets From Selection**, above a tree of the assets found in the scene. |
+| **Assets** panel (left) | The **Project** drop-down and two buttons, **Get All Assets** and **Get Assets From Selection**, above a tree of the assets found in the scene. |
 | **Looks** panel (right) | Table of look products available for the selected assets, a checkbox **Assign to selected only**, and the button **Remove Unused Looks**. |
 | Footer | Status bar with short messages, and a red warning "Current Layer is not defaultRenderLayer" that appears while another render layer than `defaultRenderLayer` is active. |
 
 ### Assets panel
 
-The tree has one top-level entry for each AYON folder found in the scene, labeled with the folder path, and one child for each Maya namespace the folder's nodes appear in (`(no namespace)` for nodes without one). Assets are found through the folder id attribute stored on the nodes, including nodes inside references, VRayProxy nodes and Arnold stand-in or GPU cache nodes whose cached geometry carries ids. Folder ids that do not exist in the project are skipped with a warning in the log.
+The tree has one top-level entry for each AYON folder found in the scene, labeled with the folder path, and one child for each Maya namespace the folder's nodes appear in (`(no namespace)` for nodes without one). Assets are found through the folder id attribute stored on the nodes, including nodes inside references, VRayProxy nodes and Arnold stand-in or GPU cache nodes whose cached geometry carries ids. Folder ids that do not exist in the chosen project are skipped with a warning in the log.
 
 | Control | What it does |
 |---|---|
+| **Project** | The project whose folders and looks are searched, for content loaded from another project. The projects of the containers in the scene come first, above a separator, and the current project is selected. Changing it empties the tree. |
 | **Get All Assets** | Scans all non-intermediate nodes of the scene and fills the tree. |
 | **Get Assets From Selection** | Scans only the selected nodes and their children. |
 | Selection | Extended selection; selecting entries fills the **Looks** panel. Selecting a namespace child restricts assignment to that namespace; selecting the top-level entry covers all of its namespaces. |
@@ -66,7 +67,7 @@ Refreshing keeps the expanded rows and the selection.
 
 ### Looks panel
 
-The table lists, for the selected assets, every product of product type `look` that exists for their folders.
+The table lists, for the selected assets, the products of product type `look` of their folders whose last version is active and has an active `ma` representation.
 
 | Column | Content |
 |---|---|

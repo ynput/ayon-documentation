@@ -6,13 +6,13 @@ description: "The AYON integration for Substance Painter: requirements, setup, t
 addon: substancepainter
 addon_repo: ayon-substance-painter
 addon_category: 3d-applications
-addon_version: 0.3.6
+addon_version: 0.3.7
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-substance-painter/tree/0.3.6
+  - https://github.com/ynput/ayon-substance-painter/tree/0.3.7
   - https://github.com/ynput/ayon-substance-painter/releases
 ---
 

@@ -2,7 +2,7 @@
 title: Lists
 sidebar_label: Lists
 description: "The Lists page of a project: lists of folders, tasks or versions collected from anywhere in the project, the lists table with list folders, creating, duplicating and importing lists, the list items table with editing, list values and comparing with the entities or another list, list attributes, list details and sharing with access levels, the toolbar, context menus and shortcuts."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Groups folders, tasks or versions from anywhere in a project into lists, for reviews, deliveries, tracking or personal to-dos."
 ui_location: "Project tab row > Lists"
 ui_url: "/projects/<project>/lists"
@@ -41,7 +41,7 @@ Each row is a list, with an icon for its entity type and the number of items. A 
 | Search button | Filters the lists by name |
 | `...` menu | **Search**, **Select all lists**, **Create list**, **Create folder**, **Duplicate selection**, **Create list from CSV**, **Show archived**, **Filter lists**, **Sort lists** and **Delete selection** |
 
-**Filter lists** filters by **Entity Type**, **Tags** and the attributes of lists. **Create list from CSV** creates a list from a CSV file, see [Import CSV](../dialogs/import-csv.md).
+**Filter lists** filters by **Entity type**, **Tags** and the attributes of lists. **Create list from CSV** creates a list from a CSV file, see [Import CSV](../dialogs/import-csv.md).
 
 </Column>
 <Column>
@@ -53,13 +53,13 @@ Each row is a list, with an icon for its entity type and the number of items. A 
 
 ### Items table
 
-The items of the selected list, one row per item. It works like the [Project overview](overview.md) table: filters, columns, sorting and editing in cells. List attributes, list values and comparing need the Power Pack, see [Power features](#power-features). Items can be reordered by dragging. Columns that cannot be edited on a list, for example most columns of a version list, are read-only and show a lock icon.
+The items of the selected list, one row per item. It works like the [Project overview](overview.md) table: filters, columns, sorting and editing in cells. List attributes, list values and comparing need the Power Pack, see [Power features](#power-features). Items can be reordered by dragging. Columns that cannot be edited on a list, for example most columns of a version list, are read-only and show a lock icon. Admins can edit the attributes that come with AYON on a version, after a warning, see [Products](products.md#versions). Folder attributes added as columns can be sorted by.
 
 ### Details and sharing
 
-The panel on the right shows the selected list with two tabs.
+The panel on the right shows the selected list with two tabs. Addons can add tabs of their own.
 
-- **Details:** the list attributes (**Label**, **Tags**, **List category**, **Active**) and read-only details: ID, entity type, list type, item count, owner, and who created and last updated it, and when.
+- **Details:** the list attributes (**Label**, **Tags**, **List category**, **Active**) and read-only details: ID, entity type, list type, item count, owner, and who created and last updated it, and when. The search button of the tab finds attributes and details by name or value.
 - **Share:** the owner, **Everyone** with its access level, and **Copy link**. Without the Power Pack, a **Manage list access** button opens the Power Pack dialog, and everyone has full control of every list; see [List access](#list-access).
 
 ## Controls and interactions
@@ -100,12 +100,12 @@ A list, in the lists table:
 | **Create list** (`N`), **Create list from CSV** | On a folder: creates a list in it |
 | **Create folder** (`F`) / **Create subfolder** | Creates a folder with the selected lists, or a subfolder |
 | **Move list** / **Move folder** | Opens a folder picker, which can also take a list out of its folder. Shown with the Power Pack |
-| **Make root folder** (`Shift`+`Alt`+`F`) | Moves a subfolder to the top level |
+| **Make root folder** (`Shift`+`F`) | Moves a subfolder to the top level |
 | **Select all lists** | On a folder: selects its lists |
 | **Details** (double-click) | Opens the list details |
 | **Delete** | Deletes the lists, or a folder only (its lists stay). `Ctrl`/`Cmd` + click skips the confirmation |
 
-An item, in the items table: **Copy** (`Ctrl`+`C`), **Paste** (`Ctrl`+`V`), **Show details** (double-click), **Open in viewer** (`Spacebar`), **Export**, **Add to list**, **Review**, **Replace** (folder, task or version: swaps the item for another entity of the same type), **View data** and **Remove from list** (`Ctrl`+`Backspace`, can be undone).
+An item, in the items table: **Copy** (`Ctrl`+`C`), **Paste** (`Ctrl`+`V`), **Show details** (double-click), **Open in viewer** (`Spacebar`), **Open in products** and **Open in overview** (the folder of the item on that page; double-clicking the name in the **Folder** column opens it in Products), **Add to list**, **Review**, **Export**, **Replace** (folder, task or version: swaps the item for another entity of the same type), **View data** and **Remove from list** (`Ctrl`+`Backspace`, can be undone).
 
 ## <Icon name="power-pack" /> Power features
 
@@ -127,14 +127,14 @@ An item can also hold its own value for any attribute of the entity, a list valu
 
 ### List access
 
-With the Power Pack, the **Share** tab has **People with access**, where users and access groups are added with an access level, and **Save access**.
+With the Power Pack, the **Share** tab has **People with access**, where users, access groups and teams are added with an access level, and **Save access**. A new entry starts as **Viewer**.
 
 <Columns widths="55 45">
 <Column>
 
 | Level | Can |
 |---|---|
-| None | Not see the list |
+| No access | Not see the list |
 | Viewer | View the list and its items |
 | Editor | Also add and remove items |
 | Admin | Everything: rename, delete, change list attributes and manage access |

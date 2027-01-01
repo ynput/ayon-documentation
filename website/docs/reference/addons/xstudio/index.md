@@ -10,7 +10,7 @@ addon_version: 0.0.1
 addon_surfaces: [pipeline, settings]
 addon_requires: {core: ">=1.6.10"}
 addon_flags: [unreleased]
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-xstudio/tree/develop
 ---

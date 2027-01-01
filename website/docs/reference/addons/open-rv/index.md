@@ -8,9 +8,9 @@ addon_repo: ayon-openrv
 addon_category: review-and-media-players
 addon_version: 1.2.7
 addon_surfaces: [frontend, pipeline, server, settings]
-addon_requires: {core: ">=1.8.0", applications: ">=0.2.0"}
+addon_requires: {server: ">=1.1.2", core: ">=1.8.0", applications: ">=0.2.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-openrv/tree/1.2.7
   - https://github.com/ynput/ayon-openrv/releases
@@ -24,7 +24,6 @@ The Open RV addon connects [Open RV](https://github.com/AcademySoftwareFoundatio
 
 ## Requirements
 
-- AYON server 1.1.2 or newer.
 - <Icon name="open-rv" /> Open RV, added in the [Applications addon](../applications/index.md). Any executable set for Open RV is started, OpenUTV included: the launch hook looks for the RV package manager as `utvpkg` or `rvpkg` next to the executable, and prefers `utvpkg`.
 
 ## Features

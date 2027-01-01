@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON After Effects addon with their default values: extension install, panel, color management, render creator, publish plugins, workfile builder, templated workfile build and scripts."
 addon: aftereffects
 addon_repo: ayon-aftereffects
-addon_version: 0.3.10
+addon_version: 0.3.12
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-aftereffects/tree/0.3.10/server/settings
+  - https://github.com/ynput/ayon-aftereffects/tree/0.3.12/server/settings
 ---
 
 # After Effects addon settings
@@ -102,6 +102,11 @@ New render instances have the Review option on.
 <Setting name="Default Variants" default="Main">
 
 The variants offered by default.
+
+</Setting>
+<Setting name="Use composition name in product" default="Disabled">
+
+Default of the option of the same name in the Publisher, which adds the composition name to the product name.
 
 </Setting>
 <Setting name="Force resolution and duration values from Task" default="Enabled">

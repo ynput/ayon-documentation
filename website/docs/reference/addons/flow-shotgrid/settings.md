@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Flow (ShotGrid) addon with their default values: connection, local storage, entity mapping, folder attribute map, re-parenting, service settings and the movie path publish plugin."
 addon: shotgrid
 addon_repo: ayon-shotgrid
-addon_version: 0.6.22
+addon_version: 0.6.23
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-shotgrid/tree/0.6.22/server/settings
+  - https://github.com/ynput/ayon-shotgrid/tree/0.6.23/server/settings
 ---
 
 # Flow (ShotGrid) addon settings
@@ -38,7 +38,7 @@ Turns off hostname matching validation for SSL certificates.
 </Setting>
 <Setting name="ShotGrid Project Code field name" default="code">
 
-Field of the Flow `Project` entity that supplies the project code when AYON projects are created, such as `sg_code`. The AYON project gets its label from this field and its name from the same value made valid for AYON, so `My Show-2` becomes `My_Show_2`.
+Field of the Flow `Project` entity that supplies the project code when AYON projects are created, such as `sg_code`. The AYON project gets the name of the Flow project.
 
 </Setting>
 <Setting name="Enable ShotGrid Local Storage." default="Enabled">

@@ -4,11 +4,11 @@ sidebar_label: Third-party plugins
 description: "How the AYON Maya addon creates, publishes and loads the data of the third-party Maya plugins Yeti, XGen, Ornatrix and Multiverse: their products, creator options, validators, loaders and Scene Inventory actions."
 addon: maya
 addon_repo: ayon-maya
-addon_version: 0.6.16
+addon_version: 0.6.17
 addon_flags: []
-verified: 2026-12-04
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-maya/tree/0.6.16
+  - https://github.com/ynput/ayon-maya/tree/0.6.17
 ---
 
 # Maya third-party plugins

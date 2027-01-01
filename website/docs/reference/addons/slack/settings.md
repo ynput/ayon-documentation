@@ -6,7 +6,7 @@ addon: slack
 addon_repo: ayon-slack
 addon_version: 1.3.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-slack/tree/1.3.1/server/settings
 ---
@@ -130,7 +130,7 @@ Upload the review of the instance when it is within the size limit.
 </Setting>
 <Setting name="Message" default="Empty">
 
-Message template. It can use the template keys of the instance, `{review_filepath}` for a review too large to upload, and `@` mentions, which are turned into Slack user or group mentions.
+Message template. It can use the template keys of the instance, `{review_filepath}` for a review too large to upload, and `@` mentions, which are turned into Slack user or group mentions. An empty message is not sent, unless the artist writes an **Additional Slack message**, and the messages after it in the list are skipped too.
 
 </Setting>
 </Settings>

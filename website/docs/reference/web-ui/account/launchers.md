@@ -1,7 +1,7 @@
 ---
 title: Launchers
 description: "The Launchers page of the AYON web app's Account: downloading the AYON launcher installer of the production bundle for Windows, macOS or Linux, every other launcher version hosted on the server, and the download prompt in the App header."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Downloads the AYON launcher installers hosted on the server, with the installer of the production bundle first."
 ui_location: "User menu > Download Launcher, or Account > Launchers"
 ui_url: /account/downloads
@@ -29,9 +29,9 @@ The Launchers page offers the AYON launcher installers hosted on the server for 
 | Part | Content |
 |---|---|
 | Platform cards | **Windows Installer**, **macOS Installer** and **Linux Installer**. Each lists the installers of the launcher version in the production bundle for that platform, as buttons named by file name. The card of the browser's own platform is highlighted and its buttons are filled. A card without such an installer shows **None available**. |
-| **All Versions** | Every installer on the server, one line per launcher version, newest first. Each line has one button per platform, with the platform logo; the tooltip shows the file name. |
+| **All versions** | Every installer on the server, one line per launcher version, newest first. Each line has one button per platform, with the platform logo; the tooltip shows the file name. |
 
-When the production bundle has no launcher version, or no installer exists for that version, all platform cards show **None available** and only **All Versions** offers downloads.
+When the production bundle has no launcher version, or no installer exists for that version, all platform cards show **None available** and only **All versions** offers downloads.
 
 ## Controls and interactions
 

@@ -6,7 +6,7 @@ addon: deadline_cloud
 addon_repo: ayon-deadline-cloud
 addon_version: 0.0.1
 addon_flags: [unreleased]
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-deadline-cloud/tree/develop/server
 ---

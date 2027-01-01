@@ -1,7 +1,7 @@
 ---
 title: Cleared
 description: "The Cleared tab of the AYON inbox: the messages cleared from Important and Other in one list, how messages get there, and restoring them with Unclear or Shift+C."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The messages cleared from Important and Other, in one list, where they can be restored."
 ui_location: "Inbox > Cleared"
 ui_url: /inbox/cleared

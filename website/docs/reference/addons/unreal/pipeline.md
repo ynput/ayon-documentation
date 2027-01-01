@@ -6,7 +6,7 @@ addon: unreal
 addon_repo: ayon-unreal
 addon_version: 0.4.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-unreal/tree/0.4.1
 ---
@@ -68,7 +68,7 @@ The creators of the [Publisher](../../pipeline/publisher.md) make these products
 | `camera` | **Camera** | A level sequence with a camera cut track, as FBX. |
 | `layout` | **Layout** | The selected actors of a level, as a layout of loaded assets. |
 | `render` | **Render** | A level sequence rendered locally or on the farm. |
-| `staticMesh` | **Static Mesh (FBX)** | Static meshes, as FBX. |
+| `staticMesh` | **Static Mesh (FBX)** | One static mesh, as FBX. With several meshes in the instance, only one ends up in the file. |
 | `uasset` | **UAsset** | A single `.uasset` file, without dependencies. |
 | `uasset` | **Level** | A single `.umap` file. |
 
@@ -94,7 +94,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 - **Collect**: the current project file, the frame range of camera instances, the members of camera, static mesh and UAsset instances, and the rendered files of local renders. **Switch Render Targets** marks a render instance as local or farm from its **Render target** attribute; **Create Farm Render Instances** and **Collect Remote Render Files** prepare the farm jobs and their expected files. **Remove Marked Instances** drops the instances that the collectors flagged for removal.
 - **Validate**: the checks in [Validators](#validators). Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
 - **Extract**:
-  - `camera`: **Extract Camera** (optional), FBX exported from the level sequence.
+  - `camera`: **Extract Camera** (optional), FBX exported from the level sequence. The level the instance was created in has to be open.
   - `staticMesh`: **Extract Fbx (Static Mesh)**, FBX.
   - `layout`: **Extract Layout** (optional), JSON with the transform and the source representation of each actor.
   - `uasset`, `umap`: **Extract UAsset** (optional), the `.uasset` or `.umap` file copied from disk. Only one asset per instance.
@@ -107,10 +107,19 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 - **Camera**:
   - **Validate Camera Tracks** fails when a member isn't a level sequence with a camera cut track. The repair action adds the track.
   - **Validate Frame Range** fails when the clip in and out of the instance differ from the frame range of the folder, including handles. The repair action sets the camera cut section range.
-- **Layout**: **Layout Actors Existing in Scene** fails when an actor of the instance is missing from the level. The repair action sets the selected actors as members.
+- **Layout**: **Layout Actors Existing in Scene** fails when none of the actors of the instance is in the level. The repair action sets the selected actors as members.
 - **Static mesh**: **Validate Model Content** fails when a member isn't a static mesh.
 - **UAsset**: **Check no dependencies** (optional) fails when the asset has hard references to other assets under `/Game/`.
-- **Local render**: **Validate Sequence Frames** (optional) fails when the rendered files aren't one complete sequence matching the frame range of the folder.
+
+  :::warning
+  **Check no dependencies** doesn't run in this version: its plugin has the same internal name as **Validate Model Content**, and only the first of the two is loaded. Check the references of the asset with the **Reference Viewer** of Unreal before publishing.
+  :::
+
+- **Local render**: **Validate Sequence Frames** (optional) is meant to fail when the rendered files aren't one complete sequence matching the clip in and out of the folder.
+
+  :::warning
+  **Validate Sequence Frames** doesn't check anything in this version: the instances that hold the rendered files aren't the ones it runs on. Check the frames of a local render before publishing.
+  :::
 - **Farm render**:
   - **Validate Media Render Queue** fails when a map or content package has unsaved changes, or the maps of the jobs can't be loaded by an external process. It only reports: save and check in the work before publishing.
   - **Validate Movie Render Graph Output** fails, for a Movie Render Graph preset, when the graph doesn't expose the `OutputDirectory` and `FileNameFormat` variables, or no image sequence output node saves the **Render format** of the settings. The **Show Render Graph** action selects the graph in the Content Browser.
@@ -139,7 +148,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 Every loaded product gets an `AyonAssetContainer` asset in its folder, which holds the data the Scene Inventory uses. The Alembic loaders offer a conversion preset for UV and transform. **Load Layout** creates level sequences for the layout when **Generate level sequences when loading layouts** is on. The [Import settings](settings.md#import-settings) set the target folders, names and these options.
 
 :::caution Update the layout, not its assets
-The rigs and models that a layout loaded come with the layout's version. In the Scene Inventory, update the layout and leave the rigs and models it loaded as they are.
+The rigs and models that a layout loaded come with the layout's version. In the Scene Inventory, update the layout and leave the rigs and models it loaded as they are. The update rebuilds the level of the layout, which removes the actors added to it by hand.
 :::
 
 :::note Layouts from Maya
@@ -148,11 +157,11 @@ The JSON layout is also how scenes move from Maya to Unreal. A [Maya layout](../
 
 ### Scene Inventory actions
 
-The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the AYON tools window) lists the loaded containers, to update, switch or remove them. An update to a version that wasn't loaded before gets its own version folder, with its level sequence and map. Unreal adds, in the **Actions** submenu:
+The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the AYON tools window) lists the loaded containers, to update, switch or remove them. A layout loaded with **Load Layout on Existing Scene** can't be updated from there in this version: the update stops with an error after it changed the scene. An update to a version that wasn't loaded before gets its own version folder, with its level sequence and map. Unreal adds, in the **Actions** submenu:
 
-- **Connect Fbx Animation to Level Sequence** and **Connect Alembic Animation to Level Sequence**: add a loaded animation, and a loaded camera, to the level sequence of a layout. It doesn't work on a level sequence that already has a camera cut track; remove the track first.
+- **Connect Fbx Animation to Level Sequence** and **Connect Alembic Animation to Level Sequence**: add a loaded animation, and a loaded camera, to the level sequence of a layout. Select the layout and the animation or camera together. It doesn't work on a level sequence that already has a camera cut track; remove the track first.
 - **Replace all Actors in level to this version** and **Replace selected Actors in level to this version**: update all actors, or only the selected ones, in the current level to the selected version.
-- **Delete Unused Assets**: deletes the loaded assets that no level uses.
+- **Delete Unused Assets**: deletes the assets of the selected `model` and `rig` containers that no level uses.
 - **Update Container Path**: updates the container path of assets that move to the content plugin.
 
 ## Rendering
@@ -163,11 +172,11 @@ Renders are written to the work folder of the task, the work directory template 
 
 ### Local rendering
 
-**Render...** in the AYON tools window renders the selected render instances, with the subsequences of their level sequence, in the editor with the play-in-editor executor. The **Pre-roll frames** of the settings delay the start of each render. A Movie Render Queue preset is copied into the job with the frame range of the instance, an output resolution of 1920 by 1080 and the **Render format** of the settings. A Movie Render Graph preset keeps its own resolution, frame range and format; only its output path is set. The publish then collects the frames.
+**Render...** in the AYON tools window renders the selected render instances, with the subsequences of their level sequence, in the editor with the play-in-editor executor. It uses the level that is open in the editor, also when the instance was created in another one. The publish makes one product per rendered sequence, named after the render product and the sequence; sequences with `_camera` in their name are skipped. The **Pre-roll frames** of the settings delay the start of each render. A Movie Render Queue preset is copied into the job with the frame range of the instance, an output resolution of 1920 by 1080 and the **Render format** of the settings. A Movie Render Graph preset keeps its own resolution, frame range and format; only its output path is set. The publish then collects the frames.
 
 ### Farm rendering
 
-With **Farm rendering**, the publish builds a render queue with one job for each render instance, saves it as a manifest file in the work folder, and the [Deadline addon](../deadline/index.md) submits a job that renders the manifest on the farm and publishes the frames, see [Farm](../../pipeline/farm.md). The render queue asset of the project and the render presets are not changed. The output of a Movie Render Queue preset is set on the job; a Movie Render Graph preset has to expose the output variables:
+With **Farm rendering**, the publish builds a render queue with one job for each render instance, saves it as a manifest file in the work folder, and the [Deadline addon](../deadline/index.md) submits a job that renders the manifest on the farm and publishes the frames, see [Farm](../../pipeline/farm.md). The job renders the playback range of the level sequence at the time of the publish. The render queue asset of the project and the render presets are not changed. The output of a Movie Render Queue preset is set on the job; a Movie Render Graph preset has to expose the output variables:
 
 - `OutputDirectory`, connected to **Output Directory** of the Global Output Settings node in the Globals branch;
 - `FileNameFormat`, connected to **File Name Format** of every image sequence output node.

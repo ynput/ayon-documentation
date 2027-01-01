@@ -20,7 +20,7 @@ What differs is how each plugin wants to be prepared.
 
 AYON works with classic XGen: collections and descriptions with guides. Interactive grooms aren't supported.
 
-**Publish.** Select your collection and create an **Xgen**. Each product holds one collection, so a separate head and body become `xgenHead` and `xgenBody`. The maps and the other files XGen needs are published with it.
+**Publish.** Select your collection and create an **Xgen**. Each product holds one collection, so a separate head and body become `xgenHead` and `xgenBody`. The maps and the other files XGen needs are published with it. The collection has to be in a namespace, and modifiers that are switched off have to be deleted, or AYON stops the publish.
 
 ![An XGen product in the Outliner](assets/xgen-02.webp)
 
@@ -42,9 +42,9 @@ Yeti has two products. Publish a **Yeti Rig** when the hair should still react t
 
 ![The input set of a Yeti rig](assets/yeti-07.webp)
 
-**Publish a cache.** Select the Yeti node and create a **Yeti Cache**. Besides the frame range, look at **Preroll**: it runs a few frames before the first one, so the hair has time to settle. Save your scene before you publish.
+**Publish a cache.** When you load a Yeti rig, AYON creates the **Yeti Cache** for you. For other Yeti nodes, select the node and create one. Besides the frame range, look at **Preroll**: it runs a few frames before the first one, so the hair has time to settle. Save your scene before you publish.
 
-**Load and connect.** Load the rig with **Load Yeti Rig** and connect it to the animation in **AYON → Manage...**. A cache needs no connection, as the movement is already in it.
+**Load and connect.** Load the rig with **Load Yeti Rig**, select it and the animation in **AYON → Manage...** and choose **Actions → Connect Yeti Rig**. A cache needs no connection, as the movement is already in it.
 
 ![Connecting a Yeti rig in the Scene Inventory](assets/yeti-08.webp)
 

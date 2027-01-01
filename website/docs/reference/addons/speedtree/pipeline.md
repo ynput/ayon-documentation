@@ -1,12 +1,12 @@
 ---
 title: SpeedTree pipeline
 sidebar_label: Pipeline
-description: "How AYON works with SpeedTree: how the integration works through the Pipeline SDK, the AYON tools window, the model product, what a publish does, loading workfiles, workfiles and troubleshooting."
+description: "How AYON works with SpeedTree, not released yet: how the integration works through the Pipeline SDK, the AYON tools window, the model product, what a publish does, loading workfiles, workfiles and troubleshooting."
 addon: speedtree
 addon_repo: ayon-speedtree
 addon_version: 0.2.1
-addon_flags: []
-verified: 2026-12-04
+addon_flags: [unreleased]
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-speedtree/tree/0.2.1
 ---
@@ -20,7 +20,7 @@ sources:
 SpeedTree has no menu API for AYON, so the addon runs SpeedTree from an AYON process and talks to it through the Python bindings of the SpeedTree Pipeline SDK:
 
 1. The launch replaces the SpeedTree command with the addon's launch script, run by the AYON launcher, and keeps the SpeedTree executable in `SPTREE_EXE`. On Windows the process gets its own console, which makes the AYON tools start faster.
-2. The launch copies the Python bindings from the [Pipeline SDK directory](settings.md#general) into the addon and adds them to `PYTHONPATH`. When the Perforce addon is in the bundle, it syncs the SDK folder from Perforce first.
+2. The launch copies the Python bindings from the [Pipeline SDK directory](settings.md#general) into the addon, unless it already has a copy of that SDK version, and adds them to `PYTHONPATH`. When the Perforce addon is in the bundle, it syncs the SDK folder from Perforce first.
 3. The launch chooses the workfile to open, see [Workfiles](#workfiles), and stores it in `CURRENT_SPM`.
 
 All of this applies to local launches only.

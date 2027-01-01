@@ -38,7 +38,7 @@ AYON compares the frames with the shot. If the plate is longer than the shot, it
 Choose **Texture**, and drop the maps.
 
 - **UDIMs:** turn on **UDIM**, and `1001`, `1002` and so on stay together as one texture.
-- **Many maps at once:** set the variant to use the **file name**, so you don't have to name each of them.
+- **Many maps at once:** keep **Variant Naming** on the file name, so you don't have to name each of them.
 
 ![Publishing textures](../assets/tray-publisher/tray-publisher-15.webp)
 

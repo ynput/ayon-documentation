@@ -1,7 +1,7 @@
 ---
 title: Attributes
 description: "The Attributes tab of the AYON Studio Settings: the table of attribute definitions with built-in, custom and addon attributes, scopes and data types, the attribute editor with its fields per type, custom and dynamic enums with preview and debug, reordering, filtering, saving, and who may change attributes."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Lists and edits the attribute definitions of the server, such as fps or frameStart."
 ui_location: "Studio Settings > Attributes"
 ui_url: /settings/attributes
@@ -32,7 +32,7 @@ Attributes are the named, typed properties of AYON entities, such as `frameStart
 | Drag handle | Drag a row to reorder the attributes. The order is saved as the position of each attribute. |
 | **Name** | Internal name. |
 | **Title** | Label shown in the web app. |
-| (no title) | `built-in` for built-in attributes. |
+| **Origin** | **Built-in** or **Custom**. |
 | **Scopes** | The entity types the attribute exists on. |
 | **Type** | **Text**, **Select**, **Select (multiple)**, **Number**, **Checkbox** or **Date and time**. Other stored types show their raw name. |
 | **Example**, **Description** | Example value and description. |
@@ -46,7 +46,7 @@ Which attribute values a user with the **User** level may read or change is set 
 
 | Source | Description |
 |---|---|
-| Built-in | Defined by the server and needed by it, such as `priority`, `fps`, `resolutionWidth`, `frameStart`, `frameEnd`, `fullName`, `email`, `startDate` and `description`. Marked `built-in` and cannot be deleted. Their scope, type, widget and multi-select setting are locked; other settings can be changed, which can break features that depend on them. |
+| Built-in | Defined by the server and needed by it, such as `priority`, `fps`, `resolutionWidth`, `frameStart`, `frameEnd`, `fullName`, `email`, `startDate` and `description`. Marked **Built-in** and cannot be deleted. Their scope, type, widget and multi-select setting are locked; other settings can be changed, which can break features that depend on them. |
 | Custom | Created on this tab by an admin. |
 | Addon | Added by an addon, for example the identifiers of production tracker addons such as `ftrackId`. Changing them can break the addon. |
 
@@ -60,7 +60,7 @@ The scope of an attribute lists the entity types it exists on: **Project**, **Fo
 
 ![The attribute editor of Priority: Title, Name, Scope, Type Select, Multi-select, Description, Example, Default, Inherit and the custom enum items Urgent, High, Normal and Low, with Save Attribute](../assets/studio-attributes/editor.png)
 
-The editor is a dialog titled with the attribute title, or **New attribute**. **Create Attribute** (new) or **Save Attribute** (existing) applies the change to the table only; `Ctrl`/`Cmd` + `Enter` does the same. The table is sent to the server with **Save attributes changes**.
+The editor is a dialog titled with the attribute title, or **New attribute**. **Create attribute** (new) or **Save attribute** (existing) applies the change to the table only; `Ctrl`/`Cmd` + `Enter` does the same. The table is sent to the server with **Save changes**.
 
 ### Fields
 
@@ -79,7 +79,7 @@ The editor is a dialog titled with the attribute title, or **New attribute**. **
 | Type | Stored as | Extra fields |
 |---|---|---|
 | **Text** | `string` | **MinLength**, **MaxLength**, **Regex** (the value must match). A second dropdown chooses **Short text** (one line) or **Long text** (several lines with Markdown). |
-| **Select** | `string`, or `list_of_strings` with **Multi-select** | **Multi-select** and **Enum**. **Multi-select** is fixed once the attribute exists. |
+| **Select** | `string`, or `list_of_strings` with **Multi-select** | **Multi-select** and **Enum**. **Multi-select** is fixed once the attribute exists; with it, **MinItems** and **MaxItems** limit how many items can be chosen. |
 | **Number** | `integer`, or `float` with **Decimal** | **Decimal**, **Min**, **Max**. For decimal numbers, a button next to each limit switches between inclusive (`≥`, `≤`) and strict (`>`, `<`). **Decimal** is fixed once the attribute exists. |
 | **Checkbox** | `boolean` | None. |
 | **Date and time** | `datetime` | None. |
@@ -105,12 +105,12 @@ Addons can add more dynamic enums to the same list. With a dynamic enum chosen, 
 
 | Control | What it does |
 |---|---|
-| **Add Attribute** | Opens the editor for a new attribute. |
+| **Add attribute** | Opens the editor for a new attribute. |
 | **Delete attribute** | Removes the selected attribute from the table. Disabled for built-in attributes. |
-| **Filter attributes...** | Shows only the attributes whose name, title, scope or type matches. |
-| **Unsaved Changes** | Shown while the table differs from the saved definitions. |
+| **Filter attributes** | Shows only the attributes whose name, title, scope or type matches. |
+| **Unsaved changes** | Shown while the table differs from the saved definitions. |
 | **Clear changes** | Discards all unsaved changes. |
-| **Save attributes changes** | Sends the table to the server. Custom attributes removed from the table are deleted at this point. |
+| **Save changes** | Sends the table to the server. Custom attributes removed from the table are deleted at this point. |
 
 - Double-click a row to open it in the editor.
 - Right-click a row for **Edit** and **Delete**; **Delete** is disabled for built-in attributes.

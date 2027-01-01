@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "The Planner addon settings: event access rules, default event durations, color presets and tags, with their defaults and scopes."
 addon: planner
 addon_repo: ayon-server-production-planner
-addon_version: 2.4.0
+addon_version: 2.5.0
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-server-production-planner/tree/2.4.0/server/settings.py
+  - https://github.com/ynput/ayon-server-production-planner/tree/2.5.0/server/settings.py
 ---
 
 # Planner addon settings

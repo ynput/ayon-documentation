@@ -2,15 +2,15 @@
 title: SpeedTree addon
 icon: speedtree
 sidebar_label: Overview
-description: "The AYON integration for SpeedTree: requirements (the SpeedTree Pipeline SDK v10) and setup, the floating AYON tools window, workfiles, the model product published as FBX and XML, workfile loading, and where its settings are."
+description: "The AYON integration for SpeedTree, not released yet: requirements (the SpeedTree Pipeline SDK v10) and setup, the floating AYON tools window, workfiles, the model product published as FBX and XML, workfile loading, and where its settings are."
 addon: speedtree
 addon_repo: ayon-speedtree
 addon_category: 3d-applications
 addon_version: 0.2.1
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
-addon_flags: []
-verified: 2026-12-01
+addon_flags: [unreleased]
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-speedtree/tree/0.2.1
   - https://github.com/ynput/ayon-speedtree/releases
@@ -22,13 +22,18 @@ sources:
 
 The SpeedTree addon connects [SpeedTree](https://store.speedtree.com) to AYON, for artists who build vegetation on AYON tasks. SpeedTree has no menu API for AYON, so the addon starts SpeedTree through a launcher script that talks to it over the SpeedTree Pipeline SDK Python bindings, and shows the AYON tools in a separate floating window. It publishes models as FBX plus XML, and loads published workfiles.
 
+:::note Unreleased
+The addon is not in the AYON Market yet. This page describes version `0.2.1`, released on GitHub only.
+:::
+
 :::caution SpeedTree Pipeline SDK v10
-The current addon versions require the SpeedTree Pipeline SDK v10, which is no longer available from SpeedTree, so only studios that already have it can use them. Moving the addon to the SpeedTree command line, without the SDK, is on the roadmap.
+The current addon versions require the SpeedTree Pipeline SDK v10, which is no longer available from SpeedTree, so only studios that already have it can use them.
 :::
 
 ## Requirements
 
 - <Icon name="speedtree" /> SpeedTree, added in the [Applications addon](../applications/index.md).
+- Windows.
 - The SpeedTree Pipeline SDK version 10, with its Python bindings folder set in the [Pipeline SDK directory](settings.md#general) setting.
 
 ## Features

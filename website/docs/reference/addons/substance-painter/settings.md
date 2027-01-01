@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Substance Painter addon with their default values: color management, shelves, the Workfile and Textures creators, the Load Mesh project templates and the Extract TX plugin."
 addon: substancepainter
 addon_repo: ayon-substance-painter
-addon_version: 0.3.6
+addon_version: 0.3.7
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-substance-painter/tree/0.3.6/server/settings
+  - https://github.com/ynput/ayon-substance-painter/tree/0.3.7/server/settings
 ---
 
 # Substance Painter addon settings

@@ -15,7 +15,7 @@ AYON adds a panel to Premiere Pro, so you can edit with the latest published sho
 
 Start Premiere Pro from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**. If you don't see the AYON panel, open **Window → Extensions → AYON**.
 
-The Workfiles window opens first. Use **Save As** there the first time, and the name and the folder are filled in for you.
+The Workfiles window opens first. Use **Save as** there the first time, and the name and the folder are filled in for you.
 
 Click **Load...**, find a shot and right-click it. It lands in your project, and you drag it into your sequence.
 
@@ -23,7 +23,7 @@ When you want to share your edit, click **Publish...**. Your project is already 
 
 :::tip Does AYON need a specific way of doing things?
 
-No, but you'll find a bin called **AYON Metadata - DO NOT DELETE** in your project. It's how AYON knows which versions you've loaded, so do what it says.
+No, but you'll find a sequence called **AYON Metadata - DO NOT DELETE** in your project. It's how AYON knows which versions you've loaded, so do what it says.
 
 :::
 

@@ -7,7 +7,7 @@ addon_repo: ayon-review-desktop
 addon_version: 0.0.7
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-review-desktop/tree/0.0.7/server/settings.py
 ---
@@ -27,7 +27,7 @@ The settings of the [Review Desktop addon](index.md) are in **Studio settings > 
 <Settings>
 <Setting name="Enabled" default="Enabled">
 
-Turns the addon on or off.
+Has no effect in version 0.0.7. The action is turned off with **Enabled** in [Open Review Session](#open-review-session).
 
 </Setting>
 </Settings>

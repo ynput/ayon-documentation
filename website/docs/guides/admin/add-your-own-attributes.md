@@ -11,7 +11,7 @@ AYON knows about frame ranges and priorities. It doesn't know that you also need
 
 ## Add one
 
-Open the studio settings, go to **Attributes** and click **Add Attribute**.
+Open the studio settings, go to **Attributes** and click **Add attribute**.
 
 ![Editing an attribute](../../reference/web-ui/assets/studio-attributes/editor.png)
 
@@ -22,7 +22,7 @@ Let's make a *Vendor* field for shots:
 - **Type:** **Select**, and enter your vendors as options. A list avoids three spellings of the same company.
 - **Inherit:** on. If you set it for the sequence, all its shots have it.
 
-Save the table, and **restart the server** when AYON asks you to. Then add the column on the Overview page.
+Click **Save changes** above the table. The attribute is there at once, so add its column on the Overview page.
 
 ## Choose the right type
 
@@ -39,7 +39,7 @@ The type can't be changed later either. Ask yourself if you want to sort, filter
 
 ## Lists that fill themselves
 
-A list of reviewers is outdated as soon as someone joins. Instead of typing the options, choose **Users** as the source. Everyone is in it, today and next year.
+A list of reviewers is outdated as soon as someone joins. Instead of typing the options, choose **Users and teams** as the source. Everyone is in it, today and next year.
 
 It also works with statuses, tags, folder types and task types. Click **Debug** to see what the list contains in a certain project.
 

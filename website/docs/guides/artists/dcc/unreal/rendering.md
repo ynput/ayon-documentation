@@ -11,12 +11,9 @@ AYON renders with Unreal's **Movie Render Queue**, so that plugin has to be on.
 
 ## Prepare the project
 
-Two assets have to exist before the first render. By default, AYON looks for them here:
+The project needs a **render configuration** before the first render, a Movie Render Queue configuration or a Movie Render Graph. You choose it on each render as the **Render Preset**. Without one, AYON takes the one from your studio's settings, by default `/Game/Ayon/DefaultMovieRenderQueueConfig`.
 
-- a render queue: `/Game/Ayon/renderQueue`
-- a render configuration: `/Game/Ayon/DefaultMovieRenderQueueConfig`
-
-You usually do this once for a project. The configuration decides the format and the quality, so your studio may have one ready.
+You usually do this once for a project. The configuration decides the quality, so your studio may have one ready.
 
 ## Publish a render
 
@@ -26,8 +23,8 @@ You usually do this once for a project. The configuration decides the format and
 
 **Choose where it renders:**
 
-- **Farm Rendering** sends it to Deadline, which renders and publishes. You can keep working.
-- **Local Machine Rendering** publishes frames that are already there. So choose **AYON → Render...** first, and publish when it's finished.
+- **Farm rendering** sends it to Deadline, which renders and publishes. Save everything first, because the farm opens the saved project. Then you can keep working.
+- **Local machine rendering** publishes frames that are already there. So choose **AYON → Render...** first, and publish when it's finished.
 
 ![The render target](../assets/unreal/unreal-19.webp)
 

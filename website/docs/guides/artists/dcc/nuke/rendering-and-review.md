@@ -19,11 +19,11 @@ The only real question is whether you want to look at the frames before everyone
 
 ## Fix a few frames
 
-If only some frames are wrong, there's no need to render them all. In the Publisher, enter them in **Frames to Fix**, for example `1005,1010-1015`. AYON renders those and takes the others from the last version.
+If only some frames are wrong, there's no need to render them all. In the Publisher, enter them in **Frames to fix**, for example `1005,1010-1015`. AYON renders those and takes the others from the last version.
 
 ![Frames to fix in the Publisher](assets/nuke-24.webp)
 
-You normally get a new, complete version. Turn on **Rewrite Latest Version** if you'd rather repair the last one.
+You normally get a new, complete version. Turn on **Rewrite latest version** if you'd rather repair the last one.
 
 ## One render at a time
 

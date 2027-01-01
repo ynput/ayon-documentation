@@ -20,9 +20,9 @@ Say you publish a model, and a colleague publishes a look. AYON builds this:
 ```
 usdAsset                  the asset everybody loads
   ├── usdAsset_model      the model department
-  │     └── usdModelMain  your work
+  │     └── modelMain     your work
   └── usdAsset_look       the look department
-        └── usdLookMain   your colleague's work
+        └── lookMain      your colleague's work
 ```
 
 You only make the part at the end. The others are created and updated for you.

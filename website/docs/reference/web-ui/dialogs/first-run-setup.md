@@ -1,7 +1,7 @@
 ---
 title: First-run setup
 description: "The first-run setup of a new AYON server: when it appears, its steps from connecting to Ynput Cloud and creating the first admin to picking a release, addons and launcher platforms, the installation progress, what the setup creates, how it ends or is skipped, Launch Bootstrap Setup, and who can use each step."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Creates the first admin account of a new server and can install a pipeline release from Ynput Cloud."
 ui_location: "Shown on the first visit to a new server, before the web app; App menu > Launch Bootstrap Setup"
 ui_url: /onboarding
@@ -85,9 +85,9 @@ Addons are listed after the launchers and dependency packages. Each card is name
 | Connecting to Ynput Cloud | Stores the Ynput Cloud key of the server. Without a signed-in user this is allowed only while the server has no admin account. |
 | **Create Admin** | The first user, with the admin access level, and a signed-in session for it. |
 | **Confirm** on **Pick your Platforms** | Downloads, as background events: the selected addons (including the mandatory ones), the launcher installers and the dependency packages of the release for the selected platforms. Installers and packages with the same file name are overwritten. |
-| **Finish Setup** | A bundle built from the release, the same way as by [Install pipeline release](install-pipeline-release.md#what-the-installation-creates). On a new server, which has no Production bundle, it becomes the Production bundle. The setup is then marked finished and the server restarts. |
+| **Finish Setup** | A bundle built from the release, the same way as by [Install pipeline release](install-pipeline-release.md#what-the-installation-creates). On a new server, which has no Production bundle, it becomes the Production bundle. When the setup is run again on a server with bundles, the server addons of the current bundle are not carried over. The setup is then marked finished and the server restarts. |
 
-During the restart the screen reads **Almost there! Restarting server to apply setup...**. The web app opens when the server is back. When the bundle cannot be created, the message **Please create your production bundle manually after restarting the server.** appears and the setup still finishes.
+During the restart the screen reads **Almost there! Restarting server to apply setup...**. The web app opens when the server is back. When the bundle cannot be created, the message **Please create your production bundle manually after restarting the server.** appears. The server restarts anyway, but the setup is not marked finished, so admins see it again until it is finished or skipped.
 
 ## Controls and interactions
 

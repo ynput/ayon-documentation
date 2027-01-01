@@ -22,7 +22,7 @@ Open the AYON window with **Plugins → Plug-in → ayon_plugins**. If it isn't 
 
 Save your scene with **Workfile...**. Then open **Load...** and right-click your character to bring it in as an avatar.
 
-Fit your patterns to it. When the garment is ready, open **Publisher...**, create a **Model** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
+Fit your patterns to it. When the garment is ready, open **Publish...**, create a **Model** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
 
 </Column>
 <Column>

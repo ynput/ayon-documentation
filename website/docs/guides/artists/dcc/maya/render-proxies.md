@@ -10,7 +10,7 @@ help_article: [2888902, 3842653, 0021176]
 
 A forest doesn't fit in the viewport. With a proxy, Maya only shows a placeholder, and the renderer reads the real geometry when it needs it.
 
-All three renderers work alike: select the geometry, create the product for your renderer and publish. You choose there if you want a single frame or an animation.
+All three renderers work alike: select the geometry, create the product for your renderer and publish. For V-Ray and Redshift, **Export animation** decides between a single frame and an animation. An Arnold Scene Source always has the frame range of the product, so set the same start and end for a single frame.
 
 ## Arnold
 
@@ -20,7 +20,7 @@ Create an **Arnold Scene Source**, and load it as a **standin**. You can also lo
 
 ![The content and the proxy geometry in their sets](assets/arnold-07.webp)
 
-Put the meshes themselves in the sets, not their groups, and use the same names in both.
+Put the meshes themselves in the sets, not their groups, and use the same names in both. The two versions have to be in different groups.
 
 **Looks** can be assigned to standins in the [Look Assigner](publishing-and-loading.md#dress-a-model), like on regular geometry. The proxy version is the exception, so give it its materials before you publish.
 

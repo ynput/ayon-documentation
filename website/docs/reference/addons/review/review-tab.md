@@ -4,19 +4,19 @@ sidebar_label: Review tab
 description: "The Review tab that the Review addon adds to AYON projects: the list of review sessions, the session window with its player (viewer, annotation toolbar, clip timeline, control row and session timeline in Timeline and Clips modes) and panels, synchronized sessions with a presenter, guest access by invitation or open link with comments and approvals, and the player controls, view buttons, annotation tools, comparison and keyboard shortcuts."
 addon: review
 addon_repo: ayon-review
-addon_version: 1.0.16
+addon_version: 1.1.4
 addon_flags: [licensed]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 ui_purpose: "Lists the review sessions of a project and plays them back in a frame-accurate player, with annotations, comparison, synchronized sessions and guest access."
 ui_location: "Project tab row > Review"
 ui_url: /projects/<project_name>/reviews
 ui_access: "Users of the project, with a license that includes Review; guests see only the sessions shared with them"
 sources:
-  - https://github.com/ynput/ayon-review/tree/1.0.16/frontend/src
-  - https://github.com/ynput/ayon-player/tree/262e41f
-  - https://github.com/ynput/ayon-player-plugins/tree/c06ca98
-  - https://github.com/ynput/annotations/tree/2a7e612
+  - https://github.com/ynput/ayon-review/tree/1.1.4/frontend/src
+  - https://github.com/ynput/ayon-player/tree/fa74f08
+  - https://github.com/ynput/ayon-player-plugins/tree/affa8f2
+  - https://github.com/ynput/annotations/tree/1036c92
 ---
 
 # Review tab
@@ -31,7 +31,7 @@ The **Review** tab of the [Review addon](index.md) lists the review sessions of 
 
 The **Create review session** command (shortcut `N`) makes a new session. A selected session has an **Open review** button that opens it in a new tab, at `/projects/<project>/reviews/<session id>`, and a selected generic list has a **Create review** button.
 
-A session's items show as cards or as a playlist table with the columns Folder, Product, Version, Task, Status and Author. The item context menu has **Open in viewer** (`Space`) and **Show details** (double click).
+A session's items show as cards or as a playlist table with the columns Folder, Product, Version, Task, Status and Author. The item context menu has **Open in viewer** (`Space`), **Show details** (double click), and **Open in products** and **Open in overview**, which open the folder of the clip on those pages; in the table, double-clicking the folder name opens it in Products. The arrow keys move between the items.
 
 ## The session window
 
@@ -40,12 +40,12 @@ A session's items show as cards or as a playlist table with the columns Folder, 
 | Panel | Content |
 |---|---|
 | Player | The current clip with its tools, the control row and the session timeline, see [Player](#player). |
-| Playlist | The clips of the session. **Add clips** inserts versions, **Add section** adds a named section. Clips can be sorted and grouped, dragged to reorder, replaced by another version, and removed (context menu **Remove**). **Version data** shows the data of a version. `,` shows or hides the panel. |
+| Playlist | The clips of the session. The header has **Search**, **Add clips** (inserts versions), **Sort by**, **Group by** and **Add section** (adds a named section), all of them also in its menu. Clips can be dragged to reorder. The context menu of a clip has **Focus on this clip**, which plays only the chosen clips until **Back to the full playlist**, **Replace version**, **Version data** (shows the data of the version), **Add to section** and **Remove from list**. The header of a group has a button that focuses on its clips. `,` shows or hides the panel. |
 | **Feedback** tab | The details panel of the current version with its comments (the version's [activity feed](../../web-ui/details-panel.md)). With several clips selected in the playlist, it shows all of them. Unsaved annotations are attached to the comment being written. |
-| **Share** tab | Access for internal users and the guest sections. Not shown to guests. |
+| **Share** tab | Access for internal users and the guest sections. Not shown to guests. A session that isn't saved has to be saved first. |
 | **People** tab | Who is in the session, see below. |
 
-A clip can switch to another reviewable of the same version, and the choice is stored in the session item. The layout of the panels is remembered per user.
+A clip can switch to another reviewable of the same version, and the choice is stored in the session item. The layout of the panels, and whether looping is on, are remembered per user.
 
 ### Player
 
@@ -54,7 +54,7 @@ The player is the center of the session window, where the clips of the session a
 | Part | Content |
 |---|---|
 | Clip header | Above the viewer: a thumbnail and the title of the current clip as folder, product and version (for example `020_0090 / reviewAnim / v003`), and the **Compare** button, see [Annotations and comparison](#annotations-and-comparison). A **Playlist** button and a **Details** button appear when the playlist or the tabs on the right are hidden. |
-| Viewer | The current frame of the current clip. Burn-ins and other text in the picture are part of the media itself; the player does not add them. Over the picture the viewer shows annotations, guides and mattes, and the laser pointers of other users in a synchronized session. A clip that can't be decoded shows "Cannot decode clip". The view can be zoomed and panned, see [Player controls](#player-controls). |
+| Viewer | The current frame of the current clip. Burn-ins and other text in the picture are part of the media itself; the player does not add them. Over the picture the viewer shows annotations, guides and mattes, and the laser pointers of other users in a synchronized session. A clip that can't be decoded shows "Cannot decode clip", and a file format the browser can't show "File not supported"; the other clips keep working. The right-click menu has **Copy frame image** and **Download frame image**, which save the frame at full resolution as PNG, with the visible annotations. It is not available in the full screen modes. The view can be zoomed and panned, see [Player controls](#player-controls). |
 | Reviewables | Right of the viewer, at the top: thumbnails of the reviewables of the current version. Clicking one shows it in the clip. `W` and `S` step to the previous or next reviewable. |
 | Annotation toolbar | Right of the viewer, below the reviewables: the drawing tools, see [Annotations and comparison](#annotations-and-comparison). Only users who can comment have it: internal users, and guests with a comment category. |
 | Clip timeline | Below the viewer: the frames of the current clip. A click or drag moves the playhead. The handles at both ends are highlighted when handles are skipped, and an in/out range shows as a band. A row of markers below it shows the saved annotations of the clip, the frame-linked comments (blue) and the comment being written. Clicking an annotation marker goes to its first frame and highlights its comment; `Shift` or `Ctrl` click adds it to the highlighted ones. Clicking a comment marker goes to its frames. |
@@ -76,6 +76,7 @@ A session can be shared live between several people. Users enter a session unsyn
 |---|---|
 | Sync button | **Start sync** (nobody is synced), **Join sync** (others are synced) or **Synced**. A toast **Sync session started** offers **Join sync** when others are already synced. |
 | Sync menu | **Start presenting** or **Stop presenting**, **Leave sync**, and the lists **Synced**, **Not synced** and **Not joined** (guests that have access but did not open the session). |
+| Lost connection | When the connection drops, a message says so, and the session joins the sync again on its own. A join that gets no answer ends with "Could not join the sync". |
 | Presenter | One user presents. Other users see who is presenting, or who is controlling when nobody presents. |
 | **People** tab | Searchable lists of the three groups. The menu of a user has **Add to sync**, **Remove from sync**, **Remove presenter role** and **Remove from session**. |
 
@@ -100,8 +101,8 @@ An open link gives anyone who has it access to one session without any login.
 |---|---|
 | Creation | **Create open link** in the Share tab (needs Admin access to the session), when the [Allow guest links](settings.md#allow-guest-links) setting is on for the project. The open links section marks that the session is public. The link has the form `<server>/login/_token?q=review.<project>.<token>`. A session can have several links. |
 | **Comment as** | Each link has a comment category chosen from the categories that guests may use, or **Disabled** to forbid commenting. The category can be changed later. |
-| Visitors | Each visit creates a new anonymous guest, named Anonymous Guest. The guest is asked for a name ("What is your name?", at least two characters, **Enter session**). A user who is already signed in and is not a guest is taken to the session instead. |
-| Removal | **Remove shared link** asks for confirmation. Everyone using the link loses access at once. |
+| Visitors | Each visit creates a new anonymous guest, named Anonymous Guest. The guest is asked for a name ("What is your name?", at least two characters, **Enter session**). A user who is already signed in and is not a guest is taken to the session instead; when that account has no access to it, the page offers **Copy guest link**, to open the link in a private window. |
+| Removal | **Remove shared link** asks for confirmation. The link then no longer signs anyone in. |
 | Guest links off | With [Allow guest links](settings.md#allow-guest-links) off, the open links stay listed but sign no new visitors in, and new ones can't be created. Guests already signed in keep their access until their session expires. The links work again when the setting is turned on. |
 
 ### Commenting and approvals
@@ -169,19 +170,20 @@ While someone else presents or controls a synchronized session, the transport, t
 | Feature | What it does |
 |---|---|
 | Annotations | Choosing a tool in the annotation toolbar draws on the current frame. Drawing is not possible during playback. An unsaved annotation shows its frame or frame range on the timeline and in the comment it belongs to. Removing it from the comment attachments clears it. |
-| Stroke preview, **Tool settings** | The top of the toolbar previews the stroke with the current size and color. With a tool selected, **Tool settings** opens its settings: **Smoothing** and **Hardness** for Pencil and Erase, **Fade speed** for the Laser pointer, and **Line join**, **Line cap**, **Dashed** and **Filled** (not for lines) for Shape. `Escape` closes them. |
+| Stroke preview, **Tool settings** | The top of the toolbar previews the stroke with the current size and color. With a tool selected, **Tool settings** opens its settings: **Smoothing** and **Hardness** for Pencil and Erase, **Dashed** and **Filled** (not for lines) for Shape, the brush and its stroke options for Brush, and **Bold**, **Italic** and the font for Text. `Escape` closes them. |
 | **Size**, **Opacity** | The stroke width and opacity of the current tool. `[` and `]` make the stroke thinner or thicker, by 5 steps with `Shift`. |
 | **Pencil** | Freehand drawing (`B`). |
 | **Shape** | Draws an arrow (the default), a line, a rectangle or an ellipse (`U`). Holding the button or double clicking it opens the choice of shapes. |
 | **Laser pointer** | Draws strokes that fade away and are not saved (`Z`). In a synchronized session the others see them. The first time it is selected, it takes the color of the user. |
 | **Erase** | Erases strokes (`E`). While another tool is selected, the right mouse button or the eraser end of a pen erases too. |
-| **Brush**, **Text** | Shown as coming soon and disabled. |
-| **Hand** | No drawing tool, so the pointer works on the viewer again. |
+| **Brush** | Draws with a brush image (`Shift+B`): one of the supplied brushes, or the user's own, added in **Tool settings** as PNG files. Its settings include **Density**, **Stamp alpha**, **Rotation**, **Accumulate opacity** and random variation of the size, opacity, position and angle. |
+| **Text** | Writes text on the frame (`T`). |
+| **Select** | No drawing tool, so the pointer works on the viewer again. |
 | Colors | Swatches for yellow, red (the default), mint, black and white. **Custom colour** uses a color of the user's choice; a right click or long press opens the color picker. **Eyedropper** picks a color from the picture. |
 | **Undo**, **Redo** | Undo or redo the last stroke (`Ctrl+Z`, `Shift+Ctrl+Z`; `⌘` on macOS) while a tool is selected. |
 | **Clear** | Clears the drawing of the frame after a confirmation (`Ctrl+Backspace` or `Ctrl+Delete`). It can't be undone. |
 | Comparison | **Compare** (`C`) compares the current clip with another version: the product compared with last, when the folder has it, or else the latest version (the one before when the clip already is the latest). The selectors for folder, product and version change it, and the folder opens an entity picker. While comparing, the button is replaced by a close button and a choice of display: **Swap** (an A/B switch), **Opacity** (a slider that blends the two), **Wipe** (a slider that moves the dividing line) or **Side-by-side**. **Compare with current clip** in the context menu of a clip card compares with that clip. Each clip keeps its own comparison. |
-| Grouping and sorting | The playlist groups by section by default and can be regrouped and sorted. Both are stored in the session. |
+| Grouping and sorting | The playlist groups by section by default and can be regrouped and sorted, both ascending or descending. Clips can be sorted by an attribute of the version or of its folder (**Folder attributes**), such as the cut order of the shots, so that they play in edit order. Both are stored in the session. |
 
 ### Keyboard shortcuts
 
@@ -209,7 +211,7 @@ While someone else presents or controls a synchronized session, the transport, t
 | `/` | Shows or hides the session timeline. |
 | `,` | Shows or hides the playlist panel. |
 | `.` | Shows or hides the tabs on the right (Feedback, Share, People). |
-| `B`, `U`, `Z`, `E` | Annotation tools: Pencil, Shape, Laser pointer, Erase. |
+| `B`, `Shift+B`, `U`, `T`, `Z`, `E` | Annotation tools: Pencil, Brush, Shape, Text, Laser pointer, Erase. |
 | `[`, `]` | Thinner or thicker annotation stroke (with `Shift`, by 5 steps). |
 | `Ctrl+Z`, `Shift+Ctrl+Z` | Undo and redo of annotation strokes. |
 | `Ctrl+Backspace`, `Ctrl+Delete` | Clears the annotation drawing, after a confirmation. |

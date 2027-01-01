@@ -12,7 +12,7 @@ To use Nuke with AYON:
 
 1. [Add the Nuke addon to the production bundle](#add-the-nuke-addon-to-the-production-bundle).
 2. [Set the Nuke versions in the Applications addon](#set-the-nuke-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer Nuke](#choose-the-tasks-that-offer-nuke) in the Applications Filters.
+3. [Choose the tasks that offer Nuke](#choose-the-tasks-that-offer-nuke) in the Applications Filters. By default, every task does.
 4. [Render Nuke on Deadline](#render-nuke-on-deadline), if you use it.
 
 ## Add the Nuke addon to the production bundle
@@ -60,7 +60,7 @@ To add a version, for example Nuke 17.1:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The paths contain the exact release, such as `17.1v1`. When the workstations have different releases of a version, add the path of each to the same list: AYON starts the first one that exists.
 
@@ -70,7 +70,7 @@ NukeX and Nuke Assist have their own entries, [Nuke X](../../../reference/addons
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Nuke variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Nuke. Nuke isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Nuke variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Nuke. Without a matching profile, Nuke isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Render Nuke on Deadline
 

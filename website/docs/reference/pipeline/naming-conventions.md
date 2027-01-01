@@ -1,7 +1,7 @@
 ---
 title: Naming conventions
 description: "How AYON names folders, tasks, products, workfiles and published files, and how the settings behind them connect: entity naming and templates in the project anatomy, product name profiles and the template profiles of the Core addon settings, for workfiles, publishes, hero versions, deliveries and staging directories."
-verified: 2026-11-23
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/create/product_name.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/pipeline/anatomy/templates.py
@@ -118,6 +118,7 @@ A product is named when an artist creates it in the [Publisher](publisher.md): t
 | `{product[type]}`, `{product[basetype]}` | Product type and base type of the creator | `model` |
 | `{variant}` | The variant typed in the Publisher | `Main` |
 | `{folder[name]}`, `{task[name]}`, `{task[short]}` | From the [folder and task names](#folder-and-task-names) | `sh010`, `lighting`, `lgt` |
+| `{folder[attrib][...]}`, `{task[attrib][...]}` | An attribute of the folder or the task, for example a studio attribute with a short code of the shot, `{folder[attrib][shotCode]}` | `A010` |
 | `{host[name]}` | Application | `maya` |
 | Creator tokens | Extra values of some creators, such as `{aov}` or `{renderlayer}` | `beauty` |
 
@@ -130,7 +131,7 @@ Each token has three spellings that set the capitalization of its value: `{task[
 | Render in Nuke, AOV `beauty` | `{product[type]}{Task[name]}{Variant}<_{Aov}>` | `renderLightingMain_Beauty` |
 | Static mesh of the asset `chair` | `S_{folder[name]}{variant}` | `S_chairMain` |
 
-A render is published as one product per AOV, all in one product group named without the AOV (`renderLightingMain`). An AOV with an empty name drops the optional part, so that product is named like the group; whether the beauty pass comes with an empty AOV name depends on the host and the renderer. **Use legacy product names for renders**, in the same settings group and on by default, builds render names from the legacy logic instead of the profiles. The catalog of product types is in [Product types](product-types.md).
+A render is published as one product per AOV, all in one product group named without the AOV (`renderLightingMain`). An AOV with an empty name drops the optional part, so that product is named like the group; whether the beauty pass comes with an empty AOV name depends on the host and the renderer. **Use legacy product names for renders**, in the same settings group and off by default, builds render names from the legacy logic instead of the profiles. The catalog of product types is in [Product types](product-types.md).
 
 ## How the anatomy and the Core settings work together
 
@@ -207,7 +208,7 @@ A hero version is a copy of the latest version in a folder without a version num
 | | |
 |---|---|
 | Template | [Delivery](../web-ui/project/anatomy.md#delivery) templates of the anatomy |
-| Setting | None by default: the person delivering picks the template in the delivery dialog of the [Loader](loader.md#delivery). From Core 1.10.9, **Delivery recipes** in Tools > Delivery give some representations their own template, for example EXRs and CCCs in a folder of their own, and can hide templates from the dialog.<br/>`ayon+settings://core/tools/delivery` |
+| Setting | None by default: the person delivering picks the template in the delivery dialog of the [Loader](loader.md#delivery). **Delivery recipes** in Tools > Delivery give some representations their own template, for example EXRs and CCCs in a folder of their own, and can hide templates from the dialog.<br/>`ayon+settings://core/tools/delivery` |
 | Default | No delivery templates |
 
 <!-- screenshot: Delivery dialog of the Browser with the template list, or Core addon settings, Tools > Delivery recipes -->

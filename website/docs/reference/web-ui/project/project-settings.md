@@ -1,7 +1,7 @@
 ---
 title: Project settings
-description: "The Project settings tab of the AYON Projects Manager: editing addon settings for one project per variant (Production, Staging, Dev), the addon list and its markers, the settings editor with search, help descriptions and override menus, the list of unsaved changes, copying settings from another bundle, the low-level editor, and the lock button that opens the project bundle dialog."
-verified: 2026-11-15
+description: "The Project settings tab of the AYON Project manager: editing addon settings for one project per variant (Production, Staging, Dev), the addon list and its markers, the settings editor with search, help descriptions and override menus, the list of unsaved changes, copying settings from another bundle, the low-level editor, and the lock button that opens the project bundle dialog."
+verified: 2026-12-31
 ui_purpose: "Edits the addon settings of one project, on top of the studio settings."
 ui_location: "App menu > Projects Settings > Project settings"
 ui_url: "/manageProjects/projectSettings"
@@ -29,7 +29,7 @@ sources:
 
 ![The Project settings tab for wing_it: the project list, the Production and Staging buttons with the lock and copy buttons, the bundle 2026.06.0-2026-09-22, the addon list with Core selected, the Core settings panel with the wing_it and production badges, and the empty changes list on the right](../assets/project-settings/page.webp)
 
-The **Project settings** tab of the [Projects Manager](index.md) edits the addon settings of the selected project. Values set here are project overrides: they apply to this project only and are stored on top of the studio settings of the same addon version and variant. Fields without a project override keep following the [Studio settings](../studio/studio-settings.md), and [Site settings](site-settings.md) can override some fields again per workstation. Scopes, override layers and storage are explained in [Settings](../../server/settings.md).
+The **Project settings** tab of the [Project manager](index.md) edits the addon settings of the selected project. Values set here are project overrides: they apply to this project only and are stored on top of the studio settings of the same addon version and variant. Fields without a project override keep following the [Studio settings](../studio/studio-settings.md), and [Site settings](site-settings.md) can override some fields again per workstation. Scopes, override layers and storage are explained in [Settings](../../server/settings.md).
 
 ## Settings editor
 
@@ -41,7 +41,7 @@ The toolbar above the list chooses which settings are edited:
 
 | Control | What it does |
 |---|---|
-| **Production**, **Staging**, **Dev** | The variant. The active one is highlighted. **Dev** is shown in developer mode only and selects the user's own dev bundle; without one the message **No dev bundle found for your user. Please create one first.** appears. The choice is kept for the browser tab and shared with the **Studio settings** page. |
+| **Production**, **Staging**, **Dev** | The variant. The active one is highlighted. **Dev** is shown to users with developer access and selects the user's own dev bundle; without one the message **No dev bundle found for your user. Please create one first.** appears. The choice is kept for the browser tab and shared with the **Studio settings** page. |
 | Lock button | Opens the project bundle dialog for the selected variant, see [Project bundles](#project-bundles). |
 | Copy button (tooltip **Copy settings from another bundle**) | Opens the copy dialog with every addon of the list, to load values from another bundle, variant or project into the editor. Disabled while there are unsaved changes. See [Copy settings](../dialogs/copy-settings.md#settings-copy-dialog). |
 | Bundle | The bundle the project uses for the selected variant: the studio bundle of that variant, or the project bundle when one exists. Read-only here. |
@@ -52,7 +52,7 @@ The list has the columns **Addon** and **Version** and shows the addons of that 
 |---|---|
 | Coloured bar on the left of a row | The addon has overrides at the studio, project or site level, or unsaved changes. The colours follow the [override states](../../server/settings.md#override-states-in-the-editor). |
 | **(Inherited)** after the version | The project has a project bundle and the addon follows the studio bundle. |
-| **WARNING: No bundle set to &lt;variant&gt;** | No bundle has the selected variant. |
+| **No bundle set to &lt;variant&gt;** | No bundle has the selected variant. |
 
 ### Editor
 
@@ -73,9 +73,9 @@ Without view rights for the selected project, the page shows **You don't have pe
 
 | Control | What it does |
 |---|---|
-| Changes list | One row per changed field, grouped by addon, with badges for the variant and the project. The delete button of a row, or **Clear Selected** in its right-click menu, reverts those changes. **No changes** when nothing is pending. |
-| **Clear Changes** | Discards all unsaved changes. |
-| **Save Changes** | Saves the changed fields of every addon as project overrides and shows **Settings saved**. |
+| Changes list | One row per changed field, grouped by addon, with badges for the variant and the project. The delete button of a row, or **Clear selected** in its right-click menu, reverts those changes. Clicking a row scrolls the editor to the field. **No changes** when nothing is pending. |
+| **Clear all** | Discards all unsaved changes, after a confirmation. |
+| **Save changes** | Saves the changed fields of every addon as project overrides and shows **Settings saved**. |
 
 </Column>
 <Column>
@@ -85,7 +85,7 @@ Without view rights for the selected project, the page shows **You don't have pe
 </Column>
 </Columns>
 
-Managers and admins can view and save the settings of every project. Users need **Read only** (view) or **Read & Write** (view and save) on **Project addon settings** in the project; without write rights **Save Changes** is disabled with the tooltip **You don't have edit permissions**. Who may change which scope is listed in [Settings](../../server/settings.md#the-four-scopes).
+Managers and admins can view and save the settings of every project. Users need **Read only** (view) or **Read & Write** (view and save) on **Project addon settings** in the project; without write rights **Save changes** is disabled with the tooltip **You don't have edit permissions**. Who may change which scope is listed in [Settings](../../server/settings.md#the-four-scopes).
 
 ### Project bundles
 
@@ -107,6 +107,12 @@ Right-clicking a field or a group offers:
 ### Addon menu
 
 Right-clicking an addon in the list offers **Copy settings from...**, which loads values from another addon version, variant or project into the editor (see [Copy settings](../dialogs/copy-settings.md#settings-copy-dialog)). Admins also get **Low-level editor**, which edits the stored project overrides of one addon directly.
+
+## <Icon name="power-pack" /> Power features
+
+These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
+
+**Settings history:** the timeline above the settings and the **History** tab next to the changes show who saved which project settings and when, and can revert them, the same way as in the studio settings, see [Settings history](../studio/studio-settings.md#settings-history).
 
 ## Related
 

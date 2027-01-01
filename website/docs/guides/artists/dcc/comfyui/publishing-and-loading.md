@@ -27,12 +27,12 @@ ComfyUI writes the graph and the prompt into the images it saves. That's useful 
 
 They work the same way, with their own save nodes:
 
-- **Video:** MP4 or WebM, and you choose the codec and the compression.
+- **Video:** MP4 or WebM with a choice of codecs, and for WebM also the compression.
 - **3D Model:** the format your graph makes, such as `glb` or `obj`.
 
 ## Load inputs
 
-Images, videos and 3D models each have a load node. When a newer version is published, open **Scene Inventory** and update the node. Then run the graph again.
+Images and videos each have a load node. Published 3D models aren't offered in the Loader yet, so load the published file with a ComfyUI load node. When a newer version is published, open **Scene Inventory** and update the node. Then run the graph again.
 
 ## Save with a shortcut
 

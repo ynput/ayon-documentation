@@ -11,7 +11,7 @@ An edit is never finished until the shots are. So the useful part of AYON here i
 
 ## Load your shots
 
-Click **Load...**, and right-click a render, a plate, a review, an image or an audio file.
+Click **Load...**, and right-click a render, a plate, a review or an image. Compositions from a published After Effects project can be loaded too.
 
 ![Loading a clip](../assets/premiere-pro/premiere-pro-04.webp)
 

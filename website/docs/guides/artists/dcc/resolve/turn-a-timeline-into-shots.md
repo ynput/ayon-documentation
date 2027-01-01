@@ -23,7 +23,7 @@ Let's do it with three shots on two tracks: `main` with the plates, and `review`
 
 Open **AYON → Create...** and choose **Create Publishable Clip**. The options look like a lot, but they answer three questions:
 
-**What are the shots called?** With **Rename clips** on, AYON numbers them for you. `sh###`, counted from 10 in steps of 10, gives you `sh010`, `sh020` and `sh030`. Turn it off to keep the clip names.
+**What are the shots called?** With **Rename Shots/Clips** on, AYON numbers them for you. `sh###`, counted from 10 in steps of 10, gives you `sh010`, `sh020` and `sh030`. Turn it off to keep the clip names.
 
 **Where do they go?** The shot hierarchy, for example `shots/sq01`, is the folder in your project. It's created if it isn't there.
 
@@ -43,7 +43,7 @@ Check the names, because this is the last easy moment to change them. Then click
 
 ## Shots with several plates
 
-Put each plate on its own track, above the main one. In the options, turn on **Enable vertical sync** and choose `main` as the hero track.
+Put each plate on its own track, above the main one. In the options, turn on **Enable Vertical Sync** and choose `main` as the hero track.
 
 ![The option for the hero track](../assets/resolve/resolve-10.webp)
 

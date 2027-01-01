@@ -6,13 +6,13 @@ description: "The AYON integration for Hiero and Nuke Studio: requirements, the 
 addon: hiero
 addon_repo: ayon-hiero
 addon_category: compositing-editorial-applications
-addon_version: 0.6.7
+addon_version: 0.7.0
 addon_surfaces: [pipeline, settings]
-addon_requires: {server: ">=1.1.2", core: ">1.0.10"}
+addon_requires: {server: ">=1.1.2", core: ">=1.9.5"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-hiero/tree/0.6.7
+  - https://github.com/ynput/ayon-hiero/tree/0.7.0
   - https://github.com/ynput/ayon-hiero/releases
 ---
 
@@ -31,6 +31,7 @@ The Hiero addon connects [Hiero](https://www.foundry.com/products/nuke-family/hi
 
 - **AYON menu**: the pipeline tools, AYON tags and the project's color settings, in Hiero's menu bar, see [AYON menu](pipeline.md#ayon-menu).
 - **Editorial publishing**: timeline clips published as shots, plates, audio and effects, with shot hierarchy, renaming and vertical sync, see [Create Publishable Clip](pipeline.md#create-publishable-clip).
+- **Rendered plates**: extra representations of a plate, such as an EXR sequence in another colorspace or a `.mov` proxy, rendered during the publish, see [What a publish does](pipeline.md#what-a-publish-does).
 - **Editorial packages**: a timeline published as an intermediate render with an OpenTimelineIO file, see [Editorial Package](pipeline.md#editorial-package).
 - **Load into the timeline**: clips, timelines from editorial packages, and soft effects, see [Loading](pipeline.md#loading).
 - **Path mapping**: cross-platform path mappings added to the Hiero project, see [Path mapping](pipeline.md#path-mapping).
@@ -45,7 +46,7 @@ How AYON works in Hiero, from the AYON menu to editorial publishing, loading, pa
 
 <SettingLocation uri="ayon+settings://hiero" scope="studio project" />
 
-The Hiero settings cover path mappings, color management, the defaults of the editorial creators, the loader and publish plugins, and the custom tools menu. They are studio settings with project overrides, described on the [settings page](settings.md).
+The Hiero settings cover path mappings, color management, the defaults of the editorial creators, the loader and publish plugins with the rendered outputs of plates, and the custom tools menu. They are studio settings with project overrides, described on the [settings page](settings.md).
 
 ## Related
 

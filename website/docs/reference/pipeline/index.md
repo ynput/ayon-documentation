@@ -2,7 +2,7 @@
 title: Pipeline
 sidebar_label: Introduction
 description: "What the AYON pipeline is and how its parts fit together: the launcher, the addons and dependency packages pinned by a bundle, the steps from launch to publish, workflows such as review generation and colorspace conversions, publishing, color management, templates, editorial, OpenUSD, the farm, automations and AI assistants, with a page per topic."
-verified: 2026-11-22
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/package.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/addon/base.py

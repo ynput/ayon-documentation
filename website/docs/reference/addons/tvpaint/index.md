@@ -8,10 +8,10 @@ addon_repo: ayon-tvpaint
 addon_category: 2d-drawing-applications
 addon_version: 1.0.3
 addon_surfaces: [pipeline, settings]
-addon_requires: {core: ">=1.8.2"}
+addon_requires: {server: ">=1.1.2", core: ">=1.8.2"}
 addon_compatible: {jobqueue: ">=1.1.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-tvpaint/tree/1.0.3
   - https://github.com/ynput/ayon-tvpaint/releases
@@ -25,7 +25,6 @@ The TVPaint addon connects [TVPaint Animation](https://www.tvpaint.com/) to AYON
 
 ## Requirements
 
-- AYON server 1.1.2 or newer.
 - <Icon name="tvpaint" /> TVPaint Animation, added in the [Applications addon](../applications/index.md). Windows, Linux and macOS are supported.
 - On macOS, and on Linux without write access to the TVPaint installation, a TVPaint user profile: start TVPaint once without AYON to create it, see [Plugin installation](pipeline.md#plugin-installation).
 

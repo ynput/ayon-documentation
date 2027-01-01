@@ -6,7 +6,7 @@ addon: sitesync
 addon_repo: ayon-sitesync
 addon_version: 1.4.4
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-sitesync/tree/1.4.4/server/settings
 ---
@@ -44,7 +44,7 @@ How often the sync runs, how failures are retried, and the default sites of user
 <Settings>
 <Setting name="Retry Count" default="3">
 
-How many times a failed file transfer is tried again.
+How many times the transfer of a file is tried before it is marked as failed.
 
 </Setting>
 <Setting name="Loop Delay" default="60">
@@ -170,12 +170,12 @@ Dropbox API access token. Also settable per site.
 </Setting>
 <Setting name="Team Folder Name" default="Empty" scope="studio project">
 
-Name of the team folder.
+Name of the team folder. Required: the provider works only with the team folders of a Dropbox team.
 
 </Setting>
 <Setting name="Acting As Member" default="Empty">
 
-Member on whose behalf the addon acts. Also settable per site.
+Display name of the team member on whose behalf the addon acts. Required. Also settable per site.
 
 </Setting>
 <Setting name="Roots" default="Empty">

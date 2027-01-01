@@ -6,14 +6,14 @@ description: "The AYON SSO addon: sign-in to AYON with Authentik, Discord, Micro
 addon: sso
 addon_repo: ayon-sso
 addon_category: server-features
-addon_version: 1.1.2
+addon_version: 1.2.1
 addon_surfaces: [server, settings]
-addon_requires: {server: ">=1.15.0"}
+addon_requires: {server: ">=1.17.10"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-sso/tree/1.1.2
+  - https://github.com/ynput/ayon-sso/tree/1.2.1
 ---
 
 # SSO addon
@@ -46,7 +46,7 @@ The SSO addon lets users sign in to AYON with an account of an external identity
 | Google | `Google`, black, with the Google icon. | Not used. | Optional, with one fixed role | No |
 | Okta | `Okta`, color `#00297A`, no icon. | The `groups` claim of the user information. | Optional | Optional, on by default |
 
-All providers use the OAuth 2.0 authorization code flow. After it has read the user information, the addon revokes the token where the provider has a revocation endpoint. Microsoft Entra needs the `GroupMember.Read.All` permission; when the groups can't be read, the sign-in is refused.
+All providers use the OAuth 2.0 authorization code flow. A sign-in has to be finished in the browser it was started in. After it has read the user information, the addon revokes the token where the provider has a revocation endpoint. Microsoft Entra needs the `GroupMember.Read.All` permission; when the groups can't be read, the sign-in is refused.
 
 The providers and their buttons are loaded when the server starts, so enabling or disabling a provider needs a server restart. Each sign-in reloads the settings and secrets of the providers, so a rotated secret is picked up without a restart.
 
@@ -55,11 +55,11 @@ The providers and their buttons are loaded when the server starts, so enabling o
 | Step | Behavior |
 |---|---|
 | Matching | The user is found by email address, compared without regard to case. An inactive AYON user is refused. |
-| Existing user | The full name and email from the provider are updated. With **Sync permissions** on, the administrator and manager flags, the guest flag and the default access groups are replaced at every sign-in by what the role mapping gives. |
-| New user | Created only with **Allow new users** on. The user name is the provider's preferred user name (Authentik), or else made from the full name or the part of the email before `@`, with a number added when the name is taken. **Disable password** makes the new user unable to log in with a password. The server's `entity.user.created` event is emitted. |
+| Existing user | The full name and email are updated from the provider (with Discord, the full name becomes the Discord username). With **Sync permissions** on, the administrator and manager flags, the guest flag and the default access groups are replaced at every sign-in by what the role mapping gives. |
+| New user | Created only with **Allow new users** on, and only when the role gives something: with the role **user**, no access groups and **Guest** off, the sign-in is refused with "No matching user role found". The user name is the provider's preferred user name (Authentik), or else made from the full name or the part of the email before `@`, with a number added when the name is taken. **Disable password** makes the new user unable to log in with a password. The server's `entity.user.created` event is emitted. |
 | Role mapping | For Authentik, Entra and Okta, the first **Role mappings** entry whose name is among the user's groups is applied. When none matches, the sign-in is refused, also for existing users. |
 | Google | Only email domains listed in **Allowed domains** can sign in. New users get the role of the **New users** setting. |
-| Discord | Only users that already exist in AYON can sign in, and their data is not changed. |
+| Discord | Only users that already exist in AYON can sign in, and their access is not changed. |
 
 :::caution The provider overrides the user's access in AYON
 With **Sync permissions** on, changes made to a user's access level, guest flag or default access groups in [Users](../../web-ui/studio/users.md) are replaced the next time the user signs in through the provider.

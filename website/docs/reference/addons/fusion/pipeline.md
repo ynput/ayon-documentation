@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Blackmagic Fusion: the AYON menu window, Saver based render and image products, render targets, the validators, loading and the Scene Inventory, workfiles, color management, the Fusion profile and troubleshooting."
 addon: fusion
 addon_repo: ayon-fusion
-addon_version: 0.4.4
+addon_version: 0.4.5
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-fusion/tree/0.4.4
+  - https://github.com/ynput/ayon-fusion/tree/0.4.5
 ---
 
 # Fusion pipeline
@@ -21,7 +21,7 @@ How AYON works in Blackmagic Fusion: the window the [Fusion addon](index.md) add
 
 ### AYON menu
 
-The Fusion integration shows the [AYON menu](../../pipeline/ayon-menu.md) as a small window, opened with **AYON > AYON Menu** in Fusion's menu bar. It can open when Fusion starts with **Launch AYON Menu on Fusion Start** in the [Hooks](settings.md#hooks) settings (Fusion 18 and newer, off by default). The window has the context line with the current folder path, the AYON tools and the workfile actions **Set Frame Range** and **Set Resolution**. Fusion adds:
+The Fusion integration shows the [AYON menu](../../pipeline/ayon-menu.md) as a small window, opened with **AYON > AYON Menu** in Fusion's menu bar. It can open when Fusion starts with **Launch AYON Menu on Fusion Start** in the [Hooks](settings.md#hooks) settings (Fusion 18 and newer, off by default). The window has the context line with the current folder path, of the composition that is active, the AYON tools and the workfile actions **Set Frame Range** and **Set Resolution**. Fusion adds:
 
 - **Duplicate with input connections**: duplicates the selected tools together with their input connections.
 
@@ -56,7 +56,7 @@ Products are created on the [create tab](../../pipeline/publisher.md#create-tab)
 - **Render target**: **Local machine rendering**, **Use existing frames**, and **Farm rendering** when it is among the creator's instance attributes.
 - **Review**: a reviewable is made. On by default when `reviewable` is among the instance attributes.
 - **Output Image Format**: `exr`, `tga`, `tif`, `png`, `jpg` or `dpx`.
-- **Frame range source** (**Render (saver)**): **Current context**, **From render in/out**, **From composition timeline** or **Custom frame range**.
+- **Frame range source** (**Render (saver)**): **Current context**, **From render in/out**, **From composition timeline** or **Custom frame range**. **Current context** is the range of the folder or task the instance publishes to, with its handles.
 - **Frame** (**Image (saver)**): the frame to render, with the default from the settings.
 
 ## Publishing
@@ -86,8 +86,8 @@ The validators apply to `render` and `image` instances unless noted. Which valid
   - **Validate Image Frame** fails when an `image` instance covers more than one frame.
 - **Context and products**:
   - **Instance in same Context** (optional) fails when the instance publishes to another folder or task than the current context. Repair moves it to the current context.
-  - **Validate Unique Products** fails when two instances publish the same product name in the same folder.
 - **Composition**:
+  - **Validate Comp Is Active** fails when another composition was activated after the Publisher was refreshed. Activate the composition to publish and refresh the Publisher.
   - **Validate Comp Saved** fails when the composition isn't saved to a file that exists. A modified composition only gives a warning.
   - **Validate Background Depth 32 bit** (optional) fails when a Background tool of the composition isn't set to float32 depth; checked once per publish. Repair sets the depth.
 
@@ -119,7 +119,7 @@ The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the A
 
 ## Workfiles
 
-Compositions (`.comp`) are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Workfiles...** in the AYON menu). Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../core/settings.md#workfiles-open-last-workfile-on-launch).
+Compositions (`.comp`) are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Workfiles...** in the AYON menu). Each composition stores its AYON folder and task, so with several compositions open in tabs, the AYON tools and publishing use the context of the active one. Saving a composition into another folder or task opens a dialog that offers to update its FPS, frame range, resolution and publish instances to the new context. Whether the last workfile opens at launch is a core setting, see [Open last workfile on launch](../core/settings.md#workfiles-open-last-workfile-on-launch).
 
 ## Color management
 

@@ -15,7 +15,7 @@ To use Cinema 4D with AYON:
 
 1. [Add the Cinema 4D addon to the production bundle](#add-the-cinema-4d-addon-to-the-production-bundle).
 2. [Set the Cinema 4D versions in the Applications addon](#set-the-cinema-4d-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer Cinema 4D](#choose-the-tasks-that-offer-cinema-4d) in the Applications Filters.
+3. [Choose the tasks that offer Cinema 4D](#choose-the-tasks-that-offer-cinema-4d) in the Applications Filters. By default, every task does.
 4. [Install PySide in Cinema 4D's Python](#install-pyside-in-cinema-4ds-python) on every workstation. AYON doesn't install it.
 5. [Render Cinema 4D on Deadline](#render-cinema-4d-on-deadline). Renders published from AYON always go to the farm.
 
@@ -62,7 +62,7 @@ To add a version, for example Cinema 4D 2026:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -70,7 +70,7 @@ The fields are described in [Variant](../../../reference/addons/applications/set
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Cinema 4D variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Cinema 4D. Cinema 4D isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Cinema 4D variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Cinema 4D. Without a matching profile, Cinema 4D isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Install PySide in Cinema 4D's Python
 

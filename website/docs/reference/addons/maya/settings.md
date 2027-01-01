@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Maya addon with their default values: general options, color management, scene units, render settings, creators, publish plugins, loaders and workfile build."
 addon: maya
 addon_repo: ayon-maya
-addon_version: 0.6.16
+addon_version: 0.6.17
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-maya/tree/0.6.16/server/settings
+  - https://github.com/ynput/ayon-maya/tree/0.6.17/server/settings
 ---
 
 # Maya addon settings
@@ -149,6 +149,11 @@ The color management preferences set in the workfile.
 Set the values below in Maya's color management preferences.
 
 </Setting>
+<Setting name="Maya OCIO config" default="Maya 2022+ default">
+
+Maya's built-in OCIO config to use when the project has no OCIO config: **Maya 2022+ default** or **Maya legacy**. The rendering space, display and view below must exist in it.
+
+</Setting>
 <Setting name="Rendering Space" default="ACES - ACEScg" />
 <Setting name="Display" default="ACES" />
 <Setting name="View" default="sRGB" />
@@ -224,9 +229,14 @@ Settings group **Include/Exclude Handles in default playback & render range**: w
 <!-- screenshot: settings editor, Include/Exclude Handles -->
 
 <Settings prefix="include-handles">
-<Setting name="Include handles by default" default="Disabled">
+<Setting name="Include handles in playback range by default" default="Disabled">
 
-Extend the playback and render range by the handles.
+Extend the playback range by the handles.
+
+</Setting>
+<Setting name="Include handles in render range by default" default="Disabled">
+
+Extend the render range by the handles.
 
 </Setting>
 <Setting name="Include/exclude handles by task type" default="Empty list">
@@ -235,7 +245,8 @@ Overrides of the default for some task types.
 
 <Settings>
 <Setting name="Task types" />
-<Setting name="Include handles" default="Enabled" />
+<Setting name="Include handles in playback range" default="Enabled" />
+<Setting name="Include handles in render range" default="Enabled" />
 </Settings>
 
 </Setting>
@@ -260,9 +271,9 @@ The label of the menu.
 **Menu Builder** uses the **Menu Definition** list; **Raw JSON (advanced)** uses **Menu Definition JSON**.
 
 </Setting>
-<Setting name="Menu Definition" default="One action, Edit shader name definitions">
+<Setting name="Menu Definition" default="Two actions, Open Work Directory and Show Folder Attributes">
 
-The menu items. The default action calls a function in the `openpype.hosts.maya` namespace, which is a legacy module path.
+The menu items.
 
 <Settings>
 <Setting name="Type">
@@ -272,7 +283,7 @@ For example `action` or `separator`.
 </Setting>
 <Setting name="Command">
 
-The code to run.
+The code to run. It can have several lines.
 
 </Setting>
 <Setting name="Source Type">
@@ -363,7 +374,11 @@ Each renderer has a group of its own. **Additional ... Options** lists in each g
 
 </Setting>
 <Setting name="Multilayer (exr)" default="Enabled" />
-<Setting name="Tiled (tif, exr)" default="Enabled" />
+<Setting name="Tiled EXR" default="Enabled">
+
+Write tiled EXRs instead of scanline EXRs. They help to read parts of very large images, while compositing applications such as Nuke read scanline EXRs faster. **Convert EXR To Scanline** on the Render instance converts them when a farm render is published.
+
+</Setting>
 <Setting name="AOVs to create" default="Empty list">
 
 Arnold AOVs to create, picked from the list of Arnold AOVs.
@@ -728,6 +743,18 @@ Publish renders with the version number of the workfile.
 </Settings>
 
 </Setting>
+<Setting name="Collect Matchmove for FBX export" default="Disabled, not optional, active">
+
+<Settings>
+<Setting name="Input Connections" default="Enabled" />
+<Setting name="Up Axis" default="y">
+
+**y** or **z**.
+
+</Setting>
+</Settings>
+
+</Setting>
 <Setting name="Collect Model for FBX export" default="Disabled, not optional, active" />
 <Setting name="Collect Assets for GLB/GLTF export" default="Disabled">
 
@@ -829,7 +856,7 @@ Check the frame rate of the scene against the FPS of the task.
 </Setting>
 <Setting name="Validate Unreal Static Mesh Name" default="Enabled, optional">
 
-Checks names against the prefixes of the **Create Unreal - Static Mesh** creator.
+Checks names against the prefixes of the **Create Unreal - Static Mesh** creator. An instance without collision objects isn't checked at all, also not its mesh name.
 
 <Settings>
 <Setting name="Validate mesh names" default="Disabled" />
@@ -958,6 +985,7 @@ Accept transforms whose shape type is not in the table.
 <Setting name="Validate Alembic Defaults Pointcache" default="Enabled, optional, active" />
 <Setting name="Validate Alembic Defaults Animation" default="Enabled, optional, active" />
 <Setting name="Validate Rig Contents" default="Disabled, optional, active" />
+<Setting name="Validate Rig Out Set Has Members" default="Enabled, optional, active" />
 <Setting name="Validate Rig Joints Hidden" default="Disabled, optional, active" />
 <Setting name="Validate Rig Controllers" default="Disabled, optional, active" />
 <Setting name="Validate Animation Content" default="Enabled, not optional, active" />
@@ -1411,7 +1439,7 @@ The playblast of review instances. The capture preset of the first profile that 
 <Settings prefix="playblast">
 <Setting name="DEPRECATED! Please use &quot;Profiles&quot; below. Capture Preset" id="playblast-deprecated-capture-preset">
 
-The capture preset used when no profile matches. Its fields are the same as the **Capture Preset** of a profile, described below. Its defaults are the same too, except **Resolution** (1920 by 1080) and **Plugin Objects** (one entry, `gpuCacheDisplayFilter`, disabled).
+The capture preset used when no profile matches. Its fields are the same as the **Capture Preset** of a profile, described below. Its defaults are the same too, except **Resolution** (1920 by 1080) and **Depth of Field** (enabled).
 
 </Setting>
 <Setting name="Profiles" default="Empty list">
@@ -1468,11 +1496,15 @@ The viewport and output settings of the playblast. Some of them can be changed p
 <Settings>
 <Setting name="Isolate View" default="Enabled">
 
-Show only the members of the review instance when it has members besides the camera.
+Show only the members of the review instance when it has members besides the camera. This is the default of new review instances.
 
 </Setting>
 <Setting name="Off Screen" default="Enabled" />
-<Setting name="2D Pan/Zoom" default="Disabled" />
+<Setting name="2D Pan/Zoom" default="Disabled">
+
+Use the pan and zoom of the camera. This is the default of new review instances.
+
+</Setting>
 </Settings>
 
 </Setting>
@@ -1521,7 +1553,7 @@ Use the options below. When disabled, the current settings of the viewport panel
 </Setting>
 <Setting name="Display Textures" default="Enabled" />
 <Setting name="Texture Clamp Resolution" default="1024" />
-<Setting name="Depth of Field" default="Enabled" />
+<Setting name="Depth of Field" default="Disabled" />
 <Setting name="Display Shadows" default="Enabled" />
 <Setting name="Two Sided Lighting" default="Enabled" />
 <Setting name="Enable Anti-Aliasing" default="Enabled" />
@@ -1558,7 +1590,7 @@ Use the options below. When disabled, the current settings of the viewport panel
 The object types shown in the playblast, one switch each. **Hair Systems**, **Image Plane** and **Polygons** are enabled by default; all others are disabled: **Cameras**, **Clip Ghosts**, **Deformers**, **Dimensions**, **Dynamic Constraints**, **Dynamics**, **Fluids**, **Follicles**, **Grease Pencils**, **Blue Pencil**, **Grid**, **Handles**, **HUD**, **IK Handles**, **Joints**, **Lights**, **Locators**, **Manipulators**, **Motion Trails**, **nCloths**, **nParticles**, **nRigids**, **NURBS CVs**, **NURBS Curves**, **NURBS Hulls**, **NURBS Surfaces**, **Particle Instancers**, **Pivots**, **Planes**, **Plugin Shapes**, **Strokes**, **Subdiv Surfaces** and **Texture Placements**.
 
 <Settings>
-<Setting name="Plugin Objects" default="Empty list">
+<Setting name="Plugin Objects" default="`gpuCacheDisplayFilter`, disabled">
 
 Display filters of plugin object types, such as `gpuCacheDisplayFilter`.
 
@@ -1772,7 +1804,7 @@ Open the selected workfile from the Workfiles tool with all references unloaded.
 
 <SettingLocation uri="ayon+settings://maya/workfile_build" scope="studio project" />
 
-Settings group **Workfile Build Settings**, used by **Build Workfile (Legacy)** in the AYON menu: which products are loaded into the scene, per task. See [Workfile build](pipeline.md#workfile-build).
+Settings group **Workfile Build Settings**, used by **Build Workfile (Legacy)** in the AYON menu: which products are loaded into the scene, per task, always in their latest version. See [Workfile build](pipeline.md#workfile-build).
 
 <!-- screenshot: settings editor, Workfile Build Settings -->
 
@@ -1797,7 +1829,7 @@ Products to load from the current folder.
 <Settings>
 <Setting name="Product name Filters">
 
-Regular expressions that product names must match. Empty matches all.
+Regular expressions that product names must match, from their start. Empty matches all.
 
 </Setting>
 <Setting name="Product base types" />
@@ -1816,7 +1848,7 @@ The loaders to use, by class name, such as `ReferenceLoader`.
 </Setting>
 <Setting name="Linked Assets">
 
-The same, for products of the folders linked to the current one.
+The same, for products of the folders linked as inputs of the current one.
 
 </Setting>
 </Settings>
@@ -1830,7 +1862,7 @@ For the current context, the default profile loads with the `ReferenceLoader`:
 - `animation`, `pointcache` and `proxyAbc` products, from `abc`;
 - `camera` products, from `abc`.
 
-It also loads `rendersetup` products (`json`) with the `RenderSetupLoader`. From linked folders it loads `setdress` products (`ma`) with the `ReferenceLoader` and `ArnoldStandin` products (`ass`) with `assLoader`.
+It also loads `rendersetup` products (`json`) with the `RenderSetupLoader`. From linked folders it loads `setdress` products (`ma`) with the `ReferenceLoader` and `ArnoldStandin` products (`ass`) with `assLoader`. That last item loads nothing in this version, which has neither that product base type nor that loader: Arnold scene source products have the base type `ass` and load with `ArnoldStandinLoader`.
 
 ## Templated workfile build settings
 
@@ -1886,7 +1918,7 @@ Build the template when Maya launches.
 </Setting>
 <Setting name="Save first workfile version" default="Enabled">
 
-Save the built scene as the first version of the workfile.
+Save the built scene as the first version of the workfile, when it was built at launch or in a new scene and the task has no workfile yet. **Build from Template** in the menu doesn't save.
 
 </Setting>
 </Settings>

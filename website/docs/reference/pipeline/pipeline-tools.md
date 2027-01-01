@@ -1,7 +1,7 @@
 ---
 title: Pipeline tools
 description: "Overview of the AYON desktop tools: what each tool is for, whether it opens from the tray menu or from the AYON menu inside a host application, and which step of the work it serves."
-verified: 2026-11-23
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/tools/tray/ui/tray.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/tools/utils/host_tools.py

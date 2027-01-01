@@ -1,7 +1,7 @@
 ---
 title: Services
 description: "The Services page of the AYON web app: the table of addon services and their statuses, the service details panel, starting, stopping, editing and deleting services from the right-click menu, and the Spawn a new service and Edit service dialogs with the host, addon, settings variant, storages, ports, environment and registry login fields."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Lists the addon services registered on the server and creates, starts, stops, edits and deletes them. ASH workers run the services."
 ui_location: "App menu > Services"
 ui_url: /services
@@ -55,10 +55,10 @@ The browser tab reads **Services • AYON**, or **Services • &lt;addon name&gt
 
 ### Service details
 
-Selecting a service opens its details on the right: **Host**, **Addon**, **Addon Version**, **Service Type**, **Should Run** and **Is Running** (`Yes` or `No`), **Last Seen** (the last report from the worker), and **Service Data**, the stored configuration as JSON: image, volumes, ports, environment, memory limit, user, registry login and error. The pencil button edits the service; the close button clears the selection.
+Selecting a service opens its details on the right: **Host**, **Addon**, **Addon version**, **Service type**, **Should run** and **Is running** (`Yes` or `No`), **Last seen** (the last report from the worker), and **Service data**, the stored configuration as JSON: image, volumes, ports, environment, memory limit, user, registry login and error. The pencil button edits the service; the close button clears the selection.
 
 :::caution Registry password in clear text
-**Service Data** shows the registry user name and password of a service as plain text. Keep this in mind before sharing a screenshot of the panel.
+**Service data** shows the registry user name and password of a service as plain text. Keep this in mind before sharing a screenshot of the panel.
 :::
 
 ## Controls and interactions
@@ -90,7 +90,7 @@ A service is tied to the addon version it was created for, which should be the v
 | **Host** | The ASH worker. A worker appears here after it first connects to the server. |
 | **Addon name** | The installed addons that define services. Changing it clears the fields below. |
 | **Addon version** | The versions of the addon that define at least one service, newest first. |
-| **Service** | The services of that version. Choosing one fills **Service name**. |
+| **Service** | The services of that version. Choosing one fills **Service name**, and **Ports** and **Environment** with the values the addon defines for it. |
 | **Service name** | 3 to 63 characters: lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit, without two dots in a row and not shaped like an IP address. Other characters are removed while typing. |
 
 </Column>
@@ -105,7 +105,7 @@ A service is tied to the addon version it was created for, which should be the v
 
 | Field | Description |
 |---|---|
-| **Settings variant** | **Production** (default) or **Staging**: which addon settings the service reads. For staging, the service gets the environment variable `AYON_DEFAULT_SETTINGS_VARIANT`. |
+| **Settings variant** | **Production** (default) or **Staging**: which addon settings the service reads. For staging, the service gets the environment variables `AYON_DEFAULT_SETTINGS_VARIANT` and `AYON_USE_STAGING`, so that services that start the AYON launcher use the Staging bundle. |
 | **Storages** | Folders mounted into the container, one per line, as `/local/path:/container/path`. |
 | **Ports** | Ports published by the container, one per line, as `8080:8080`. |
 | **Environment** | Environment variables, one `KEY=value` per line. |
@@ -116,7 +116,7 @@ A service is tied to the addon version it was created for, which should be the v
 
 ### Edit service
 
-**Edit service** opens the same dialog, titled **Edit service**, with **Update** instead of **Spawn**. The addon, version and service cannot be changed, and the service name is read-only. A service must be stopped to be edited: for a running service, **Stop Service** asks first (**Yes, stop service** or **No, cancel**). After the update of a stopped service, **Start Service** asks whether to start it now (**Yes, start service** or **No, keep stopped**).
+**Edit service** opens the same dialog, titled **Edit service**, with **Update** instead of **Spawn**. The addon, version and service cannot be changed, and the service name is read-only. A service must be stopped to be edited: for a running service, **Stop service** asks first (**Yes, stop service** or **No, cancel**). After the update of a stopped service, **Start service** asks whether to start it now (**Yes, start service** or **No, keep stopped**).
 
 ## Related
 

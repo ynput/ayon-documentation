@@ -24,7 +24,7 @@ Create a review from the list and play it from start to end. It takes five minut
 
 ## Copy the files
 
-Right-click the list and run **Deliver versions**. The AYON launcher on your computer does the copying, so it has to be running.
+Right-click the list and run **Deliver versions (launcher action)**. The AYON launcher on your computer does the copying, so it has to be running.
 
 - **Template:** decides the folder and the file names. Your admin makes one for each client.
 - **What to copy:** usually only some formats, for example the EXRs and the movie.

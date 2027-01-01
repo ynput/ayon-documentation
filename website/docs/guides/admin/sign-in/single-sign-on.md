@@ -66,7 +66,7 @@ Google has no groups for AYON: every new user gets the access of **New users > R
 
 1. In Authentik, create an application with an OAuth2/OpenID provider and the redirect address.
 2. In AYON, turn on **Enabled**, and choose the secrets in **Client ID** and **Client Secret**.
-3. Set **Configuration URL** to the OpenID configuration address of the application, for example `https://authentik.example.com/application/o/ayon/.well-known/openid-configuration`. Without it, the provider isn't loaded.
+3. Set **Configuration URL** to the OpenID configuration address of the application, for example `https://authentik.example.com/application/o/ayon/.well-known/openid-configuration`. Don't enable Authentik without it: the sign-in page then shows no button of any provider on this page.
 
 ## Set up sign-in with Discord
 

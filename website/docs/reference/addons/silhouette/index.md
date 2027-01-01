@@ -6,13 +6,13 @@ description: "The AYON integration for Boris FX Silhouette: requirements, the AY
 addon: silhouette
 addon_repo: ayon-silhouette
 addon_category: compositing-editorial-applications
-addon_version: 0.2.3
+addon_version: 0.2.4
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-silhouette/tree/0.2.3
+  - https://github.com/ynput/ayon-silhouette/tree/0.2.4
   - https://github.com/ynput/ayon-silhouette/releases
 ---
 

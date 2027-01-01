@@ -6,7 +6,7 @@ addon: tvpaint
 addon_repo: ayon-tvpaint
 addon_version: 1.0.3
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-tvpaint/tree/1.0.3
 ---
@@ -100,7 +100,7 @@ Validate Scene Settings, Validate Mark In/Out, Validate Start Frame and Validate
 - **Scene and context**:
   - **Validate Folder Paths** fails when the folder path stored in an instance differs from the current context's. It has a repair action.
   - **Validate Scene Settings** fails when the frame rate, resolution or pixel aspect of the scene differ from the attributes of the task.
-  - **Validate Mark In/Out** fails when mark in or mark out is off, or their duration differs from the frame range of the folder plus handles. It has a repair action.
+  - **Validate Mark In/Out** fails when mark in or mark out is off, or their duration differs from the frame range of the task plus handles. It has a repair action.
   - **Validate Start Frame** fails when the start frame of the scene isn't 0. It has a repair action.
 - **Layers** (`render`, `review`):
   - **Validate Layers Visibility** fails when no layer of the instance is visible.

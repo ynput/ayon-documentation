@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works in Autodesk Maya: the AYON menu and the studio scripts menu, the products Maya creates and how they are created, what a publish does and the validators, the loaders and Scene Inventory actions, workfiles and workfile building, scene setup, color management and troubleshooting."
 addon: maya
 addon_repo: ayon-maya
-addon_version: 0.6.16
+addon_version: 0.6.17
 addon_flags: []
 verified: 2026-12-01
 sources:
-  - https://github.com/ynput/ayon-maya/tree/0.6.16
+  - https://github.com/ynput/ayon-maya/tree/0.6.17
 ---
 
 # Maya pipeline
@@ -133,7 +133,7 @@ The Alembic options of the extractor that the Publisher shows are set in **Extra
 Loaded assets placed in a scene are published with **Layout** or **Set Dress**, as a grouped package that loads back as one scene.
 
 - **Layout**: the JSON layout stores one static transform per loaded asset, sampled at the start frame of the folder, so a publish doesn't depend on the position of the playhead. **Sample at Playhead** samples at the current frame instead, and **Include Children Transforms** adds the transforms of the objects. The Maya scene published with the layout keeps its animation keys either way. The JSON layout also loads in Unreal, see [Layouts from Maya](../unreal/pipeline.md#loading).
-- **Multi-shot Layout**: creates a layout instance for each shot under the **Shot Parent Folder**, ordered by their clip in and clip out, and sets up shots in the Camera Sequencer with those times. **Associated Task Name** (`layout` by default) is the task of the instances; an instance whose shot has no such task is marked invalid.
+- **Multi-shot Layout**: creates a layout instance for each folder directly under the **Shot Parent Folder**, of any folder type, and sets up shots in the Camera Sequencer with the clip in and clip out of the folders. **Associated Task Name** (`layout` by default) is the task of the instances; an instance whose shot has no such task is marked invalid.
 - **Set Dress**: **Exact Set Members Only** and **Include shader**.
 
 ### Review
@@ -160,7 +160,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 - **Extract**: each product is written. Most extractors have an **Enabled**, **Optional** and **Active** switch, with defaults in the [Extractors](settings.md#extractors) settings:
   - `animation`: Alembic (`.abc`); optionally FBX, USD, GPU cache or glTF (`.glb`).
   - `ass`, `assProxy`: Arnold scene source (`.ass`, or `.ass.gz` when compressed) with JSON data.
-  - `camera`, `matchmove`: Alembic and a Maya scene; optionally FBX.
+  - `camera`, `matchmove`: Alembic and a Maya scene; optionally FBX, with a setting for each.
   - `layout`: JSON layout data, and a Maya scene when the layout is added to the raw scene extractor (the default).
   - `look`: a Maya scene and JSON look data, with textures converted to `.tx` or `.rstexbin` when enabled in the creator.
   - `model`: a Maya scene (`.ma` or `.mb`, from the extension mapping) and Alembic; optionally OBJ, USD, FBX or GPU cache.
@@ -196,7 +196,7 @@ Whether a validator runs, can be skipped or is selected by default is set in the
 - **Validate Attributes** fails when an attribute set in the settings (as JSON, by family: `node_name.attribute_name` and its value) has another value. The repair action sets it.
 - **Loaded Plugin** fails when a plugin that isn't allowed is loaded.
 - **Plug-in Path Attributes** (workfile) fails when a file path attribute of a plugin node points to a file that doesn't exist.
-- **Instance Nodes Have ID**, **Node Ids in Database**, **Node Ids Related (ID)**, **Non Duplicate Instance Members (ID)** and **Deformed shape ids** (model, look, rig, point cache, animation, Yeti rig) fail when a node has no `cbId` identifier, when it doesn't relate to a folder in the database or to the instance, or when it isn't unique. Duplicated nodes keep the identifier of the original; the repair action of **Non Duplicate Instance Members (ID)** gives them new ones.
+- **Instance Nodes Have ID**, **Node Ids in Database**, **Node Ids Related (ID)**, **Non Duplicate Instance Members (ID)** and **Deformed shape ids** (model, look, rig, point cache, animation, Yeti rig) fail when a node has no `cbId` identifier, when it doesn't relate to a folder in the database or to the instance, or when it isn't unique. Referenced nodes can't get an identifier in the scene that references them: import the reference instead. Duplicated nodes keep the identifier of the original; the repair action of **Non Duplicate Instance Members (ID)** gives them new ones.
 
 The node identifier validators, and the other validators that check `cbId` values (such as **Rig Out Set Node Ids**, **Animation Out Set Related Node Ids** and **Look Id Reference Edits**), run only when [Use cbId workflow](settings.md#general) is **On**. With **Generate ids, but do not validate them**, the identifiers are still written on scene save; with **Off**, they are neither written nor validated, and workflows that rely on them, such as look assignment and Yeti, may not work.
 
@@ -218,6 +218,7 @@ The node identifier validators, and the other validators that check `cbId` value
 **Rig and animation**:
 
 - **Rig Contents** fails when the rig lacks the pipeline-critical content.
+- **Rig Out Set Has Members** fails when `out_SET` is empty, unless `skeletonAnim_SET` has members, since every animation published from such a rig would be empty.
 - **Rig Controllers** fails when an unlocked transform attribute of a control isn't at its default (translate and rotate zero, scale one), so that the rig resets to its default pose, when an unlocked keyable attribute has incoming connections, or when visibility isn't locked. The repair action locks visibility, resets the values and breaks the connections. **Rig Controllers (Arnold Attributes)** fails when a control curve has keyable Arnold attributes.
 - **Joints Hidden** fails when a joint is visible. The repair action hides them.
 - **Rig Out Set Node Ids** and **Rig Output Ids** fail when deformed shapes or rig outputs don't have identifiers related to the original shapes.
@@ -236,6 +237,12 @@ The node identifier validators, and the other validators that check `cbId` value
 - **Validate Review** fails when the review instance isn't valid.
 - **SetDress Root** fails when the top root node of a set dress isn't published.
 
+**Unreal and glTF**:
+
+- **Unreal Static Mesh Name** fails when a mesh or collision object doesn't follow the naming with the prefixes of the creator; **Mesh is Triangulated** when a static mesh has faces that aren't triangles; **Unreal Up-Axis check** (static mesh) when the up axis of the scene isn't Z. The repair action sets it.
+- **Skeletal Mesh Top Node** fails when the geometry or the joints have more than one root; **Skeletal Mesh Triangulated** when the geometry isn't triangulated. The repair action triangulates it.
+- **maya2glTF plugin** and **GLSL Shader for GLTF** (products exported as glTF) fail when the `maya2glTF` plugin isn't loaded, or when a mesh doesn't use a GLSL shader. Their repair actions load the plugin and create the shader.
+
 ## Loading
 
 Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in the AYON menu). The loaders create containers that the Scene Inventory tracks, unless noted. The [Loader plugins](settings.md#loader-plugins) settings turn single loaders on or off.
@@ -243,16 +250,15 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 | Loader | Products | Formats |
 |---|---|---|
 | **Reference** | Model, point cache, proxy Alembic, animation, Maya scene, set dress, layout, camera, rig, camera rig, static mesh, skeletal mesh, Multiverse look, matchmove | `.ma`, `.mb`, `.abc`, `.fbx` |
-| **Reference animation** | Animation, camera, point cache; a second loader for `.fbx` (animation, camera) | `.abc`, `.fbx` |
 | **Reference Maya USD** | USD | `.usd`, `.usda`, `.usdc` |
 | **Import** | Model, point cache, proxy Alembic, animation, Maya scene, set dress, layout, camera, rig, camera rig, static mesh, workfile; not tracked in the Scene Inventory | `.ma`, `.mb`, `.obj` |
 | **Reference look** | Look | `.ma` |
 | **Load as template** | Workfile, Maya scene | `.ma`, `.mb` |
 | **Load Gpu Cache** | Model, animation, proxy Alembic, point cache | `.abc` |
 | **Load Layout** | Layout | `.json` |
-| **Load Audio** | Audio | `.wav` |
+| **Load audio** | Audio | `.wav` |
 | **Load file node** | Any product | `.exr`, `.tif`, `.png`, `.jpg`, `.jpeg` |
-| **Load imagePlane** | Image, plate, render, on the selected camera | `.mov`, `.mp4`, `.exr`, `.png`, `.jpg`, `.jpeg` |
+| **Load imagePlane** | Image, plate, render, on the selected camera; for an orthographic camera, placed in the scene facing it | `.mov`, `.exr`, `.png`, `.jpg`, `.jpeg` |
 | **Run matchmove script** | Matchmove | `.py`, `.mel` |
 | **Load USD to Maya Proxy** | Model, USD, point cache, animation | `.usd`, `.usda`, `.usdc`, `.usdz`, `.abc` |
 | **Load RenderSetup template** | Render Setup preset; replaces all current render settings | `.json` |
@@ -296,23 +302,23 @@ A [workfile action](../../pipeline/workfiles.md#workfile-actions) in the context
 **Templated build**: the [templated workfile builder](../../pipeline/template-builder.md) applies a workfile template chosen by profile, filtered by task types, task names, folder types and folder paths in the [Templated workfile build settings](settings.md#templated-workfile-build-settings). A profile can apply when Maya launches, to every new scene, or on demand from the menu, can keep its placeholders and can save the first workfile version. The **Build Workfile (Templates)** submenu has **Build from Template**, **Update from Template**, **Open Template**, **Create Placeholder** and **Update Placeholder**. Maya has these placeholder types:
 
 - **Maya load**: loads products into the scene.
-- **Assign Look**: assigns a look product to the members of the placeholder set.
-- **Run Python Script**: runs a script at the given order during the build.
-- **Set Context Settings**: sets context variables for the build.
+- **Assign Look**: assigns a look product, by name, to the members of the placeholder set and to what the placeholders in that set load.
+- **Run Python Script**: runs Python scripts during the build: before the placeholders are filled, at the order of the placeholder, after each iteration and after the build.
+- **Set Context Settings**: sets the frame rate, resolution, frame range, colorspace and units of the scene from the task and the settings, each one switchable.
 
 ## Scene setup
 
 Each is set in its own group of the [settings](settings.md):
 
 - **Scene units**: the linear and angular units of the scene, checked by **Maya Units**, see [Scene units](settings.md#scene-units).
-- **Include handles**: includes or excludes the frame handles in the default playback and render range, per task type, see [Include handles](settings.md#include-handles).
+- **Include handles**: includes or excludes the frame handles in the default playback range and, separately, in the render range, per task type, see [Include handles](settings.md#include-handles).
 - **Dirmap**: maps path prefixes of other platforms when scenes are opened, see [Dirmap](settings.md#dirmap).
 - **Explicit plugin loading**: loads only the listed Maya plugins at startup; a launch hook adds `-noAutoloadPlugins` to the launch, see [Explicit plugin loading](settings.md#explicit-plugin-loading).
 - **Frame range, resolution and render settings**: applied with **Set workfile attributes** in the AYON menu.
 
 ## Color management
 
-How AYON chooses the OCIO config and the colorspaces is described in [Color management on launch](../../pipeline/color-management-on-launch.md). When the [Color management](settings.md#color-management) settings are on, Maya uses the project's OCIO configuration, with file rules and the workfile rendering space, display and view. **Colorspace** in **Set workfile attributes** applies them to the scene.
+How AYON chooses the OCIO config and the colorspaces is described in [Color management on launch](../../pipeline/color-management-on-launch.md). When the [Color management](settings.md#color-management) settings are on, Maya uses the project's OCIO configuration, with file rules and the workfile rendering space, display and view. Without an OCIO configuration for the project, it uses the built-in one chosen in **Maya OCIO config**. **Colorspace** in **Set workfile attributes** applies them to the scene.
 
 ## Troubleshooting
 

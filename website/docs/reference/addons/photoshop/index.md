@@ -6,13 +6,13 @@ description: "The AYON integration for Adobe Photoshop: requirements, the AYON p
 addon: photoshop
 addon_repo: ayon-photoshop
 addon_category: 2d-drawing-applications
-addon_version: 0.4.11
+addon_version: 0.5.1
 addon_surfaces: [pipeline, settings]
-addon_requires: {core: ">=1.8.2"}
+addon_requires: {server: ">=1.1.2", core: ">=1.9.5"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-photoshop/tree/0.4.11
+  - https://github.com/ynput/ayon-photoshop/tree/0.5.1
   - https://github.com/ynput/ayon-photoshop/releases
 ---
 
@@ -24,7 +24,6 @@ The Photoshop addon connects [Adobe Photoshop](https://www.adobe.com/products/ph
 
 ## Requirements
 
-- AYON server 1.1.2 or newer.
 - <Icon name="photoshop" /> Photoshop, added in the [Applications addon](../applications/index.md).
 - The AYON extension in Photoshop, installed by the launch hook when **Install AYON Extension** is on, see [General](settings.md#general).
 

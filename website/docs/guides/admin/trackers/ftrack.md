@@ -55,10 +55,10 @@ The sync stores its data in custom attributes of ftrack. An action creates them,
 
 In the **Actions** of the ftrack project, run:
 
-1. **AYON Admin > Prepare Project for AYON**, which sets the attributes that AYON needs.
-2. **AYON Admin > Sync to AYON**, which creates the project in AYON and syncs it.
+1. **AYON Admin > Prepare Project for AYON**. It sets the attributes that AYON needs, creates the project in AYON and syncs it. **Enable auto-sync** in its dialog brings later changes over automatically.
+2. **AYON Admin > Sync to AYON**, to sync the whole project again after changes when auto-sync is off.
 
-The sync refuses names with characters other than letters, numbers and underscores, names that appear twice in a project, and tasks directly on the project. The guide for producers is [ftrack projects](../../production/ftrack-projects.md).
+The sync converts names with characters other than letters, numbers and underscores, and keeps the original as the label. It skips names that appear twice under the same parent, and tasks directly on the project. The guide for producers is [ftrack projects](../../production/ftrack-projects.md).
 
 ## Let artists sign in to ftrack from the tray
 

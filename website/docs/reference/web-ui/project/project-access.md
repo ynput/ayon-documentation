@@ -1,7 +1,7 @@
 ---
 title: Project access
-description: "The Project access tab of the AYON Projects Manager: giving users access to one or several projects by assigning access groups, the Projects, All users and Access groups panes, the search and filter bar, Add access and Remove access with the a and r shortcuts, the Add access dialog, the right-click menu, the messages shown when the panes cannot be used, and who can edit the assignments."
-verified: 2026-11-15
+description: "The Project access tab of the AYON Project manager: giving users access to one or several projects by assigning access groups, the Projects, All users and Access groups panes, the search and filter bar, Add access and Remove access with the a and r shortcuts, the Add access dialog, the right-click menu, the messages shown when the panes cannot be used, and who can edit the assignments."
+verified: 2026-12-31
 ui_purpose: "Gives users access to a project by assigning them access groups in it."
 ui_location: "App menu > Projects Settings > Project access"
 ui_url: "/manageProjects/projectAccess"
@@ -24,7 +24,7 @@ sources:
 
 ![The Project access tab: the search and filter bar with Add access and Remove access at the top, the Projects pane with wing_it selected and archived projects in italics, the All users pane with German Torres selected and the artist group listed for most users, and the Access groups pane with the artist panel and its users](../assets/project-access/page.webp)
 
-The **Project access** tab of the [Projects Manager](index.md) gives users access to projects. Users with the **User** level see a project only after an access group is assigned to them in it; managers and admins have access to all projects and are not listed. What each access group allows is defined on the studio [Permissions](../studio/permissions.md) page, and can be changed for one project on the [Project permissions](project-permissions.md) tab. Which groups a new project gives to which users is set with **Default projects access** on the [Users](../studio/users.md) page; it is applied when a project is created and does not change existing projects.
+The **Project access** tab of the [Project manager](index.md) gives users access to projects. Users with the **User** level see a project only after an access group is assigned to them in it; managers and admins have access to all projects and are not listed. What each access group allows is defined on the studio [Permissions](../studio/permissions.md) page, and can be changed for one project on the [Project permissions](project-permissions.md) tab. Which groups a new project gives to which users is set with **Default projects access** on the [Users](../studio/users.md) page; it is applied when a project is created and does not change existing projects.
 
 ## Projects, users and access groups
 
@@ -32,9 +32,9 @@ The tab does not use the project list of the other tabs. It has three panes of i
 
 | Pane | Content |
 |---|---|
-| **Projects** | Column **Project name**, with multiple selection. Starts with the project of the `project` query parameter. Active projects the user can edit come first. Projects with read-only access are marked **(read only)**; archived projects and projects without access are shown in italics. |
+| **Projects** | The projects with their code, with multiple selection. Starts with the project of the `project` query parameter. Active projects the user can edit come first. Planning projects are marked **(planning)**, and projects with read-only access **(read only)**; archived projects and projects without access are shown in italics. |
 | **All users** | Columns **User** and **Project access groups**, the groups the user has in the selected projects. The **User** column can be sorted. **All users assigned** when the list is empty. |
-| **Access groups** | One collapsible panel per studio access group, with the users who have it in the selected projects. **No users assigned** for an empty group. The expanded state is stored in the user's preferences. |
+| **Access groups** | One collapsible panel per studio access group, with the number of users who have it in the selected projects, and the users. A group without users starts collapsed and shows **No users assigned**. The expanded state is stored in the user's preferences. |
 
 Only active users with the **User** level are listed. Selecting one or several projects shows the users and groups of all of them; changes then apply to every selected project.
 

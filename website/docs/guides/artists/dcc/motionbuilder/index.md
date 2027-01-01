@@ -18,9 +18,9 @@ AYON brings rigs and models into MotionBuilder, and publishes your animation so 
 
 Start MotionBuilder from the AYON launcher, on the shot you want to animate. AYON remembers that task, and calls it your **context**.
 
-Save your scene with **AYON → Workfiles**. The name and the folder are filled in for you. Then open **AYON → Load** and right-click your character to bring it in.
+Save your scene with **AYON → Work Files...**. The name and the folder are filled in for you. Then open **AYON → Load...** and right-click your character to bring it in.
 
-Animate. When it's ready to share, select the character, open **AYON → Create** and choose **Animation**. Click **Publish**, and you have version 1. What you publish is called a **product**, and each publish adds a new version of it.
+Animate. When it's ready to share, select the character, open **AYON → Publish...** and choose **Animation** on the **Create** tab. Turn on **Save Selected Models Only**, so that nothing else goes along, and click **Create**. Then click **Publish**, and you have version 1. What you publish is called a **product**, and each publish adds a new version of it.
 
 </Column>
 <Column>

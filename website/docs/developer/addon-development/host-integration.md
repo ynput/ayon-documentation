@@ -2,7 +2,7 @@
 title: Host integration and pipeline plugins
 sidebar_label: Host integration and plugins
 description: "How an application (host) is integrated into AYON and how pipeline plugins are written: the host addon (IHostAddon, workfile extensions, add_implementation_envs, launch hooks), the client folder layout, the host class (HostBase with IWorkfileHost, ILoadHost and IPublishHost) and install_host, the AYON context and its environment variables, creators (CreateContext, CreatedInstance, Creator, AutoCreator, HiddenCreator), publish plugins (pyblish orders, families and hosts filters, PublishValidationError and XML help files, repair actions, optional plugins, attribute definitions, settings applied to plugins, color-managed extractors), and loaders with containers and the load workflow."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/addon/interfaces.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/host/abstract.py
@@ -126,9 +126,12 @@ The host class represents the integration inside the running application. It inh
 | Class | Required methods | Optional methods | Enables |
 |---|---|---|---|
 | `HostBase` | `name` (class attribute, for example `"maya"`) | `install()`, `get_app_information()`, `get_context_title()`, `maintained_selection()`, `get_current_context()` and `set_current_context()` (the defaults use the `AYON_*` environment variables) | Registration of the host. |
-| `IWorkfileHost` | `open_workfile(filepath)`, `save_workfile(dst_path=None)`, `get_current_workfile()` | `workfile_has_unsaved_changes()`, `get_workfile_extensions()` | The [Workfiles](../../reference/pipeline/workfiles.md) tool. |
+| `IWorkfileHost` | `open_workfile(filepath)`, `save_workfile(dst_path=None)`, `get_current_workfile()` | `workfile_has_unsaved_changes()`, `get_workfile_extensions()`, `get_workfile_save_extensions()` when the application can open more extensions than it saves | The [Workfiles](../../reference/pipeline/workfiles.md) tool. |
 | `ILoadHost` | `get_containers()` | | The [Scene Inventory](../../reference/pipeline/scene-inventory.md), and update, switch and remove of loaded content. |
 | `IPublishHost` | `get_context_data()`, `update_context_data(data, changes)` | | The [Publisher](../../reference/pipeline/publisher.md). Context data holds values that belong to no instance, such as the toggles of optional context plugins. |
+| `ITaskInUseHost` | None. The host also needs `IWorkfileHost`, and calls `install_task_usage_tracker` from `ayon_core.pipeline.workfile.task_usage` when the application runs with its interface | `get_task_usage_contexts()`, `show_task_in_use_notice(notice)` | A notice when other users work on the same task. |
+
+A workfile method can raise `WorkfileError` from `ayon_core.host` for a problem the artist can solve: the Workfiles tool shows its message.
 
 The older method names (`open_file`, `save_file`, `current_file`, `has_unsaved_changes`, `file_extensions`, `ls`) still work but are deprecated.
 
@@ -264,8 +267,9 @@ Each creator implements `create()`, `collect_instances()`, `update_instances(upd
 | Attribute or method | Meaning |
 |---|---|
 | `identifier` | Unique id. Defaults to the product base type. |
-| `product_base_type`, `product_type` | The type the creator makes. |
+| `product_base_type` | Required. The type the creator makes. `product_type` is deprecated and returns the same value. |
 | `label`, `icon`, `description`, `detailed_description` | Shown in the Publisher. |
+| `product_type_items` | Product types offered for this creator, usually from its settings. The chosen one is in `instance_data["productType"]`, see [Product types](../../reference/pipeline/product-types.md#product-type-variant-and-product-name). |
 | `default_variants`, `default_variant` | Variants offered in the Create tab. |
 | `get_instance_attr_defs()` | Per-instance options, stored in `creator_attributes`. |
 | `get_pre_create_attr_defs()` | Options shown before creation, passed as `pre_create_data`. |
@@ -291,7 +295,6 @@ class CreateModel(Creator):
     identifier = "myhost.model"
     label = "Model"
     product_base_type = "model"
-    product_type = product_base_type
     icon = "cube"
     default_variants = ["Main", "Proxy"]
     settings_category = "myhost"
@@ -307,7 +310,7 @@ class CreateModel(Creator):
         node = lib.create_set(product_name, members)
         instance_data["instance_node"] = node
         instance = CreatedInstance(
-            product_type=self.product_type,
+            product_type=instance_data.get("productType") or self.product_base_type,
             product_name=product_name,
             data=instance_data,
             creator=self,

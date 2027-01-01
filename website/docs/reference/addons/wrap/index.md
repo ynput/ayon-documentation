@@ -10,7 +10,7 @@ addon_version: 0.0.3
 addon_surfaces: [pipeline, settings]
 addon_requires: {core: ">=0.3.0", applications: ">=0.2.0"}
 addon_flags: [unreleased]
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-wrap/tree/develop
 ---

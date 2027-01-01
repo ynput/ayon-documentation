@@ -6,7 +6,7 @@ addon: comfyui
 addon_repo: ayon-comfyui
 addon_version: 0.0.28
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-comfyui/tree/0.0.28/server
 ---

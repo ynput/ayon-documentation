@@ -30,19 +30,19 @@ Review sessions need a subscription that includes them.
 
 :::
 
-**Prepare the playlist.** Select the shots or tasks for today, right-click and choose to create a review session. AYON takes the latest version of each. If you have a [list](work-with-lists.md) for dailies, click **Create review** on it.
+**Prepare the playlist.** Select the shots or tasks for today, right-click and choose **Review > Create new session**. AYON takes the latest version of each. If you have a [list](work-with-lists.md) for dailies, click **Create review** on it.
 
 Drag the clips in order, and add sections for sequences or departments.
 
 ![A review session](assets/review-and-approve/review-session.webp)
 
-**Watch together.** Everybody opens the same session. Click **Start presenting**, and the others see your frame, your comparison and your drawings, whether they're in the room or at home. A laser pointer follows your cursor.
+**Watch together.** Everybody opens the same session. Click **Start presenting**, and the others see your frame, your comparison and your drawings, whether they're in the room or at home. With the laser pointer (`Z`), you point at something, and nothing stays on the frame.
 
 **Take notes as you go.** Every note is saved on its version. When the meeting is over, the artists already have them, so nobody writes a summary.
 
 :::tip Just looking around?
 
-A session you open from a selection is temporary, and disappears after a while. Save it under a name if you want to come back to it.
+**Review > Open in review** opens a selection right away, without a name. That session is temporary, and disappears after an hour. Save it if you want to come back to it.
 
 :::
 
@@ -54,9 +54,9 @@ A session you open from a selection is temporary, and disappears after a while. 
 | `←` `→` | One frame back or forward |
 | `Shift` + `←` `→` | Previous or next clip |
 | `C` | Compare |
-| `B` | Brush |
-| `/` | Show everyone's drawings |
-| `H` | Show or hide the handles |
+| `B` | Pencil |
+| `N` | Show or hide everyone's drawings |
+| `H` | Play or skip the handles |
 | `F` | Bigger view, then fullscreen |
 
 Compare isn't only for versions of the same shot. Put a lighting render next to its concept art, or next to the shot before it.

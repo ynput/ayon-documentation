@@ -15,7 +15,7 @@ AYON starts your painting from the published model, keeps the mesh up to date, a
 
 Start Substance Painter from the AYON launcher, on the asset you want to texture. AYON remembers that task, and calls it your **context**.
 
-A project always needs a mesh, so begin there. **Without a project open**, choose **AYON → Load...**, right-click the model and choose **Load Mesh**. The New Project window opens with your model already filled in.
+A project always needs a mesh, so begin there. **Without a project open**, choose **AYON → Load...**, right-click the model and choose **Load mesh**. The New Project window opens with your model already filled in.
 
 Save the project with the Workfiles tool in the **AYON** menu, and paint.
 

@@ -7,7 +7,7 @@ icon: cinema4d
 
 # Publishing and loading
 
-What leaves Cinema 4D is always an Alembic, so it doesn't matter which application the next artist uses.
+Caches and cameras leave Cinema 4D as Alembic, so it doesn't matter which application the next artist uses.
 
 ## Match the scene to the shot
 
@@ -25,7 +25,11 @@ Say you've finished an animation, and it has to be rendered in another applicati
 
 The product remembers what to export and how. Next time, open the same project and publish again. With several products in one project, a single publish exports them all.
 
-**The same steps work for** a camera: select it and create a **Camera**.
+**The same steps work for** a camera: select it and create a **Camera**. There's also **Redshift Proxy**, and **Review** for a preview from the viewport.
+
+## Publish a render
+
+Create a **Render**, and AYON adds a **take** for it. After that, every take in the project is in the Publisher, so you can render the same scene with different settings and choose there which takes go out.
 
 ## Load what others published
 

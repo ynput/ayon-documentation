@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "What the AYON core addon provides on workstations: the artist tools, the Loader actions, the shared publish plugins, the launch hooks, color management, paths and naming, and the launcher command line, each mapped to its page in the Pipeline section."
 addon: core
 addon_repo: ayon-core
-addon_version: 1.10.10
+addon_version: 1.11.0
 addon_flags: []
-verified: 2026-11-29
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-core/tree/1.10.10
+  - https://github.com/ynput/ayon-core/tree/1.11.0
 ---
 
 # Core pipeline
@@ -22,9 +22,9 @@ Most of the AYON pipeline on workstations comes from the [core addon](index.md):
 The tools open from the AYON menu of each application integration, and some also from the tray. See [Pipeline tools](../../pipeline/pipeline-tools.md) for an overview.
 
 - **Tray and Launcher window**: the tray menu, the Launcher with its projects, tasks and actions (**Explore here**, **Show in AYON**), the Console and the Publish report viewer. See [Tray and Launcher window](../../pipeline/tray-and-launcher-window.md).
-- **Workfiles**: opens, saves and versions the workfiles of a task, with workfile actions such as **Increment and open** and **Duplicate**. See [Workfiles](../../pipeline/workfiles.md).
+- **Workfiles**: opens, saves and versions the workfiles of a task, with workfile actions such as **Increment and open** and **Duplicate**, and shows the versions published from each workfile. See [Workfiles](../../pipeline/workfiles.md).
 - **Publisher**: creates publish instances and publishes them. See [Publisher](../../pipeline/publisher.md).
-- **Loader** and **Browser**: browse products and versions and load them, or run loader actions; the Browser is the Loader opened from the tray. See [Loader](../../pipeline/loader.md).
+- **Loader** and **Browser**: browse products and versions and load them, or run loader actions; the Browser is the Loader opened from the tray. A double click or the space bar can run a [default action](../../pipeline/loader.md#default-actions). See [Loader](../../pipeline/loader.md).
 - **Scene Inventory**: lists what is loaded in the scene and updates, switches or removes it. See [Scene Inventory](../../pipeline/scene-inventory.md).
 - **Templated workfile builder**: builds new workfiles from a template with placeholders. See [Templated workfile builder](../../pipeline/template-builder.md).
 - **Experimental tools**, such as the Pyblish Debug Stepper. See [Experimental tools](../../pipeline/experimental-tools.md).
@@ -61,7 +61,6 @@ These validators of Core run in every application, next to the validators of the
 - **Validate Product Uniqueness**: fails when two instances in the workfile publish to the same folder and product.
 - **Validate Version**: fails when the version to publish is not newer than the latest version in AYON. Set per host in [Validate Version](settings.md#validators-validate-version).
 - **Validate Outdated Containers**: fails when a loaded product is not the latest version; integrations can limit the check to the products the published instances use. Its action opens the Scene Inventory. Set per host in [Validate Outdated Containers](settings.md#validators-validate-outdated-containers).
-- **Validate Intent**: fails when no intent is set for the publish. See [Validate Intent](settings.md#validators-validate-intent).
 - **Validate publish dir**: fails when files published in place, with the `source` template, are outside the project's roots.
 - **Resources**: fails when files linked from the workfile, such as textures or caches, are missing, or when two of them would publish to the same file.
 - **Validate File Sequences**: fails when a farm publish job collected no file sequences.

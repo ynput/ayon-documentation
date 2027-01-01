@@ -25,7 +25,7 @@ Before Wrap opens, AYON shows you what it has loaded into the template. **Close 
 
 Do your wrapping. Check that the write node you want to publish is called `AYON_modelMain_abc`, and save.
 
-Now go back to AYON and open the Publisher. Choose your asset and task, drop your script into the middle column, click **Create**, then **Publish**. You have version 1 of your model. What you publish is called a **product**, and each publish adds a new version of it.
+Now go back to AYON and open the Publisher. Choose your asset and task, drop your script into the middle column, click **Create**, then **Publish**. You have version 1 of your model. What you publish is called a **product**, and each publish adds a new version of it. If you don't find **Wrap** in the list, see [Publish](publishing-and-loading.md#publish).
 
 ## Walkthroughs
 

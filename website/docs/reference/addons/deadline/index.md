@@ -6,14 +6,14 @@ description: "The AYON integration for the Deadline render farm manager: its req
 addon: deadline
 addon_repo: ayon-deadline
 addon_category: farm-managers
-addon_version: 0.8.0
+addon_version: 0.8.2
 addon_surfaces: [pipeline, settings]
 addon_requires: {core: ">1.6.4", applications: ">=1.0.0"}
 addon_compatible: {ftrack: ">=1.3.0", kitsu: ">=1.2.5"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-deadline/tree/0.8.0
+  - https://github.com/ynput/ayon-deadline/tree/0.8.2
   - https://github.com/ynput/ayon-deadline/releases
 ---
 
@@ -54,6 +54,13 @@ The folder `client/ayon_deadline/repository` of the addon is an overlay: its con
 
 When the Workers share an `AYON_SITE_ID`, one Worker extracts the environment of a job and the others reuse it from a cache file in an `.ayon_env_cache` folder next to the render output. The others wait for it up to 60 seconds, which the job environment variable `AYON_EXTRACT_ENVIRONMENT_TIMEOUT` can change, and then extract it for themselves; a problem with the cache never fails the job.
 
+Some errors end the retries early:
+
+- **The whole job fails** when the job or the `AYON` plug-in is misconfigured: no AYON executable path set, no server URL or API key, or missing bundle or context variables in the job.
+- **The Worker is marked bad for the job**, so that other Workers take the task, when none of the configured AYON executables exists on it.
+
+Other errors, such as a server timeout, requeue the task.
+
 For jobs submitted with Perforce data, `GlobalJobPreLoad.py` syncs the Perforce workspace of the Worker to the changelist of the submission before the render. It needs the `p4` executable on the `PATH` of the task environment, and the workspace of the Worker set by the Perforce launch hook.
 
 ### Outside the addon
@@ -75,11 +82,12 @@ How a farm publish works in general, with the render and publish jobs and the ta
 
 A farm publish produces a render job and a publish job. The publish job depends on the render job and starts after it finishes.
 
-- **Render job**: renders the scene, created by the submit plugin of the application, see [Submit plugins per application](#submit-plugins-per-application).
-- **Publish job** (**Submit Image Publishing job to Deadline**): runs AYON on a Worker to publish the rendered files, from a JSON metadata file that lists the expected files.
+- **Render job**: renders the scene, created by the submit plugin of the application, see [Submit plugins per application](#submit-plugins-per-application). Blender and Fusion submit one render job for all farm render instances of the scene, the other applications one per instance.
+- **Nuke baking jobs**: render the review files that Nuke bakes, one job per file, after the render job. The publish job waits for them.
+- **Publish job** (**Submit Image Publishing job to Deadline**): runs AYON on a Worker to publish the rendered files, from a JSON metadata file that lists the expected files. With Core 1.10.11 or newer and the `Ayon` plug-in of this version in the repository, the task shows the progress of the publish and the publish plugin that runs.
 - **Houdini export job**: exports an intermediate render scene before the render job, when the Houdini export-and-render target is used. The job order is export, render, publish. A render that writes a single file, such as a USD file without a frame token, is exported in one task.
 - **Houdini cache publish job** (**Submit cache jobs to Deadline**): publishes caches that were exported on the farm.
-- **Tile jobs**: tile rendering from Maya, assembled by the configured tile assembler plugin.
+- **Tile jobs**: tile rendering from Maya, assembled by the configured tile assembler plugin, and from Houdini, for a USD Render ROP with **Tiled Render** on and the split export and render target. With **Render All Tiles and Stitch Final Image** on, one task renders and stitches all tiles of a frame; otherwise the tiles are separate farm tasks, and a stitch job per render product assembles them before the publish job.
 
 Jobs of different instances don't depend on each other when published from AYON. Dependencies between, for example, a Houdini cache and a render job have to be set in Deadline.
 
@@ -104,7 +112,7 @@ The submit plugins of the supported applications are part of the Deadline addon,
 | Nuke | Submit Nuke to Deadline | `render`, `prerender` |
 | Unreal | Submit Unreal to Deadline | `render.farm` |
 
-3ds Max renders a multi-camera submission from the work file instead of the published scene. Unreal jobs render with Deadline's own `UnrealEngine5` plug-in in a single task. With the [Perforce addon](../perforce/index.md), an Unreal job carries the stream and changelist of the submission, and its tasks don't run concurrently on one Worker.
+Nuke renders with a single output file, such as a movie, are submitted as one task, whatever **Frames per Task** is. Cinema 4D always submits the full frame range of the instance, so custom frames have no effect there. Harmony always renders the published scene, unpacked into the work folder. 3ds Max renders a multi-camera submission from the work file instead of the published scene, and with frames to fix it renders only those frames and reuses the others from the last version. Unreal jobs render with Deadline's own `UnrealEngine5` plug-in in a single task. With the [Perforce addon](../perforce/index.md), an Unreal job carries the stream and changelist of the submission, and its tasks don't run concurrently on one Worker.
 
 ### What a publish does
 

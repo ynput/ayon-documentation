@@ -18,7 +18,7 @@ AYON adds a menu to Cinema 4D, so you can save your projects, load published wor
 
 Start Cinema 4D from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**.
 
-Save your project with the Workfiles tool in the **AYON** menu. The folder and the file name are taken care of.
+Save your project with **Workfiles...** in the **AYON** menu. The folder and the file name are taken care of.
 
 Now publish something. Select an object, open the Publisher, create a **Pointcache** and click **Publish**. You have version 1 of your cache. What you publish is called a **product**, and each publish adds a new version of it.
 

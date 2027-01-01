@@ -6,13 +6,13 @@ description: "The AYON integration for DaVinci Resolve: requirements, the AYON m
 addon: resolve
 addon_repo: ayon-resolve
 addon_category: compositing-editorial-applications
-addon_version: 0.7.0
+addon_version: 0.8.0
 addon_surfaces: [pipeline, settings]
-addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
+addon_requires: {server: ">=1.1.2", core: ">=1.10.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-resolve/tree/0.7.0
+  - https://github.com/ynput/ayon-resolve/tree/0.8.0
   - https://github.com/ynput/ayon-resolve/releases
 ---
 

@@ -18,7 +18,7 @@ You need Maya 2023 or newer, with a recent MayaUSD plugin.
 
 This one starts from regular Maya geometry.
 
-Select your model and create a **Maya USD: Model**. Turn on **Create Asset Hierarchy**, and AYON groups the geometry the way a USD asset should be.
+Select your model and create a **Maya USD: Model**. Leave **Create asset hierarchy** on, and AYON groups the geometry the way a USD asset should be.
 
 ![The model in its asset hierarchy](../../openusd/assets/maya/geo-hierarchy.webp)
 
@@ -36,7 +36,7 @@ From here on, you work on the USD stage itself, in a layer of your own.
 
 **Work.** Add your materials and assign them, for example in LookDevX.
 
-**Publish.** Create a **Maya USD Export Layer** with the variant `lookMain`. In the Publisher, choose your layer, set the target product to `usdAsset` and the department layer to `look`. The next version of the asset has the model and your look.
+**Publish.** Create a **Maya USD Export Layer** with the variant `lookMain`. In the Publisher, choose your layer, set the target product to `usdAsset`, **Initialize as** to `asset` and the department layer to `look`. The next version of the asset has the model and your look.
 
 :::caution
 

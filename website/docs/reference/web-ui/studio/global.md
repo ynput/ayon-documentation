@@ -1,7 +1,7 @@
 ---
 title: Global
 description: "The Global tab of the AYON Studio Settings: the server configuration with the studio name, the server URL used in emailed links, the login page background, logo and message, frontend flags, hiding password login, the project code regex, changelog visibility and the CDN resolver URL, with the default of every field."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Edits the configuration of the server itself, such as the studio name, the server URL, the login page and password login."
 ui_location: "Studio Settings > Global"
 ui_url: /settings/server
@@ -50,7 +50,7 @@ Options for the login page and the web app.
 
 **Login Background** and **Studio Logo** are not typed in. Each shows the stored file name with an **Upload** button, or a **Remove** button once a file is set.
 
-- **Upload** opens a file picker. The file is uploaded and stored at once, without **Save server config**. Only JPEG and PNG images are accepted. Characters other than letters, digits and `.` in the file name are replaced with `_`.
+- **Upload** opens a file picker. The file is uploaded and stored at once, without **Save changes**. Only JPEG and PNG images are accepted. Characters other than letters, digits and `.` in the file name are replaced with `_`.
 - **Remove** clears the field and saves the configuration at once.
 
 When **Login Page Message**, **Login Background** or **Studio Logo** is empty, the login page falls back to the older server environment variables `AYON_MOTD` (or the file `/storage/motd.md`), `AYON_LOGIN_PAGE_BACKGROUND` and `AYON_LOGIN_PAGE_BRAND`, which are deprecated.
@@ -60,6 +60,8 @@ When **Login Page Message**, **Login Background** or **Studio Logo** is empty, t
 | Field | Default | What it does |
 |---|---|---|
 | **Hide Password Authentication** | off | Hides the username and password form on the login page, so that users sign in with another login option such as a single sign-on addon. The form remains reachable through **Show all login options**. Invitation emails then link to the server address instead of the page that sets a password. |
+| **Check Session IP** | on | Ends a sign-in session when the public IP address of the client changes, so that a stolen session cannot be used from another network. Private addresses are never checked. The default follows the environment variable `AYON_DISABLE_CHECK_SESSION_IP`. |
+| **Allowed Session IP Ranges** | empty | IP ranges in CIDR notation, for example `198.51.100.0/24`. A session stays valid when the address changes to another one in the same range. For workstations that regularly get a new public address. |
 
 ### Project options
 
@@ -81,9 +83,9 @@ When **Login Page Message**, **Login Background** or **Studio Logo** is empty, t
 
 ## Controls and interactions
 
-- **Save server config** at the top right saves the form. It is active once a field has been changed. On failure, **Failed to save server config** appears.
+- **Save changes** at the top right saves the form. It is active once a field has been changed. On failure, **Failed to save server config** appears.
 - Click the arrow of a panel, or double-click its header, to expand or collapse it. Expanded panels stay open for the browser session.
-- The logo and background uploads, and **Remove**, are saved at once and do not wait for **Save server config**.
+- The logo and background uploads, and **Remove**, are saved at once and do not wait for **Save changes**.
 
 ## Related
 

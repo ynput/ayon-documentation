@@ -1,7 +1,7 @@
 ---
 title: Addons
 description: "The Addons tab of the AYON Studio Settings: the three linked tables of installed addons, their versions and the bundles that use them, the status dots, uploading addons, opening the Market, uninstalling versions, archiving bundles, the API documentation of an addon version, and how a new addon version is put into use."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Shows which addon versions are installed on the server and which bundles use them, and removes versions that are no longer used."
 ui_location: "Studio Settings > Addons"
 ui_url: /settings/addons
@@ -36,13 +36,13 @@ Several rows can be selected in each table. Each table can be sorted by its name
 
 ### Status dots
 
-The **Status** column shows one colored dot per state. Hovering a dot lists the states by name.
+The **Status** column shows one colored dot per state, explained by a legend below the **Addons** table. Hovering a dot says what it means.
 
 | State | Meaning |
 |---|---|
-| `production`, `staging`, `dev` | The addon or version is part of a bundle with that state; for the Bundles table, the bundle has that state. |
-| `active` | The addon or version is part of a bundle without a state. Not used in the Bundles table. |
-| `error` | The version could not be loaded and shows `(broken)` (hover it for **Addon failed to load. Check logs for details**), or it was uninstalled and shows `(deleted)` until the server restarts. |
+| **Production**, **Staging**, **Dev** | The addon or version is part of a bundle with that state; for the Bundles table, the bundle has that state. |
+| **Other bundle** | The addon or version is part of a bundle without a state. Not used in the Bundles table. |
+| **Failed to load** (an error icon) | The version could not be loaded and shows `(broken)` (hover it for **Addon failed to load. Check logs for details**), or it was uninstalled and shows `(deleted)` until the server restarts. |
 
 An addon or version without a dot is installed but not part of any bundle.
 
@@ -52,12 +52,12 @@ An addon or version without a dot is installed but not part of any bundle.
 
 | Control | What it does |
 |---|---|
-| **Upload Addons** (`a`) | Opens the upload dialog for addon `.zip` packages, the same as on the [Bundles](bundles.md#launchers-and-dependency-package-uploads) tab. |
-| **Addon Market** | Opens the [Market](../market.md). |
-| **Uninstall Versions** | Removes the selected versions from the server after a confirmation, then offers to restart the server. Disabled while a selected version is part of any bundle. |
-| **Archive Bundles** | Archives the selected bundles after a confirmation. Disabled while a selected bundle has a state. |
+| **Upload addons** (`a`) | Opens the upload dialog for addon `.zip` packages, the same as on the [Bundles](bundles.md#launchers-and-dependency-package-uploads) tab. |
+| **Addon market** | Opens the [Market](../market.md). |
+| **Uninstall versions** | Removes the selected versions from the server after a confirmation, then offers to restart the server. Disabled while a selected version is part of any bundle. |
+| **Archive bundles** | Archives the selected bundles after a confirmation. Disabled while a selected bundle has a state. |
 
-To clean up old versions, select the versions without a status dot and uninstall them. Archived bundles are ignored here, so a version that only old bundles use can be freed by archiving those bundles first with **Archive Bundles**; the archived bundles then refer to a version that is no longer installed.
+To clean up old versions, select the versions without a status dot and uninstall them. Archived bundles are ignored here, so a version that only old bundles use can be freed by archiving those bundles first with **Archive bundles**; the archived bundles then refer to a version that is no longer installed.
 
 ### Right-click menus
 
@@ -68,12 +68,12 @@ Right-clicking a row acts on the selected rows, or only on the clicked row when 
 
 | Table | Entries |
 |---|---|
-| **Addons** | **View in Market** |
-| **Versions** | **Uninstall**, **View in Market**, **API Docs** |
+| **Addons** | **View in market** |
+| **Versions** | **Uninstall**, **View in market**, **API docs** |
 | **Bundles** | **Archive**, **View bundle** |
 
-- **View in Market** opens the [Market](../market.md) on the addon.
-- **API Docs** shows the REST API documentation of the addon version in a dialog, with **Open in new tab**. A version without its own API shows **This addon version has no API documentation**.
+- **View in market** opens the [Market](../market.md) on the addon.
+- **API docs** shows the REST API documentation of the addon version in a dialog, with **Open in new tab**. A version without its own API shows **This addon version has no API documentation**.
 - **View bundle** opens the [Bundles](bundles.md) tab with that bundle selected.
 
 </Column>

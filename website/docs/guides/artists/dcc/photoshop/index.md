@@ -18,9 +18,9 @@ AYON adds a panel to Photoshop, where you save your documents, publish your imag
 
 Start Photoshop from the AYON launcher, on the task you want to work on. AYON remembers that task, and calls it your **context**. If you don't see the AYON panel, open **Window → Extensions → AYON**.
 
-Create or open a document, then click **Workfiles** and **Save As**. The name and the folder are filled in for you. After that, Ctrl+S is fine.
+Create or open a document, then click **Workfiles...** and **Save as**. The name and the folder are filled in for you. After that, Ctrl+S is fine.
 
-Paint something, and click **Publish...**. Your image is already in the list, with nothing to create. Click **Publish**, and you have version 1. What you publish is called a **product**, and each publish adds a new version of it.
+Paint something, select its layer, and click **Publish...**. On the **Create** tab, choose **Image** and click **Create**. Then click **Publish**, and you have version 1. What you publish is called a **product**, and each publish adds a new version of it.
 
 To see what the others see, click **Load...** and look for your image. When you load it, it comes in as a smart object.
 
@@ -34,7 +34,7 @@ To see what the others see, click **Load...** and look for your image. When you 
 
 :::tip Does AYON need a specific way of doing things?
 
-No. There are no rules for your layers or their names. If you do nothing special, AYON publishes the picture as you see it.
+No. There are no rules for your layers or their names. You tell AYON once which layers to publish, or your studio can have it publish the whole picture by itself.
 
 :::
 

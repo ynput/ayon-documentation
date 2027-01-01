@@ -4,16 +4,16 @@ sidebar_label: Schedule tab
 description: "The Schedule tab that the Planner addon adds to AYON projects: a timeline of the project's tasks and subtasks with their dates and assignees, the studio plan shown above it, creating a schedule from bookings, the synchronization with the tasks, and its context menus."
 addon: planner
 addon_repo: ayon-server-production-planner
-addon_version: 2.4.0
+addon_version: 2.5.0
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 ui_purpose: "A timeline of a project's tasks and subtasks with their dates and assignees, with the studio plan shown above it, kept in sync with the tasks."
 ui_location: "Project tab row > Schedule"
 ui_url: /projects/<project_name>/scheduler
 ui_access: "Users of the project, with a license that includes the Planner; editing follows the project permissions"
 sources:
-  - https://github.com/ynput/ayon-server-production-planner/tree/2.4.0/frontend/src/Pages/Scheduler
+  - https://github.com/ynput/ayon-server-production-planner/tree/2.5.0/frontend/src/Pages/Scheduler
 ---
 
 # Schedule tab
@@ -47,7 +47,7 @@ Subtasks are stored in the task data (`subtasks`). The Planner addon provides th
 
 | Direction | Trigger | Effect |
 |---|---|---|
-| Tasks to events | The server handles task created, `startDate` or `endDate` changed, assignees changed and subtasks changed events. | Updates the main and subtask events of the **live** scenario. Tasks without both dates are skipped. |
+| Tasks to events | The server handles task created, `startDate` or `endDate` changed, assignees changed and subtasks changed events. | Updates the main and subtask events of the **live** scenario. A new task with both dates, or a task whose start or end date changes, gets an all-day event when it has none. Tasks without both dates are skipped. |
 | Events to tasks | Changes in the live scenario are queued and sent 2 seconds after the last change; making a scenario live; **Sync** in the live scenario's menu. | Overwrites `startDate`, `endDate`, assignees and subtasks of the tasks. Subtasks missing from the events are unscheduled (their dates are cleared). |
 
 **Sync** has two directions, **Events → Tasks** (live scenario only) and **Tasks → Events**. Edits in non-live scenarios never change tasks.

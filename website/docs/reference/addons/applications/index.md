@@ -10,7 +10,7 @@ addon_version: 1.4.10
 addon_surfaces: [frontend, pipeline, server, settings]
 addon_requires: {server: ">=1.3.0", launcher: ">=1.1.0", core: ">=1.4.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-applications/tree/1.4.10
   - https://github.com/ynput/ayon-applications/releases
@@ -62,7 +62,7 @@ Environments are JSON objects. Values can be lists, can be split per platform (`
 
 The addon starts an application for a task, or for an existing workfile, with the environment of the core addon, the application group, the variant and the selected tools. The launch hooks of Core, of the addon and of the host integration prepare the work directory and the scene to open, see [Launching in context](../../pipeline/launcher.md#launching-in-context). On Windows, a pre-launch hook opens the **Terminal** application in a new console window.
 
-The [Launcher window](../../pipeline/tray-and-launcher-window.md#launcher-window) and the web app offer the same applications for a task. The **Open Source Workfile** action of the [Loader](../../pipeline/loader.md) opens the workfile a published version came from in its application.
+The [Launcher window](../../pipeline/tray-and-launcher-window.md#launcher-window) and the web app offer the same applications for a task, except that the Launcher window leaves out the ones that are not installed on the machine, see [Show only available applications](settings.md#general). The **Open Source Workfile** action of the [Loader](../../pipeline/loader.md) opens the workfile a published version came from in its application.
 
 ### Process Monitor
 

@@ -1,7 +1,7 @@
 ---
 title: What a new project gets
 description: "Projects in AYON: the project types (production, planning, library), creating a project and its name, code and label, the anatomy and anatomy presets, the project attributes, building the project hierarchy (in the web app, with Import CSV, by syncing a production tracker, or by editorial publishing from the Tray Publisher, Hiero, Resolve or Flame), web actions on projects, folders and tasks, what to configure afterward, and entity templates with the Power Pack."
-verified: 2026-11-15
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-frontend/blob/develop/src/pages/ProjectManagerPage/NewProjectDialog/NewProject.jsx
   - https://github.com/ynput/ayon-backend/blob/develop/api/projects/projects.py
@@ -27,7 +27,7 @@ A project is created in the **Create a new project** dialog, opened from the [Pr
 |---|---|---|
 | **Project label** | Required in the dialog. No single quote or semicolon. | The name shown in the web app. |
 | **Project name** | At least 3 characters: letters, digits and `_`, not starting or ending with `_`; spaces become `_`. Unique, ignoring upper and lower case. | The identifier of the project, and the `{project[name]}` key that the default work and publish directories start with. |
-| **Project code** | At most 10 characters, with the same rules. Unique among projects. Suggested from the name with the **Project Code Regex** of the [Global](../web-ui/studio/global.md) settings (by default the first three characters). | The `{project[code]}` key that the default file names start with. |
+| **Project code** | At most 10 characters, with the same rules. Several projects can share a code. Suggested from the name with the **Project Code Regex** of the [Global](../web-ui/studio/global.md) settings (by default the first three characters). | The `{project[code]}` key that the default file names start with. Files of projects with the same code differ only in their directories, which start with the project name. |
 
 Admins, managers and service users can create projects. A user with the **User** access level can when one of their **Default projects access** groups has **Create projects**; the button is shown only to those who can. See [Permissions](permissions.md).
 
@@ -35,7 +35,7 @@ A new project starts empty: no folders, no tasks and nothing on disk. Users with
 
 ## Project configuration
 
-The structure and conventions of a project are its anatomy: roots, path templates, folder types, task types, statuses, tags, link types, entity naming and product types. A new project takes its anatomy from an **anatomy preset**, a template kept on the [Anatomy presets](../web-ui/studio/anatomy-presets.md) tab of the studio settings. The dialog starts with the primary preset, marked `(primary)`, or the built-in **AYON default**.
+The structure and conventions of a project are its anatomy: roots, path templates, folder types, task types, statuses, tags, link types, entity naming, product types and reviewables. A new project takes its anatomy from an **anatomy preset**, a template kept on the [Anatomy presets](../web-ui/studio/anatomy-presets.md) tab of the studio settings. The dialog starts with the primary preset, marked `(primary)`, or the built-in **AYON default**.
 
 The preset is copied into the project, including the changes made in the dialog. From then on the project has its own anatomy:
 

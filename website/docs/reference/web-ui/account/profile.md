@@ -1,7 +1,7 @@
 ---
 title: Profile
 description: "The Profile page of the AYON web app's Account: the signed-in user's avatar, username, full name, email and custom user attributes, the password dialog, the Desktop notifications and Notification sound switches, Save profile, and the Personal API keys section of the Power Pack."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Where users edit their own account: avatar, full name, email, password, custom attributes and how they are notified of new inbox messages."
 ui_location: "User menu > Account > Profile"
 ui_url: /account/profile
@@ -30,7 +30,7 @@ The Profile page is where users edit their own account: the avatar, the full nam
 
 ## Profile card
 
-The avatar and the full name are at the top. Below them, the **Profile** card holds the form; sections added by addons, such as **Personal API keys**, are next to it, or below it on narrow screens.
+The avatar and the full name are at the top. Below them, the **Profile** card holds the form; sections added by addons, such as **Personal API keys**, are cards of their own below it.
 
 ### Avatar
 
@@ -64,7 +64,7 @@ The edit button on the avatar opens **Upload photo...** (a PNG or JPEG file) and
 <Columns widths="60 40">
 <Column>
 
-The dialog, titled **Set password for:** and the username, has **New Password** and **Confirm Password**. **Set Password** is active when both are filled; different values are refused with "Passwords do not match".
+The dialog, titled **Set password for:** and the username, has **New password** and **Confirm password**. **Set password** is active when both are filled; different values are refused with "Passwords do not match".
 
 The current password is not asked for. By default the server requires at least 8 characters with letters, digits and special characters (the `AYON_AUTH_PASS_MIN_LENGTH` and `AYON_AUTH_PASS_COMPLEX` settings). Changing the password does not end the user's other sessions; they can be ended on the [Sessions](sessions.md) page.
 

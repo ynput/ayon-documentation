@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Project settings of the TrayPublisher addon (traypublisher): color management, simple creators, editorial creators, CSV ingest, texture and batch movie creators, and publish plugin settings."
 addon: traypublisher
 addon_repo: ayon-traypublisher
-addon_version: 0.4.9
+addon_version: 0.5.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-traypublisher/tree/0.4.9
+  - https://github.com/ynput/ayon-traypublisher/tree/0.5.0
 ---
 
 # TrayPublisher addon settings
@@ -97,7 +97,7 @@ Name of the creator in the Publisher.
 </Setting>
 <Setting name="Icon">
 
-Icon of the creator, for example `fa.file` or `mdi.camera-image`.
+Icon of the creator, chosen from the Material Symbols icons. Names from older settings, such as `fa.file` or `mdi.camera-image`, still work.
 
 </Setting>
 <Setting name="Default Variants" default="Empty list">

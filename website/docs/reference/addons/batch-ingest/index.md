@@ -5,14 +5,14 @@ description: "The AYON BatchIngest addon: the Batch Ingest creator of the Tray P
 addon: batchingest
 addon_repo: ayon-batch-ingest
 addon_category: pipeline-features
-addon_version: 0.3.2
+addon_version: 0.3.4
 addon_surfaces: [pipeline, settings]
-addon_requires: {core: ">0.3.2", traypublisher: ">=0.4.8"}
+addon_requires: {server: ">=1.1.2", core: ">0.3.2", traypublisher: ">=0.4.8"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-03
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-batch-ingest/tree/0.3.2
+  - https://github.com/ynput/ayon-batch-ingest/tree/0.3.4
 ---
 
 # BatchIngest addon
@@ -20,10 +20,6 @@ sources:
 <AddonInfo />
 
 The BatchIngest addon adds a **Batch Ingest** creator to the AYON [Tray Publisher](../traypublisher/index.md), for coordinators and artists who publish many files at once, such as vendor deliveries, plates or one exported clip per shot. Dropped folders and files are grouped into products by a preset from the settings, checked and edited in the Batch Ingest window, and published with the regular **Publish** button of the Tray Publisher.
-
-## Requirements
-
-- AYON server 1.1.2 or newer.
 
 ## Features
 
@@ -39,8 +35,10 @@ The BatchIngest addon adds a **Batch Ingest** creator to the AYON [Tray Publishe
 
 **Batch Ingest** (`ayon.batchingest.global`) is a creator of the Tray Publisher. It doesn't create an instance of its own; it offers two attributes and then opens the Batch Ingest window:
 
-- **Preset**: one of the presets of the settings. Without presets, it shows **No presets configured**.
+- **Preset**: one of the presets of the settings, with its description below. Without presets, it shows **No presets configured**.
 - **Media source folders or files**: folders and single files, several at a time, dropped into the field. A dropped file is used on its own, as a media file: a CSV or JSON file is not read as a list. A dropped frame of an image sequence brings the whole sequence.
+
+No folder has to be selected in the Tray Publisher first, unless a preset uses the selected folder in its [parent path](settings.md#folder-hierarchy).
 
 Each enabled product of the window becomes one instance. Its product base type comes from the matched product definition, and its name from the Product Name profiles of the project, from the variant and the folder and task, also when they are created on publish. A name typed in the window is kept when the folder or task changes.
 
@@ -92,10 +90,10 @@ Folders and files dropped on the tree replace its content. An edit to one select
 
 Folder and Task cells show their state:
 
-- **Red text and frame**: the folder or task doesn't exist yet and is created on publish.
+- **Green text and frame**: the folder or task doesn't exist yet and is created on publish.
 - **Red background**: the folder or task doesn't exist and the preset doesn't allow creating it; an existing context has to be picked.
 
-A red icon marks an enabled product or representation that can't be added, with the reason on hover: a missing folder or task (a task is not required for `plate` products), a typed folder path that is not valid, a video whose length can't be read for a new folder, whitespace in a name, no enabled representation, a duplicate representation name, or two products with the same folder, name and version. These must be fixed before **Add to Publisher**. A yellow warning icon marks a product that lacks a required representation.
+A red icon marks an enabled product or representation that can't be added, with the reason on hover: a missing folder, a missing task when the product name template of the project uses the task, a typed folder path that is not valid, a video whose length can't be read for a new folder, whitespace in a name, no enabled representation, a duplicate representation name, or two products with the same folder, name and version. These must be fixed before **Add to Publisher**. A yellow warning icon marks a product that lacks a required representation.
 
 ### Publishing
 
@@ -107,7 +105,7 @@ Publishing through Deadline is not available.
 
 <SettingLocation uri="ayon+settings://batchingest" scope="studio project" />
 
-The settings are the presets offered by the creator: product definitions with their representations, ignored paths, the folder hierarchy with folder and task creation, and the attributes control. They can be overridden per project. See the [settings page](settings.md).
+The settings are the description of the creator and the presets it offers: product definitions with their representations, ignored paths, the folder hierarchy with folder and task creation, and the attributes control. They can be overridden per project. See the [settings page](settings.md).
 
 ## Related
 

@@ -1,7 +1,7 @@
 ---
 title: Review generation
 description: "How the AYON pipeline makes review media while publishing: the frames or movie of a host turned into review movies with color conversion, burnins and slates by the Core addon, uploaded to the AYON server as reviewables that play in the web app, and where the outputs are set."
-verified: 2026-12-08
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/extract_color_transcode.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/extract_oiio_postprocess.py
@@ -25,13 +25,13 @@ The steps are Pyblish plugins of the [publish](publishing.md) that run on the re
 4. **Extract Review** (`ExtractReview`) encodes the review outputs with FFmpeg, for example an H.264 `mp4`, as new representations.
 5. **Extract Burnin** (`ExtractBurnin`) overlays text such as the frame number, the shot name or the date onto the review movie with FFmpeg.
 
-Other addons can add steps. The [Slater](../addons/slater/index.md) addon, for example, adds a slate frame before the review is encoded. The thumbnail of the version is made from the same media by **Extract Thumbnail**.
+Other addons can add steps. The [Slater](../addons/slater/index.md) addon, for example, puts a slate in front of the encoded review. The thumbnail of the version is made from the same media by **Extract Thumbnail**.
 
 FFmpeg and OpenImageIO come from the [3rd party binaries](../addons/3rd-party-binaries/index.md) addon.
 
 ## Color of the review
 
-Review output is meant to be display-referred. The transform is applied before encoding in one of three ways: a colorspace transcode with the `review` tag, a host that bakes the display transform itself (for example Nuke's baking streams), or the default FFmpeg 2.2 gamma approximation, which doesn't use the OCIO config. Extract Review doesn't record color changes of its own, so convert colors with Transcode color spaces before it. The details are in [Color management in publishing](color-management-in-publishing.md#review-media).
+Review output is meant to be display-referred. The transform is applied before encoding in one of three ways: a colorspace transcode with the `review` tag, a host that bakes the display transform itself (for example Nuke's baking streams), or an FFmpeg 2.2 gamma approximation added to the output definition, which doesn't use the OCIO config. The default output definitions don't convert colors. Extract Review doesn't record color changes of its own, so convert colors with Transcode color spaces before it. The details are in [Color management in publishing](color-management-in-publishing.md#review-media).
 
 ## From the studio storage to the web app
 

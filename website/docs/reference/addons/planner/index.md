@@ -6,14 +6,14 @@ description: "The AYON Planner addon: the studio Plan of bookings, the Resources
 addon: planner
 addon_repo: ayon-server-production-planner
 addon_category: production-tracking
-addon_version: 2.4.0
+addon_version: 2.5.0
 addon_surfaces: [frontend, server, settings]
 addon_requires: {server: ">=1.17.3"}
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-server-production-planner/tree/2.4.0
+  - https://github.com/ynput/ayon-server-production-planner/tree/2.5.0
 ---
 
 # Planner addon
@@ -130,7 +130,7 @@ The endpoints need a signed-in user. Changes to resources, resource types, booki
 | `planner.scenario.created` | A scenario is created or duplicated. | The Plan and Schedule pages, to refresh their scenarios. |
 | `planner.scenario.updated` | A scenario is renamed, moved or made live. | The Plan and Schedule pages, to refresh their scenarios. |
 | `planner.scenario.deleted` | A scenario is deleted. | The Plan and Schedule pages, to refresh their scenarios. |
-| `scheduler.event.created`, `scheduler.event.updated`, `scheduler.event.deleted` | A task event of the Schedule is created, changed (also by the sync with the tasks and by group adjustment) or deleted. | The Schedule page, to refresh its task events. |
+| `scheduler.event.created`, `scheduler.event.updated`, `scheduler.event.deleted` | A task event of the Schedule is created, changed (created and changed also by the sync with the tasks, changed also by group adjustment) or deleted. | The Schedule page, to refresh its task events. |
 
 ## Settings
 

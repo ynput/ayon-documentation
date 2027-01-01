@@ -1,20 +1,20 @@
 ---
 title: Power Pack addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON Power Pack addon with their default values: comment categories, calculated attributes, hierarchy templates, status sync, pinned project settings and personal API keys."
+description: "Reference of the settings of the AYON Power Pack addon with their default values: comment categories, calculated attributes, hierarchy templates, status sync, pinned project settings, personal API keys and the task in-use notification."
 addon: powerpack
 addon_repo: ayon-power-pack
-addon_version: 1.8.3
+addon_version: 1.10.1
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-11-24
+verified: 2026-12-31
 ---
 
 # Power Pack addon settings
 
 <AddonInfo />
 
-The settings of the [Power Pack addon](index.md) are in **Studio settings > Power Pack**, and most of them can be overridden in **Project settings > Power Pack**. The **Scope** of each group shows where its settings are set: **Studio** in the studio settings, **Project** with overrides per project; a setting whose scope differs shows it next to its name. Pasting a location below into the URI bar of the web app opens that setting. The statuses, folder types and product types offered in the status sync settings are not addon settings: they come from the [anatomy](../../web-ui/studio/anatomy-presets.md) of the project. Views, list attributes and list access are set in the web app where they are used, not here.
+The settings of the [Power Pack addon](index.md) are in **Studio settings > Power Pack**, and most of them can be overridden in **Project settings > Power Pack**. The **Scope** of each group shows where its settings are set: **Studio** in the studio settings, **Project** with overrides per project; a setting whose scope differs shows it next to its name. Pasting a location below into the URI bar of the web app opens that setting. The statuses and folder types offered in the status sync settings are not addon settings: they come from the [anatomy](../../web-ui/studio/anatomy-presets.md) of the project. Views, list attributes and list access are set in the web app where they are used, not here.
 
 ## Comment categories
 
@@ -138,7 +138,7 @@ Templates available in one project, with the same fields as **Studio Templates**
 
 <SettingLocation uri="ayon+settings://powerpack/sync_statuses" scope="studio project" />
 
-Rules that change statuses automatically when a related entity changes status. Each of the four rules has its own **Enabled** switch, disabled by default. The status, folder type and product type choices come from the anatomy.
+Rules that change statuses automatically when a related entity changes status. Each of the four rules has its own **Enabled** switch, disabled by default. The status and folder type choices come from the anatomy; product types are typed in.
 
 <!-- screenshot: settings editor, Status sync -->
 
@@ -310,6 +310,48 @@ Users can create personal API keys on their profile page. When disabled, the car
 <Setting name="Maximum lifetime (days)" default="90">
 
 Every key created on the Profile page expires within this many days, from 1 to 3650. The **Expires** date of a new key cannot be later.
+
+</Setting>
+</Settings>
+
+## Task in-use notification
+
+<SettingLocation uri="ayon+settings://powerpack/task_in_use" scope="studio project" />
+
+Tells artists when somebody else already works on a task, see [Task in-use notification](index.md#task-in-use-notification).
+
+<Settings>
+<Setting name="Profiles" default="Empty list">
+
+The profile that matches the application and the task is used. Without a matching profile, nothing is reported and nobody is notified.
+
+<Settings>
+<Setting name="Host names" default="Empty list">
+
+Applications the profile applies to, such as `nuke`. An empty list matches every application.
+
+</Setting>
+<Setting name="Task types" default="Empty list">
+
+Task types the profile applies to. An empty list matches every task type.
+
+</Setting>
+<Setting name="Task names" default="Empty list">
+
+Task names the profile applies to. An empty list matches every task.
+
+</Setting>
+<Setting name="Enabled" default="Enabled">
+
+Turns the notification on for the matching tasks. A disabled profile excludes them.
+
+</Setting>
+<Setting name="Session timeout (minutes)" default="5">
+
+How long a task stays in use when the application no longer reports itself, for example after a crash. From 1 to 60 minutes.
+
+</Setting>
+</Settings>
 
 </Setting>
 </Settings>

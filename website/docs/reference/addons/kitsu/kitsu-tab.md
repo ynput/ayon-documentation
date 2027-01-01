@@ -4,15 +4,15 @@ sidebar_label: Kitsu tab
 description: "The Kitsu tab that the Kitsu addon adds to the AYON Studio Settings: the list of Kitsu projects and their paired AYON projects, pairing a project, and starting a synchronization."
 addon: kitsu
 addon_repo: ayon-kitsu
-addon_version: 1.2.8
+addon_version: 1.2.11
 addon_flags: []
-verified: 2026-11-28
+verified: 2026-12-31
 ui_purpose: "Pairs Kitsu projects with AYON projects and starts their synchronization."
 ui_location: "Studio Settings > Kitsu"
 ui_url: /settings/addon/kitsu
 ui_access: "Managers and admins"
 sources:
-  - https://github.com/ynput/ayon-kitsu/tree/1.2.8/frontend/src
+  - https://github.com/ynput/ayon-kitsu/tree/1.2.11/frontend/src
 ---
 
 # Kitsu tab

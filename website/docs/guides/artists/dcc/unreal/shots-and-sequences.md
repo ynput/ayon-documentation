@@ -11,7 +11,7 @@ In a linear project, each shot has its own level and its own level sequence, and
 
 ## Build the shot structure
 
-Choose **AYON → Build sequence hierarchy**, and pick the folders you want, for example a whole sequence.
+Choose **AYON → Build sequence hierarchy...**, and pick the folders you want, for example a whole sequence.
 
 ![Choosing the folders](../assets/unreal/unreal-05.webp)
 
@@ -33,7 +33,7 @@ When something in a layout changes, update the **layout** in **AYON → Manage..
 
 ## Add the camera and the animation
 
-Load them like any other product. Then, in **AYON → Manage...**, select the animation together with the layout, right-click and choose **Actions → Connect FBX Animation to Level Sequence**, or the one for Alembic. The characters now move in your sequence.
+Load them like any other product. Then, in **AYON → Manage...**, select the animation together with the layout, right-click and choose **Actions → Connect Fbx Animation to Level Sequence**, or the one for Alembic. The characters now move in your sequence.
 
 ![Connecting the animation](../assets/unreal/unreal-15.webp)
 

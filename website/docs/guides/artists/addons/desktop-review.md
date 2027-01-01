@@ -19,7 +19,7 @@ Desktop Review needs a subscription that includes it, and OpenRV on your compute
 
 ## Open your playlist
 
-In the web app, open **Lists** and select a list of versions. A review session works too. Open its actions and choose **Open session on a desktop app**.
+In the web app, open **Lists** and select a list of versions. A review session works too. Open its actions and choose **Open session on desktop app**.
 
 ![Opening a list on the desktop](assets/desktop-review/desktop-review-01.webp)
 

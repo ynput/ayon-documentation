@@ -45,7 +45,7 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 <AddonCard to="/docs/reference/addons/kitsu" icon="kitsu" name="Kitsu" adds="frontend pipeline services server" flags="" />
 <AddonCard to="/docs/reference/addons/marvelous-designer" icon="marvelous-designer" name="Marvelous Designer" adds="pipeline" flags="" />
 <AddonCard to="/docs/reference/addons/maya" icon="maya" name="Maya" adds="pipeline" flags="" />
-<AddonCard to="/docs/reference/addons/mcp" name="MCP server" adds="services server" flags="alpha unreleased" />
+<AddonCard to="/docs/reference/addons/mcp" name="MCP server" adds="services server" flags="" />
 <AddonCard to="/docs/reference/addons/mocha-pro" icon="mocha-pro" name="Mocha Pro" adds="pipeline" flags="" />
 <AddonCard to="/docs/reference/addons/motionbuilder" icon="motionbuilder" name="Motionbuilder" adds="pipeline" flags="" />
 <AddonCard to="/docs/reference/addons/node-graph" icon="node-graph" name="Node Graph" adds="frontend" flags="licensed" />
@@ -58,7 +58,7 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 <AddonCard to="/docs/reference/addons/power-pack" icon="power-pack" name="Power Pack" adds="frontend server" flags="licensed power-feature" />
 <AddonCard to="/docs/reference/addons/premiere-pro" icon="premiere-pro" name="Premiere Pro" adds="pipeline" flags="" />
 <AddonCard to="/docs/reference/addons/premium-burnins" icon="premium-burnins" name="Premium burnins" adds="pipeline" flags="licensed power-feature" />
-<AddonCard to="/docs/reference/addons/pureref" icon="pureref" name="PureRef" adds="pipeline" flags="unreleased" />
+<AddonCard to="/docs/reference/addons/pureref" icon="pureref" name="PureRef" adds="pipeline" flags="" />
 <AddonCard to="/docs/reference/addons/reports" icon="reports" name="Reports" adds="frontend server" flags="licensed beta" />
 <AddonCard to="/docs/reference/addons/review" icon="review" name="Review" adds="frontend server" flags="licensed" />
 <AddonCard to="/docs/reference/addons/review-desktop" icon="review" name="Review Desktop" adds="frontend pipeline server" flags="licensed beta" />
@@ -68,7 +68,7 @@ AYON is modular: integrations with applications, trackers, render farms and revi
 <AddonCard to="/docs/reference/addons/slack" icon="slack" name="Slack" adds="pipeline" flags="" />
 <AddonCard to="/docs/reference/addons/slater" icon="slater" name="Slater" adds="frontend pipeline server" flags="licensed power-feature" />
 <AddonCard to="/docs/reference/addons/soko" icon="soko" name="Soko Sync" adds="server" flags="" />
-<AddonCard to="/docs/reference/addons/speedtree" icon="speedtree" name="SpeedTree" adds="pipeline" flags="" />
+<AddonCard to="/docs/reference/addons/speedtree" icon="speedtree" name="SpeedTree" adds="pipeline" flags="unreleased" />
 <AddonCard to="/docs/reference/addons/sso" icon="sso" name="SSO" adds="server" flags="licensed power-feature" />
 <AddonCard to="/docs/reference/addons/substance-designer" icon="substance-designer" name="Substance Designer" adds="pipeline" flags="" />
 <AddonCard to="/docs/reference/addons/substance-painter" icon="substance-painter" name="Substance Painter" adds="pipeline" flags="" />
@@ -92,6 +92,6 @@ Almost every addon also has settings, so the cards leave the Settings chip out. 
 
 ## Community addons
 
-The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not described here. They are downloaded from their repositories, packaged as described in their README, and installed with **Upload Addons** on the [Bundles](../web-ui/studio/bundles.md#toolbar) page. Their authors support them.
+The cards list the addons of Ynput. Addons made by the community are not in the AYON Market and not described here. They are downloaded from their repositories, packaged as described in their README, and installed with **Upload addons** on the [Bundles](../web-ui/studio/bundles.md#toolbar) page. Their authors support them.
 
 For example, Gaffer has no Ynput addon, although the Applications addon lists a Gaffer application in its [default applications](applications/settings.md#default-applications). The integration most in use is [RVXStudio/ayon-gaffer](https://github.com/RVXStudio/ayon-gaffer), which RVX uses in production. It follows the way of working of that studio, with its own render layer nodes, and needs Deadline to render. Questions and experience with it are shared in the [gaffer](https://community.ynput.io/tag/gaffer/54) tag of the community forum.

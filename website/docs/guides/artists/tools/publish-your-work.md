@@ -27,22 +27,22 @@ Open **AYON → Publish...**. On the left is everything that will go out. Switch
 
 Write what changed. It's the first thing the others read, and *fixed the shoulder, UVs unchanged* saves them from opening the file.
 
-Click **Publish**. When it turns green, your version is out. In the web app, set your task to **Pending review**, unless your studio does that automatically.
+Click **Publish**. When it says **Published**, your version is out. In the web app, set your task to **Pending review**, unless your studio does that automatically.
 
 ## When AYON stops you
 
 It looks worse than it is. AYON checks your work **before** it writes anything, so nothing has gone wrong yet, and nobody has seen it.
 
-Read the first problem in the list. It says what's wrong and which objects are affected. Often there's a button:
+The **Report** opens with the list of problems. Read the first one. It says what's wrong and which objects are affected. Often there's a button:
 
-- **Select** shows you the object.
+- **Select Invalid** shows you the objects.
 - **Repair** fixes it for you.
 
 Then reset the Publisher with the round arrow and publish again. To check your work without publishing it, click **Validate**.
 
 Some checks can be switched off in the options. Your studio decides which. If one keeps stopping you and you're sure your work is fine, tell your supervisor, because the rule may be wrong.
 
-**Something failed after the checks?** That's not your fault. Export the report from the Publisher, and send it to your support.
+**Something failed after the checks?** The Publisher says **Publishing stopped**. If the message doesn't help you, click **Export report**, and send the file to your support.
 
 ## Publish again
 

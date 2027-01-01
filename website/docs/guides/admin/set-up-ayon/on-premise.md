@@ -2,7 +2,7 @@
 title: Set up your own AYON server
 sidebar_label: Your own server
 description: "Running the AYON server on the studio's own machines with Docker: the host machine and prerequisites, the default deployment, HTTPS, email, and an FAQ on backups, migration, logs, monitoring and database access."
-verified: 2026-11-05
+verified: 2026-12-31
 sources:
   - https://community.ynput.io/t/recommended-self-hosted-server-specifications/1098
   - https://github.com/ynput/ayon-docker
@@ -94,6 +94,8 @@ Running AYON server over HTTPS unlocks features that are restricted by web brows
 
 The `ayon-docker` repository does not provide an official HTTPS setup, as each studio can set it up in its own way. An example setup with Caddy is on the community forum: [Running a self-hosted AYON server with HTTPS](https://community.ynput.io/t/running-a-self-hosted-ayon-server-with-https/3289).
 
+With a certificate signed by the studio's own certificate authority, the workstations need the CA certificate too, see [Give the workstation access to the AYON server](workstations.md#give-the-workstation-access-to-the-ayon-server). With more than one proxy in front of the server, set `AYON_TRUSTED_PROXY_HOPS`, see [Server configuration](../../../reference/server/configuration.md#environment-variables).
+
 ## Configure the AYON server
 
 The port, the version of the server, the password rules, sessions and logs are set with environment variables. The main ones, and where to write them, are in [Server configuration](../../../reference/server/configuration.md#environment-variables).
@@ -112,7 +114,7 @@ A server is backed up with a database dump and a copy of the files it holds. A p
 
 | Scope | Back up | Restore |
 |---|---|---|
-| One project | `make dump projectname=<name>` (Windows: `./manage.ps1 dump projectname=<name>`) writes `dump.<name>.sql`. `storage/server/projects/<name>` is copied. | `make restore projectname=<name>` applies the dump, and the project folder is copied back. |
+| One project | `make dump projectname=<name>` (Windows: `./manage.ps1 dump <name>`) writes `dump.<name>.sql`. `storage/server/projects/<name>` is copied. | `make restore projectname=<name>` (Windows: `./manage.ps1 restore <name>`) applies the dump, and the project folder is copied back. |
 | Whole server | `docker compose exec postgres pg_dump -U ayon > <file>.sql`. The `storage/` and `addons/` directories are copied. | The two directories are copied back, then `docker compose exec -T postgres psql -U ayon ayon < <file>.sql` and `docker compose up -d`. |
 
 A project dump contains the project's settings overrides. The published files and workfiles of a project are on the studio storage and are backed up with it.

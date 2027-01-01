@@ -1,7 +1,7 @@
 ---
 title: Glossary
 description: "Alphabetical definitions of the terms used in AYON and in this reference: entities, publishing, bundles and bundle modes, addons, services, settings scopes, sites and site IDs, permissions and access levels, Power features, and the parts of the web app such as the App header, URI bar, details panel and web viewer."
-verified: 2026-11-15
+verified: 2026-12-31
 ---
 
 # Glossary
@@ -28,8 +28,8 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Creator** | A plugin of a host integration that defines one kind of product to publish and creates its publish instance. See [Publisher](../pipeline/publisher.md). |
 | **Dependency package** | An archive of the Python modules the client code of a bundle's addons needs, built for one platform. See [Bundles](../web-ui/studio/bundles.md#dependency-packages). |
 | **Details panel** | The side panel that shows a selected folder, task, version or representation with its status, attributes and activity feed. See [Details panel](../web-ui/details-panel.md). |
-| **Dev bundle** | A bundle with the Dev state, assigned to one developer, which can run addons from source. Needs developer mode. See [Developer mode](../../developer/developer-mode.md). |
-| **Developer mode** | A user setting that allows a Dev bundle and the **Developer** bundle mode, for running addons from source. See [Developer mode](../../developer/developer-mode.md). |
+| **Dev bundle** | A bundle with the Dev state, assigned to one developer, which can run addons from source. For users with the **Developer** switch. See [Developer mode](../../developer/developer-mode.md). |
+| **Developer mode** | The **Developer** bundle mode of the web app, for users with the **Developer** switch: the web app uses their Dev bundle and shows the tools for addon development. See [Developer mode](../../developer/developer-mode.md). |
 | **Entity** | A stored record of a project or of the AYON server: project, folder, task, product, version, representation, workfile, user, list or link. |
 | **Event** | A record of something that happened on the AYON server, such as a changed entity or a job for a service, with a topic and a status. See [Event Viewer](../web-ui/event-viewer.md). |
 | **Featured version** | The version a product stands for in the Products page and the Loader: its **Latest Done**, **Latest** or **Hero** version, in an order the user sets. See [Featured version](../web-ui/production-tracking/products.md#featured-version). |
@@ -44,8 +44,8 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Installer** | A launcher build for one platform, stored on the AYON server so users can download it and bundles can reference it. |
 | **Instance** | See Publish instance. |
 | **Label** | An optional display name of an entity. Folders, tasks, projects and lists have a label next to the name. |
-| **Latest** | The most recently published version of a product, not counting the hero version. Written `latest` in URIs and the API. See [Featured version](../web-ui/production-tracking/products.md#featured-version). |
-| **Latest Done** | The most recently published version of a product whose status has the Done state, such as Approved. Written `latestDone` in URIs and the API. See [Featured version](../web-ui/production-tracking/products.md#featured-version). |
+| **Latest** | The version of a product with the highest version number, not counting the hero version. Written `latest` in URIs and the API. See [Featured version](../web-ui/production-tracking/products.md#featured-version). |
+| **Latest Done** | The version with the highest version number whose status has the Done state, such as Approved, not counting the hero version. Written `latestDone` in URIs and the API. See [Featured version](../web-ui/production-tracking/products.md#featured-version). |
 | **Launcher** | The AYON desktop application that starts DCC applications in a context and runs the pipeline of a bundle. Platform builds of it are uploaded to the AYON server as installers. See [AYON launcher](../pipeline/launcher.md). |
 | **Library project** | A project marked **Library** that stores reusable data, such as assets, which other projects can load. |
 | **Link** | A stored, typed relationship between two entities of one project. See [Links manager](../web-ui/links-manager.md). |
@@ -91,7 +91,7 @@ The terms below are written as the AYON web app and the AYON server use them. En
 | **Tool** | A small program for a purpose, such as the Publisher or the Loader. Most tools have a window, a few are command-line only. |
 | **URI bar** | The box in the middle of the App header that shows the current location as an AYON URI, copies it, and opens a typed or pasted one. See [URI bar](../web-ui/app-header.md#uri-bar). |
 | **Variant** | In publishing, the free name that separates products of one type in a folder, such as `Main` or `Proxy`. In settings, one of the stored value sets of an addon: factory defaults, `production`, `staging` or a development variant. |
-| **Version** | A numbered iteration of a product, shown as `v001`. A version has at least one representation. The version of a product with a negative number is its hero version. |
+| **Version** | A numbered iteration of a product, shown as `v001`. Its files are in its representations. The version of a product with a negative number is its hero version. |
 | **View** | A saved layout of a web app page: filters, sorting, grouping and columns. See [Views](../web-ui/views.md). |
 | **Watcher** | A user who is notified in their Inbox of the activity of an entity. See [Details panel](../web-ui/details-panel.md#watchers). |
 | **Web action** | An action an addon adds to the web app for the selected entities, for example in the details panel. The addon runs it on the server, and can ask the AYON launcher on the workstation to do part of it. See [Web actions](../../developer/addon-development/server.md#web-actions). |

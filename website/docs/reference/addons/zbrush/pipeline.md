@@ -6,7 +6,7 @@ addon: zbrush
 addon_repo: ayon-zbrush
 addon_version: 0.4.2
 addon_flags: []
-verified: 2026-12-04
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-zbrush/tree/0.4.2
 ---
@@ -60,7 +60,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md).
 
 - **Collect**: the current workfile, as the representation of the workfile instance.
 - **Validate**: the edit mode, see [Validators](#validators), plus core's [shared validators](../core/pipeline.md#shared-validators).
-- **Extract**: **Extract Model** exports the active tool in the chosen format at the chosen subdivision level, as a representation named after the format. **Save current file** saves the workfile as the next version.
+- **Extract**: **Save current file** first saves the workfile as the next version. **Extract Model** then exports the active tool in the chosen format at the chosen subdivision level, as a representation named after the format.
 - **Integrate**: core integrates the representations.
 
 ### Validators
@@ -73,7 +73,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 
 | Loader | Loads | What it does |
 |---|---|---|
-| **Mesh Loader** | `model` (`.abc`, `.fbx`, `.obj`, `.ma`) | Imports the file with Zbrush's **Tool > Import**, so the mesh becomes a subtool. |
+| **MeshLoader** | `model` (`.abc`, `.fbx`, `.obj`, `.ma`) | Imports the file with Zbrush's **Tool > Import**, so the mesh becomes a subtool. |
 
 ### Scene Inventory
 

@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON 3ds Max addon with their default values: unit scale, auto key, workspace, color management, templated workfile build, render, review and point cloud settings, creator and publish plugins."
 addon: max
 addon_repo: ayon-3dsmax
-addon_version: 0.5.4
+addon_version: 0.5.6
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-3dsmax/tree/0.5.4/server/settings
+  - https://github.com/ynput/ayon-3dsmax/tree/0.5.6/server/settings
 ---
 
 # 3ds Max addon settings
@@ -65,7 +65,7 @@ A `workspace.mxp` project file written to the work directory at launch, so that 
 <Settings>
 <Setting name="Enable Project Creation" default="Disabled">
 
-Create `workspace.mxp` in the work directory when 3ds Max starts.
+Create `workspace.mxp` in the work directory when 3ds Max starts, and use the work directory as the 3ds Max project folder.
 
 </Setting>
 <Setting name="Max mxp Workspace" default="A standard [Directories] list">
@@ -343,6 +343,20 @@ Most plugins share three switches: **Enabled** (the plugin runs), **Optional** (
 ### Collectors
 
 <Settings prefix="publish">
+<Setting name="Collect Frames Fix">
+
+Adds the **Frames to fix** field to render instances in the Publisher.
+
+<Settings>
+<Setting name="Enabled" default="Disabled" />
+<Setting name="Rewrite Version" default="Disabled">
+
+Lets the artist turn on **Rewrite latest version**, so that the fixed frames update the latest version instead of creating a new one.
+
+</Setting>
+</Settings>
+
+</Setting>
 <Setting name="Collect Render">
 
 <Settings>
@@ -431,9 +445,9 @@ Regular expression the model names must match. Named groups can be used, such as
 
 </Setting>
 <Setting name="Validate No Active Viewport" default="Enabled, not optional, active" />
-<Setting name="Validate Render Passes" default="Enabled, not optional, active">
+<Setting name="Validate Render Settings" default="Enabled, not optional, active">
 
-There is no plugin with this name in the addon, so this setting has no effect.
+Checks the render output folder, image format and render elements against [Render Settings](#render-settings). It is the **Validate Generic Render Setting** plugin.
 
 </Setting>
 </Settings>
@@ -450,7 +464,7 @@ Applies to the model FBX extractor only. The camera FBX extractor has no setting
 <Setting name="Extract Geometry (USD)" default="Enabled, optional, not active" />
 <Setting name="Extract Geometry (Alembic)" default="Enabled, optional, active">
 
-Stored under the key `ExtractModel`, while the plugin is `ExtractModelAlembic`, so these values are not applied: the plugin always runs, optional and active. The Alembic extractors of cameras and point caches have no settings.
+Applies to models only. The Alembic extractors of cameras and point caches have no settings.
 
 </Setting>
 <Setting name="Extract Max Scene (Raw)" default="Enabled, optional, active" />

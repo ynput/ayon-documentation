@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Boris FX Silhouette: the startup and where AYON stores its data, the AYON menu, matte shapes, track points, render and workfile products with their export formats, loading sources, shapes and trackers, templated workfile build, color management and troubleshooting."
 addon: silhouette
 addon_repo: ayon-silhouette
-addon_version: 0.2.3
+addon_version: 0.2.4
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-silhouette/tree/0.2.3
+  - https://github.com/ynput/ayon-silhouette/tree/0.2.4
 ---
 
 # Silhouette pipeline
@@ -60,6 +60,8 @@ Products are created on the [create tab](../../pipeline/publisher.md#create-tab)
 - **Matte Shapes**, **Track Points**: with **Use selection**, the instance is added to the selected node when it is of a supported type, instead of a new node. **Export shapes** or **Export trackers** limits the export to chosen shapes or trackers; with no selection, all shapes and layers, or all trackers, are exported.
 - **Render**: adds an Output node, whose path is preset to `$(AYON_WORKDIR)/renders/silhouette/<product name>/<product name>`, to connect to the node graph. The instance has frame range attributes.
 
+Creating an instance needs an active session; without one, the creator stops with an error.
+
 ## Publishing
 
 How a publish runs is described in [Publishing](../../pipeline/publishing.md); this section covers what Silhouette adds.
@@ -90,7 +92,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 | **Load Trackers** | `trackpoints` as `txt` (the **After Effects Corner-Pin** import) | The trackers in a node that supports trackers. |
 | **Set frame range**, **Set frame range (with handles)** | `animation`, `camera`, `pointcache`, `vdbcache`, `usd`, `render`, `plate`, `mayaScene`, `review` | No node: sets the session's start frame, duration and frame rate from the version, without or with handles. |
 
-**Load Shapes** and **Load Trackers** have **Use selection**: with a selected node that supports the imported type, the data goes into it; otherwise a new node is created. The defaults of the loaders are in the [Load](settings.md#load) settings.
+**Load Shapes** and **Load Trackers** have **Use selection**: with a selected node that supports the imported type, the data goes into it, unless the node already holds a loaded product; otherwise a new node is created. The defaults of the loaders are in the [Load](settings.md#load) settings.
 
 ### Scene Inventory
 
@@ -105,6 +107,8 @@ Updating a loaded shape or tracker recreates its child objects, so changes made 
 Projects are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Work Files...** in the AYON menu). Silhouette workfiles use the `.sfx` extension, which is a folder, not a file; `.zip` is accepted too. Publishing a workfile zips the folder.
 
 On startup, when no project with sessions is open, the addon creates a default project with a session labeled `Main` and applies the settings of the current task to it.
+
+When a project is opened or saved and the resolution, pixel aspect, frame rate or frame range of the active session differ from the task, a pop-up lists the differences, and its **Repair** button applies the values of the task.
 
 AYON stores its data in properties of the objects it describes: the workfile instance on the project (property `AYON_workfile`), publish instances on the published node, and loaded sources on the source item.
 

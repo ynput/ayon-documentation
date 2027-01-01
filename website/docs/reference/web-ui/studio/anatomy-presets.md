@@ -1,7 +1,7 @@
 ---
 title: Anatomy presets
 description: "The Anatomy presets tab of the AYON Studio Settings: the preset list with the built-in AYON default and the primary preset, the anatomy and its sections, copying and pasting an anatomy, saving, renaming, deleting and setting presets as primary, and how presets are used when a project is created."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Manages the anatomy templates that new projects copy."
 ui_location: "Studio Settings > Anatomy presets"
 ui_url: /settings/anatomyPresets
@@ -22,7 +22,7 @@ sources:
 
 ![The Anatomy presets tab: the preset list with AYON default (read only), the primary preset My Default and SG, the toolbar, and the Statuses section of the anatomy expanded](../assets/studio-anatomy-presets/page.webp)
 
-An anatomy preset is a stored template of a project anatomy: roots, path templates, entity naming, project attributes, and the lists of folder types, task types, link types, statuses, tags and product type appearance. The **Anatomy presets** tab manages these templates. A new project copies a preset into its own anatomy; after that, the project and the preset are independent (see [Creating a project](../../server/creating-a-project.md#project-configuration)). Each project then edits its own copy on its [Anatomy](../project/anatomy.md) tab. The bare path `/settings` also opens this tab.
+An anatomy preset is a stored template of a project anatomy: roots, path templates, entity naming, project attributes, the lists of folder types, task types, link types, statuses, tags and product type appearance, and the reviewables settings. The **Anatomy presets** tab manages these templates. A new project copies a preset into its own anatomy; after that, the project and the preset are independent (see [Creating a project](../../server/creating-a-project.md#project-configuration)). Each project then edits its own copy on its [Anatomy](../project/anatomy.md) tab. The bare path `/settings` also opens this tab.
 
 ## Presets and anatomy
 
@@ -32,7 +32,7 @@ The list on the left has the columns **Name** and **Primary**. The first row is 
 
 ### Anatomy settings
 
-The anatomy of the selected preset is shown on the right, as collapsible sections, in the same form as the settings pages of the web app. A preset has the same sections and fields as the anatomy of a project: Entity Naming, Roots, Templates, Attributes, Folder types, Task types, Link types, Statuses, Tags and Product Types. Every field, its default and how it is used are described in the project [Anatomy](../project/anatomy.md) reference. In a preset, **Attributes** holds the defaults that a new project takes as its attribute values.
+The anatomy of the selected preset is shown on the right, as collapsible sections, in the same form as the settings pages of the web app. A preset has the same sections and fields as the anatomy of a project: Entity Naming, Roots, Templates, Attributes, Folder types, Task types, Link types, Statuses, Tags, Product Types and Reviewables. Every field, its default and how it is used are described in the project [Anatomy](../project/anatomy.md) reference. In a preset, **Attributes** holds the defaults that a new project takes as its attribute values.
 
 Names in **Roots**, **Folder types**, **Task types**, **Statuses** and **Tags** must be unique within their list; saving a preset with duplicates fails.
 
@@ -58,8 +58,8 @@ Changing the primary preset, or editing a preset, does not change existing proje
 | **Paste anatomy** | Replaces the anatomy on the page with JSON from the clipboard, as an unsaved change. Messages: **No content to paste**, **Invalid JSON**. |
 | **Set as primary** | Makes the selected preset primary. With **AYON default (read only)** selected, it removes the primary flag, so the built-in anatomy becomes the default again. Disabled when the selected preset is already primary. |
 | **Delete preset** | Deletes the selected preset after a confirmation. Disabled for **AYON default (read only)**. |
-| **Save as a new preset** | Opens **Create New Preset** with **Preset name**, and saves the anatomy shown on the page under that name. Highlighted when **AYON default (read only)** is selected. A name that already exists is overwritten. |
-| **Save Current Preset** | Saves the anatomy shown on the page to the selected preset. Active when the anatomy was changed and a stored preset is selected. |
+| **Save as a new preset** | Opens **Create new preset** with **Preset name**, and saves the anatomy shown on the page under that name. Highlighted when **AYON default (read only)** is selected. A name that already exists is overwritten. |
+| **Save current preset** | Saves the anatomy shown on the page to the selected preset. Active when the anatomy was changed and a stored preset is selected. |
 
 The built-in anatomy can be edited on the page, but only saved as a new preset. Selecting another preset discards unsaved edits without a warning.
 
@@ -68,7 +68,7 @@ The built-in anatomy can be edited on the page, but only saved as a new preset. 
 <Columns widths="55 45">
 <Column>
 
-Right-clicking a stored preset offers **Set as primary**, **Rename** (opens **Rename Preset** with **New preset name**) and **Delete** (after a confirmation). All three are disabled on **AYON default (read only)**, and **Set as primary** on the primary preset.
+Right-clicking a stored preset offers **Set as primary**, **Rename** (opens **Rename preset** with **New preset name**) and **Delete** (after a confirmation). All three are disabled on **AYON default (read only)**, and **Set as primary** on the primary preset.
 
 Right-clicking a field or a section offers **Copy** and **Paste** for that part of the anatomy; a pasted value must have the same structure.
 

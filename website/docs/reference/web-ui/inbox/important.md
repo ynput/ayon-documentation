@@ -1,7 +1,7 @@
 ---
 title: Important
 description: "The Important tab of the AYON inbox: comments that mention the user or their team, assignments, and comments, reviews, publishes and other activity on the entities the user watches, except status changes; its unread count, the dot on the Inbox button, and the notifications it triggers."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The default inbox tab: activity where the user is mentioned or watches the entity. The only tab that notifies."
 ui_location: "Inbox button in the App header, or Inbox > Important"
 ui_url: /inbox/important

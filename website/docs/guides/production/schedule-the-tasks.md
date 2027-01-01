@@ -29,7 +29,7 @@ If a client review moves by a week, drag the bar of the sequence. Everything ins
 
 Press `P` to show the studio plan above your tasks. Click a booking, and AYON highlights its time on the tasks it covers. You see immediately if a shot ends after Mia's booking does.
 
-To start quickly, right-click the booking and choose **Create Schedule**. All the matching tasks get its dates, and you only have to spread them out.
+To start quickly, right-click the booking and choose **Create schedule**. Say if it's for the tasks of its task type, of its people, or for all. They get its dates, and you only have to spread them out.
 
 ## Split a long task
 
@@ -43,4 +43,4 @@ The artist ticks them off. Each can have its own person and its own dates, so a 
 
 **The next shot needs the same steps?** Copy them and paste them there. You can even paste them from a spreadsheet, one per line.
 
-To follow them, add the **Subtasks** column on the Overview page. Or split a bar right in the schedule: right-click it where you want the cut, and choose **Split into Subtasks**.
+To follow them, add the **Subtasks** column on the Overview page. Or split a bar right in the schedule: right-click it where you want the cut, and choose **Split into subtasks**.

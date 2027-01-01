@@ -10,7 +10,7 @@ To use an application such as Maya, Nuke, Houdini or Photoshop with AYON:
 
 1. [Add the addon of the application to the production bundle](#add-the-addon-of-the-application-to-the-production-bundle).
 2. [Set the versions of the application in the Applications addon](#set-the-versions-of-the-application-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer the application](#choose-the-tasks-that-offer-the-application) in the Applications Filters.
+3. [Choose the tasks that offer the application](#choose-the-tasks-that-offer-the-application) in the Applications Filters. By default, every task does.
 4. [Render the application on the farm](#render-the-application-on-the-farm), if you use one.
 
 Each application has a guide of its own, with its default versions and what else it needs:
@@ -29,7 +29,7 @@ Each application has its own addon, with the name of the application. Install it
 
 The versions of an application are the variants of its entry in the settings of the Applications addon. To open them, paste the location above into the [URI bar](../../../reference/web-ui/app-header.md#uri-bar) of AYON. The default variants and paths of each application are listed in [Applications settings](../../../reference/addons/applications/settings.md).
 
-For each version in the studio, check that there is a variant and that its executable path exists on the workstations.
+For each version in the studio, check that there is a variant and that its executable path exists on the workstations. The launcher shows only the applications whose executable it finds, unless **Show only available applications** is off.
 
 To add a version, for example Maya 2027:
 
@@ -64,7 +64,7 @@ To add a version, for example Maya 2027:
 
 2. Under **Variants** of the same application, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 Change the version in the environment too. Maya, for example, has `MAYA_VERSION` there. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -72,7 +72,7 @@ Change the version in the environment too. Maya, for example, has `MAYA_VERSION`
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use the application. An application isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. To offer an application only for some task types, add its variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for these task types. Without a matching profile, an application isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Render the application on the farm
 

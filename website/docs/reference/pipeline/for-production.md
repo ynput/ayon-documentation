@@ -2,7 +2,7 @@
 title: What the pipeline brings to a production
 sidebar_label: What it brings to a production
 description: "Why the AYON pipeline matters to production tracking, beyond publishing: building the project from the edit or from a spreadsheet, statuses backed by published work, review media made at publish, review in a desktop player, delivering versions, and artists working in the context of their tasks; and what a studio without the pipeline still gets."
-verified: 2026-11-17
+verified: 2026-12-31
 ---
 
 # What the pipeline brings to a production

@@ -2,7 +2,7 @@
 title: Dialogs
 sidebar_label: Dialogs
 description: "The larger dialogs of the AYON web app that have several steps or open from several pages: the first-run setup of a new server, Install pipeline release, Copy settings, Upload version and Import CSV, with where each one opens."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The larger dialogs of the web app: those with several steps or panes, or that open from several pages."
 sources:
   - https://github.com/ynput/ayon-frontend/tree/develop/src/containers

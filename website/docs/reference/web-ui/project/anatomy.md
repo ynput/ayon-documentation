@@ -1,7 +1,7 @@
 ---
 title: Anatomy
-description: "The Anatomy tab of the AYON Projects Manager and the reference of every anatomy field: entity naming, roots, path templates and their keys, project attributes, folder and task types, link types, statuses, tags and product types, with their defaults; copying and pasting an anatomy, field menus, who can view and save it, and what saving changes on the server."
-verified: 2026-11-18
+description: "The Anatomy tab of the AYON Project manager and the reference of every anatomy field: entity naming, roots, path templates and their keys, project attributes, folder and task types, link types, statuses, tags and product types, with their defaults; copying and pasting an anatomy, field menus, who can view and save it, and what saving changes on the server."
+verified: 2026-12-31
 ui_purpose: "Edits the anatomy of one project: roots, path templates, project attributes, and its types, statuses and tags."
 ui_location: "App menu > Projects Settings > Anatomy, or Manage in the project list menu"
 ui_url: "/manageProjects/anatomy"
@@ -41,9 +41,9 @@ sources:
 
 ![The Anatomy tab for the project wing_it: the project list on the left, the Copy anatomy, Paste anatomy and Save changes buttons at the top, and the anatomy sections with Statuses expanded, listing Not ready, Ready to start, In progress, Pending review and the other statuses with their short name, state, icon, color and scope](../assets/anatomy/page.webp)
 
-The **Anatomy** tab of the [Projects Manager](index.md) edits the anatomy of the selected project: its roots, path templates, project attributes and the lists of types, statuses and tags its entities can use. This page is also the reference of every anatomy field; [anatomy presets](../studio/anatomy-presets.md) use the same fields. A project gets its anatomy as a copy of an anatomy preset when it is created, and the web app opens this tab for the new project. From then on the anatomy is the project's own: changes here do not reach the preset or other projects (see [Creating a project](../../server/creating-a-project.md#project-configuration)). Per-workstation root paths are set on the [Roots](roots.md) tab.
+The **Anatomy** tab of the [Project manager](index.md) edits the anatomy of the selected project: its roots, path templates, project attributes and the lists of types, statuses and tags its entities can use. This page is also the reference of every anatomy field; [anatomy presets](../studio/anatomy-presets.md) use the same fields. A project gets its anatomy as a copy of an anatomy preset when it is created, and the web app opens this tab for the new project. From then on the anatomy is the project's own: changes here do not reach the preset or other projects (see [Creating a project](../../server/creating-a-project.md#project-configuration)). Per-workstation root paths are set on the [Roots](roots.md) tab.
 
-The page shows the anatomy to the right of the [project list](../project-list.md), as collapsible sections with a short description on the right of each; the sections below, from Entity Naming to Product Types, follow the order of the page. How roots and templates decide file paths is explained in [Storage](../../server/storage.md); types, statuses, tags and links in [AYON entities](../../server/entities.md#statuses-types-and-tags).
+The page shows the anatomy to the right of the [project list](../project-list.md), as collapsible sections with a short description on the right of each; the sections below, from Entity Naming to Reviewables, follow the order of the page. How roots and templates decide file paths is explained in [Storage](../../server/storage.md); types, statuses, tags and links in [AYON entities](../../server/entities.md#statuses-types-and-tags).
 
 :::caution Changing the anatomy during production
 Roots and templates decide where files are written and where the pipeline looks for them. Changing them during production applies to new work only: existing files are not moved or renamed, and tools may no longer find existing work files. Renaming or removing statuses and tags changes the entities that use them (see [Saving](#saving)), while addon settings that name a status or tag keep the old name. See [Creating a project](../../server/creating-a-project.md#project-configuration).
@@ -478,6 +478,18 @@ Product base type, such as `render`.
 
 The default overrides set icons for `image`, `render`, `review`, `plate`, `camera`, `model`, `texture`, `look`, `rig`, `animation`, `cache`, `layout`, `setdress`, `groom`, `matchmove`, `vdbcache`, `lightrig`, `lut` and `workfile`.
 
+## Reviewables
+
+Settings of the [reviewables](../details-panel.md#version-files-tab) uploaded to versions of the project.
+
+<Settings>
+<Setting name="Thumbnail frame position" default="0">
+
+The frame of an uploaded video that is used as its thumbnail, as a fraction of the video duration between `0` and `1`: `0` is the first frame, `0.5` the middle one. It applies to new uploads; the thumbnail of a single version can be set in the [web viewer](../web-viewer.md#thumbnail-from-a-frame).
+
+</Setting>
+</Settings>
+
 ## Editing and saving
 
 ### Lists and order
@@ -493,7 +505,7 @@ The order of folder types, task types and statuses matters: a new folder or task
 - The project needs at least one folder type, one task type and one status.
 - Folder types, task types, statuses and tags are written to the project's own tables in the order of the lists. Renaming an item renames it on every entity that uses it. Items removed from a list are deleted from the project; removing a folder type, task type or status that entities still use makes the save fail.
 - Link types are written to the project's own table as well. Removing a link type deletes its links; removing one of the four default link types makes the save fail.
-- Roots, templates, entity naming and product types are stored with the project.
+- Roots, templates, entity naming, product types and reviewables settings are stored with the project.
 - Changed project attributes are stored as the project's attribute values, and the inherited values of folders and tasks are rebuilt.
 - The server emits project change events for the saved changes.
 

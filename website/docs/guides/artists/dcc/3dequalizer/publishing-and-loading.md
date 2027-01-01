@@ -11,9 +11,9 @@ A matchmove usually ends up in two places: the camera goes to 3D, and the lens d
 
 ## Load a plate
 
-Open **Load**, find the plate of your shot and load it. You get a new sequence camera with the image path and the frame range filled in.
+Open **Load ...**, find the plate of your shot and load it. You get a new sequence camera with the image path and the frame range filled in.
 
-If the plate is replaced later, **Manage** shows that yours is outdated and lets you switch to the new version. Your tracking stays where it is.
+If the plate is replaced later, **Manage ...** shows that yours is outdated and lets you switch to the new version. Your tracking stays where it is. Don't rename the camera, because AYON finds it by its name.
 
 ## Publish the camera
 

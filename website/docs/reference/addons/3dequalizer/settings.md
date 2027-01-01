@@ -6,7 +6,7 @@ addon: equalizer
 addon_repo: ayon-equalizer
 addon_version: 0.2.3
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-equalizer/tree/0.2.3/server
 ---

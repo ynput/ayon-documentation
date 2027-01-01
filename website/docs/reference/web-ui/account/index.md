@@ -1,7 +1,7 @@
 ---
 title: Account
 description: "The Account pages of the AYON web app: how they open from the User menu, and the Profile, Sessions and Launchers tabs for the signed-in user's own profile and notification settings, sign-in sessions and launcher downloads."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The signed-in user's own part of the web app: profile and notification settings, sessions, and the launcher installers to download."
 ui_location: "User menu (avatar at the top right) > Account"
 ui_url: /account/profile
@@ -25,7 +25,7 @@ The Account pages belong to the signed-in user: their profile and notification s
 | **Sessions** | `/account/sessions` | [Sessions](sessions.md): where the user is signed in, and ending those sessions. |
 | **Launchers** | `/account/downloads` | [Launchers](launchers.md): the AYON launcher installers hosted on the server. |
 
-The path `/account` and unknown tab paths open **Profile**. The URI bar shows the pages as **Account / Profile**, **Account / Sessions** and **Account / Downloads**.
+The path `/account` and unknown tab paths open **Profile**. The URI bar shows the pages as **Account / Profile**, **Account / Sessions** and **Account / Launchers**.
 
 ## Related
 

@@ -31,7 +31,7 @@ Your choices are saved in the project. Next time, just open **AYON → Publish..
 
 When modeling publishes a new version, AYON tells you as you open your project. Open **AYON → Manage...** and set the mesh to the new version. Substance Painter projects your painting onto it.
 
-To paint on a different mesh, load it with **Load Mesh**. A project has only one, so it **replaces** the one you have.
+To paint on a different mesh, load it with **Load mesh**. A project has only one, so it **replaces** the one you have.
 
 ## No AYON menu?
 

@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Nuke addon with their default values: general shortcuts, workfile callbacks, color management, directory mapping, menus, creator, publish and loader plugins, and workfile building."
 addon: nuke
 addon_repo: ayon-nuke
-addon_version: 0.4.24
+addon_version: 0.5.2
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-nuke/tree/0.4.24/server/settings
+  - https://github.com/ynput/ayon-nuke/tree/0.5.2/server/settings
 ---
 
 # Nuke addon settings
@@ -57,6 +57,11 @@ Applied to a new workfile.
 <Setting name="Resolution from Context" default="Enabled" />
 <Setting name="Frame Range from Context" default="Enabled" />
 <Setting name="Colorspace from Context" default="Enabled" />
+<Setting name="Build Workfile Template on Close Comp" default="Disabled">
+
+Also build the workfile template of a profile with **Apply to New Scene** in the empty script that **File > Close Comp** leaves.
+
+</Setting>
 </Settings>
 
 </Setting>
@@ -224,7 +229,7 @@ Color management values of the root of the Nuke script.
 </Setting>
 <Setting name="Native OpenColorIO Config" default="aces_1.2">
 
-One of the OCIO configs shipped with Nuke; the numbers in brackets are the compatible Nuke versions: **nuke-default**, **spi-vfx (11)**, **spi-anim (11)**, **aces_0.1.1 (11)**, **aces_0.7.1 (11)**, **aces_1.0.1 (11)**, **aces_1.0.3 (11, 12)**, **aces_1.1 (12, 13)**, **aces_1.2 (13, 14)**, **studio-config-v1.0.0_aces-v1.3_ocio-v2.1 (14)** or **cg-config-v1.0.0_aces-v1.3_ocio-v2.1 (14)**. Used under the same condition, and only when the workflow is **OCIO**.
+One of the OCIO configs shipped with Nuke; the numbers in brackets are the compatible Nuke versions: **nuke-default**, **spi-vfx (11)**, **spi-anim (11)**, **aces_0.1.1 (11)**, **aces_0.7.1 (11)**, **aces_1.0.1 (11)**, **aces_1.0.3 (11, 12)**, **aces_1.1 (12, 13)**, **aces_1.2 (13, 14, 15, 16)**, **studio-config-v1.0.0_aces-v1.3_ocio-v2.1 (14)**, **cg-config-v1.0.0_aces-v1.3_ocio-v2.1 (14)**, or one of the `fn-nuke_studio-config` and `fn-nuke_cg-config` versions of Nuke 15, 16 and 17. Nuke 17 does not ship the default. Used under the same condition, and only when the workflow is **OCIO**.
 
 </Setting>
 <Setting name="Working Space" default="role_scene_linear" />
@@ -402,6 +407,11 @@ Such as `python` or `file`.
 </Setting>
 <Setting name="Title" />
 <Setting name="Tooltip" />
+<Setting name="Shortcut" default="Empty">
+
+Keyboard shortcut of the item, for example `Ctrl+Shift+T`. Empty sets none.
+
+</Setting>
 </Settings>
 
 </Setting>
@@ -515,7 +525,7 @@ Variants offered in the Publisher.
 </Setting>
 <Setting name="Instance attributes">
 
-Features of the instance: **Reviewable** (the output is reviewable), **Farm rendering** (the artist can render on the farm), **Use range limit** (the write node renders only the frame range of the instance), **Render On Farm** (a button on the node submits the render to the farm without publishing, for test renders), **Slate Generation** (a slate frame is added before the sequence; needs the Slater addon) and **Conditional Reviewable** (reviewable only for some task types). **Reviewable** and **Conditional Reviewable** cannot be selected together.
+Features of the instance: **Reviewable** (the output is reviewable), **Allow farm rendering (publish)** (the artist can choose the farm render targets), **Limit to custom range** (turns on the frame range limit of the write node with the script's range, or the active frame for images, and shows the range on the group, so the artist can render a custom one), **Render On Farm button (no publish)** (a button on the node submits the render to the farm without publishing, for test renders), **Slate Generation** (a slate frame is added before the sequence; needs the Slater addon) and **Conditional Reviewable** (reviewable only for some task types). **Reviewable** and **Conditional Reviewable** cannot be selected together.
 
 </Setting>
 <Setting name="Conditional Reviewable Profiles">
@@ -525,7 +535,7 @@ Features of the instance: **Reviewable** (the output is reviewable), **Farm rend
 </Setting>
 <Setting name="Render target">
 
-**Local machine rendering**, **Use existing frames**, **Use existing frames - farm** or **Farm rendering**. The farm options apply only when **Farm rendering** is an instance attribute.
+**Local machine rendering**, **Use existing frames**, **Use existing frames - farm** or **Farm rendering**. The farm options apply only when **Allow farm rendering (publish)** is an instance attribute.
 
 </Setting>
 <Setting name="Write Node Exposed Knobs">
@@ -571,7 +581,7 @@ Their defaults:
 <Settings>
 <Setting name="Temporary rendering path template" default="{work}/renders/nuke/{product[name]}/{product[name]}.{frame}.{ext}" />
 <Setting name="Default variants" default="Main, Mask" />
-<Setting name="Instance attributes" default="Reviewable, Farm rendering" />
+<Setting name="Instance attributes" default="Reviewable, Allow farm rendering (publish)" />
 <Setting name="Conditional Reviewable Profiles" default="No task types" />
 <Setting name="Render target" default="Local machine rendering" />
 <Setting name="Write Node Exposed Knobs" default="Empty list" />
@@ -588,7 +598,7 @@ A node `Reformat01` of class `Reformat` with the knobs `resize` `none` and `blac
 <Settings>
 <Setting name="Temporary rendering path template" default="{work}/renders/nuke/{product[name]}/{product[name]}.{frame}.{ext}" />
 <Setting name="Default variants" default="DeepMain" />
-<Setting name="Instance attributes" default="Farm rendering" />
+<Setting name="Instance attributes" default="Allow farm rendering (publish)" />
 <Setting name="Conditional Reviewable Profiles" default="No task types" />
 <Setting name="Render target" default="Local machine rendering" />
 <Setting name="Write Node Exposed Knobs" default="Empty list" />
@@ -605,7 +615,7 @@ A node `DeepReformat01` of class `DeepReformat` with the knobs `resize` `none` a
 <Settings>
 <Setting name="Temporary rendering path template" default="{work}/renders/nuke/{product[name]}/{product[name]}.{frame}.{ext}" />
 <Setting name="Default variants" default="Key01, Bg01, Fg01, Branch01, Part01" />
-<Setting name="Instance attributes" default="Farm rendering, Use range limit" />
+<Setting name="Instance attributes" default="Allow farm rendering (publish), Limit to custom range" />
 <Setting name="Conditional Reviewable Profiles" default="No task types" />
 <Setting name="Render target" default="Local machine rendering" />
 <Setting name="Write Node Exposed Knobs" default="Empty list" />
@@ -618,7 +628,7 @@ A node `DeepReformat01` of class `DeepReformat` with the knobs `resize` `none` a
 <Settings>
 <Setting name="Temporary rendering path template" default="{work}/renders/nuke/{product[name]}/{product[name]}.{frame}.{ext}" />
 <Setting name="Default variants" default="DeepMain" />
-<Setting name="Instance attributes" default="Farm rendering, Use range limit" />
+<Setting name="Instance attributes" default="Allow farm rendering (publish), Limit to custom range" />
 <Setting name="Conditional Reviewable Profiles" default="No task types" />
 <Setting name="Render target" default="Local machine rendering" />
 <Setting name="Write Node Exposed Knobs" default="Empty list" />
@@ -631,7 +641,7 @@ A node `DeepReformat01` of class `DeepReformat` with the knobs `resize` `none` a
 <Settings>
 <Setting name="Temporary rendering path template" default="{work}/renders/nuke/{product[name]}/{product[name]}.{ext}" />
 <Setting name="Default variants" default="StillFrame, MPFrame, LayoutFrame" />
-<Setting name="Instance attributes" default="Use range limit" />
+<Setting name="Instance attributes" default="Limit to custom range" />
 <Setting name="Conditional Reviewable Profiles" default="No task types" />
 <Setting name="Render target" default="Local machine rendering" />
 <Setting name="Write Node Exposed Knobs" default="Empty list" />
@@ -732,10 +742,19 @@ A JSON object keyed by product base type, whose values are the knob values to re
 <Setting name="Validate Exposed Knobs" default="Enabled, not optional, active" />
 <Setting name="Validate Proxy Mode" default="Enabled, not optional, active" />
 <Setting name="Validate Rendered Frames" default="Enabled, not optional, active" />
+<Setting name="Validate Frame Range" default="Enabled, optional, active">
+
+The write node of a render or prerender product renders the frame range, handles included, of the task it is published to, or of its folder without a task.
+
+</Setting>
 <Setting name="Validate Nuke Write Node" default="Enabled, not optional, active" />
 <Setting name="Validate Gizmo" default="Enabled, optional, active" />
 <Setting name="Validate Backdrop" default="Enabled, optional, active" />
-<Setting name="Validate workfile attributes" default="Enabled, optional, active" />
+<Setting name="Validate workfile attributes" default="Enabled, optional, active">
+
+The frame range, handles, resolution and fps of the script match the current task. Runs on every publish.
+
+</Setting>
 </Settings>
 
 ### Extractors
@@ -1167,7 +1186,7 @@ Keep the placeholders after the build.
 </Setting>
 <Setting name="Apply to New Scene" default="Disabled">
 
-Build when a new scene is created.
+Build on **File > New Comp**. For **File > Close Comp**, also enable **Build Workfile Template on Close Comp** in the [Workfile callbacks](#workfile-callbacks).
 
 </Setting>
 <Setting name="Apply on Nuke launch" default="Enabled">

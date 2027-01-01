@@ -16,9 +16,9 @@ To use Unreal Engine with AYON:
 
 1. [Add the Unreal Engine addon to the production bundle](#add-the-unreal-engine-addon-to-the-production-bundle).
 2. [Set the Unreal Engine versions in the Applications addon](#set-the-unreal-engine-versions-in-the-applications-addon): one variant per engine, named like `5-7`.
-3. [Choose the tasks that offer Unreal Engine](#choose-the-tasks-that-offer-unreal-engine) in the Applications Filters.
+3. [Choose the tasks that offer Unreal Engine](#choose-the-tasks-that-offer-unreal-engine) in the Applications Filters. By default, every task does.
 4. [Provide the AYON plugin for Unreal Engine](#provide-the-ayon-plugin-for-unreal-engine): compiled once for the studio, or built on each workstation at the first launch.
-5. [Check PySide in Unreal Engine's Python](#check-pyside-in-unreal-engines-python). A launch hook installs it when it's missing, if it can write to the engine folder.
+5. [Check PySide in Unreal Engine's Python](#check-pyside-in-unreal-engines-python). A launch hook installs it when it's missing, if it can write to the engine folder. On macOS, install it by hand.
 6. [Choose how Unreal projects are created](#choose-how-unreal-projects-are-created): empty, from a template project, or not by AYON.
 7. [Check the publish template for UAssets](#check-the-publish-template-for-uassets) in older AYON projects.
 8. [Render Unreal Engine on Deadline](#render-unreal-engine-on-deadline), if you use it.
@@ -68,7 +68,7 @@ To add a version, for example Unreal Engine 5.7:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The name has to be the engine version with a dash, such as `5-7`. AYON reads the version from it, and any other name stops the launch. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -76,7 +76,7 @@ The name has to be the engine version with a dash, such as `5-7`. AYON reads the
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Unreal Engine variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Unreal Engine. Unreal Engine isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Unreal Engine variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Unreal Engine. Without a matching profile, Unreal Engine isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Provide the AYON plugin for Unreal Engine
 
@@ -102,9 +102,9 @@ The first two write to the engine folder, so the user needs write access to it. 
 
 The AYON tools in Unreal are Qt windows and need PySide in Unreal's own Python: PySide6 for Unreal 5.4 and newer (Python 3.11), PySide2 for older engines.
 
-When Unreal is launched from AYON on a workstation, a launch hook tries to import PySide with Unreal's Python and runs `pip install` when that fails. It doesn't ask for administrator rights. The [Prelaunch settings](../../../reference/addons/unreal/settings.md#prelaunch-settings) help when it can't install:
+When Unreal is launched from AYON on a workstation, a launch hook tries to import PySide with Unreal's Python and runs `pip install` when that fails. It doesn't ask for administrator rights. On macOS, the hook doesn't find Unreal's Python, so install PySide [by hand](#install-pyside-in-unreal-engine-by-hand). The [Prelaunch settings](../../../reference/addons/unreal/settings.md#prelaunch-settings) help when it can't install:
 
-- **The user can't write to the engine folder**: turn on **Install to Launcher Data Path**. PySide then goes into the data folder of the AYON launcher.
+- **The user can't write to the engine folder**: turn on **Install to Launcher Data Path**. PySide then goes into the data folder of the AYON launcher, and `pip install` runs at every launch.
 - **The workstation has no access to PyPI**: turn on **Use Offline Package Source**, and set **Offline Package Source Path** to a folder with the PySide packages.
 - **PySide is deployed in another way**: turn off **Enabled**.
 

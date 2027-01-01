@@ -1,7 +1,7 @@
 ---
 title: Scene Inventory
 description: "The Scene Inventory tool of AYON integrations: listing the loaded products of the open scene, their versions and statuses, and updating, switching, locking and removing them."
-verified: 2026-11-23
+verified: 2026-12-31
 ui_purpose: "Lists the loaded content of the open scene and updates, switches, locks or removes it."
 ui_location: "AYON menu of the host application > Manage..."
 sources:
@@ -72,13 +72,13 @@ The tree contains one group row per loaded representation, with the containers t
 
 ## Context menu
 
-A right click opens the menu for the selected rows. An entry used on a group row applies to all containers of the group. Which entries appear depends on the selection.
+A right click opens the menu for the selected rows. An entry used on a group row applies to all containers of the group. Which entries appear depends on the selection. An update entry with nothing to update is disabled, and its tooltip gives the reason, such as "Already on the latest version" or "Version locked".
 
 | Entry | Shown when | What it does |
 |---|---|---|
-| **Switch to versioned** | A selected container uses a hero version and the version it was made from exists | Replaces the hero version by that numbered version. |
-| **Update to last approved** | A version with a status of the done state exists and differs from the loaded version | Updates to the latest version whose status belongs to the done state. |
-| **Update to latest** | A selected container is outdated or uses a hero version | Updates to the latest numbered version. |
+| **Switch to versioned** | A selected container uses a hero version | Replaces the hero version by that numbered version. |
+| **Update to last approved** | A selected product has a version with a status of the done state | Updates to the latest version whose status belongs to the done state. |
+| **Update to latest** | The selection has containers whose entities exist | Updates to the latest numbered version. |
 | **Change to hero** | A hero version exists for a selected product | Switches to the hero version. |
 | **Set version** | A container is the active row | Opens **Select version**: **Set version number to** and a drop-down with the versions of the selected products (hero versions in brackets). Statuses are shown when the selection holds one product. **OK** and **Cancel**. |
 | **Version up**, **Version down** | The selection has containers whose entities exist | Moves each container one existing version up or down from its own current version, so a selection with mixed versions can be stepped together. A hero version steps from the version it was made from. Containers already on the first or last version stay as they are. |

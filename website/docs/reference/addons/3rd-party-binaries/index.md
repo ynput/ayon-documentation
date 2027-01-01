@@ -10,7 +10,7 @@ addon_version: 1.4.1
 addon_surfaces: [pipeline, server, settings]
 addon_requires: {core: ">=1.1.6"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-third-party/tree/1.4.1
   - https://github.com/ynput/ayon-third-party/releases

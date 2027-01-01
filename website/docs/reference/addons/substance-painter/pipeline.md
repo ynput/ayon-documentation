@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Substance Painter: the AYON menu, workfiles and the metadata stored in projects, shelves, loading a mesh into a project, the Textures and workfile products, publishing texture sets with output templates, UDIMs and TX files, and color management."
 addon: substancepainter
 addon_repo: ayon-substance-painter
-addon_version: 0.3.6
+addon_version: 0.3.7
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-substance-painter/tree/0.3.6
+  - https://github.com/ynput/ayon-substance-painter/tree/0.3.7
 ---
 
 # Substance Painter pipeline
@@ -57,7 +57,7 @@ Products are created on the [create tab](../../pipeline/publisher.md#create-tab)
 - **File type**: the image format, or **Based on output template**.
 - **Size**: the texture size from 128 to 8192, or the size of each texture set.
 - **Padding**: no padding (passthrough), or dilation: infinite, transparent, default background color or diffusion. Infinite by default.
-- **Dilation Distance**: the dilation distance from 0 to 256, used only with the dilation paddings. 16 by default.
+- **Dilation Distance**: the dilation distance from 0 to 256, used only with the transparent, default background color and diffusion paddings. 16 by default.
 
 ## Publishing
 

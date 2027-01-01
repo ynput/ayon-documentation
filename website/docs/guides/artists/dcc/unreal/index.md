@@ -18,11 +18,11 @@ AYON brings your models, rigs, layouts and animation into Unreal, and turns the 
 
 Start Unreal from the AYON launcher, and not from the Epic Games Launcher. AYON opens the Unreal project that belongs to your task, and calls that task your **context**.
 
-Look in the Content Browser. The folder `/Content/AYON` follows the folders of your project, and everything you load ends up there.
+Look in the Content Browser. The folder `/Content/Ayon` follows the folders of your project, and everything you load ends up there.
 
 Now load something. Open **AYON → Load...**, find a model and right-click it to import it as a static mesh. Drag it from the Content Browser into your level.
 
-To publish something, select an asset in the Content Browser, open the Publisher, create a **Static Mesh** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
+To publish something, select an asset in the Content Browser, open the Publisher, create a **Static Mesh (FBX)** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
 
 </Column>
 <Column>
@@ -34,7 +34,7 @@ To publish something, select an asset in the Content Browser, open the Publisher
 
 :::tip Does AYON need a specific way of doing things?
 
-It needs its folder. Leave the structure in `/Content/AYON` as it is, and don't use the `AyonAssetContainer` assets you'll find there. That's how AYON knows which version you have. Your own work can live anywhere else.
+It needs its folder. Leave the structure in `/Content/Ayon` as it is, and don't use the `AyonAssetContainer` assets you'll find there. That's how AYON knows which version you have. Your own work can live anywhere else.
 
 :::
 

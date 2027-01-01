@@ -1,7 +1,7 @@
 ---
 title: Workfiles
 description: "The Workfiles tab of an AYON project: the folder hierarchy with its filters, the task list, the workfile list with authors, the detail panel with the path resolved for a site and the workfile attributes, the context menus, deleting a workfile record, keyboard shortcuts and who can see and delete workfiles."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Lists the workfiles saved by the pipeline for each task of a project, with their thumbnails, paths and attributes."
 ui_location: "Project tab row > Workfiles"
 ui_url: "/projects/<project>/workfiles"
@@ -48,7 +48,7 @@ The folder tree of the project. Each folder shows its label (the name when there
 
 | Control | What it does |
 |---|---|
-| **Filter folders...** | Filters the tree by folder name, ignoring case. A matching folder is shown with its parents and all of its children |
+| **Filter folders** | Filters the tree by folder name, ignoring case. A matching folder is shown with its parents and all of its children |
 | **Folder types** | Multi-select of the project's folder types. With types chosen, only folders of those types and their parents remain. The chosen types are shown by their capital letters, for example `S` for `Shot` |
 | Expand arrow | Expands or collapses a folder. `Ctrl`/`Cmd` + click on the arrow of a selected folder expands or collapses all selected folders |
 
@@ -62,11 +62,11 @@ Managers and admins see every folder, task and workfile. For other users, the **
 | **Folder** | Folder label of the task. Shown only when more than one folder is selected |
 | **Task type** | Task type name |
 
-Tasks are sorted by label. Several tasks can be selected; a click on the empty area below the rows clears the selection. When the folder selection changes, tasks with the same names as the previously selected ones are selected again, so moving from shot to shot keeps, for example, the `compositing` task selected. Each selected task gets a highlight color on its icon (up to ten tasks), and its workfiles carry the same color in the workfile list. With no task in the selected folders the list shows **No tasks found**.
+Tasks are sorted by label. Several tasks can be selected; a click on the empty area below the rows clears the selection. When the folder selection changes, tasks with the same names as the previously selected ones are selected again, so moving from shot to shot keeps, for example, the `compositing` task selected. Each selected task gets a highlight color on its icon (up to ten tasks), and its workfiles carry the same color in the workfile list. With no folder selected the list shows **Select a folder to see its tasks**, and with no task in the selected folders **No tasks found**.
 
 ### Workfile list
 
-The workfiles of all selected tasks in one table, in the order they were created. One workfile can be selected at a time. With no task selected, or no workfile in the selected tasks, it shows **No workfiles found**.
+The workfiles of all selected tasks in one table, in the order they were created. One workfile can be selected at a time. With no task selected it shows **Select a task to see its workfiles**, and with no workfile in the selected tasks **No workfiles found**.
 
 | Column | Contents |
 |---|---|
@@ -81,7 +81,7 @@ The columns cannot be sorted and the list has no search field. It holds at most 
 |---|---|
 | Thumbnail | The thumbnail of the workfile, or a placeholder image icon when it has none |
 | **Path for site** | Dropdown of the sites registered to the signed-in user, by site ID. It shows **(no value)** until a site is chosen; the choice is remembered in the browser and can be cleared |
-| **Path** | The workfile path with its `{root[...]}` placeholders replaced by root paths. A click copies the path |
+| **Path** | The workfile path with its `{root[...]}` placeholders replaced by root paths, with backslashes for a Windows site. A click copies the path |
 | Attributes | One row per workfile attribute that has a value, labelled with the attribute title. Hovering the title shows the attribute description |
 
 The roots used for **Path** come from the project anatomy for the platform of the selected site, overridden by the user's [root overrides](../project/roots.md) for that site. Without a site, the anatomy roots for the platform of the browser are used. A root that cannot be resolved stays as a placeholder.
@@ -124,7 +124,7 @@ A workfile (a right-click also selects it):
 | Entry | What it does | Shown to |
 |---|---|---|
 | **Workfile detail** | Opens the **workfile detail** dialog with the raw data of the workfile as JSON | Everyone |
-| **Delete File** | Asks for confirmation (**Delete &lt;name&gt;**, "Are you sure? This cannot be undone"), then deletes the workfile record and its links from the server. The scene file on disk is not touched | Everyone; the server accepts it only from managers, admins and users whose **Restrict folder delete** setting allows the folder of the workfile's task |
+| **Delete file** | Asks for confirmation (**Delete &lt;name&gt;**, "Are you sure? This cannot be undone"), then deletes the workfile record and its links from the server. The scene file on disk is not touched | Everyone; the server accepts it only from managers, admins and users whose **Restrict folder delete** setting allows the folder of the workfile's task |
 
 ### Keyboard shortcuts
 

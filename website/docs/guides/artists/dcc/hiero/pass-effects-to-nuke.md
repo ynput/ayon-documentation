@@ -17,7 +17,7 @@ The plate itself stays untouched, so the compositor gets the original pixels and
 
 <Embed src="https://www.youtube-nocookie.com/embed/HzZDdtII5io" title="Video: Publishing effects from Hiero to Nuke" height="420px" />
 
-**Don't want to share them?** Switch the effects off on the plate in the Publisher.
+**Don't want to share them?** Set **Publish clip effects** on the plate to **Ignore Effects** in the Publisher. **Publish Only Effects** does the opposite, and leaves out the plate.
 
 ![The effects option of a plate](../assets/hiero/hiero-11.webp)
 

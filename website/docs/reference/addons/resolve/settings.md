@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON DaVinci Resolve addon with their default values: startup behavior, project database override, color management, the Create Editorial Package and Create Shot Clip creators, the Load Media loader and the Extract Product Resources profiles."
 addon: resolve
 addon_repo: ayon-resolve
-addon_version: 0.7.0
+addon_version: 0.8.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-resolve/tree/0.7.0/server
+  - https://github.com/ynput/ayon-resolve/tree/0.8.0/server
 ---
 
 # DaVinci Resolve addon settings

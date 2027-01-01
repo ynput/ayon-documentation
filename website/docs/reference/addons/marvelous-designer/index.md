@@ -6,13 +6,13 @@ description: "The AYON integration for Marvelous Designer: requirements, what it
 addon: marvelous_designer
 addon_repo: ayon-marvelous-designer
 addon_category: 3d-applications
-addon_version: 1.1.4
+addon_version: 1.1.5
 addon_surfaces: [pipeline, settings]
 addon_compatible: {core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-marvelous-designer/tree/1.1.4
+  - https://github.com/ynput/ayon-marvelous-designer/tree/1.1.5
   - https://github.com/ynput/ayon-marvelous-designer/releases
 ---
 

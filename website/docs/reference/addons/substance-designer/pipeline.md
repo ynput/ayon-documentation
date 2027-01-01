@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Substance Designer: the AYON menu, workfiles and the metadata stored in packages, project templates at startup, the Textures, SBSAR and workfile products, publishing texture sets, loading textures and color management."
 addon: substancedesigner
 addon_repo: ayon-substance-designer
-addon_version: 0.2.1
+addon_version: 0.2.2
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-substance-designer/tree/0.2.1
+  - https://github.com/ynput/ayon-substance-designer/tree/0.2.2
 ---
 
 # Substance Designer pipeline
@@ -115,11 +115,11 @@ Removing the AYON data from the metadata of the package loses the publish instan
 
 When Substance Designer starts without a workfile to open, either because opening the last workfile is off or because the last workfile does not exist, the addon builds a package from the [Project creation](settings.md#project-creation) settings, so artists don't have to create the graph with **File > New > Substance Graph...**. Each entry adds one graph, named after its **Graph Name**, to a temporary package `temp_ayon_package.sbs` in the local temp folder, and sets the output size of the graph to the entry's **Document Resolution**. With the default empty list, no package is built. The source of the graph depends on the template type:
 
-- **Default Substance Template**: a template shipped with Substance Designer, chosen by name, for example **Metallic Roughness** or **Specular Glossiness**, as in **File > New > Substance Graph...**.
-- **Custom Template**: a named graph in a studio `.sbs` file. The path can hold template keys such as `{root[work]}`. The entry is skipped when the graph name or the path is empty, or the file does not exist.
-- **Template By Task Types**: a studio `.sbs` file, with template keys in its path. The graph taken from it is the one whose identifier equals the name of the current task. The entry is skipped when the file does not exist.
+- **Default Substance Template**: a template shipped with Substance Designer, chosen by name, for example **Metallic Roughness** or **Specular Glossiness**, as in **File > New > Substance Graph...**. The entry is skipped when the installed Substance Designer version doesn't have the template.
+- **Custom Template**: a named graph in a studio `.sbs` file. The path can hold template keys such as `{root[work]}`. The entry is skipped when the graph name or the path is empty, or when the file or the graph in it does not exist.
+- **Template By Task Types**: a studio `.sbs` file, with template keys in its path. The graph taken from it is the one whose identifier equals the name of the current task. The entry is skipped when the task type of the current task isn't one of the entry's **Task types** (an empty list matches every task), or when the file or the graph does not exist.
 
-The dependencies of the template files are added to the package too.
+The dependencies of the template files are added to the package too. For each skipped entry, a message in the Substance Designer log says why, and which graphs the template file has when the graph wasn't found. The other entries are still created.
 
 :::caution Save the temporary package
 The temporary package is not a workfile. Work that stays in it is lost unless it is saved with the Workfiles tool.

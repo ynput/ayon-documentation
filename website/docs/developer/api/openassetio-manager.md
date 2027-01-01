@@ -2,7 +2,7 @@
 title: AYON OpenAssetIO Manager Plugin
 sidebar_label: OpenAssetIO Manager
 description: "Developer setup of the experimental AYON OpenAssetIO Manager Plugin: what it implements and needs, creating its environment with uv, config.toml, the tool environment in the Applications addon with per-platform PYTHONPATH, testing in Nuke, and troubleshooting."
-verified: 2026-12-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-openassetio-manager-plugin/blob/develop/README.md
   - https://github.com/ynput/ayon-openassetio-manager-plugin/blob/develop/config.toml
@@ -18,23 +18,24 @@ This page sets up the [manager plugin](https://github.com/ynput/ayon-openassetio
 
 ## Requirements
 
-- The AYON launcher installed and run at least once on the workstation. The plugin gets the site ID from the server and loads the Core addon of the bundle from the launcher's addon storage (`addons/core_<version>`).
+- The AYON launcher installed and run at least once on the workstation. The plugin gets the site ID from the server and loads the Core addon and the dependency package of the bundle from the launcher's storage (`addons/core_<version>` and `dependency_packages`), so the bundle needs a dependency package for the platform.
 - A Production or Staging bundle. With a [dev bundle](../developer-mode.md), the Core addon is not in the launcher storage and the plugin fails to start.
 - `AYON_SERVER_URL`, `AYON_API_KEY` and `AYON_BUNDLE_NAME`, from the environment or from the config file, where the file takes precedence. An application launched from AYON has them in its environment.
 
 ## Setup
 
-1. **Get the plugin.** Clone the repository and create its Python environment. `create-env` creates a `.venv` with [uv](https://docs.astral.sh/uv/) and installs the dependencies; `generate-traits` generates the trait classes into `plugin/ayon_openassetio_manager/ayon_traits`. The Python version of the environment must match the Python of the application, for example 3.11 for Nuke 16.
+1. **Get the plugin.** Clone the repository and create its Python environment with [uv](https://docs.astral.sh/uv/), which installs the dependencies into `.venv`. The Python version of the environment must match the Python of the application, for example 3.11 for Nuke 16.
 
-   ```powershell
+   ```shell
    git clone https://github.com/ynput/ayon-openassetio-manager-plugin.git
    cd ayon-openassetio-manager-plugin
-   .\tools\manage.ps1 create-env
-   .\tools\manage.ps1 generate-traits
+   uv sync --all-extras --python 3.11
    ```
 
-   :::caution Windows only
-   The plugin comes with a PowerShell script for Windows only, with no script for Linux or macOS. There, the environment can be created with uv directly, with `uv sync --all-extras` in the repository folder, as the script does.
+   The generated trait classes are part of the repository, in `plugin/ayon_openassetio_manager/ayon_traits`. After a change of `traits.yml`, `.\tools\manage.ps1 generate-traits` generates them again on Windows.
+
+   :::caution The `create-env` command does not work
+   The repository has a PowerShell script, `tools/manage.ps1`, whose `create-env` command stops with an error, since it calls a function that the script doesn't have. Use `uv sync` as above.
    :::
 
 2. **Configure the plugin.** `config.toml` in the repository tells OpenAssetIO which manager to use (`io.ynput.ayon.openassetio.manager`). Its `[manager.settings]` section sets `AYON_SERVER_URL` and `AYON_BUNDLE_NAME`. Remove the section to take the values from the environment of the launch, or set them to the server and the bundle. Values in the file take precedence over the environment, so the section of the repository, which points to `http://localhost:5000`, has to be removed or edited.

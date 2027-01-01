@@ -17,7 +17,7 @@ Start Mocha Pro from the AYON launcher, on the shot you want to track. AYON reme
 
 Save your project with the Workfiles tool in the **AYON** menu. Then open the Loader, find the plate and choose **Load Trackable Clip**.
 
-Track it the way you always do. When it's solid, open the Publisher, create **Track points**, choose the formats you need and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
+Track it the way you always do. When it's solid, open the Publisher, create **Track Points**, choose the formats you need and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
 
 :::tip Does AYON need a specific way of doing things?
 

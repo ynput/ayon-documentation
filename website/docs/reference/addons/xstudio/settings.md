@@ -6,7 +6,7 @@ addon: xstudio
 addon_repo: ayon-xstudio
 addon_version: 0.0.1
 addon_flags: [unreleased]
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-xstudio/tree/develop/server
 ---

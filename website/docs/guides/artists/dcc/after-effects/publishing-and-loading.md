@@ -7,7 +7,7 @@ icon: after-effects
 
 # Publishing and loading
 
-In After Effects, a product is a composition. If it's in the Render Queue, it can be published.
+In After Effects, a product is a composition, and AYON renders it with its settings in the Render Queue.
 
 ## Match the composition to the shot
 
@@ -15,17 +15,17 @@ Select your composition and click **Apply All Settings** in the AYON panel. It s
 
 ## Publish a composition
 
-**Prepare the output.** Add the composition to the Render Queue once, and choose the format in the **Output Module**. That's what AYON will render.
-
-**Create the product.** Select the composition, open **Publish...** and create a **render**.
+**Create the product.** Select the composition, open **Publish...** and create a **Render**. AYON sets the composition to the frame range and resolution of the shot, and adds it to the Render Queue.
 
 ![A render product in the Publisher](../assets/after-effects/after-effects-03.webp)
+
+**Choose the output.** Set the format in the **Output Module** of the Render Queue. That's what AYON will render. Keep the composition in the queue only once.
 
 **Publish.** Write what changed and click **Publish**. AYON renders the composition, publishes the frames and makes a review. After Effects may ask you something while it renders, so have a look at it if the Publisher seems to be stuck.
 
 The product stays in your project. After the next change, you only publish again.
 
-**Want to keep working?** Turn on **Render on farm** in the options, and the farm does the rendering.
+**Want to keep working?** Set the **Render target** to **Farm rendering**, and the farm does the rendering.
 
 ![The options of a render](../assets/after-effects/after-effects-05.webp)
 

@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Toon Boom Harmony: the AYON menu and its startup script, the products Harmony creates, what a publish does, the loaders, zipped workfiles and their local copies, and troubleshooting."
 addon: harmony
 addon_repo: ayon-harmony
-addon_version: 0.5.4
+addon_version: 0.5.6
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-harmony/tree/0.5.4
+  - https://github.com/ynput/ayon-harmony/tree/0.5.6
 ---
 
 # Harmony pipeline
@@ -26,7 +26,7 @@ How AYON works in Toon Boom Harmony: the menu the [Harmony addon](index.md) adds
 
 The [AYON menu](../../pipeline/ayon-menu.md) in Harmony's menu bar has the AYON tools (with **Version Up Workfile** when its core setting is on) and **Experimental Tools...**. It has no context line. Harmony adds:
 
-- **Set Scene Settings...**: sets the frame rate, frame range, handles and resolution of the scene from the current folder and task.
+- **Set Scene Settings...**: sets the frame rate, frame range and resolution of the scene from the current task. The scene always starts at frame 1, and its range includes the handles.
 
 The AYON tools run in a separate process that talks to Harmony over a local connection: the launch starts Harmony through the AYON launcher with a launch script. Only one tool is open at a time; a tool opened while another is open waits until the first one is closed. The menu label can be changed with the `AYON_MENU_LABEL` environment variable.
 
@@ -78,18 +78,18 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 - **Collect**: the current file, the scene data (frame rate, frame range, resolution, audio path), the instances from node metadata, the render instances, the palettes and the audio file of farm renders.
 - **Validate**: the checks in [Validators](#validators). Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
 - **Extract**: **Extract Save Scene** saves the scene first, then each product is written:
-  - `render` (local): an image sequence rendered by a batch run of Harmony over the frame range of the scene, tagged for review. **Extract Sequence EXR**, when it is on in the settings, converts the PNG renders to EXR with OpenImageIO; it doesn't work on macOS.
+  - `render` (local): an image sequence rendered by a batch run of Harmony over the frame range of the scene, tagged for review. Missing or empty frames are rendered again, and the publish fails when some are still missing; the [Extract Render](settings.md#publish-plugins) settings set the retries and can split the range into chunks. **Extract Sequence EXR**, when it is on in the settings, converts the PNG renders to EXR with OpenImageIO; it doesn't work on macOS.
   - `render` (farm): not extracted locally, see [Farm rendering](#farm-rendering).
   - `review`: a `.mov` exported from the `Top/Display` node with the openH264 codec. Local only.
   - `harmony.template`: a `tpl` representation, a zip of the exported template.
   - `workfile`: a `tpl` representation, a zip of the complete scene folder without the rendered frames. The archive is tested for corruption.
-  - `harmony.palette`: a `plt` palette file with a swatch thumbnail.
+  - `harmony.palette`: a `plt` palette file, with a swatch thumbnail for a palette of solid colors. The `.tga` textures of a texture palette, in the folder `<palette name>_textures` next to it, are published too.
 - **Integrate**: after a successful publish, **Increment Workfile**, which is optional, saves the workfile as the next version and marks the previous local folder for deletion.
 
 ### Validators
 
 - **Validate Audio** (render) fails when the scene has no sound column.
-- **Validate Scene Settings** (workfile) fails when the frame rate, frame range, handles or resolution of the scene differ from the folder's, or when the scene file doesn't exist. The repair action sets them.
+- **Validate Scene Settings** (workfile) fails when the frame rate, frame range with handles, or resolution of the scene differs from the task's, or when the scene file doesn't exist. The repair action sets them.
 - **Validate Instance** (all instances) fails when the folder stored in the instance isn't the current folder. The repair action updates it.
 - **Validate Palette Location** (palette) fails when a palette is stored at environment or job level instead of scene level.
 - **Validate Top Display** (review) fails when the scene has no `Top/Display` node.
@@ -112,25 +112,28 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 | **Import Template** | Workfile, imported into the scene | `.tpl` |
 | **Import Workfile** | Workfile, imported into the scene | `.zip` |
 | **Link Palette** | Palette, `harmony.palette`, added to the top of the palette list, so it acts as an override | `.plt` |
-| **Import Palette** | Palette, `harmony.palette`, copied into the scene directory | `.plt` |
+| **Import Palette** | Palette, `harmony.palette`, copied into the scene directory with its textures folder | `.plt` |
 | **Import Audio** | Shot, audio | `.wav` |
 | **BackgroundLoader** | Background | `.json` |
 
-Templates and workfiles are imported into the scene, not referenced, so a newer version has to be loaded again.
+**Import Template** and **Import Workfile** import into the scene without a reference, so a newer version has to be loaded again.
 
 ### Scene Inventory
 
-The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded `Read` nodes, to update, switch or remove them. When a scene is opened, the `Read` nodes of outdated containers are colored and a dialog offers to open the Scene Inventory.
+The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the AYON menu) lists the loaded content, such as `Read` nodes and templates, to update, switch or remove it. A copy-pasted template backdrop gets a name of its own and is listed too. When a scene is opened, the `Read` nodes of outdated containers are colored and a dialog offers to open the Scene Inventory.
 
 ## Workfiles
 
 Workfiles are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Workfiles...** in the AYON menu). The launch opens the given workfile, or the last workfile when that is requested and it exists, and can show the Workfiles tool at launch. The Workfiles tool can also copy and open a published workfile.
 
+When a scene is opened whose frame rate, frame range or resolution differs from the task, a dialog lists the differences and offers **Apply Task Settings** or **Keep Current**. A new scene gets the settings of the task without asking. The skip patterns of [Validate Scene Settings](settings.md#publish-plugins) apply here too.
+
 ### Zipped workfiles and local copies
 
 - **Workfile format**: a zip archive (`.zip`) of the Harmony scene folder.
 - **Local copy**: the scene is unpacked to a local folder in `~/.ayon/harmony` and edited there, to save network bandwidth. Saving packs it again and moves the zip to the work folder; a progress dialog shows the archiving, and a second save waits until the first one finishes.
-- **Newer local copy**: when a local copy exists that is as new as the stored file or newer, a dialog asks whether to use the local copy or to unpack from the server again. The [Cache conflict resolution](settings.md#cache-conflict-resolution) settings can skip the dialog.
+- **Newer local copy**: when a local copy exists that is as new as the stored file or newer, a dialog asks whether to use the local copy or to unpack from the server again. The [Local cache](settings.md#local-cache) settings can skip the dialog.
+- **Cleanup**: when Harmony is launched, local copies that weren't modified for 30 days are deleted, except the one of the workfile to open. The delay is set in the [Local cache](settings.md#local-cache) settings.
 - **New scene**: Harmony can't hold an unsaved scene, so a temporary workfile is used. On opening it, a dialog offers to open the Workfiles tool to save it.
 
 :::caution Let a save finish before closing Harmony
@@ -140,7 +143,7 @@ The zip is written to the work folder after Harmony saves the local copy. Closin
 ## Troubleshooting
 
 - **The AYON menu is missing**: Harmony was used before it had fully started, or a studio startup script replaced AYON's. Wait for Harmony to start completely. To add the menu by hand, run the `start` function of `TB_sceneOpened.js` from Harmony's Script Editor.
-- **Validate Scene Settings fails**: the scene's frame rate, range, handles or resolution differ from the folder's. Use the repair action, or **Set Scene Settings...** in the AYON menu.
+- **Validate Scene Settings fails**: the scene's frame rate, range with handles, or resolution differs from the task's. Use the repair action, or **Set Scene Settings...** in the AYON menu.
 
 ## Related
 

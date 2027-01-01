@@ -1,7 +1,7 @@
 ---
 title: Site settings
 description: "The Site settings tab of the AYON Studio Settings: the workstation settings of the signed-in user, edited per addon and site ID for every project, with the addon list, the site list, the editor panels and saving; the only Studio Settings tab that users without the manager role see."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Edits the settings of the signed-in user's workstations (sites), in every project."
 ui_location: "Studio Settings > Site settings; App menu > Site Settings for users"
 ui_url: /settings/site
@@ -29,9 +29,9 @@ The tab has the addon list and the site list on the left and the editor on the r
 
 | Part | Content |
 |---|---|
-| Addon list | **Addon** and **Version** of the addons in the Production bundle that define site settings, sorted by title. Several can be selected. **No addons found** when none does; **WARNING: No bundle set to production** without a Production bundle. |
+| Addon list | **Addon** and **Version** of the addons in the Production bundle that define site settings, sorted by title. Several can be selected. **No addons found** when none does; **No bundle set to production** without a Production bundle. |
 | Site list | **Site ID** and **Platform** of the signed-in user's sites: the workstations where the user has started the AYON launcher. Several can be selected. **No sites found** until the user has started a launcher. |
-| Editor | One panel for each selected addon and site, titled with the addon title and the site ID in parentheses. **Select a site to edit settings** while no site is selected. |
+| Editor | One panel for each selected addon and site, titled with the addon title and the site ID in parentheses. **Select a site to edit its settings** while no site is selected, and **Site settings become available once a launcher registers a site** when the user has none. |
 
 Each panel shows the complete site settings of the addon for that site: the stored values, with the addon defaults for fields never saved. There are no override marks and no variant badge, because site settings are stored as one complete document.
 
@@ -39,7 +39,7 @@ Site settings are read and saved for the signed-in user only. Two users on the s
 
 ## Controls and interactions
 
-- **Save Changes** is always enabled. It saves each changed panel as a whole document, one addon and site at a time. **Site settings saved** confirms it. If one fails, **Unable to save &lt;addon&gt; settings** lists the validation errors and the remaining panels are not saved.
+- **Save changes** is enabled once a value was changed. It saves each changed panel as a whole document, one addon and site at a time. **Site settings saved** confirms it. If one fails, **Unable to save &lt;addon&gt; settings** lists the validation errors and the remaining panels are not saved.
 - The first selected site is remembered in the browser and selected again next time.
 
 The project-level counterpart, overrides of the normal addon settings for one site in one project, is the [Site settings](../project/site-settings.md) tab of the project settings. The two do not read each other.

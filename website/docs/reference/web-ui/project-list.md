@@ -1,9 +1,9 @@
 ---
 title: Project list
-description: "The project list of the AYON web app, titled Projects, on the left of Home tasks, the Inbox and the Projects Manager: the pages that show it, selecting one or several projects, pinning, searching, project folders, the buttons shown on hover, and its menu with open, manage, show archived, pin, rename, add, folders, archive and delete."
-verified: 2026-11-15
+description: "The project list of the AYON web app, titled Projects, on the left of Home tasks, the Inbox and the Project manager: the pages that show it, selecting one or several projects, pinning, searching, project folders, the buttons shown on hover, and its menu with open, manage, show archived, pin, rename, add, folders, archive and delete."
+verified: 2026-12-31
 ui_purpose: "Selects the projects a page works on, and pins, organizes and manages projects."
-ui_location: "Left side of Home tasks, the Inbox and the Projects Manager, titled Projects"
+ui_location: "Left side of Home tasks, the Inbox and the Project manager, titled Projects"
 ui_access: "Everyone; managing projects depends on the user's role"
 sources:
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/ProjectsList/ProjectsList.tsx
@@ -35,7 +35,7 @@ The project list, titled **Projects**, sits on the left of several pages and sel
 |---|---|---|
 | [Home tasks](home/tasks.md) | One or several projects | Shows the tasks of all selected projects |
 | [Inbox](inbox/index.md) | One project or none | Viewing only: no new project, rename, folders, archive or delete |
-| [Projects Manager](project/index.md) | One project | All tabs work on the selected project |
+| [Project manager](project/index.md) | One project | All tabs work on the selected project |
 
 ### The list
 
@@ -73,7 +73,7 @@ The project list, titled **Projects**, sits on the left of several pages and sel
 <Columns widths="65 35">
 <Column>
 
-The `...` menu and the right-click menu on a project offer the same actions for the selected projects. The right-click menu leaves out **Search**, **Add new project** and **Show archived**.
+The `...` menu and the right-click menu on a project offer the same actions for the selected projects. The right-click menu leaves out **Search**, **Select all**, **Add new project** and **Show archived**.
 
 | Entry | What it does | Available to |
 |---|---|---|
@@ -115,7 +115,7 @@ These features need the [Power Pack](../addons/power-pack/index.md) and a licens
 | Entry | What it does |
 |---|---|
 | **Create folder** (`F`), **Create subfolder** | Creates a project folder and puts the selected projects into it |
-| **Move project**, **Move folder** | Moves the selection into a folder, or out of it with **Unset folder** / **Make root folder** (`Shift+Alt+F`) |
+| **Move project**, **Move folder** | Moves the selection into a folder, or out of it with **Unset folder** / **Make root folder** |
 | **Rename folder** (`R`), **Edit folder**, **Delete (only folder)** | Changes or deletes a folder. Deleting a folder keeps its projects |
 
 </Column>
@@ -130,6 +130,6 @@ These features need the [Power Pack](../addons/power-pack/index.md) and a licens
 
 - [Home tasks](home/tasks.md)
 - [Inbox](inbox/index.md)
-- [Projects Manager](project/index.md)
+- [Project manager](project/index.md)
 - [Projects](home/projects.md): the table of all projects in Home
 - [Slicer](slicer.md)

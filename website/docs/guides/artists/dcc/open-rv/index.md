@@ -13,11 +13,11 @@ You can use OpenRV in two ways: to **look at a version quickly**, or to **build 
 
 ## Quick Start
 
-For a quick look, you don't have to start OpenRV yourself. In the AYON Loader, in any application, right-click a version and choose to open it in OpenRV. It starts playing.
+For a quick look, you don't have to start OpenRV yourself. In the AYON Loader, in any application, right-click a version and choose **Open in RV**. It starts playing. **Open in Existing RV** adds it to the OpenRV that's already running.
 
 ![Opening a version in OpenRV from the Loader](../assets/open-rv/open-rv-01.webp)
 
-For a session, start OpenRV from the AYON launcher, on your task. AYON remembers that task, and calls it your **context**. Save the session with the Workfiles window that opens, then use **AYON → Load** to bring in the versions you want to look at.
+For a session, start OpenRV from the AYON launcher, on your task. AYON remembers that task, and calls it your **context**. Save the session with the Workfiles window that opens, then use **AYON → Load...** to bring in the versions you want to look at.
 
 When you're done, open the Publisher from the **AYON** menu and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
 

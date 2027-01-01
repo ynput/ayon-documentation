@@ -6,7 +6,7 @@ addon: comfyui
 addon_repo: ayon-comfyui
 addon_version: 0.0.28
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-comfyui/tree/0.0.28
 ---
@@ -73,6 +73,10 @@ The creators of the [Publisher](../../pipeline/publisher.md) make these products
 | `model` | **3D Model** | The model of a 3D model save node. |
 | `workfile` | **Workfile** | The current graph, created automatically. |
 
+:::warning The workfile isn't published with Core 1.11.0
+With Core 1.11.0 the **Workfile** creator of ComfyUI addon 0.0.28 isn't loaded, because it lacks the product base type that Core now requires. The other creators work.
+:::
+
 The defaults of the creators are in the [Creators](settings.md#creators) settings.
 
 ## Creating products
@@ -80,8 +84,8 @@ The defaults of the creators are in the [Creators](settings.md#creators) setting
 Products are created with **Creator** in the AYON sidebar; each creator adds its save node to the graph. The product name is built from the prefix, the unique name (when used) and the variant. Creating a second instance with the same product name fails with a name collision error.
 
 - **Image**: **Keep image metadata** (on), **Force re-cook on publish** (off), **Extra prefix for file**, **Use unique product name** (on), **Unique name included in saved file**, **PNG Compression level** (0 to 9, default 4).
-- **Video**: the image options, plus **Output Format | Codec** (`MP4 | H.264`, `WEBM | AV1`, `WEBM | VP9`), **WebM omit audio** (off) and **WebM Compression (FFMPEG CRF)** (0 to 63, default 32).
-- **3D Model**: the image options, plus **Fallback export format** (`obj`, marked experimental, or `glb`), used when the node receives a mesh.
+- **Video**: the image options without the compression level, with **Keep metadata** instead of **Keep image metadata**, plus **Output Format | Codec** (`MP4 | H.264`, `WEBM | AV1`, `WEBM | VP9`), **WebM omit audio** (off) and **WebM Compression (FFMPEG CRF)** (0 to 63, default 32).
+- **3D Model**: the same options as for videos without the format and WebM ones, plus **Fallback export format** (`obj`, marked experimental, or `glb`), used when the node receives a mesh.
 
 ## Publishing
 
@@ -107,6 +111,10 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Loader** in t
 | **Load image(s) into current graph.** | Any product | Image files |
 | **Load video into current graph.** | Any product | Video files |
 | **Load model into current graph.** | `model` | `.fbx`, `.splat`, `.ply`, `.obj`, `.stl`, `.spz`, `.ksplat`, `.gltf`, `.glb` |
+
+:::warning The model loader isn't offered
+**Load model into current graph.** isn't offered in the Loader for published models: it expects representation names with a dot, such as `.glb`, while the addon publishes them as `glb`. Until that is fixed, load the published file with a ComfyUI load node.
+:::
 
 ### Scene Inventory
 

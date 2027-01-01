@@ -14,7 +14,7 @@ To use Flame, Flame Assist or Flare with AYON:
 1. [Add the Flame addon to the production bundle](#add-the-flame-addon-to-the-production-bundle).
 2. [Set the Flame versions in the Applications addon](#set-the-flame-versions-in-the-applications-addon): one variant per version, with its executables and three paths that contain the version.
 3. [Set the Wiretap server of Flame](#set-the-wiretap-server-of-flame) in the environment of the application. The defaults fit Wiretap on the Flame workstation.
-4. [Choose the tasks that offer Flame](#choose-the-tasks-that-offer-flame) in the Applications Filters.
+4. [Choose the tasks that offer Flame](#choose-the-tasks-that-offer-flame) in the Applications Filters. By default, every task does.
 5. [Set the folder of the Flame projects](#set-the-folder-of-the-flame-projects), if it isn't `/opt/Autodesk/project`.
 6. [Check OpenTimelineIO in Flame's Python](#check-opentimelineio-in-flames-python). A launch hook installs it when it's missing.
 
@@ -61,11 +61,17 @@ To add a version, for example Flame 2026.2:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The three variables in the environment have to match the Flame version, or the launch fails: `AYON_FLAME_PYTHON_EXEC` is Flame's Python, `AYON_FLAME_PYTHONPATH` its Python folder, and `AYON_WIRETAP_TOOLS` the Wiretap tools.
 
 [Flame Assist](../../../reference/addons/applications/settings.md#flame-assist) and [Flare](../../../reference/addons/applications/settings.md#flare) have their own entries, with 2026.2 as the default. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
+
+:::caution The launch hooks run for Flame only
+
+Flame Assist and Flare start with the AYON tools, but AYON doesn't prepare anything for them: it doesn't create or open the Flame project, doesn't write bookmarks and export presets, and doesn't install OpenTimelineIO. The Wiretap server, the folder of the Flame projects and the check of OpenTimelineIO below are for Flame.
+
+:::
 
 ## Set the Wiretap server of Flame
 
@@ -105,7 +111,7 @@ When the Flame projects are created in another way, turn off **Automated Project
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Flame variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Flame. Flame isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Flame variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Flame. Without a matching profile, Flame isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Set the folder of the Flame projects
 

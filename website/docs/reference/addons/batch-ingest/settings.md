@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON BatchIngest addon with their default values: presets with product and representation rules, ignored path patterns, folder hierarchy from file paths and attributes control."
 addon: batchingest
 addon_repo: ayon-batch-ingest
-addon_version: 0.3.2
+addon_version: 0.3.4
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-03
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-batch-ingest/tree/0.3.2/server/settings
+  - https://github.com/ynput/ayon-batch-ingest/tree/0.3.4/server/settings
 ---
 
 # BatchIngest addon settings
@@ -17,6 +17,25 @@ sources:
 <AddonInfo />
 
 The settings of the [BatchIngest addon](index.md) are in **Studio settings > BatchIngest**, and can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. How the rules group dropped files into products is described in [How files become products](index.md#how-files-become-products).
+
+## Creator description
+
+<SettingLocation uri="ayon+settings://batchingest/description" scope="studio project" />
+
+The texts of the **Batch Ingest** creator in the Tray Publisher.
+
+<Settings>
+<Setting name="Description" id="creator-description-text" default="Batch ingest files from folders as products">
+
+Short description of the creator. Empty keeps the built-in text.
+
+</Setting>
+<Setting name="Detailed description" id="creator-detailed-description" default="How to use the creator">
+
+Lines shown under the description in the header of the creator, and in the details panel above the descriptions of the presets; Markdown. Empty keeps the built-in text.
+
+</Setting>
+</Settings>
 
 ## Presets
 
@@ -37,6 +56,16 @@ The ignored path patterns, the file patterns of products and representations and
 <Setting name="Name" default="default">
 
 Unique name offered in the creator.
+
+</Setting>
+<Setting name="Description" default="Empty">
+
+Short text about the preset, shown under the preset selector of the creator.
+
+</Setting>
+<Setting name="Detailed description" default="Empty">
+
+Longer text shown below the description; Markdown.
 
 </Setting>
 <Setting name="Products" default="6 definitions">
@@ -218,6 +247,8 @@ Folder type of the folder of the product.
 <Setting name="Folder parent path template" default="Empty">
 
 Parent folders of the folder, separated by `/`, such as `shots/{sequence}`. A `{name}` found in the parents definitions is a folder of its target type; any other part is a folder of the default folder type of **Folder creation**.
+
+The part `{__selected_context__}` stands for the folder selected in the Tray Publisher, such as `{__selected_context__}/{sequence}`. It has to be a whole part and can be used once. With such a preset, a folder has to be selected before **Batch Ingest** is created.
 
 For example, with the tokens `sequence` (`(sq\d+)`) and `shot` (`(sh\d+)`), the template `{shot}` and the parent path `shots/{sequence}`, the file `sq010/sh020/plate_v001.exr` goes to the folder `/shots/sq010/sh020`.
 

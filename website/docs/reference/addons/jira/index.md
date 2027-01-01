@@ -12,7 +12,7 @@ addon_scope: pipeline-server
 addon_flags: []
 addon_archived: true
 addon_last_push: 2026-02-24
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-jira/tree/0.1.1
   - https://github.com/ynput/ayon-jira/releases

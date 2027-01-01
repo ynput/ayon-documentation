@@ -6,7 +6,7 @@ addon: flame
 addon_repo: ayon-flame
 addon_version: 1.5.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-flame/tree/1.5.0
 ---
@@ -59,7 +59,7 @@ A launch hook installs OpenTimelineIO into the Python environment of Flame, whic
 
 The addon adds an **AYON** menu, the Flame form of the [AYON menu](../../pipeline/ayon-menu.md), in several places: the main menu, opened with the **Flame** button at the bottom right, and the menus that open on a right click in the timeline, Batch and the Media Panel, for example on a clip. Each menu starts with a disabled line that shows the current project name. The right-click menus have the Publisher and Loader entries; the main menu has only the Loader entry. There is no Workfiles tool, Scene Inventory or workfile action.
 
-A studio menu of scripts can be added to these menus with the [Custom menu](settings.md#custom-menu) settings.
+A studio menu of scripts can be added to the right-click menus with the [Custom menu](settings.md#custom-menu) settings.
 
 </Column>
 <Column>
@@ -103,7 +103,7 @@ A clip that was converted to BatchFX or hard committed loses the link to its sou
 
 ### Batch and batch render
 
-The **Batch** creator stores its instance data in a Note node of the batch. **Batch Render** publishes a Write File node selected in the batch.
+The **Batch** creator stores its instance data in a Note node of the batch. **Batch Render** publishes the one Write File node selected in the batch. With another node selected, or with **Use Selection** off and nothing selected, it creates a new Write File node, connected to the selected node when that is a clip.
 
 ## Publishing
 
@@ -141,7 +141,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 |---|---|---|
 | **Load as clip** | Media products | A clip in a reel of a reel group (defaults **AYON_Reels** and **Loaded**). |
 | **Load as clip to current batch** | Media products | A clip in a reel of the current batch group (default **AYON_LoadedReel**). |
-| **Load batch** | `workfile` | The batch group of a published batch workfile. |
+| **Load batch** | `workfile` | A new batch group with every published version of the batch as an iteration, the loaded version being the current one. |
 
 Clip and layer names come from templates in the loader settings. New versions are added to the OpenClip file of the clip, so Flame's source versions action can switch between them. The media information is read with the `dl_get_media_info` tool of the running Flame version.
 

@@ -2,7 +2,7 @@
 title: Quick navigation and server layout
 sidebar_label: Quick navigation and server layout
 description: "A map of the AYON web app: its main areas and who uses them, every keyboard shortcut, how to reach a project, task, product or version quickly, and the details panel as the common view of an entity."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "A map of the web app for new users: which area is for what, every keyboard shortcut, and how to reach an entity quickly."
 sources:
   - https://help.ayon.app/en/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
@@ -30,7 +30,7 @@ The AYON web app has a handful of areas that people return to every day: their o
 | **Studio Settings** | Server-wide configuration: addons, bundles, studio settings of the addons, anatomy presets, attributes, users, permissions, secrets. Users without the manager role get **Site Settings** in its place. | Administrators, managers, pipeline TDs | **App** menu, `s+s` |
 | **Projects Settings** | Per-project configuration: anatomy, addon settings for the project, project permissions, project access, roots, teams. | Managers, pipeline TDs | **App** menu, `p+p` |
 | **App** menu | Settings entries, **Event Viewer**, **Services**, **Market** and server maintenance, filtered by role. | Administrators, managers | Grid icon, `9` |
-| **User** menu | **Account**, **Download Launcher**, **Sign out**. | Everyone | Avatar, `0` |
+| **User** menu | **Account**, **Download Launcher**, the **Theme** of the web app, **Sign out**. | Everyone | Avatar, `0` |
 | **Help** menu | Help center, latest changes, feedback, community links, and the server's REST API and GraphQL documentation. | Everyone | Question mark icon, `8` |
 
 ### Project tabs
@@ -136,6 +136,7 @@ These apply to the tree table on the **Overview** page and to the same table com
 | `Alt+click` on the expand arrow | Expand or collapse all children |
 | `Shift+Ctrl+0` | Reset the working view: loads the project's default view, else the studio default, else empty settings. Works on every page with [views](views.md), including the Event Viewer. |
 | `Shift+R` | Sync the table with server updates (where a sync button is shown) |
+| `g` / `l` | Open the links of the selected item as a graph or in columns. Needs the Power Pack, see [Links dialog](links-manager.md#links-dialog). |
 
 In cell editors: `Enter` confirms, `Esc` cancels. In markdown cells `Ctrl+Enter` also confirms.
 
@@ -144,10 +145,10 @@ In cell editors: `Enter` confirms, `Esc` cancels. In markdown cells `Ctrl+Enter`
 | Shortcut | Where | Action |
 |---|---|---|
 | `t` | Products | Table view |
-| `g` | Products | Grid view |
-| `t` | Lists | Table view |
-| `g` | Lists | Card (grid) view |
-| `p` | Lists | Playlist view |
+| `c` | Products | Cards |
+| `t` | Review | Table view |
+| `c` | Review | Cards |
+| `p` | Review | Playlist view |
 
 ### Lists
 
@@ -167,7 +168,8 @@ In cell editors: `Enter` confirms, `Esc` cancels. In markdown cells `Ctrl+Enter`
 | `c` (hover) | Home task list | Collapse or expand the hovered group |
 | `Spacebar` | Home, task progress | Open the reviewables of the selected task in the viewer |
 | `Ctrl+click`, `Shift+click` | Home | Add tasks to the selection |
-| Arrow keys | Home | Move across the board or list |
+| `ArrowUp` / `ArrowDown` | Home task list | Move the selection, with `Shift` add to it |
+| `Enter` | Home board | Pick up the focused card, move it with the arrow keys, and drop it with `Enter` (`Esc` cancels) |
 | Double click | Home, task progress | Show the details panel |
 | `Esc` | Home, task progress | Close the details panel |
 | `Shift+E` | Task progress | Expand or collapse all folders |
@@ -176,7 +178,6 @@ In cell editors: `Enter` confirms, `Esc` cancels. In markdown cells `Ctrl+Enter`
 
 | Shortcut | Action |
 |---|---|
-| `c` (hover) | Collapse or expand the hovered product group (grid view) |
 | `Spacebar` | Open the selected item in the viewer |
 
 ### Event Viewer
@@ -199,7 +200,7 @@ See [Event Viewer](event-viewer.md#keyboard-and-mouse) for the mouse controls.
 | `r` | Refresh the current tab |
 | `c` (hover) | Clear the hovered message |
 | `Shift+C` | Clear all messages in the current tab |
-| `x` (hover) | Mark the hovered message as read. Not available on the **Cleared** tab. |
+| `x` (hover) | Mark the hovered message as read or unread. Not available on the **Cleared** tab. |
 | `Esc` | Close the details panel |
 
 ### Viewer
@@ -288,10 +289,10 @@ There is no single search across the whole server. Searching happens where the t
 |---|---|
 | A project | The project menu (`1`). Typing a letter starts the search, `Enter` opens the top result. The Projects tab has its own filter. |
 | A folder or task | The search and filter bar of the **Overview** or **Task progress** page, which matches names and paths, or the hierarchy slicer on the left. |
-| One of the user's own tasks | The **Filter tasks...** field on Tasks home. |
+| One of the user's own tasks | The **Filter tasks** field on Tasks home. |
 | A product or version | The filter bar and slicer of the **Products** page. Filters can combine folder, product, version and task fields. |
 | A message | The filter bar of the inbox, in project mode. |
-| An activity on an entity | The search bar at the top of the activity feed in the details panel. |
+| An activity on an entity | The search bar of the activity feed in the details panel, opened with the search button of the feed. |
 | An event on the server | The search and filter bar and the filters panel of the [Event Viewer](event-viewer.md). |
 
 ## Reaching things quickly
@@ -316,7 +317,7 @@ Every page that lists folders, tasks, versions or representations opens them in 
 |---|---|
 | Header | Thumbnail, name, status, assignees, priority, and web actions such as launching an application through the desktop launcher. |
 | Activity feed | Comments, status changes and published versions on the entity. See [Activity feed](details-panel.md#activity-feed). |
-| Version files | For versions, the reviewables and representations. See [Reviewables](details-panel.md#version-files-tab). |
+| **Files** | For versions, the reviewables and representations. See [Reviewables](details-panel.md#version-files-tab). |
 | Details | Description and all attributes, editable where permissions allow. |
 | **More actions** | **Open in viewer**, **Picture in picture** (keeps the panel floating while moving to other pages), **Upload version**, **Add to list**, **Share** and more. |
 
@@ -332,7 +333,7 @@ Every page that lists folders, tasks, versions or representations opens them in 
 | Role | What they see |
 |---|---|
 | Administrator | Every area and menu entry. |
-| Manager | Everything except **Market**, server restart and pipeline update entries, and the **Global** studio settings tab. |
+| Manager | Everything except **Market**, server restart and pipeline update entries, and the **Global**, **Addons** and **Bundles** tabs of the studio settings. |
 | User | Home, project pages of the projects their access groups allow, the inbox, **Site Settings** and the project settings tabs their permissions allow. |
 | Guest | **Home** and the **User** menu only. Guests reach review sessions they are invited to. |
 

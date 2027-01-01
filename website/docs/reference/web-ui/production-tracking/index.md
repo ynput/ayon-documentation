@@ -2,7 +2,7 @@
 title: Project production tracking
 sidebar_label: Project production tracking
 description: "The pages of a project in the AYON web app: how a project opens, its tab row, and the native tabs Overview, Task progress, Products, Lists and Workfiles, next to the tabs that come with addons."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "The pages of one project, shown as a row of tabs under the App header."
 ui_location: "Project menu in the App header, or a double-click on a project in Home > Projects"
 ui_url: "/projects/<project>/<tab>"

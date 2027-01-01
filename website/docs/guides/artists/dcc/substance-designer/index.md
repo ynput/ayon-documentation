@@ -17,7 +17,7 @@ Start Substance Designer from the AYON launcher, on the asset you want to work o
 
 **Save first.** Your studio may have a graph ready for you, but it's in a temporary file. Use the Workfiles tool in the **AYON** menu to save it before you start.
 
-Build your material. To share it, open **AYON → Create**, choose textures, pick the graph and the outputs, and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it. Every map becomes a product of its own.
+Build your material. To share it, open **AYON → Create...**, choose **Textures**, pick the graph and the outputs, and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it. Every map becomes a product of its own.
 
 ![Creating textures from a graph](../assets/substance-designer/substance-designer-04.webp)
 

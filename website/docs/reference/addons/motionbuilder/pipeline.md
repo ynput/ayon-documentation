@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Autodesk MotionBuilder: the AYON menu, the animation product, creating products, what a publish does, loading and the Scene Inventory, FBX workfiles and troubleshooting."
 addon: motionbuilder
 addon_repo: ayon-motionbuilder
-addon_version: 0.2.2
+addon_version: 0.2.3
 addon_flags: []
-verified: 2026-12-04
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-motionbuilder/tree/0.2.2
+  - https://github.com/ynput/ayon-motionbuilder/tree/0.2.3
 ---
 
 # Motionbuilder pipeline
@@ -49,6 +49,8 @@ Products are created in the **Create** tab of the [Publisher](../../pipeline/pub
 - **Save Selected Models Only**: exports only the models selected when the instance is created. Their names are stored on the instance and they are connected to the instance node.
 - **Keep Transform Hierarchy**: keeps the transform hierarchy of the selected models. It applies only together with **Save Selected Models Only**.
 
+A set in the scene that already has the name of the product is reused for the instance. When it belongs to another instance, the Publisher shows an error: use another variant.
+
 ## Publishing
 
 How a publish runs is described in [Publishing](../../pipeline/publishing.md).
@@ -57,8 +59,8 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md).
 
 - **Collect**: the path of the open scene and the workfile instance.
 - **Validate**: that the workfile is saved, see [Validators](#validators), plus core's [shared validators](../core/pipeline.md#shared-validators).
-- **Extract**: **Extract Animation** writes a `.fbx` file named after the instance, with the options of the instance, and restores the previous selection afterwards. The workfile is published by the generic workfile plugins of the core addon.
-- **Integrate**: core integrates the representations, and **Save current file** saves the workfile as the next version.
+- **Extract**: **Save current file** first saves the workfile as the next version. **Extract Animation** then writes a `.fbx` file named after the instance, with the options of the instance, and restores the previous selection afterwards. The workfile is published by the generic workfile plugins of the core addon.
+- **Integrate**: core integrates the representations.
 
 ### Validators
 
@@ -72,7 +74,7 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 
 | Loader | Loads | What it does |
 |---|---|---|
-| **Point Cache Loader** | `model`, `animation`, `rig`, `camera` (`.fbx`) | Appends the FBX into the scene under a unique namespace and creates a container node that tracks the loaded objects and their project. |
+| **PointCacheLoader** | `model`, `animation`, `rig`, `camera` (`.fbx`) | Appends the FBX into the scene under a unique namespace and creates a container node that tracks the loaded objects and their project. |
 
 ### Scene Inventory
 

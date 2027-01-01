@@ -18,9 +18,9 @@ AYON adds a menu to Harmony, where you save your scenes, publish renders and sha
 
 Start Harmony from the AYON launcher, on the shot you want to animate, and **wait until it's fully open** before you click anything. AYON remembers that task, and calls it your **context**.
 
-Save your scene with **AYON → Workfiles**. **Set Scene Settings** gives it the frame range, the FPS and the resolution of your shot.
+Save your scene with **AYON → Workfiles...**. **Set Scene Settings...** gives it the frame range, the FPS and the resolution of your shot.
 
-Animate. Then select the last node of your setup, open **AYON → Create** and choose **Render**. AYON adds a Write node and connects it. Open **AYON → Publish** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
+Animate. Then select the last node of your setup, open **AYON → Create...** and choose **Render**. AYON adds a Write node and connects it. Open **AYON → Publish...** and click **Publish**. What you publish is called a **product**, and each publish adds a new version of it.
 
 </Column>
 <Column>

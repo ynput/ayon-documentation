@@ -11,7 +11,7 @@ Scripts and services also have to sign in to AYON. Don't give them your own acco
 
 ## Make a key for a script
 
-Press `U` twice and click **Add Service User**. Give it a name that says what it's for, such as `render-reports`, and generate a key.
+Press `U` twice and click **Add service user**. Give it a name that says what it's for, such as `render-reports`, and generate a key.
 
 **Copy the key now.** AYON shows it only once. If you lose it, you can't look it up, but you can generate a new one.
 

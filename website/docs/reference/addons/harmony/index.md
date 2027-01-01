@@ -6,13 +6,13 @@ description: "The AYON integration for Toon Boom Harmony: requirements, the AYON
 addon: harmony
 addon_repo: ayon-harmony
 addon_category: 2d-drawing-applications
-addon_version: 0.5.4
+addon_version: 0.5.6
 addon_surfaces: [pipeline, settings]
-addon_requires: {core: ">=1.5.0"}
+addon_requires: {server: ">=1.1.2", core: ">=1.9.5"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-harmony/tree/0.5.4
+  - https://github.com/ynput/ayon-harmony/tree/0.5.6
   - https://github.com/ynput/ayon-harmony/releases
 ---
 
@@ -24,7 +24,6 @@ The Harmony addon connects [Toon Boom Harmony](https://www.toonboom.com/) to AYO
 
 ## Requirements
 
-- AYON server 1.1.2 or newer.
 - <Icon name="harmony" /> Harmony, added in the [Applications addon](../applications/index.md).
 
 ## Features
@@ -43,7 +42,7 @@ How AYON works in Harmony, from the AYON menu and workfiles to creating, publish
 
 <SettingLocation uri="ayon+settings://harmony" scope="studio project" />
 
-The Harmony settings cover color management, the local copy conflict dialog, and the loader, creator and publish plugins. See the [settings page](settings.md).
+The Harmony settings cover color management, the local copies of scenes, and the loader, creator and publish plugins. See the [settings page](settings.md).
 
 ## Related
 

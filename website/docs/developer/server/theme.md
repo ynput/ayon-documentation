@@ -2,7 +2,7 @@
 title: AYON frontend theme
 sidebar_label: Frontend theme
 description: "The theme of the AYON web app and the AYON React Component Library, based on Material Design: the dark and light themes and how the choice is applied, the page levels, the --md-sys-color CSS variables for surfaces, the primary color, the brand fills, text and borders, warnings, hover and active shades, studio colors as pills, the colors of developer mode and of production and staging, other useful variables, typography with the page tabs, and loading states."
-verified: 2026-11-24
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-frontend/blob/develop/src/styles/index.scss
   - https://github.com/ynput/ayon-frontend/blob/develop/src/styles/loadingShimmer.scss

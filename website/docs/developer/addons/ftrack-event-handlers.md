@@ -2,7 +2,7 @@
 title: Custom ftrack actions
 sidebar_label: ftrack
 description: "Adding ftrack actions and event handlers from another addon: user actions run by the AYON tray, listed with get_ftrack_event_handler_paths on the client addon, and server actions run by the processor service, downloaded from an archive the server addon points to with get_custom_ftrack_handlers_endpoint, with its manifest.json."
-verified: 2026-12-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-ftrack/blob/develop/client/ayon_ftrack/ftrack_addon.py
   - https://github.com/ynput/ayon-ftrack/blob/develop/server/__init__.py

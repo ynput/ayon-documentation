@@ -4,18 +4,18 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Kitsu addon with their default values: server and login secrets, publish plugins (family, note and review), user, casting and project synchronization, and the default task and status mapping."
 addon: kitsu
 addon_repo: ayon-kitsu
-addon_version: 1.2.8
+addon_version: 1.2.11
 addon_flags: []
-verified: 2026-11-24
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-kitsu/tree/1.2.8/server/settings
+  - https://github.com/ynput/ayon-kitsu/tree/1.2.11/server/settings
 ---
 
 # Kitsu addon settings
 
 <AddonInfo />
 
-The settings of the [Kitsu addon](index.md) are in **Studio settings > Kitsu**, and most of them can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Kitsu login email and password are stored as AYON [secrets](../../server/settings.md); the settings only name them. The `processor` service that synchronizes the data is described in the [addon overview](index.md).
+The settings of the [Kitsu addon](index.md) are in **Studio settings > Kitsu**, and the publish settings can be overridden in **Project settings**. Pasting a location below into the URI bar of the web app opens that setting. The Kitsu login email and password are stored as AYON [secrets](../../server/settings.md); the settings only name them. The `processor` service that synchronizes the data is described in the [addon overview](index.md).
 
 ## General
 
@@ -217,16 +217,32 @@ Sets the revision of the Kitsu preview to the AYON version number; when disabled
 
 <SettingLocation uri="ayon+settings://kitsu/sync_settings" scope="studio project" />
 
-What the synchronization between Kitsu and AYON creates: users, casting links, and the names and icons of task types and statuses.
+What the synchronization from Kitsu to AYON creates, moves and deletes: users, casting links, asset folders, projects, and the names and icons of task types and statuses.
+
+:::note Project settings have no effect
+The sync settings appear in the project settings, but the synchronization reads only the studio values. The `processor` service reads them when it starts, so restart it after a change.
+:::
 
 <!-- screenshot: settings editor, Sync settings -->
+
+### Reparent existing assets
+
+<SettingLocation uri="ayon+settings://kitsu/sync_settings/reparent_existing_assets" scope="studio" />
+
+<Settings>
+<Setting name="Reparent existing assets" id="reparent-existing-assets-setting" default="Enabled">
+
+Moves existing AYON asset folders into the folder of their Kitsu asset type. When disabled, folders that were organized by hand in AYON stay where they are; new assets still go below the folder of their asset type.
+
+</Setting>
+</Settings>
 
 ### Delete projects
 
 <Settings>
 <Setting name="Delete projects" id="delete-projects-setting" default="Disabled">
 
-Intended to delete AYON projects when the paired Kitsu project is deleted. In 1.2.8 the setting has no effect, because the handler for deleted projects does not read it.
+Deletes the paired AYON project when the project is deleted in Kitsu.
 
 </Setting>
 </Settings>

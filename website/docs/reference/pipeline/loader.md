@@ -1,7 +1,7 @@
 ---
 title: Loader
 description: "The AYON Loader: one tool that browses the published versions of a project in a table or as cards, loads them into the open scene from the AYON menu of an application, and, opened from the tray as the Browser, delivers, creates hero versions and cleans up old versions. With Site Sync, filters and actions for files on other sites."
-verified: 2026-11-23
+verified: 2026-12-31
 ui_purpose: "Browses the published versions of a project and loads them into the open scene; opened from the tray, delivers and cleans up published versions."
 ui_location: "AYON menu of the host application > Load...; tray menu > Browser"
 sources:
@@ -49,7 +49,7 @@ Everything else, the table, the filters, the views and the general actions such 
 |---|---|---|
 | Projects | The project of the current context and library projects | All active projects |
 | Load actions of the integration | Yes | No |
-| **In Scene** column and filter | Yes | No |
+| **In scene** column and filter | Yes | No |
 | **Go to current context** button | Yes | No |
 | Tray-only actions (delivery, hero versions, deleting versions, opening the source workfile) | No | Yes |
 
@@ -87,7 +87,7 @@ The data of **Reviews** and **Lists** is always shown as a flat version list, wi
 | **Views** selector | Applies, saves and manages views (see below). |
 | Filter bar | Filters rows by criteria. |
 | **Refresh** | Reloads the table with the active filters. |
-| **Group By** | Groups rows by a field. |
+| **Group by** | Groups rows by a field. |
 | Table and card toggle | Switches between **Table** and **Cards**. |
 | **Customize** | Menu with display options. |
 
@@ -109,24 +109,26 @@ The visible columns can be changed with the **+** button that appears at the rig
 | Column | Visible by default | Content |
 |---|---|---|
 | **Thumbnail** | Yes | Thumbnail of the version. |
-| **Product/Version** | Yes | Product name and version. |
+| **Version / Product** | Yes | Version and product name. |
 | **Status** | Yes | Version status with color and icon. |
-| **Product Base Type** | No | Product base type. |
-| **Product Type** | Yes | Product type. |
+| **Product base type** | No | Product base type. |
+| **Product type** | Yes | Product type. |
 | **Folder** | No | Folder of the product. |
 | **Author** | Yes | The user who published the version. |
-| **Time** | Yes | Publish time. |
-| **Version** | Yes | Version label. |
-| **Product Name** | No | Product name. |
-| **Task Type** | No | Task type of the version task. |
+| **Created at** | Yes | Publish time. |
+| **Version** | No | Version label. |
+| **Product name** | No | Product name. |
+| **Task type** | No | Task type of the version task. |
 | **Task** | No | Task of the version. |
 | **Tags** | No | Version tags. |
-| **Frame Start**, **Frame End**, **Handle Start**, **Handle End**, **Step** | Yes | Frame range attributes of the version. |
+| **Start frame**, **End frame**, **Handle start**, **Handle end**, **Step** | Yes | Frame range attributes of the version. |
 | Attribute columns | No | Other attributes of versions, products, folders and tasks, for example fps or resolution. |
-| **In Scene** | No. Inside an application only | **Yes** (green) when the version is loaded in the open scene, **No** (grey) otherwise. For group rows of the **Product** grouping it says whether any version of the product is loaded. |
-| **Active Site**, **Remote Site** | Optional | With Site Sync, see [Site Sync](#site-sync). |
+| **In scene** | No. Inside an application only | **Yes** (green) when the version is loaded in the open scene, **No** (grey) otherwise. For group rows of the **Product** grouping it says whether any version of the product is loaded. |
+| **Active site**, **Remote site** | Optional | With Site Sync, see [Site Sync](#site-sync). |
 
 The **Reviews** and **Lists** categories have the same columns without **Folder** and **Task**.
+
+Moving the pointer over the thumbnail of a version with a video reviewable scrubs through the video, in the table, in the cards and in the inspector. It needs FFmpeg; `AYON_BROWSER_DISABLE_FILMSTRIPS=1` in the environment turns it off.
 
 ### Filter bar
 
@@ -134,17 +136,17 @@ The filter bar combines criteria. A criterion has a field, values, and can exclu
 
 | Entity | Fields |
 |---|---|
-| Product | **Name**, **Type**, **Base Type**, **Status** |
-| Version | **Status**, **Version** (`Latest`, `Latest Done`, `Hero`, see [Featured version](#featured-version)), **Author**, **Has Reviewables** (**Yes**, **No**), **Tags**, and **In Scene** (**Yes**, **No**) inside an application |
+| Product | **Name**, **Type**, **Base type**, **Status** |
+| Version | **Status**, **Version** (`Latest`, `Latest Done`, `Hero`, see [Featured version](#featured-version)), **Author**, **Has reviewables** (**Yes**, **No**), **Tags**, and **In scene** (**Yes**, **No**) inside an application |
 | Folder | **Name**, **Status**. Only offered when the server can filter versions by folder. |
 | Task | **Task**, **Type**, **Status**, **Tags** |
-| Representation | **Name**, **Extension**, **Status**, **Tags**. Only offered when the server can filter versions by representation. |
+| Representation | **Name**, **File extension** (the extension of the published files), **Status**, **Tags**. Only offered when the server can filter versions by representation. |
 | Attributes | Attributes of each entity, except date attributes. Boolean attributes offer **Yes** and **No**. |
-| Site Sync | **Active Site** and **Remote Site**, see [Site Sync](#site-sync). |
+| Site Sync | **Active site** and **Remote site**, see [Site Sync](#site-sync). |
 
 Tags and some text fields offer "has value" and "no value" choices where a field can be empty.
 
-### Group By
+### Group by
 
 The menu lists built-in fields and attributes. A search field at the top finds options by name. Selecting the active option again removes the grouping.
 
@@ -160,7 +162,7 @@ The menu lists built-in fields and attributes. A search field at the top finds o
 
 ### Featured version
 
-When the versions are grouped by **Product**, each product row and card shows its featured version: the version that stands for the product, as on the [Products page](../web-ui/production-tracking/products.md#featured-version) of the web app. **Customize** > **Featured Version** sets the order of the rules that choose it, Latest Done, Latest, Hero by default; the first rule a product matches wins. Actions on a selected product row run on its featured version. The same three values are offered by the **Version** filter.
+When the versions are grouped by **Product**, each product row and card shows its featured version: the version that stands for the product, as on the [Products page](../web-ui/production-tracking/products.md#featured-version) of the web app. **Customize** > **Featured version** sets the order of the rules that choose it, Latest Done, Latest, Hero by default; the first rule a product matches wins. Actions on a selected product row run on its featured version. The same three values are offered by the **Version** filter.
 
 <FeaturedVersionRules />
 
@@ -170,7 +172,7 @@ When the versions are grouped by **Product**, each product row and card shows it
 
 | Option | Applies to | What it does |
 |---|---|---|
-| **Featured Version** | **Group By** > **Product** | Order of the rules that choose the [featured version](#featured-version) of a product: **Latest Done**, **Latest**, **Hero**. Default order: Latest Done, Latest, Hero. |
+| **Featured version** | **Group by** > **Product** | Order of the rules that choose the [featured version](#featured-version) of a product: **Latest Done**, **Latest**, **Hero**. Default order: Latest Done, Latest, Hero. |
 | **Columns** | Table | Opens the column menu. |
 | **Card size** | Cards | Card width, 150 to 500. Default 200. |
 | **Row height** | Table | Row height, 24 to 160. Default 34. |
@@ -193,12 +195,13 @@ A view stores the column set and order, sort, row height, grouping, filters, dis
 | Section | Content |
 |---|---|
 | **Working view** | The current working state of the user, with a reset control (**Reset to default**). |
-| **My views** | Views of the signed in user. |
-| **Shared views** | Views shared with the user. Sharing is a Power feature of the [Power Pack](../addons/power-pack/index.md). |
+| **My views** | Views of the signed in user, private or shared. |
+| **Shared with me** | Views of other users shared with the user. Sharing is a Power feature of the [Power Pack](../addons/power-pack/index.md). |
+| **All views (admin only)** | Other views that admins and managers see because of their role. Collapsed by default. |
 | **Default view** | Control that saves the current view as the default view of the project, or removes it. |
 | **Create new view...** | Creates a view from the current state. |
 
-Without a stored view, the defaults are the columns marked above, no grouping, sort by **Product/Version** ascending, the **Version** = **Latest** filter and the table display.
+Without a stored view, the defaults are the columns marked above, no grouping, sort by **Version / Product** ascending, the **Version** = **Latest** filter and the table display. Switching the project applies the default view of the other project, or the studio default.
 
 ### Inspector
 
@@ -208,12 +211,12 @@ The inspector on the right shows the selection and can be closed with its close 
 |---|---|
 | Path | Path of the selected version (copyable). |
 | Thumbnail | Thumbnail of the version, or a composite of several. |
-| **Version Info** | **Product:**, **Version:**, **Comment:**, **Created:** (relative, with the exact time as tooltip) and **Source:**. With several versions selected, each field reads "N items selected". |
-| **Representations** | Table with **Name** and **Folder** of the representations of the selected versions. Shared representation names of several versions form a tree. A context menu offers the representation actions. |
+| **Version info** | **Product:**, **Version:**, **Status:**, **Tags:**, **Comment:**, **Author:**, **Created:** (relative, with the exact time as tooltip) and **Source:**. With several versions selected, each field shows the value they share, or **Mixed**. |
+| **Representations** | Table with **Name**, **Folder** and **Colorspace** of the representations of the selected versions. The colorspace is the one the files were published with, or the display and view. Shared representation names of several versions form a tree. A context menu offers the representation actions. |
 
 ## Actions
 
-A context menu on one or more selected version rows (and on representations in the inspector) lists the compatible actions, grouped in submenus by their group label and sorted by order. Entries with options show an options button that opens a dialog. When no loader fits, the menu says "No compatible loaders for this version." or "...your selection.". Results appear as messages, and some actions open a form.
+A context menu on one or more selected version rows (and on representations in the inspector) lists the compatible actions, grouped in submenus by their group label and sorted by order. Entries with options show an options button that opens a dialog. Actions on several versions run in the order the table lists them. When no loader fits, the menu says "No compatible loaders for this version." or "...your selection.". Results appear as messages, and some actions open a form.
 
 A selected group header stands for all versions of the group, except a **Product** group header, which stands for its featured version. When the selected groups hold more than 500 versions, the dialog **Many versions selected** asks before the actions are collected.
 
@@ -232,9 +235,13 @@ A selected group header stands for all versions of the group, except a **Product
 | **Delete Versions** > **Selected versions** | From the tray | Deletes the selected versions. |
 | **Calculate Versions size** | From the tray | Shows the total file size of the versions beyond the number of versions to keep. |
 
+### Default actions
+
+A double click on a version, or the space bar with one version selected, runs its default action: the first action of a list in the settings that is available for the version. By default, the space bar runs **Open file** on image, plate, render, prerender, review and texture products, and the double click does nothing. When none of the listed actions is available, a message says so. The lists are set per host, task and product base type in [Default action profiles](../addons/core/settings.md#loader).
+
 ### Product groups
 
-`Ctrl+G` opens the dialog **Grouping products** with **Group Name**, an option list of existing groups and **Apply**. An empty name removes the group. The group is the `productGroup` attribute of the product, so it is shared by all users of the project. If the access groups of the user restrict writing of attributes in the project and exclude `productGroup`, the dialog is replaced by the message "You don't have permissions to set the product group attribute". Admins, managers and services can always change it.
+`Ctrl+G` opens the dialog **Grouping products** with **Group name**, an option list of existing groups and **Apply**. An empty name removes the group. The group is the `productGroup` attribute of the product, so it is shared by all users of the project. If the access groups of the user restrict writing of attributes in the project and exclude `productGroup`, the dialog is replaced by the message "You don't have permissions to set the product group attribute". Admins, managers and services can always change it.
 
 ### Delivery
 
@@ -243,9 +250,10 @@ A selected group header stands for all versions of the group, except a **Product
 | Control | What it does |
 |---|---|
 | **Selected representations** | Count and size of the files that will be delivered. |
-| **Delivery template** | Template from the `delivery` templates of the project anatomy. Only templates whose directory pattern starts with `{root` are offered. The patterns are shown as **Directory template** and **File template**. |
-| **Representations** | Checkable list of representation names. **Select All** checks all. |
-| **Advanced options** | Collapsed by default. **Renumber Frame** with **Renumber start frame** renumbers frame sequences. **Root** is the root path that fills the `{root` part of the template. **List label** fills the `list[label]` key of the template. |
+| **Delivery template** | The [delivery recipes](../addons/core/settings.md#delivery) of the studio first, then the `delivery` templates of the project anatomy that the settings don't hide. Only templates whose directory pattern starts with `{root` are offered. The patterns are shown as **Directory template** and **File template**. |
+| **Representations** | List of representation names to select. **Select All** selects all. An icon marks the ones a recipe delivers with another template. |
+| **Advanced options** | Collapsed by default. **Renumber Frame** with **Renumber start frame** renumbers frame sequences; both are disabled when the template keeps the published file names with `{originalBasename}` or `{publishedFilename}`. **Root** is the root path that fills the `{root` part of the template. **List label** fills the `list[label]` key of the template. |
+| **Destination paths** | Collapsed by default. The paths the files will be copied to, per representation, with **Copy paths** and **Explore** in the context menu. |
 | **Deliver** | Copies the files and shows a report. Representations that fail are skipped and the report lists the reason. |
 
 How delivery templates are written is described in [Naming conventions](naming-conventions.md#delivery).
@@ -258,7 +266,7 @@ How delivery templates are written is described in [Naming conventions](naming-c
 | **Remove publish folder** | Removes the whole publish folder of each version instead of only the files of its representations. |
 | Confirmation | The form lists the number of versions and the total file size and requires typing `delete`. |
 
-The action deletes the files, the representation entities and the version entities, and then the products that are left without versions. **Selected versions** refuses hero versions with the message "Hero versions cannot be deleted.".
+The action deletes the files, the representation entities and the version entities, and then the products that are left without versions. A version whose files can't all be removed is kept and listed at the end, so the action can be run again once the cause is fixed. **Selected versions** refuses hero versions with the message "Hero versions cannot be deleted.".
 
 ## Site Sync
 
@@ -268,8 +276,8 @@ The **active site** is the site of this machine, the one the files are used from
 
 | Element | What it shows or does |
 |---|---|
-| **Active Site**, **Remote Site** columns | Representations of the version available on each site as `available/total`, with the icon of the site. |
-| **Active Site**, **Remote Site** filters | **Available**, **Partial** or **Unavailable** on that site. Applied to the rows already loaded. |
+| **Active site**, **Remote site** columns | Representations of the version available on each site as `available/total`, with the icon of the site. |
+| **Active site**, **Remote site** filters | **Available**, **Partial** or **Unavailable** on that site. Applied to the rows already loaded. |
 | **Download** | On representations that are on the remote site: marks them for download to the active site. |
 | **Upload** | On representations that are on the active site: marks them for upload to the remote site. |
 | **Remove from local** | On representations that are on the active site: removes them from the active site, files included. |
@@ -295,6 +303,7 @@ The current interface needs AYON server 1.15.0 or newer; older servers get the l
 | Group header counts that follow the active filters (older servers show the counts of the grouping metadata) | 1.15.5 |
 | **Folder** filters and **Latest per folder** (disabled with the tooltip "Requires AYON server 1.16.1 or newer") | 1.16.1 |
 | **Representation** filters | 1.16.7 |
+| Scrubbing through the video of a thumbnail | 1.17.3 |
 
 ## Tool settings
 
@@ -303,6 +312,7 @@ Tool settings are set in the studio settings and can be overridden per project. 
 - **Use legacy loader** switches to the legacy interface.
 - **Actions** hides individual core actions (open file, copy file path, copy file, delete old and selected versions, calculate versions size, create hero version), see [Loader actions](../addons/core/pipeline.md#loader-actions).
 - **Product type filtering** applies to the legacy interface only.
+- **Default action profiles** sets what a double click and the space bar run, see [Default actions](#default-actions).
 
 Other settings that change what the Loader offers:
 

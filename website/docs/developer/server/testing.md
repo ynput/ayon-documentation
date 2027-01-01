@@ -2,7 +2,7 @@
 title: AYON frontend end-to-end tests
 sidebar_label: Frontend E2E tests
 description: "Playwright tests of the AYON web app (ayon-frontend): the unit and chromium projects, configuring the test server and admin user, running all tests or one spec, where specs and page objects live, the shared @ynput/ayon-e2e package, and recording steps with the code generator."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-frontend/blob/develop/package.json
   - https://github.com/ynput/ayon-frontend/blob/develop/playwright.config.ts

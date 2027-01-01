@@ -6,7 +6,7 @@ addon: tvpaint
 addon_repo: ayon-tvpaint
 addon_version: 1.0.3
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-tvpaint/tree/1.0.3/server
 ---
@@ -290,7 +290,7 @@ Background color for the review of the whole scene and for thumbnails.
 </Setting>
 <Setting name="Validate Project Settings" default="Enabled, optional, active">
 
-Checks the scene settings against the project (the plugin is labelled Validate Scene Settings in the Publisher).
+Checks the frame rate, resolution and pixel aspect of the scene against the task (the plugin is labelled Validate Scene Settings in the Publisher).
 
 </Setting>
 <Setting name="Validate MarkIn/Out" default="Enabled, optional, active" />

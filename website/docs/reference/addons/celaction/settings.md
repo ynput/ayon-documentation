@@ -6,7 +6,7 @@ addon: celaction
 addon_repo: ayon-celaction
 addon_version: 0.2.5
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-celaction/tree/0.2.5/server
 ---

@@ -17,7 +17,7 @@ Click the AYON icon in the tray and open **Publisher**. Choose your project.
 
 On the left, choose the shot or asset the file belongs to, and a task. Then choose what kind of thing it is: a **Plate**, an **Image**, a **Model**. Give it a variant, such as `Main`.
 
-**Drop your file** in the middle. If it's an image sequence, one frame is enough, and AYON finds the others.
+**Drop your file** in the middle. If it's an image sequence, select all its frames and drop them together. AYON makes one entry of them.
 
 Click **Create**, then **Publish**. The file is copied into the project with the right name, and everyone can load it. It's now a **product**, and if you publish a newer file with the same name, it becomes the next version.
 

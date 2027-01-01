@@ -6,7 +6,7 @@ addon: usd
 addon_repo: ayon-usd
 addon_version: 0.1.9
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-usd/tree/0.1.9/server/settings
 ---

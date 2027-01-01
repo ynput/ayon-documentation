@@ -3,6 +3,7 @@ title: AYON C++ API
 sidebar_label: C++ API
 description: Information about AYON C++ API
 toc_max_heading_level: 5
+verified: 2026-12-31
 ---
 
 import Tabs from '@theme/Tabs';
@@ -43,8 +44,8 @@ int main (){
     std::cin >> project_name;
 
     AyonApi con = AyonApi(
-        "log/log.json",           // extension will be always changed to json
-        "your_access_token",      // This is a Bearer access token not AYON_API_KEY
+        "log/log.json",           // each line of the log is a JSON object
+        "your_api_key",           // API key of a user or service user, or an access token
         "https://your.server",    // with No trailing or forward slash at the end.
         project_name,
         "your-site-id"            // Your site id e.g. military-mouse-of-jest
@@ -61,8 +62,8 @@ int main (){
 ```
 :::caution
 
-The auth key used in the cpp example is an [Authentication Token](https://community.ynput.io/t/ayon-rest-api-guide/1268#get-authentication-token-6) which is not an `AYON_API_KEY`.
-Also, don't add a trailing forward slash to your AYON server URL.
+The key is tried as an API key (`AYON_API_KEY`) first, and as an access token when the server refuses it, see [Authentication headers](rest.md#authentication-headers).
+Don't add a trailing forward slash to the server URL.
 :::
 
   </TabItem>
@@ -122,10 +123,10 @@ target_link_libraries(${PROJECT_NAME} AyonCppApi)
     ```
 - **Example contents of `log.json`**
     ```json
-    {"timestamp":"2025-04-07 13:24:48.368","level":"info","Thread Id":"5832","Process Id":"13732","message":"Connected to the Ayon server : 200"}
-    {"timestamp":"2025-07-18 18:14:56.645","level":"warning","Thread Id":"34840","Process Id":"40096","message":"asset identification cant be generated {"entities":[],"error":"Invalid scheme: h","uri":"H:\\AYON\\projects\\Animal_Logic_ALab\\assets\\book_encyclopedia01\\publish\\usd\\usdAsset\\v002\\ALA_book_encyclopedia01_usdAsset_v002.usd"}"}
-    {"timestamp":"2025-07-18 18:16:17.522","level":"warning","Thread Id":"564","Process Id":"37400","message":"asset identification cant be generated {"entities":[{}],"uri":"ayon+entity://Animal_Logic_ALab/assets/book_encyclopedia01?product=usdAsset"}"}
-    {"timestamp":"2025-07-18 18:16:48.017","level":"warning","Thread Id":"33948","Process Id":"38436","message":"asset identification cant be generated {"entities":[],"error":"Invalid scheme: ","uri":"{root[work]}/Animal_Logic_ALab/assets/book_encyclopedia01/work/lookdev/ALA_book_encyclopedia01_lookdev_v001.hip"}"}
+    {"timestamp":"2025-04-07 13:24:48.368","level":"info","thread_id":"5832","process_id":"13732","message":"Status code: 200"}
+    {"timestamp":"2025-07-18 18:14:56.645","level":"warning","thread_id":"34840","process_id":"40096","message":"asset identification cant be generated {"entities":[],"error":"Invalid scheme: h","uri":"H:\\AYON\\projects\\Animal_Logic_ALab\\assets\\book_encyclopedia01\\publish\\usd\\usdAsset\\v002\\ALA_book_encyclopedia01_usdAsset_v002.usd"}"}
+    {"timestamp":"2025-07-18 18:16:17.522","level":"warning","thread_id":"564","process_id":"37400","message":"asset identification cant be generated {"entities":[{}],"uri":"ayon+entity://Animal_Logic_ALab/assets/book_encyclopedia01?product=usdAsset"}"}
+    {"timestamp":"2025-07-18 18:16:48.017","level":"warning","thread_id":"33948","process_id":"38436","message":"asset identification cant be generated {"entities":[],"error":"Invalid scheme: ","uri":"{root[work]}/Animal_Logic_ALab/assets/book_encyclopedia01/work/lookdev/ALA_book_encyclopedia01_lookdev_v001.hip"}"}
     ```
 
 ## Live reference

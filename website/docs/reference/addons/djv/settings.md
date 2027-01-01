@@ -6,7 +6,7 @@ addon: djv
 addon_repo: ayon-djv
 addon_version: 1.2.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-djv/tree/1.2.0/server
 ---

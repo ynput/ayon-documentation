@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON HiBob addon with their default values: service credentials, ignored policy types and the ftrack Sync HiBob Holidays action."
 addon: hibob
 addon_repo: ayon-hibob
-addon_version: 1.1.3
+addon_version: 1.2.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-hibob/tree/1.1.3/server/settings
+  - https://github.com/ynput/ayon-hibob/tree/1.2.0/server/settings
 ---
 
 # HiBob addon settings

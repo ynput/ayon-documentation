@@ -15,20 +15,19 @@ You keep planning in ftrack. For AYON to follow, a project has to be prepared on
 ## Bring a project over
 
 1. **Create it in ftrack**, the way you always do.
-2. Open its actions, and run **AYON Admin → Prepare Project for AYON**. Check the frame rate, the resolution and the frame range, because every shot inherits them.
-3. **Create your shots, assets and tasks.**
-4. Run **AYON Admin → Sync to AYON**.
+2. Open its actions, and run **AYON Admin → Prepare Project for AYON**. Check the frame rate, the resolution and the frame range, because every shot inherits them. To have later changes arrive by themselves, turn on **Enable auto-sync**. AYON then creates the project, and brings over what's already in it.
+3. **Create your shots, assets and tasks.** Without auto-sync, run **AYON Admin → Sync to AYON** when they're ready, and again after every change.
 
 If something doesn't fit, you get a list that says what and where. Correct it in ftrack and sync again.
 
-Then turn on **AYON auto-sync** on the project. From now on, changes arrive by themselves. Always run the first sync by hand before you do that.
+You can also turn on **AYON auto-sync** later, in the attributes of the project in ftrack. It starts with a full sync.
 
 ## Names that work
 
 AYON turns names into folders, so it's stricter than ftrack:
 
-- Only letters, numbers and underscores.
-- **Each name only once** in a project. If every sequence has a `sh010`, call them `sq01_sh010` and `sq02_sh010`.
+- Use only letters, numbers and underscores. AYON replaces everything else in the name, and shows what you typed as the label.
+- **Each name only once** under the same parent, also when one is a shot and the other a task. The second one isn't synced. The same `sh010` in two sequences is fine.
 - Tasks belong to a shot or an asset, never directly to the project.
 
 ## Changes that hurt

@@ -45,8 +45,8 @@ Once a layer is part of a pass, don't rename it. AYON finds it by its name, so y
 
 ## Load images
 
-Open **Load** and right-click an image, a render or a background. It's added as a new layer.
+Open **Load** and right-click an image, a render or a background, and choose **Load Image**. It's added as a new layer. **Import Image** does the same, but AYON doesn't keep track of it.
 
 ![Loading an image](../assets/tvpaint/tvpaint-13.webp)
 
-The **Scene Inventory** in the AYON panel shows what you've loaded, and updates it when there's a new version.
+**Scene inventory** in the AYON panel shows what you've loaded, and updates it when there's a new version.

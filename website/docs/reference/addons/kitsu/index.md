@@ -6,13 +6,13 @@ description: "The AYON integration for Kitsu, a one-way sync from Kitsu to AYON:
 addon: kitsu
 addon_repo: ayon-kitsu
 addon_category: third-party-trackers
-addon_version: 1.2.8
+addon_version: 1.2.11
 addon_surfaces: [frontend, pipeline, services, server, settings]
 addon_requires: {core: ">=0.3.0"}
 addon_flags: []
-verified: 2026-11-28
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-kitsu/tree/1.2.8
+  - https://github.com/ynput/ayon-kitsu/tree/1.2.11
   - https://github.com/ynput/ayon-kitsu/releases
 ---
 
@@ -113,7 +113,7 @@ What is synchronized is described under [Server](#server).
 
 Pairing creates the AYON project from the primary [anatomy preset](../../web-ui/studio/anatomy-presets.md) and then takes from the Kitsu project:
 
-- its task types and statuses, which replace those of the preset;
+- its task types, in the order they have in Kitsu, and statuses, which replace those of the preset;
 - the values of the project attributes **FPS**, **Frame start**, **Frame end**, **Resolution width**, **Resolution height**, **Description**, **Start date** and **End date**.
 
 The folder types come from the preset; `Edit` and `Concept` are added later when the synchronization needs them. Pairing then requests a full synchronization, see [Events](#events).
@@ -129,14 +129,16 @@ The addon adds no attributes. The link to Kitsu is kept in the data of the AYON 
 
 | Kitsu entity | In AYON | Notes |
 |---|---|---|
-| Project | Project anatomy and attributes | Updated on Kitsu project changes. |
-| Asset | Folder of the folder type `Asset`, below a folder for its asset type | The asset type folders are created below a root folder `Assets`. An asset whose type changes in Kitsu moves to the folder of its new type. |
+| Project | Project anatomy and attributes | Updated on Kitsu project changes and by every full synchronization. Task types that are no longer in the Kitsu project stay while AYON tasks use them. |
+| Asset | Folder of the folder type `Asset`, below a folder for its asset type | The asset type folders are created below a root folder `Assets`. An asset whose type changes in Kitsu moves to the folder of its new type, unless [Reparent existing assets](settings.md#reparent-existing-assets) is off. |
 | Episode, Sequence, Shot, Edit, Concept | Folders of the same folder type | The parent is the Kitsu parent; entities without one go below a root folder named after the type in plural. The folder types `Edit` and `Concept` are added to the project when missing. |
 | Task | Task of the folder | Missing task types and statuses are added to the project, named by the [default sync info](settings.md#default-sync-info); new statuses also take their color from Kitsu. Assignees are matched to AYON users. |
 | Person | AYON user, named `first.last` | Only when [Sync users](settings.md#sync-users) is on. A new user gets the default password from the settings, which the user should change. The AYON role comes from the Kitsu role by the role mapping, the user gets the configured access group, and a person deactivated in Kitsu becomes an inactive user. Existing users are not renamed. |
 | Casting | Links of the configured link type between shots or assets and the assets cast in them | Only when [Sync casting](settings.md#sync-casting) is on. Links removed from the casting are deleted. |
 
-Deleting an entity in Kitsu deletes the matching folder or task in AYON, with its content. Folder names come from Kitsu: a folder renamed in Kitsu is renamed in AYON, and a folder renamed in AYON gets its Kitsu name back at the next synchronization of the entity.
+Only projects that are open in Kitsu are synchronized; a closed project is skipped. An entity that can't be synchronized, for example because its name isn't valid in AYON, is logged and skipped, without stopping the others.
+
+Deleting an entity in Kitsu deletes the matching folder or task in AYON, with its content, and deleting a person deletes the linked AYON user. Deleting a Kitsu project deletes the paired AYON project only when [Delete projects](settings.md#delete-projects) is on. Folder names come from Kitsu: a folder renamed in Kitsu is renamed in AYON, and a folder renamed in AYON gets its Kitsu name back at the next synchronization of the entity.
 
 ### Endpoints
 
@@ -151,7 +153,7 @@ Under `/api/addons/kitsu/<version>`:
 | `POST /remove` | Deletes AYON entities of deleted Kitsu entities; used by the service |
 | `GET /users` | Lists the AYON users with their Kitsu ids; used by the service |
 
-The endpoints are for managers.
+All endpoints need a signed-in manager.
 
 ### Events
 
@@ -164,7 +166,7 @@ Changes written by the synchronization emit the server's usual `entity.folder.*`
 
 ## Settings
 
-The server URL and login secrets are studio settings; the publish and sync settings can be overridden per project. All settings are described on the [settings page](settings.md).
+The server URL, the login secrets and the sync settings are read from the studio settings; the publish settings can be overridden per project. All settings are described on the [settings page](settings.md).
 
 <SettingLocation uri="ayon+settings://kitsu" scope="studio project" />
 

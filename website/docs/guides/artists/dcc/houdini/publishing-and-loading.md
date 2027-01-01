@@ -13,7 +13,7 @@ Most things you publish from Houdini go through a ROP. AYON creates it for you, 
 
 Say you've finished a simulation and lighting needs it.
 
-**Create the product.** Select the node you want to cache, for example the output null. You can use **Create...** as in the [Quick Start](index.md#quick-start), but the TAB menu is quicker: choose **PointCache (Abc)**, name the variant, for example `Main`, and click **Create**.
+**Create the product.** Select the node you want to cache, for example the output null. You can use **Create...** as in the [Quick Start](index.md#quick-start), but the TAB menu is quicker: choose **Create PointCache (Abc)**, name the variant, for example `Main`, and click **Ok**. In SOPs, that also adds a null for the output.
 
 AYON adds an Alembic ROP to `/out`, with the path and the frame range already filled in. Leave the path alone, and change anything else you'd normally change.
 
@@ -63,7 +63,7 @@ This is where there's no ROP to think about: **the node itself is what you share
 
 For an HDA, select the nodes and create a **Houdini Digital Asset (Hda)**. AYON turns your selection into an HDA and marks it with the green color and shape of a publish instance. Keep working on it and publish it when it's ready. Let AYON manage the definition, and don't change it yourself.
 
-A component builder in Solaris feels the same: you build the asset inside the node, create a **USD Component Builder LOPs** product for it, and publish that.
+A component builder in Solaris feels the same: you build the asset in its network, select the **Component Output** node, create a **USD Component Builder LOPs** product for it in **Create...**, and publish that.
 
 ## Load what others published
 

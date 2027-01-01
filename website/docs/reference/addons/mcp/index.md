@@ -1,25 +1,24 @@
 ---
 title: MCP server addon
 sidebar_label: Overview
-description: "The MCP server addon (mcp), not released yet: what it gives AI assistants through the Model Context Protocol, its requirements, connecting an assistant with an API key, the mcp service with its transports and configuration, and the MCP endpoint and tunnel it adds to the server."
+description: "The MCP server addon (mcp): what it gives AI assistants through the Model Context Protocol, its requirements, connecting an assistant with an API key, the mcp service with its transports and configuration, and the MCP endpoint and tunnel it adds to the server."
 addon: mcp
 addon_repo: ayon-mcp
 addon_category: production-tracking
-addon_version: 0.3.0
+addon_version: 0.5.0
 addon_surfaces: [services, server]
-addon_requires: {server: ">=1.17.0,<2.0.0"}
-addon_flags: [alpha, unreleased]
-verified: 2026-12-01
+addon_requires: {server: ">=1.17.8,<2.0.0"}
+addon_flags: []
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-mcp/tree/v0.3.0
+  - https://github.com/ynput/ayon-mcp/tree/0.5.0
 ---
 
 # MCP server addon
 
 <AddonInfo />
 
-:::danger Experimental
-The MCP server addon is experimental (alpha) and is **not recommended for production use**.
+:::danger Not recommended for production use
 
 - An AI assistant can call the wrong tool, or call the right tool with wrong arguments.
 - Write tools go through the AYON operations endpoint with the real permissions of the user the assistant acts as. A mistake can change or delete production data.
@@ -63,20 +62,20 @@ The service can reach assistants in three ways.
 | HTTP (streamable HTTP) | The service listens on port `8088` (`AYON_MCP_PORT`) at `/mcp`. Used for a standalone container or a service with `AYON_MCP_TRANSPORT=http`. | Each request must carry an `x-api-key` header. The key is validated against the AYON server and the call acts as the user of that key. |
 | Local (stdio) | The assistant starts the service as a local process (`python -m ayon_mcp.cli`, or the `scripts/start_local` scripts of the repository). | One API key from `AYON_API_KEY` or `--api-key`, used for all calls. |
 
-The transport of a containerized service is chosen by `AYON_MCP_TRANSPORT` (`http` or `tunnel`). When it is not set, a service run by the AYON Service Host (which sets `AYON_ADDON_NAME` and `AYON_SERVICE_NAME`) uses `tunnel` and anything else uses `http`.
+The transport of a containerized service is chosen by `AYON_MCP_TRANSPORT` (`http` or `tunnel`), which a service created on the Services page has set to `tunnel`. When it is not set, a service run by the AYON Service Host (which sets `AYON_ADDON_NAME` and `AYON_SERVICE_NAME`) uses `tunnel` and anything else uses `http`.
 
 #### Tunnel mode
 
 - The tunnel forwards plain HTTP and streams responses back chunk by chunk, so server-sent events are not buffered. Responses are flow controlled per request.
 - Only a service user can open the tunnel. A service with a non-service or wrong API key is rejected, logs why and retries about every 30 seconds.
-- The service and the addon check a tunnel protocol version when connecting, so the service must be of the same version as the addon.
+- The service and the addon check a tunnel protocol version when connecting, so the service is kept at the same version as the addon.
 - The credentials of the caller are not forwarded to the service. The service receives only the authenticated user name.
 - The MCP application runs stateless, so several service replicas can connect at once. A request is handled by a server worker holding a tunnel, or routed through Redis to the worker that holds one.
 - Each addon version has its own tunnels, so production and staging services don't mix. A service resolves its tunnel URL from `AYON_MCP_TUNNEL_URL`, then from `AYON_ADDON_NAME` and `AYON_ADDON_VERSION`, then from the `mcp` addon version in the production bundle.
 
 #### Configuration
 
-The service is configured by environment variables, set on the service on the AYON Services page. The package ignores environment values other than the image.
+The service is configured by environment variables, set on the service on the AYON Services page.
 
 | Variable | Meaning |
 |---|---|
@@ -96,7 +95,7 @@ The service is configured by environment variables, set on the service on the AY
 
 ### MCP endpoint and tunnel
 
-The server addon publishes the MCP endpoint on the AYON server. It authenticates every MCP request as a normal AYON request and forwards it to the `mcp` service through the tunnel; while no service is connected, the endpoint answers with HTTP 503. The addon has no settings and stores no data.
+The server addon publishes the MCP endpoint on the AYON server. It authenticates every MCP request as a normal AYON request and forwards it to the `mcp` service through the tunnel; while no service is connected, the endpoint answers with HTTP 503. An administrator who [acts as another user](../../web-ui/studio/users.md#act-as-a-user) can't use MCP in that session. The addon has no settings and stores no data.
 
 Assistants use the stable address `https://<ayon-server>/api/mcp`. The AYON server redirects it (HTTP 307) to the MCP endpoint of the addon version in the production bundle, so the client configuration survives addon updates; `?variant=staging` redirects to the staging bundle instead.
 

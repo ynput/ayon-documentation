@@ -10,7 +10,7 @@ addon_version: 0.2.3
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">1.3.0", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-equalizer/tree/0.2.3
   - https://github.com/ynput/ayon-equalizer/releases

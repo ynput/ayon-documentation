@@ -8,10 +8,10 @@ addon_repo: ayon-syncsketch
 addon_category: review-and-media-players
 addon_version: 0.4.1
 addon_surfaces: [frontend, services, server, settings]
-addon_requires: {core: ">=0.4.0"}
+addon_requires: {server: ">=1.15.9", core: ">=0.4.0"}
 addon_compatible: {review: ">=0.6.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-syncsketch/tree/0.4.1
   - https://github.com/ynput/ayon-syncsketch/releases
@@ -29,7 +29,6 @@ Release 0.4.0 replaced the earlier design of the SyncSketch addon (an ftrack syn
 
 ## Requirements
 
-- AYON server 1.15.9 or newer.
 - A SyncSketch account with an API key. The username and key are stored as AYON [secrets](../../web-ui/studio/secrets.md).
 - The SyncSketch projects to push to. The addon does not create SyncSketch projects.
 

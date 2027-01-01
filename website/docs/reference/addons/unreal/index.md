@@ -11,7 +11,7 @@ addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">1.10.0", core: ">=1.8.0"}
 addon_compatible: {ayon_maya: ">=0.2.13", ayon_deadline: ">=0.7.6"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-unreal/tree/0.4.1
   - https://github.com/ynput/ayon-unreal/releases

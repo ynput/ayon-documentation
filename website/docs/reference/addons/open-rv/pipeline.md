@@ -6,7 +6,7 @@ addon: openrv
 addon_repo: ayon-openrv
 addon_version: 1.2.7
 addon_flags: []
-verified: 2026-12-04
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-openrv/tree/1.2.7
 ---

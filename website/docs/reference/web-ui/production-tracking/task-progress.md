@@ -2,7 +2,7 @@
 title: Task progress
 sidebar_label: Task progress
 description: "The Task progress page of a project: a matrix of folders and task types with one task card per cell, the Done percentage and status bars per folder, expanded rows with thumbnails, editing statuses, assignees and priorities of many tasks at once, the slicer, search filters, context menus and keyboard shortcuts."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Shows how far each folder of a project is, as a matrix of folders and task types, and edits many tasks at once."
 ui_location: "Project tab row > Task progress"
 ui_url: "/projects/<project>/tasks"
@@ -27,13 +27,13 @@ The Task progress page shows the tasks of a project as a matrix: one row per fol
 
 ## Progress table
 
-The table stays empty with **Select a folder to begin.** until something is selected in the slicer.
+The table stays empty with **Select a folder to see its tasks** until something is selected in the slicer.
 
 ### Columns
 
 | Column | Contents |
 |---|---|
-| **Folder** | The folder name and thumbnail, pinned to the left and sortable. The arrow on the left expands or collapses the row. Clicking the name or thumbnail selects the folder and opens it in the details panel |
+| **Folder** | The folder name and thumbnail, pinned to the left and sortable. The arrow on the left expands or collapses the row. Clicking the name selects the folder and opens it in the details panel; clicking the thumbnail of a collapsed row expands it |
 | **Done** | The share of the folder's active tasks whose status has the **done** state, as a percentage. Sortable |
 | One column per task type | The task cards of that type, in the order of the task types in the project anatomy. Clicking the header sorts the rows by the task status. Columns can be resized |
 
@@ -85,7 +85,7 @@ Filter rules: several values in one filter match any of them; several filters mu
 - **Open details panel:** double-click a card, or **Show details** in its right-click menu. `Escape` hides the panel.
 - **Play reviewables:** `Spacebar` on a card or a folder opens it in the [web viewer](../web-viewer.md).
 - **Add to list:** right-click the selected cards and choose **Add to list**, see [Lists](lists.md).
-- **Column width:** right-click a task type header and choose **Reset column width**.
+- **Column width:** double-click the border of a task type column, or right-click its header and choose **Reset column width**, to go back to the default width.
 
 </Column>
 <Column>
@@ -101,7 +101,7 @@ The read restrictions of the user's access group limit which folders and tasks a
 
 These features need the [Power Pack](../../addons/power-pack/index.md) and a license.
 
-- **Slicer:** slice types other than **Hierarchy**, and split panels, see [Slicer](../slicer.md#power-features).
+- **Slicer:** slice types other than **Hierarchy**, see [Slicer](../slicer.md#power-features).
 - **Saved and shared views**, see [Views](../views.md#power-features).
 
 ## Related

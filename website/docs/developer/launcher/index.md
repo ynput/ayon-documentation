@@ -183,7 +183,7 @@ Each official launcher release is a standalone executable that comes with its ow
 | -- | -- |
 | Windows | `AYON-<version>-win-setup.exe` |
 | macOS | `AYON-<version>-macos.dmg`, for Apple silicon (`arm64`) since 1.5.0. Earlier releases were for Intel (`x86_64`) |
-| Linux | `AYON-<version>-linux-<distribution>.tar.gz`, for Ubuntu 20.04, Debian 11, Rocky Linux 8 and Rocky Linux 9 |
+| Linux | `AYON-<version>-linux-<distribution>.tar.gz`, for Ubuntu 20.04, Debian 12, Rocky Linux 8 and Rocky Linux 9. Before launcher 1.7.0, the Debian build was for Debian 11 |
 
 Linux builds are made in Docker, one per distribution: Rocky Linux is the choice for RHEL-compatible systems. The launcher follows the [VFX Reference Platform](https://vfxplatform.com/), and has no minimum hardware requirements: a computer that can run a DCC or render can run it.
 
@@ -235,6 +235,7 @@ AYON launcher provides the following environment variables for its subprocesses,
 | **AYON_SERVER_URL** | URL for the logged-in AYON Server. |
 | **AYON_API_KEY** | API key for the logged-in AYON Server. |
 | **AYON_DEFAULT_SETTINGS_VARIANT** | Variant used for settings. |
+| **AYON_SESSION_ID** | ID in the JSON logs that connects the records of a launcher process and the processes started from it. |
 
 <!-- | **AYON_USERNAME** | Set it to override system created username. | It can be used only for service API key and is used only for farm publishing. AYON launcher does not use it in any way, and does not set it.
 | **AYON_TMPDIR** | Set it to override default system temp directory. It supports `root` and `project` template keys, e.g. `{root[work]}/{project[name]}/temp`. |  ayon-core related, AYON launcher does not use it in any way, and does not set it. -->
@@ -266,6 +267,21 @@ Changing their values will alter where addons and dependency packages are stored
 | Environment Variable | Description |
 |--|--|
 | **AYON_AUTO_UPDATE** | `skip` starts without distributing updates; `block` stops with an error when updates are needed. |
+| **AYON_CA_FILE** | CA certificate file, or folder, for a server with a certificate signed by the studio's own certificate authority. It is trusted in addition to the default certificates. |
+| **AYON_CERT_FILE** | Client certificate file for the connection to the server. |
+
+#### Logging
+
+The launcher logs to the console. A log file and a [Vector](https://vector.dev) server can be added, for example to collect the logs of a farm. The Core addon reads the same variables.
+
+| Environment Variable | Description |
+|--|--|
+| **AYON_LOG_LEVEL** | Lowest level that is logged, as a name such as `DEBUG` or as a number. Default `INFO`. |
+| **AYON_LOG_TO_FILE** | `1` writes a log file per process into the `logs` folder of **AYON_LAUNCHER_LOCAL_DIR**, with one JSON object per line. |
+| **AYON_LOG_RETENTION_DAYS** | Days the log files are kept. Without it, the launcher keeps them for 1 day. |
+| **AYON_VECTOR_LOG_URL** | URL of an HTTP source of Vector, which gets the records as JSON. |
+| **AYON_LOG_CONSOLE_STYLE** | `ayon` (the default) or `structlog`, which also shows the fields of each record. |
+| **AYON_LOG_CONSOLE_TIME_FORMAT** | Format of the times in the console, as for Python's `strftime`. Default `%Y/%m/%d %H:%M:%S`. |
 
 ## Developer mode
 

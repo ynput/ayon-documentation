@@ -1,14 +1,14 @@
 ---
 title: MCP tools
 sidebar_label: MCP tools
-description: "The tools the MCP server addon, not released yet, gives AI assistants: curated tools for projects, entities, events, attributes and settings, the AYON REST API as tools, tools declared by other addons, the discovery tool surface with its confirmation for changes, and the guardrails and read-only mode."
+description: "The tools the MCP server addon gives AI assistants: curated tools for projects, entities, events, attributes and settings, the AYON REST API as tools, tools declared by other addons, the discovery tool surface with its confirmation for changes, and the guardrails and read-only mode."
 addon: mcp
 addon_repo: ayon-mcp
-addon_version: 0.3.0
-addon_flags: [alpha, unreleased]
-verified: 2026-12-01
+addon_version: 0.5.0
+addon_flags: []
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-mcp/tree/v0.3.0/services/mcp
+  - https://github.com/ynput/ayon-mcp/tree/0.5.0/services/mcp
 ---
 
 # MCP tools
@@ -21,7 +21,7 @@ The `mcp` service of the [MCP server addon](index.md) offers AI assistants three
 
 | Mode | `AYON_MCP_TOOL_EXPOSURE` | What the assistant sees |
 |---|---|---|
-| Discovery (default) | unset, or any value other than `direct` | Five tools: `list_ayon_tools`, `search_ayon_tools`, `get_ayon_tool_schema`, `get_ayon_tool_schemas` and `call_ayon_tool`. The assistant finds a tool, reads its schema and runs it with `call_ayon_tool`. This keeps the initial schema small. |
+| Discovery (default) | unset, or any value other than `direct` | Five tools: `list_ayon_tools`, `search_ayon_tools`, `get_ayon_tool_schema`, `get_ayon_tool_schemas` and `call_ayon_tool`. The assistant finds a tool, reads its schema and runs it with `call_ayon_tool`. This keeps the initial schema small. `list_ayon_tools` returns the tools in pages and says how many are left. |
 | Direct | `direct` | Every curated and REST tool is registered as an MCP tool. The guard chain, the `confirm_mutation` check and the addon tools of discovery mode do not apply. Read-only mode still does. |
 
 In discovery mode, a tool that changes data runs only when `call_ayon_tool` receives `confirm_mutation=true` (a top-level argument, next to `tool_name` and `arguments`). The server instructions tell the assistant to set it only after the user explicitly authorized the change. The assistant sets the flag, so it is a prompt to the model and not an authorization by the user.
@@ -94,7 +94,7 @@ Besides the curated tools, every operation of the AYON REST API is available as 
 - **Names**: a tool is named after the operation id of the endpoint. When a curated tool already has that name, the REST tool gets the `openapi_` prefix, for example `openapi_get_project`.
 - **Arguments**: path and query parameters and the fields of the request body are the arguments of the tool, with the types of the specification.
 - **Classification**: by HTTP method: `GET`, `HEAD` and `OPTIONS` read; `POST`, `PUT` and `PATCH` write; `DELETE` is destructive. A reviewed table overrides the method where it misleads: for example `POST /api/query` is a read and `POST /api/system/restart` is destructive. The batch operations endpoints of a project are destructive because a batch can contain deletions.
-- **Admin endpoints**: not registered unless `AYON_MCP_ADMIN_TOOLS` is enabled: secrets, authentication and sessions, the profile, user, API key and access management, `/api/system/`, services, addon migration, and uploads of addons, installers and dependency packages. Reads of these endpoints are hidden too.
+- **Admin endpoints**: not registered unless `AYON_MCP_ADMIN_TOOLS` is enabled: secrets, authentication and sessions, changes to the profile, user, API key and access management, `/api/system/`, services, the enrollment of event jobs, the first-run setup, addon removal and migration, and uploads of addons, installers and dependency packages. Reads of these endpoints are hidden too.
 - **Headers**: only the caller's credentials and the headers an operation declares are sent to AYON; other headers of the MCP client are dropped.
 
 `AYON_MCP_ENABLE_OPENAPI_TOOLS=false` turns the REST tools off.

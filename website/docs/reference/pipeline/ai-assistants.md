@@ -1,9 +1,9 @@
 ---
 title: AI assistants
 description: "What AI assistants connected to AYON through the MCP server addon are useful for to artists and TDs: finding assigned work and approved versions, reading notes, exploring the data model and settings, drafting scripts, bulk updates and data audits, and how permissions and confirmations keep changes under control."
-verified: 2026-11-18
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-mcp/tree/v0.3.0
+  - https://github.com/ynput/ayon-mcp/tree/0.5.0
   - https://github.com/ynput/ayon-mcp/blob/develop/services/mcp/ayon_mcp/instructions.py
   - https://github.com/ynput/ayon-mcp/blob/develop/services/mcp/ayon_mcp/tools/entities.py
   - https://github.com/ynput/ayon-mcp/blob/develop/services/mcp/ayon_mcp/tools/attributes.py
@@ -14,7 +14,7 @@ sources:
 
 An AI assistant such as Claude can work with AYON data when it is connected through the [MCP server addon](../addons/mcp/index.md), which exposes the AYON server through the Model Context Protocol (MCP). Artists and TDs then ask in plain language instead of clicking through pages or writing a query: what is assigned to them, which version of a shot is approved, how a project's data is set up, or which shots are missing a frame range. The assistant finds the right AYON operations, reads the data with the permissions of the person asking, and changes data only when that person asks for it and confirms. Producers use the same connection for reports, see [Ask an AI assistant connected to AYON](../../guides/production/report-on-the-production.md).
 
-The addon is experimental (alpha). Installing it, creating keys and configuring each assistant are described on the [addon page](../addons/mcp/index.md), which also lists its cautions.
+The addon is not recommended for production use yet. Installing it, creating keys and configuring each assistant are described on the [addon page](../addons/mcp/index.md), which also lists its cautions.
 
 <!-- screenshot: a chat in an AI assistant answering "what is assigned to me on wing_it?" with a list of tasks, their statuses and due dates read from AYON -->
 

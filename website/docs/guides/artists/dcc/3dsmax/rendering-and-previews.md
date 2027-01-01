@@ -11,7 +11,7 @@ A preview is quick and made on your machine. A render goes to the farm, and AYON
 
 ## Publish a render
 
-Set up the renderer and the render elements as usual. Then select the camera you want to render, open **AYON → Create** and choose **Render**.
+Set up the renderer and the render elements as usual. Save the scene, select the camera you want to render, open **AYON → Publish...** and choose **Render** on the **Create** tab.
 
 ![The render options](../assets/3dsmax/3dsmax-11.webp)
 

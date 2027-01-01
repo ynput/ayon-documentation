@@ -11,7 +11,7 @@ A comp is mostly about keeping up: lighting renders again, the plate gets a new 
 
 ## Load plates and renders
 
-Open **AYON → Load...**, right-click what you need and choose **Load Image Sequence**. Cameras, geometry and other Nuke scripts are loaded in the same way.
+Open **AYON → Load...**, right-click what you need and choose **Load Clip**. Cameras, geometry and other Nuke scripts are loaded in the same way.
 
 ![Loading a plate](assets/nuke-26.webp)
 
@@ -45,4 +45,4 @@ Is part of your script slow, but finished? Create a **Prerender** at that point.
 
 ## Take your script to another project
 
-**AYON → Push to Project** copies your script and everything it uses to another project, for example to a library. You choose the project, the folder and the task, and AYON tells you where it ended up.
+**AYON → Push to Project** copies your script and the files of its Read nodes to another project, for example to a library. You choose the project, the folder and the task, and AYON tells you where it ended up. In the copy, what you loaded is no longer connected to AYON, and other files, such as geometry and cameras, still point to the old project.

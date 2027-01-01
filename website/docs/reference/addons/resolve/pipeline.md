@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with DaVinci Resolve: the startup and where AYON stores its data, the AYON menu window, editorial publishing of shots, plates and audio, editorial packages, the workfile and the project database, loading media and timelines, color management and troubleshooting."
 addon: resolve
 addon_repo: ayon-resolve
-addon_version: 0.7.0
+addon_version: 0.8.0
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-resolve/tree/0.7.0
+  - https://github.com/ynput/ayon-resolve/tree/0.8.0
 ---
 
 # DaVinci Resolve pipeline
@@ -19,11 +19,11 @@ How AYON works in DaVinci Resolve: how the [Resolve addon](index.md) starts with
 
 ## How the integration works
 
-The AYON tools run in a separate Python process next to Resolve, through Resolve's external scripting API. Before Resolve starts, launch hooks set the paths of the scripting API (`RESOLVE_SCRIPT_API`, `RESOLVE_SCRIPT_LIB`), `PYTHONHOME`, `PYTHONPATH` and `PATH` from Resolve's default paths and the Python in `RESOLVE_PYTHON3_HOME`, and the AYON startup script in `AYON_RESOLVE_STARTUP_SCRIPT`. The launch fails when the `RESOLVE_PYTHON3_HOME` folder doesn't exist. When that Python has PySide6, the AYON tools use it. The startup script runs after Resolve launches, installs the AYON host, optionally opens the last workfile and optionally shows the AYON menu.
+The AYON tools run in a separate Python process next to Resolve, through Resolve's external scripting API. Before Resolve starts, launch hooks set the paths of the scripting API (`RESOLVE_SCRIPT_API`, `RESOLVE_SCRIPT_LIB`), `PYTHONHOME`, `PYTHONPATH` and `PATH` from the folder of the launched Resolve executable, so Resolve can be installed anywhere, and the Python in `RESOLVE_PYTHON3_HOME`, and the AYON startup script in `AYON_RESOLVE_STARTUP_SCRIPT`. The launch fails when the `RESOLVE_PYTHON3_HOME` folder doesn't exist. When that Python has PySide6, the AYON tools use it. The startup script runs after Resolve launches, installs the AYON host, optionally opens the last workfile and optionally shows the AYON menu.
 
 With **Check Resolve license version compatibility on start** in the [General](settings.md#general) settings, a launch hook reads the version and edition from Resolve's `ReadMe.html` and stops the launch of a free edition of Resolve 21 or newer, which has no external scripting. It does nothing when the version can't be read.
 
-The launch also copies the AYON utility scripts into Resolve's shared Fusion scripts folder, `Fusion/Scripts/Comp` (on Windows under `%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve`, on macOS under `/Library/Application Support/Blackmagic Design/DaVinci Resolve`, on Linux under `/opt/resolve`).
+The launch also copies the AYON utility scripts into Resolve's shared Fusion scripts folder, `Fusion/Scripts/Comp` (on Windows under `%PROGRAMDATA%\Blackmagic Design\DaVinci Resolve`, on macOS under `/Library/Application Support/Blackmagic Design/DaVinci Resolve`, on Linux in the install folder, `/opt/resolve` by default).
 
 :::caution The scripts folder is emptied at each launch
 Before copying its scripts, the launch removes everything in that `Comp` folder. Studio scripts kept there are deleted; put them in a folder listed in the `RESOLVE_UTILITY_SCRIPTS_SOURCE_DIR` environment variable of the Resolve application instead, and the launch copies them with the AYON scripts.
@@ -89,7 +89,7 @@ The option defaults come from the [Create Shot Clip](settings.md#create-shot-cli
 
 - **Selection**: **Use only clips with Chocolate clip color** (on by default).
 - **Shot Template Keywords**: the values of the keys `{folder}`, `{episode}`, `{sequence}`, `{track}` and `{shot}`. In `{shot}`, the `#` characters set the number of digits of a running number.
-- **Shot Hierarchy and Rename Settings**: **Shot Parent Hierarchy**, **Rename Shots/Clips**, **Rename Template**, **Count Sequence from** and **Stepping Number**. The templates use the keywords above and the tokens `{_sequence_}` (timeline name), `{_track_}` (track name), `{_clip_}` (clip name), `{_trackIndex_}` (track position from the bottom) and `{_clipIndex_}` (clip position from the left).
+- **Shot Hierarchy and Rename Settings**: **Shot Parent Hierarchy**, **Rename Shots/Clips**, **Rename Template**, **Count Sequence from** and **Stepping Number**. The templates use the keywords above and the tokens `{_sequence_}` (timeline name), `{_track_}` (track name), `{_clip_}` (clip name), `{_trackIndex_}` (track position from the bottom) and `{_clipIndex_}` (clip position from the left). With **Rename Shots/Clips** off, the shot is named after the clip, without the frame range and the extension of its media and with unsupported characters replaced: `plate.[1001-1100].exr` becomes `plate`, and `sh010.v2` becomes `sh010_v2`.
 - **Vertical Synchronization of Attributes**: **Enable Vertical Sync** and **Hero Track**. Clips stacked above the hero track clip share its shot name and attributes, and the hero clip drives the shot's length and resolution. Clips on other tracks can be shorter than the hero clip, not longer. With only a plate track and a review track, vertical sync isn't needed.
 - **Clip Publish Settings**: **Product Variant**, **Reviewable Source** (none, the clip's media, or a track), **Include audio**, **Source resolution** (the resolution of the source clip instead of the timeline) and the product type of plates and audio.
 - **Shot Attributes**: **Workfiles Start Frame**, **Handle Start (head)** and **Handle End (tail)**.

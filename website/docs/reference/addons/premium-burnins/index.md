@@ -11,7 +11,7 @@ addon_surfaces: [pipeline, settings]
 addon_requires: {core: ">=1.0.0"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-premium-burnins/tree/0.2.6
 ---
@@ -46,14 +46,14 @@ The addon's publish plugin, **Extract burnins (Premium)**, adds burnins to revie
 - **Which products**: the profile that matches the host, product base type, product name, task name and task type of the product is used. Without a matching profile, or with no burnin definitions in it, the product gets no premium burnins.
 - **Which representations**: only representations with the `burnin` tag, which the review output definitions of Core set. Files that FFmpeg can't read directly are converted first.
 - **Output**: each burnin definition of the profile makes one new representation, with the definition **Name** added to the file name. With more than one definition, the representation names also get the definition name. The representation without burnins is replaced.
-- **Frame range**: the frames including handles, unless the representation has the `no-handles` tag. With a slate, the range starts one frame earlier.
+- **Frame range**: the frames including handles, unless the representation has the `no-handles` tag. With a slate, only the `slate_` keys start one frame earlier.
 
 ### Burnin layout
 
 Each burnin definition has a **Top** and a **Bottom** bar. A bar has a height, as a ratio of the video height, and an ordered list of items:
 
-- **Text**: a text with optional template keys.
-- **Image**: an image file from a multiplatform path, scaled down when it is larger than the bar.
+- **Text**: a text with optional template keys. `\n` in the text starts a new line.
+- **Image**: an image file from a multiplatform path, scaled down when it is larger than its item. A file that doesn't exist is left out.
 - **Spacer**: empty space.
 
 Each item has a **Stretch** integer. The width of an item is its stretch divided by the sum of the stretch values of all items in the bar, so items with stretch 1, 2 and 1 take one quarter, one half and one quarter of the width. Text and image items take their style from the **Default Style Options** of the definition, or override it per item: alignment and margins, and for text the font color, size and file, a drop shadow and a text box behind the text. The shadow offsets are ratios of the font size, so the shadow scales with the output resolution; the text box doesn't move the text.
@@ -62,17 +62,17 @@ Each item has a **Stretch** integer. The width of an item is its stretch divided
 
 ### Template keys
 
-Text items are formatted with the data of the instance. Besides the keys of the anatomy data (for example `{yy}`, `{mm}`, `{dd}`, `{username}`, `{folder[name]}`, `{anatomy[version]}`), the addon adds:
-
+Text items are formatted with the data of the instance. Besides the keys of the anatomy data (for example `{yy}`, `{mm}`, `{dd}`, `{username}`, `{folder[name]}`, `{anatomy[version]}`), the addon adds the keys below. A key without a value is drawn as `N/A`, unless it is in an optional part of the text (`<...>`), which is left out.
 - `version`: the version number of the publish.
 - `comment`: the publish comment, only when it is filled.
-- `intent`: the label of the selected publish intent, or empty.
+- `intent`: the label of the selected publish intent. Empty with Core 1.11.0, which has no publish intent anymore.
 - `representation`: the name of the processed representation.
 - `camera_name`: the camera name of the representation, when it has one.
 - `frame_start`, `frame_end`, `duration`: the frame range and length (including handles unless `no-handles`).
 - `slate_frame_start`, `slate_frame_end`, `slate_duration`: the same values with the slate frame.
 - `current_frame`: the frame number of each frame, evaluated while rendering.
-- `timecode`: the running timecode, evaluated while rendering.
+- `resolution_width`, `resolution_height`, `fps`: the resolution and frame rate of the review media.
+- `timecode`: the running timecode, evaluated while rendering. Text after `{timecode}` or `{source_timecode}` in the same item isn't drawn.
 - `source_timecode`: the timecode from the metadata of the source video, when present.
 
 Host integrations can add keys of their own through the `burninDataMembers` data of the instance, for example camera data.

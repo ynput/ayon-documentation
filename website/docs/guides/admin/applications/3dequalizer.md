@@ -15,7 +15,7 @@ To use 3DEqualizer with AYON:
 
 1. [Add the 3DEqualizer addon to the production bundle](#add-the-3dequalizer-addon-to-the-production-bundle).
 2. [Set the 3DEqualizer versions in the Applications addon](#set-the-3dequalizer-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer 3DEqualizer](#choose-the-tasks-that-offer-3dequalizer) in the Applications Filters.
+3. [Choose the tasks that offer 3DEqualizer](#choose-the-tasks-that-offer-3dequalizer) in the Applications Filters. By default, every task does.
 4. [Check PySide in 3DEqualizer's Python](#check-pyside-in-3dequalizers-python). A launch hook installs it when it's missing, except PySide6 on Windows.
 
 ## Add the 3DEqualizer addon to the production bundle
@@ -61,7 +61,7 @@ To add a version, for example 3DEqualizer 8.0:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 The launch hook finds 3DE's Python from this path, so it has to lead to `3DE4` itself. When it leads to a wrapper script, set `TDE4_ROOT` to the 3DE installation folder in the environment of the variant. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -69,7 +69,7 @@ The launch hook finds 3DE's Python from this path, so it has to lead to `3DE4` i
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the 3DEqualizer variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use 3DEqualizer. 3DEqualizer isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the 3DEqualizer variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use 3DEqualizer. Without a matching profile, 3DEqualizer isn't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Check PySide in 3DEqualizer's Python
 

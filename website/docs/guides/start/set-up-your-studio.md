@@ -19,7 +19,7 @@ Pressing a key twice works everywhere: `H` for Home, `P` for project settings, `
 
 ## 2. Bring in your team
 
-On the **Users** page, click **Add New User** for each person. For now, you only need to choose between two kinds:
+On the **Users** page, click **Add new user** for each person. For now, you only need to choose between two kinds:
 
 - **Manager** for producers and leads. They see every project.
 - **User** for artists. They only see the projects you give them.

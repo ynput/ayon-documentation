@@ -2,7 +2,7 @@
 title: Studio configuration
 sidebar_label: Studio configuration
 description: "The Studio Settings space of the AYON web app: how it opens, its tabs (Global, Addons, Bundles, Studio settings, Site settings, Anatomy presets, Attributes, Users, Permissions, Secrets and addon tabs), which role sees each tab, and the help button of the tab row."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Configures the whole server: the server itself, addons, bundles, studio settings, anatomy presets, attributes, users, access groups and secrets."
 ui_location: "App menu > Studio Settings"
 ui_url: /settings/studio

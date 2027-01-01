@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Deadline addon with their default values: Deadline servers, render job profiles, publish job, host-specific submission options, validators and site settings."
 addon: deadline
 addon_repo: ayon-deadline
-addon_version: 0.8.0
+addon_version: 0.8.2
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-deadline/tree/0.8.0/server/settings
+  - https://github.com/ynput/ayon-deadline/tree/0.8.2/server/settings
 ---
 
 # Deadline addon settings
@@ -195,7 +195,7 @@ Initial state of the publish job: **Active** or **Suspended**. A suspended publi
 </Setting>
 <Setting name="Use Published scene" default="Enabled">
 
-Renders the published workfile instead of the current one.
+Renders the published workfile instead of the current one. Houdini renders and scenes published on the farm always use the work file, Harmony always uses the published one.
 
 </Setting>
 <Setting name="Use Asset dependencies" default="Disabled">
@@ -205,7 +205,7 @@ Adds asset dependencies to the job. A profile added in the editor starts with it
 </Setting>
 <Setting name="Workfile Dependency" default="Enabled">
 
-The job waits for the workfile to exist.
+Has no effect in 0.8.2: no submission reads it.
 
 </Setting>
 <Setting name="Additional JobInfo data" default="Empty">
@@ -254,7 +254,7 @@ Pool of the publish job.
 </Setting>
 <Setting name="Department" default="Empty">
 
-Department of the publish job.
+Department of the publish job when the render job has none; otherwise the publish job gets the department of the render job.
 
 </Setting>
 <Setting name="Skip integration of representation with ext" default="Empty list">
@@ -389,7 +389,7 @@ Checks the frame token of the output paths of USD renders submitted from Houdini
 
 <SettingLocation uri="ayon+settings://deadline/publish/MayaSubmitDeadline" scope="studio project" />
 
-Options of the Maya render jobs. Tile jobs use the job parameters of the matching [render job profile](#render-job-settings), with **Tile Priority** as the priority.
+Options of the Maya render jobs. Tile jobs use the job parameters of the matching [render job profile](#render-job-settings); **Tile Priority** is only for the jobs that assemble the tiles.
 
 <!-- screenshot: settings editor, Maya -->
 
@@ -401,7 +401,7 @@ Submits the scene with its references imported.
 </Setting>
 <Setting name="Tile Priority" default="50">
 
-Priority of the tile jobs.
+Default priority of the tile assembly jobs. The artist can change it in the Publisher (**Tile Assembler Priority**).
 
 </Setting>
 <Setting name="Tile Assembler Plugin" default="DraftTileAssembler">
@@ -411,13 +411,13 @@ Deadline plugin that assembles the tiles. The only option is **Draft Tile Assemb
 </Setting>
 <Setting name="Scene patches" default="Empty list">
 
-Lines added to the submitted scene. Patch names must be unique.
+Lines added to the published scene before it is submitted. They need **Use Published scene** and a Maya ASCII (`.ma`) scene. Patch names must be unique.
 
 <Settings>
 <Setting name="Patch name" />
 <Setting name="Patch regex">
 
-Regular expression that finds the place to patch.
+Regular expression, matched from the start of each line of the scene. The patch line is added after every matching line.
 
 </Setting>
 <Setting name="Patch line">

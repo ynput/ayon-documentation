@@ -6,15 +6,15 @@ description: "The AYON Batch delivery addon: what it needs, the Batch Delivery S
 addon: batchdelivery
 addon_repo: ayon-batch-delivery
 addon_category: pipeline-features
-addon_version: 0.5.0
+addon_version: 0.5.1
 addon_surfaces: [frontend, pipeline, services, server, settings]
-addon_requires: {core: ">=1.9.11", ayon_third_party: ">=1.1.0", applications: ">=1.1.0", deadline: ">=0.5.10", nuke: ">=0.3.4"}
+addon_requires: {server: ">=1.8.0,<2.0.0", launcher: ">=1.3.0", core: ">=1.9.11", ayon_third_party: ">=1.1.0", applications: ">=1.1.0", deadline: ">=0.5.10", nuke: ">=0.3.4"}
 addon_compatible: {ftrack: ">1.2.0", hiero: ">=0.5.2"}
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-batch-delivery/tree/0.5.0
+  - https://github.com/ynput/ayon-batch-delivery/tree/0.5.1
 ---
 
 # Batch delivery addon
@@ -25,7 +25,6 @@ The Batch delivery addon prepares published versions for hand-off to clients and
 
 ## Requirements
 
-- AYON server 1.8.0 or newer and AYON launcher 1.3.0 or newer.
 - A Deadline farm, set up in the [Deadline addon](../deadline/index.md). The farm processing is Deadline only; the Deadline addon gives the connection to the Deadline web service, and the Nuke and Applications addons give the Nuke executable the farm job starts.
 - The `DeadlineSubmitter` service running, see [Services](#services).
 - A delivery template in the [project anatomy](../../web-ui/project/anatomy.md) for the delivery presets.

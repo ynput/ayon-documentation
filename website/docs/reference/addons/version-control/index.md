@@ -13,7 +13,7 @@ addon_requires: {core: ">=0.4.0"}
 addon_flags: []
 addon_archived: true
 addon_last_push: 2026-02-17
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-version-control/tree/0.1.1
 ---

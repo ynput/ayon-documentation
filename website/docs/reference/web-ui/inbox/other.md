@@ -1,7 +1,7 @@
 ---
 title: Other
 description: "The Other tab of the AYON inbox: every status change that reaches the user, and activity on tasks, versions and folders the user is related to as assignee or author without watching them; its unread count, and why it never notifies."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "Status changes and activity on entities the user is related to without watching them. Does not notify."
 ui_location: "Inbox > Other"
 ui_url: /inbox/other

@@ -11,7 +11,7 @@ addon_surfaces: [pipeline, settings]
 addon_requires: {applications: ">=1.4.0", core: ">=1.5.3"}
 addon_compatible: {deadline: ">=0.3.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-usd/tree/0.1.9
   - https://github.com/ynput/ayon-usd/releases

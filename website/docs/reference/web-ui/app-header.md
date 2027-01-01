@@ -1,7 +1,7 @@
 ---
 title: App header
 description: "The App header of the AYON web app, at the top of every page: the project menu, Home, the URI bar, the launcher and pipeline prompts, the bundle mode selector, items added by addons, the Help, Inbox, App and User buttons and menus, the dark, light and system themes, the page tabs below it, the keyboard shortcuts, and opening ayon+entity and ayon+settings URIs from the URI bar."
-verified: 2026-11-24
+verified: 2026-12-31
 ui_purpose: "The header at the top of every page: opens projects, Home, the menus and the inbox, and shows where the user is as a URI that can be copied or typed."
 ui_location: "At the top of every page of the web app"
 ui_access: "Everyone; the entries depend on the user's role"
@@ -52,7 +52,7 @@ The URI bar in the middle of the App header shows the current location, for exam
 | Chat | Opens the support chat once it has loaded. A dot shows unread messages. | Everyone except guests |
 | **Help** (question mark) | Opens the [Help menu](#help-menu). | Everyone except guests |
 | **Inbox** | Opens the [Inbox](inbox/important.md). A dot shows unread important messages. | Everyone except guests |
-| **App** (grid icon) | Opens the [App menu](#app-menu). A dot shows that the server needs a restart. | Everyone except guests |
+| **App** (grid icon) | Opens the [App menu](#app-menu). A dot shows that a needed server restart was snoozed. | Everyone except guests |
 | **User** (avatar) | Opens the [User menu](#user-menu). | Everyone |
 
 ### App menu
@@ -60,7 +60,7 @@ The URI bar in the middle of the App header shows the current location, for exam
 <Columns widths="55 45">
 <Column>
 
-The App menu opens the settings and system pages. Its footer shows the server version, for example `1.17.4+202611111351`: the server version and the build of the web app. Admins also see the [Ynput Cloud](../ynput-cloud/index.md) connection below the menu.
+The App menu opens the settings and system pages. Its footer shows the server version, such as `1.18.3`, followed by the build of the web app. Admins also see the [Ynput Cloud](../ynput-cloud/index.md) connection below the menu.
 
 | Entry | Opens | Shown to |
 |---|---|---|
@@ -136,16 +136,16 @@ To change the theme, open the User menu and pick **Dark**, **Light** or **System
 
 ### Page tabs
 
-Most pages have a row of tabs below the App header. The open tab is underlined and set in bold. Addons can add tabs to Home and to the project pages, so the tabs differ between servers.
+Most pages have a row of tabs below the App header. The open tab is underlined and set in bold. Addons can add tabs to Home and to the project pages, so the tabs differ between servers. When the tabs do not fit, an arrow button at the end of the row scrolls them (**More tabs**, **Previous tabs**).
 
 ![The Home tabs Tasks, Projects, Plan and Resources, with Tasks underlined as the open tab](assets/app-header/page-tabs.webp)
 
 | Area | Tabs |
 |---|---|
 | [Home](home/index.md) | **Tasks**, **Projects**, plus addon pages |
-| Project | **Overview**, **Task progress**, **Browser** (when enabled), **Products**, **Lists**, **Review**, **Reports**, **Workfiles**, plus addon pages. Shown to users, managers and admins. |
+| Project | **Overview**, **Task progress**, **Browser** (when enabled), **Products**, **Lists**, **Review**, **Schedule**, **Reports**, **Workfiles**, plus addon pages. Shown to users, managers and admins. |
 | [Project settings](project/index.md) | **Anatomy**, **Project settings**, **Project permissions** (managers), **Project access**, **Site settings**, **Roots**, **Teams** (managers) |
-| [Studio settings](studio/index.md) | **Global** (admins), **Addons**, **Bundles**, **Studio settings**, **Site settings**, **Anatomy presets**, **Attributes**, **Users**, **Permissions**, **Secrets**, plus a tab for each addon in the production bundle that has a settings page. All except **Site settings** need the manager role. |
+| [Studio settings](studio/index.md) | **Global**, **Addons** and **Bundles** (admins), **Studio settings**, **Site settings**, **Anatomy presets**, **Attributes**, **Users**, **Permissions**, **Secrets**, plus a tab for each addon in the production bundle that has a settings page. All except **Site settings** need the manager role. |
 | [Inbox](inbox/index.md) | **Important**, **Other**, **Cleared** |
 | [Account](account/index.md) | **Profile**, **Sessions**, **Launchers** |
 

@@ -7,7 +7,7 @@ addon_repo: ayon-reports
 addon_version: 1.0.0
 addon_flags: [licensed, beta]
 addon_private: true
-verified: 2026-11-29
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-reports/tree/1.0.0/server/settings.py
 ---

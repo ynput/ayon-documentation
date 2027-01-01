@@ -6,13 +6,13 @@ description: "The AYON integration for Blender: requirements, the products Blend
 addon: blender
 addon_repo: ayon-blender
 addon_category: 3d-applications
-addon_version: 1.1.13
+addon_version: 1.1.14
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.9.9"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-blender/tree/1.1.13
+  - https://github.com/ynput/ayon-blender/tree/1.1.14
   - https://github.com/ynput/ayon-blender/releases
 ---
 

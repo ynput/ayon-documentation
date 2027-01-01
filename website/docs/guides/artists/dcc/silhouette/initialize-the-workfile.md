@@ -24,4 +24,4 @@ Save the project, and ask your admin to add it to the Silhouette settings. From 
 Two things to know:
 
 - A placeholder can load **several plates**, but only the last one stays connected. Use one placeholder for each input that matters.
-- **Create placeholders don't work here yet.** Put a real product in the template instead. After building, select your products in the Publisher and set them to the right shot.
+- **A create placeholder** adds the product, but doesn't connect its node to anything. It's easier to put a real product in the template instead. After building, select your products in the Publisher and set them to the right shot.

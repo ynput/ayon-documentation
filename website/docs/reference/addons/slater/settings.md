@@ -4,12 +4,12 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Slater addon with their default values: fonts, slate working space and the Extract Slates profiles."
 addon: slater
 addon_repo: ayon-slater
-addon_version: 1.0.7
+addon_version: 1.0.8
 addon_flags: [licensed, power-feature]
 addon_private: true
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-slater/tree/1.0.7/server/settings
+  - https://github.com/ynput/ayon-slater/tree/1.0.8/server/settings
 ---
 
 # Slater addon settings

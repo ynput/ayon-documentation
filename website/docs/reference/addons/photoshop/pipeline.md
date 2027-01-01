@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Adobe Photoshop: the launch and the AYON extension, the AYON panel, workfiles in PSD and PSB, the image, review and workfile products, what a publish does, remote publishing, loading and color management."
 addon: photoshop
 addon_repo: ayon-photoshop
-addon_version: 0.4.11
+addon_version: 0.5.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-photoshop/tree/0.4.11
+  - https://github.com/ynput/ayon-photoshop/tree/0.5.1
 ---
 
 # Photoshop pipeline
@@ -81,16 +81,16 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 
 ### What a publish does
 
-- **Collect**: the installed extension version (**Collect extension version**, optional; an extension too old to report its version stops the publish), the layer data of the images, the current document, the review data, and the review family of instances marked for review. **Collect Version**, off by default, gives images, reviews and the workfile the version of the next published workfile.
+- **Collect**: the installed extension version (**Collect extension version**, optional; an extension of another version than the one in the addon stops the publish), the layer data of the images, the current document, the review data, and the review family of instances marked for review. **Collect Version**, off by default, gives images, reviews and the workfile the version of the next published workfile.
 - **Validate**: the checks in [Validators](#validators). Core's [shared validators](../core/pipeline.md#shared-validators) run as well.
 - **Extract**: see [Extractors](#extractors).
 - **Integrate**: after a successful publish, **Increment Workfile**, which is optional, saves the workfile as the next version.
 
 ### Extractors
 
-- **Extract Image** (`image`): one file per instance and per configured format: `png`, `jpg`, `tga`, `tif` or `exr`. The document's color profile is remapped to an OCIO colorspace and stored with the representation, see [Color management](#color-management).
+- **Extract Image** (`image`): one file per instance and per configured format: `png`, `jpg`, `tga`, `tif` or `exr`. An `exr` has one merged layer of the visible content. The document's color profile is remapped to an OCIO colorspace and stored with the representation, see [Color management](#color-management).
 - **Extract Layers** (`image`, not the flatten image; off by default): a copy of the document that holds only the instance's layers, saved as `psd`, or `psb` for a document that doesn't fit the PSD format.
-- **Extract Sources for Review** (`review`, and `image` with a separate review): a flattened `jpg`, downscaled to the [Max Review Source Dimension](settings.md#extractors) on its longest side, that the core review extraction turns into the review; or an image sequence of all images when that option is on.
+- **Extract Sources for Review** (`review`, and `image` with a separate review): a flattened `jpg`, downscaled to the [Max Review Source Dimension](settings.md#extractors) on its longest side, that the core review extraction turns into the review; or an image sequence of all images when that option is on. The review of an image is made from the extracted image itself, unless the document is larger than that dimension.
 - **Extract Save Scene** (`workfile`): saves the document before the workfile is published, following the PSD to PSB switch of large documents.
 
 ### Validators
@@ -121,11 +121,11 @@ Products are loaded with the [Loader](../../pipeline/loader.md) (**Load...** in 
 
 ### Scene Inventory
 
-The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the AYON panel) lists the layers loaded with **Load image** and **Load reference**, to update or switch them.
+The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the AYON panel) lists the layers loaded with **Load image** and **Load reference**, to update or switch them. A warning is shown when Photoshop starts with a document that has outdated loaded images.
 
 ## Workfiles
 
-Workfiles are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel), which names and places them by the project's templates. <kbd>Ctrl</kbd>+<kbd>S</kbd> still saves the current workfile.
+Workfiles are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel), which names and places them by the project's templates. Each document keeps the project, folder and task it was opened or saved in. With a **Task in-use notification** profile of the [Power Pack](../power-pack/index.md), Photoshop tells the artist when somebody else is working on the same task. Every open document marks its own task as in use. <kbd>Ctrl</kbd>+<kbd>S</kbd> still saves the current workfile.
 
 ### PSD and PSB
 
@@ -148,7 +148,7 @@ When enabled in the [OCIO config](settings.md#ocio-config) settings, Photoshop f
 
 - **The AYON panel is missing**: the extension isn't installed. Turn on **Install AYON Extension** in the [General](settings.md#general) settings, or install `extension.zxp` by hand with an extension manager such as Anastasiy's Extension Manager or ZXPInstaller. The file is in the addon folder of the launcher's user data: `ayon_photoshop/api/extension.zxp` in `%LOCALAPPDATA%\Ynput\AYON\addons\photoshop_<version>` on Windows, `~/Library/Application Support/Ynput/AYON/addons/photoshop_<version>` on macOS and `~/.local/share/Ynput/AYON/addons/photoshop_<version>` on Linux.
 - **The panel shows Not connected to Photoshop.**: Photoshop wasn't started from the launcher, or the AYON process stopped. Start Photoshop from the launcher again.
-- **Collect extension version fails**: the installed extension is too old to report its version. Install the bundled extension again.
+- **Collect extension version fails**: the installed extension has another version than the one in the addon. With **Install AYON Extension** on, close Photoshop and start it from the launcher again; otherwise install the bundled extension by hand.
 
 ## Related
 

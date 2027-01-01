@@ -2,7 +2,7 @@
 title: Set up the workstations for AYON
 sidebar_label: "3. Workstations"
 description: "Setting up artist workstations and render nodes for AYON: site IDs, root paths per machine, DCC application paths, AYON launcher installs and folders, shared site IDs on render nodes, and remote artists."
-verified: 2026-11-03
+verified: 2026-12-31
 sources:
   - https://community.ynput.io/t/use-shared-location-for-ayon-launcher-and-addons/1175
   - https://github.com/ynput/ayon-launcher/blob/develop/common/ayon_common/utils.py
@@ -26,6 +26,8 @@ To open applications and publish from AYON on a workstation:
 
 The launcher is downloaded from the AYON server, and every AYON tool reads and writes the data of the studio through it. So the workstation has to reach the address of the server, in the studio and from outside.
 
+When the certificate of the server is signed by the studio's own certificate authority, set the environment variable `AYON_CA_FILE` on the workstation to the CA certificate file, before the launcher starts. It needs launcher 1.7.0 or newer.
+
 ## Install the applications where AYON finds them
 
 The application settings hold one list of executable paths per application and operating system, for the whole studio. There is no override per machine. A studio therefore keeps applications in their **default install location**, or in a **location agreed across the studio**, so that the same settings fit every machine. Several paths can be listed for one application. At launch, they are checked in the order of the list, and the application starts from the first path that exists on the machine.
@@ -46,7 +48,7 @@ The official AYON launcher releases are made for:
 
 - **Windows:** `win-setup.exe`
 - **macOS:** `.dmg`, for Apple silicon (M1 or newer) since launcher 1.5.0, with a dependency package built for `arm64` as well. A bundle has one launcher and one dependency package for macOS, so a studio with Intel Macs uses Intel builds on all its Macs, see [Intel and Apple silicon Macs](../../../developer/launcher/index.md#intel-and-apple-silicon-macs).
-- **Linux:** `.tar.gz` for Ubuntu 20.04, Debian 11, Rocky Linux 8 and Rocky Linux 9. Rocky Linux is the choice for RHEL-compatible distributions.
+- **Linux:** `.tar.gz` for Ubuntu 20.04, Debian 12, Rocky Linux 8 and Rocky Linux 9. Rocky Linux is the choice for RHEL-compatible distributions.
 
 :::
 

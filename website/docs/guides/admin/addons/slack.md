@@ -56,7 +56,7 @@ A profile chooses the publishes, and its **Messages to channels** what is sent. 
 
 **Upload thumbnail** and **Upload review** add the image and the movie. The publish waits for the upload. A review larger than **Upload review maximum file size (MB)**, 50 by default, isn't uploaded; `{review_filepath}` in the message gives its path instead.
 
-To notify a person or a group, write `@` and their Slack name in the message. When several profiles match, the most specific one is used. See [Notification to Slack](../../../reference/addons/slack/settings.md#notification-to-slack).
+To notify a person or a group, write `@` and their Slack name in the message. The app needs the bot scopes `users:read` and `usergroups:read` for this, which aren't in the manifest: add them in the settings of the Slack app, under **OAuth & Permissions**, and install the app again. Without them, the name stays plain text. When several profiles match, the most specific one is used. See [Notification to Slack](../../../reference/addons/slack/settings.md#notification-to-slack).
 
 ## Add the Slack app to private channels
 

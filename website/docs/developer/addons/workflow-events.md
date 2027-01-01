@@ -156,9 +156,9 @@ Event-triggered workflow demos are available in the
 [`ayon-workflow-nodes` repository](https://github.com/ynput/ayon-workflow-nodes/tree/develop/demo/workflow_from_events).
 They also ship with the addon. By default, you can find them at:
 
-- Windows: `C:\Users\YOUR_USER\AppData\Local\Ynput\AYON\addons\workflow_X.X.X\ayon_workflow\demo\workflow_from_events`
-- Linux: `~/.local/share/Ynput/AYON/addons/workflow_X.X.X/ayon_workflow/demo/workflow_from_events`
-- macOS: `~/Library/Application Support/Ynput/AYON/addons/workflow_X.X.X/ayon_workflow/demo/workflow_from_events`
+- Windows: `C:\Users\YOUR_USER\AppData\Local\Ynput\AYON\addons\workflow_X.X.X\ayon_workflow\plugins\demo\workflow_from_events`
+- Linux: `~/.local/share/AYON/addons/workflow_X.X.X/ayon_workflow/plugins/demo/workflow_from_events`
+- macOS: `~/Library/Application Support/AYON/addons/workflow_X.X.X/ayon_workflow/plugins/demo/workflow_from_events`
 
 | File | Trigger node | What it does |
 | --- | --- | --- |

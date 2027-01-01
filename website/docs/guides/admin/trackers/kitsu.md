@@ -36,11 +36,11 @@ Don't use `localhost` when Kitsu runs on the same machine as AYON. The AYON serv
 
 On the [Services](../../../reference/web-ui/services.md) page (press `V` twice), click **New service** and create the service `processor` of the **Kitsu** addon, with the addon version of the production bundle. It runs on an [AYON Service Host](../set-up-ayon/service-host.md).
 
-It runs a full sync of the paired projects when it starts, and then follows the changes in Kitsu.
+It runs a full sync of the paired projects when it starts, and then follows the changes in Kitsu. Projects that are closed in Kitsu are skipped.
 
 ## Pair the Kitsu projects with AYON
 
-Restart the AYON server after the first setup, and open the **Kitsu** tab in the studio settings. It lists the Kitsu projects.
+Open the **Kitsu** tab in the studio settings. It lists the Kitsu projects. The AYON server keeps its connection to Kitsu, so restart it when you change the Kitsu server or the account later.
 
 ![The Kitsu page](../../../reference/addons/kitsu/assets/kitsu-tab.webp)
 
@@ -54,13 +54,13 @@ Each artist signs in once, with **Kitsu Connect** in the tray menu of the AYON l
 
 ## Sync the Kitsu users
 
-<SettingLocation uri="ayon+settings://kitsu/sync_settings/sync_users" scope="studio project" />
+<SettingLocation uri="ayon+settings://kitsu/sync_settings/sync_users" scope="studio" />
 
 With **Enabled** on, AYON creates a user for each person in Kitsu, named `first.last`. Set **Default Password** first: every new user gets it, and has to change it in AYON. The access group and the role of the new users are in [Sync users](../../../reference/addons/kitsu/settings.md#sync-users).
 
 ## Change shots and tasks in Kitsu, not in AYON
 
-The sync goes from Kitsu to AYON only. A folder renamed in AYON gets its Kitsu name back at the next sync, and deleting a shot in Kitsu deletes its folder in AYON, with its content. Only publishing writes to Kitsu.
+The sync goes from Kitsu to AYON only. A folder renamed in AYON gets its Kitsu name back at the next sync, and deleting a shot in Kitsu deletes its folder in AYON, with its content. Assets that were moved in AYON go back into the folder of their Kitsu asset type, unless [Reparent existing assets](../../../reference/addons/kitsu/settings.md#reparent-existing-assets) is off. Only publishing writes to Kitsu.
 
 ## Learn more
 

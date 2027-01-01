@@ -1,7 +1,7 @@
 ---
 title: Editorial publishing
 description: "How AYON turns an edit into a project: shots with their hierarchy, frame ranges and handles created from a timeline or an edit file, with plates, audio and review media published into them, from Hiero, DaVinci Resolve, Flame or the Tray Publisher."
-verified: 2026-11-18
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/collect_hierarchy.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/extract_hierarchy_to_ayon.py
@@ -62,7 +62,7 @@ flowchart TB
 
 ## Publishing from a timeline: Hiero, Resolve and Flame
 
-The three timeline hosts share one way of working. The artist selects the clips of the cut and runs **Create Publishable Clip** from the Publisher. The creator stores its data on each clip, in a tag in Hiero and a marker in Resolve and Flame, so the same clips can be republished after the edit changes. Its options are the same in all three hosts, and their defaults come from the addon settings ([Hiero](../addons/hiero/settings.md#create-shot-clip), [Resolve](../addons/resolve/settings.md#create-shot-clip), [Flame](../addons/flame/settings.md#create-shot-clip)).
+The three timeline hosts share one way of working. The artist selects the clips of the cut (in Resolve, gives them the clip color `Chocolate`) and runs **Create Publishable Clip** from the Publisher. The creator stores its data on each clip, in a tag in Hiero and a marker in Resolve and Flame, so the same clips can be republished after the edit changes. Its main options are the same in all three hosts, and their defaults come from the addon settings ([Hiero](../addons/hiero/settings.md#create-shot-clip), [Resolve](../addons/resolve/settings.md#create-shot-clip), [Flame](../addons/flame/settings.md#create-shot-clip)).
 
 ### Shot hierarchy and naming
 
@@ -70,13 +70,13 @@ The shot name and its parents are built from templates and keywords:
 
 - The keywords `{folder}`, `{episode}`, `{sequence}`, `{track}` and `{shot}` have values set in the creator, for example `shots`, `ep01`, `sq01`. The values can use tokens from the timeline: `{_sequence_}` (the timeline name), `{_track_}` (the track name) and `{_clip_}` (the clip name).
 - **Shot Parent Hierarchy** (default `{folder}/{sequence}`) gives the parent folders of each shot. Each keyword becomes a folder of the matching folder type, so `shots/sq01` is a `Folder` with a `Sequence` inside, and the shot is created below it.
-- With **Rename clips**, the **Clip Name Template** (for example `{sequence}{shot}`) names the shot. Hashes in the `{shot}` value become a running number that starts at **Count sequence from** and grows by **Stepping number**, so the defaults produce `sh010`, `sh020`, `sh030` and so on, in the order of the clips on the timeline. Without renaming, the clip name is the shot name.
+- With **Rename clips**, the **Clip Name Template** (for example `{sequence}{shot}`) names the shot. Hashes in the `{shot}` value become a running number that starts at **Count sequence from** and grows by **Stepping number**, so its defaults produce `sh010`, `sh020`, `sh030` and so on, in the order of the clips on the timeline. Without renaming, the clip name is the shot name.
 
 The product names follow the [product name profiles](naming-conventions.md#product-naming). The plate variant can be taken from the track name, so a timeline with tracks `main` and `bg` publishes `plateMain` and `plateBg` into each shot.
 
 ### Vertical sync
 
-With **vertical sync**, one shot gets several plates: the clip on the **hero track** defines the shot (name, range, resolution), and the clips stacked above or below it on other tracks publish as further plates of the same shot, with their track name as variant. A stacked clip must fall completely within the frame range of the hero clip: it can be shorter, but not start earlier or end later. Only clips selected when the creator runs are published, each as its own plate product, and only the hero clip makes a review. It suits a background plate, a clean plate or reference footage cut in under the main plate.
+With **vertical sync**, one shot gets several plates: the clip on the **hero track** defines the shot (name, range, resolution), and the clips stacked above or below it on other tracks publish as further plates of the same shot, with their track name as variant. A stacked clip must fall completely within the frame range of the hero clip: it can be shorter, but not start earlier or end later. Only clips selected when the creator runs are published, each as its own plate product, and only the hero clip makes a review, except in Hiero with the **Review track regex pattern**, which finds a review track for each plate track by its name. It suits a background plate, a clean plate or reference footage cut in under the main plate.
 
 ### Review track
 
@@ -88,8 +88,8 @@ The review movie of a shot is made from the media chosen as **Reviewable Source*
 |---|---|---|---|
 | Data stored on the clip as | Tag | Marker | Marker |
 | Tasks of the new shots | Task tags on the clips (default tags are created at startup) | None: the shots are created without tasks | **Add tasks** in the [Collect Shot instances](../addons/flame/settings.md#collect-shot-instances) settings (default `compositing`), optionally with a batch group per task |
-| Plate media | Published from the source media | Can be rendered as intermediates by the render queue, by profiles in the addon settings | Transcoded with export presets, by profiles in the addon settings |
-| Host extras | Soft effects of a clip published as `effect` products, loadable in Nuke to recreate the look | | **Plate Reel Clip** for clips in the Media Panel |
+| Plate media | Published from the source media, or rendered by Hiero, by profiles in the addon settings | Can be rendered as intermediates by the render queue, by profiles in the addon settings | Transcoded with export presets, by profiles in the addon settings |
+| Host extras | Soft effects of a clip published as `effect` products, loadable in Nuke to recreate the look. Plate and audio products can be published to a task of the shot, picked with their **Task** attribute | | **Plate Reel Clip** for clips in the Media Panel |
 
 ## Publishing from an edit file: Tray Publisher
 
@@ -150,7 +150,7 @@ Retimes on a clip are taken into account: the plate covers the source frames the
 | `plate` | The clip's source media for the shot range plus handles. Image sequences are published frame by frame; movies are trimmed to the range. How each timeline host produces them is in [Differences between the hosts](#differences-between-the-hosts). |
 | `review` | A movie for review, from the [review track](#review-track) or the clip's own media. The frames are encoded by the [review steps of the publish](review-generation.md), and uploaded as reviewable of the shot's plate version. |
 | `audio` | The audio of the timeline for the shot's range, as a `wav` file. It can also be used as the soundtrack of the review movie. |
-| `workfile` | The editing project itself. Hiero, Resolve and Flame add an `otio` representation of the timeline, so the edit can be read by other tools. The Tray Publisher publishes the edit file under the `editorial` product of the context folder. |
+| `workfile` | The editing project itself. Hiero, Resolve and Flame add an `otio` representation of the timeline, so the edit can be read by other tools. The Tray Publisher publishes the edit file under the `editorial` product of the context folder. **Editorial Advanced** can also publish the workfiles found in the folder of each shot. |
 
 ## Editorial packages
 

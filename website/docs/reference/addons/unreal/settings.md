@@ -6,7 +6,7 @@ addon: unreal
 addon_repo: ayon-unreal
 addon_version: 0.4.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-unreal/tree/0.4.1/server
 ---
@@ -188,22 +188,22 @@ Create level sequences when a layout is loaded.
 </Setting>
 <Setting name="Enable user override layout representation" default="Disabled">
 
-Load the assets of a layout through the representation chosen below instead of the one the layout JSON names.
+Adds the option **Override layout representation by** to the options of **Load Layout**, which loads the assets of a layout through the chosen representation instead of the one the layout JSON names.
 
 </Setting>
 <Setting name="Override layout representation by" default="json">
 
-The representation used when the override is enabled: **json**, **fbx** or **abc**.
+The default of that option: **json**, which keeps the representations of the layout, **fbx** or **abc**.
 
 </Setting>
 <Setting name="Remove loaded assets when deleting layouts" default="Disabled">
 
-Also remove the assets of a layout when the layout is removed.
+When a layout is removed, ask whether to delete its assets too. When disabled, the assets are kept.
 
 </Setting>
 <Setting name="Delete assets that are not matched" default="Disabled">
 
-When **Load Layout on Existing Scene** runs, remove the assets of the current layout that do not match the loaded one.
+When **Load Layout on Existing Scene** runs, remove the static mesh actors of the current level that do not match the loaded layout.
 
 </Setting>
 </Settings>

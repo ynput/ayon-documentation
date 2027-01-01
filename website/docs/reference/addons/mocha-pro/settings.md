@@ -6,7 +6,7 @@ addon: mocha
 addon_repo: ayon-mocha
 addon_version: 1.1.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-mocha/tree/1.1.1
 ---

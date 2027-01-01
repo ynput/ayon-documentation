@@ -2,7 +2,7 @@
 title: Web UI
 sidebar_label: Overview
 description: "The Web UI section of AYON Docs: a reference of the AYON server web app that mirrors it one page per tab, covering the native features available without a subscription, and where the explanations and the features of addons are described."
-verified: 2026-11-15
+verified: 2026-12-31
 ui_purpose: "A reference of the AYON web app, one page per tab, grouped the way the app groups them."
 sources:
   - https://github.com/ynput/ayon-frontend/blob/develop/src/containers/AppRoutes.tsx
@@ -35,7 +35,7 @@ Some screens show a control only when an addon is installed or the server has a 
 | [Home](home/index.md) | **Home** button, `h+h` | [Tasks](home/tasks.md), [Projects](home/projects.md) |
 | [Project production tracking](production-tracking/index.md) | Project menu, `1` | [Overview](production-tracking/overview.md), [Task progress](production-tracking/task-progress.md), [Products](production-tracking/products.md), [Lists](production-tracking/lists.md), [Workfiles](production-tracking/workfiles.md), [Browser](production-tracking/browser.md) (deprecated) |
 | [Studio configuration](studio/index.md) (**Studio Settings**) | App menu, `s+s` | [Global](studio/global.md), [Addons](studio/addons.md), [Bundles](studio/bundles.md), [Studio settings](studio/studio-settings.md), [Site settings](studio/site-settings.md), [Anatomy presets](studio/anatomy-presets.md), [Attributes](studio/attributes.md), [Users](studio/users.md), [Permissions](studio/permissions.md), [Secrets](studio/secrets.md) |
-| [Project configuration](project/index.md) (**Projects Manager**) | App menu, **Projects Settings**, `p+p` | [Anatomy](project/anatomy.md), [Project settings](project/project-settings.md), [Project permissions](project/project-permissions.md), [Project access](project/project-access.md), [Site settings](project/site-settings.md), [Roots](project/roots.md), [Teams](project/teams.md) |
+| [Project configuration](project/index.md) (**Project manager**) | App menu, **Projects Settings**, `p+p` | [Anatomy](project/anatomy.md), [Project settings](project/project-settings.md), [Project permissions](project/project-permissions.md), [Project access](project/project-access.md), [Site settings](project/site-settings.md), [Roots](project/roots.md), [Teams](project/teams.md) |
 | [Inbox](inbox/index.md) | Inbox icon, `i+i` | [Important](inbox/important.md), [Other](inbox/other.md), [Cleared](inbox/cleared.md) |
 | [Dialogs](dialogs/index.md) | Buttons on several pages | [First-run setup](dialogs/first-run-setup.md), [Install pipeline release](dialogs/install-pipeline-release.md), [Copy settings](dialogs/copy-settings.md), [Upload version](dialogs/upload-version.md), [Import CSV](dialogs/import-csv.md) |
 | [Account](account/index.md) | User menu, `0` | [Profile](account/profile.md), [Sessions](account/sessions.md), [Launchers](account/launchers.md) |

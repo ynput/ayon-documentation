@@ -1,7 +1,7 @@
 ---
 title: Launcher command line
 description: "The command line of the AYON launcher for technical directors and administrators: its executables, the launcher arguments, the Core addon commands and the addon commands, for terminals, scripts and render farms."
-verified: 2026-11-21
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-launcher/blob/develop/start.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/cli.py
@@ -78,7 +78,7 @@ ayon /path/to/script.py arg1 arg2
 | `--debug` | Debug mode, with the `DEBUG` log level unless another level is set. |
 | `--skip-headers` | Leaves out the headers in the console output. |
 | `--skip-bootstrap` | Skips the bootstrap (updates and addon preparation). |
-| `init-ayon-launcher` | Deploys the shim and registers the `ayon-launcher://` protocol scheme, then exits. The installer runs it. |
+| `init-ayon-launcher` | Deploys the shim and registers the `ayon-launcher://` protocol scheme, then exits. The installer runs it. With `--create-desktop-icons` it also creates desktop icons. |
 
 The launcher sets environment variables from these arguments, such as `AYON_USE_STAGING`, `AYON_USE_DEV` and `AYON_LOG_LEVEL`. The full list is in [Environment variables](../../developer/launcher/index.md#environment-variables).
 
@@ -108,7 +108,7 @@ These commands come from the [Core addon](../addons/core/index.md), not from the
 | Command | Options | What it does |
 |---|---|---|
 | `tray` | `--force` closes a running tray first | Starts the tray. This is also what happens without a command. |
-| `publish <JSON_PATH>` | `-t`, `--targets` | Publishes from a JSON file, as publish jobs on a render farm do. |
+| `publish <JSON_PATH>` | `-t`, `--targets`; `--progress` prints a line with the percentage and the plugin before each publish plugin, for farm managers | Publishes from a JSON file, as publish jobs on a render farm do. |
 | `publish-report-viewer` | None | Opens the [Publish report viewer](tray-and-launcher-window.md#publish-report-viewer). |
 | `browser` | None | Opens the [Loader](loader.md) without an application, as the Browser. |
 | `contextselection <OUTPUT_PATH>` | `--project`, `--folder` (needs `--project`), `--strict` (the dialog can only be closed with a full context) | Opens the **Select Context** dialog and writes the chosen context to a JSON file. |

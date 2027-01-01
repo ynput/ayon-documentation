@@ -1,12 +1,12 @@
 ---
 title: PureRef addon settings
 sidebar_label: Settings
-description: "Reference of the settings of the AYON PureRef addon, not released yet, with their default values: the options of the Extract Image publish plugin."
+description: "Reference of the settings of the AYON PureRef addon, with their default values: the options of the Extract Image publish plugin."
 addon: pureref
 addon_repo: ayon-pureref
 addon_version: 0.1.0
-addon_flags: [unreleased]
-verified: 2026-12-01
+addon_flags: []
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-pureref/tree/0.1.0/server
 ---

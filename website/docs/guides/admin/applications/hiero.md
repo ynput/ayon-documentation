@@ -12,7 +12,7 @@ To use Hiero and Nuke Studio with AYON:
 
 1. [Add the Hiero addon to the production bundle](#add-the-hiero-addon-to-the-production-bundle).
 2. [Set the Hiero and Nuke Studio versions in the Applications addon](#set-the-hiero-and-nuke-studio-versions-in-the-applications-addon): one variant per version, with its executables.
-3. [Choose the tasks that offer Hiero and Nuke Studio](#choose-the-tasks-that-offer-hiero-and-nuke-studio) in the Applications Filters.
+3. [Choose the tasks that offer Hiero and Nuke Studio](#choose-the-tasks-that-offer-hiero-and-nuke-studio) in the Applications Filters. By default, every task does.
 4. [Open the Workfiles tool when Hiero or Nuke Studio starts](#open-the-workfiles-tool-when-hiero-or-nuke-studio-starts), if you want that. It's off by default.
 
 ## Add the Hiero addon to the production bundle
@@ -64,7 +64,7 @@ To add a version, for example Hiero 16.0:
 
 2. Under **Variants**, click the **+** button (**Add item**) below the last variant.
 3. Right-click the title of the new variant, **Unnamed item**, and choose **Paste**.
-4. Change the version and the paths to yours, and click **Save Changes**.
+4. Change the version and the paths to yours, and click **Save changes**.
 
 On Windows and Linux, the argument makes Nuke start as Hiero. For Nuke Studio, use `--studio` instead of `--hiero`, and `NukeStudio16.0v1.app` on macOS. The fields are described in [Variant](../../../reference/addons/applications/settings.md#variant).
 
@@ -72,7 +72,7 @@ On Windows and Linux, the argument makes Nuke start as Hiero. For Nuke Studio, u
 
 <SettingLocation uri="ayon+settings://applications/project_applications" scope="studio project" />
 
-Add the Hiero and Nuke Studio variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Hiero and Nuke Studio. Hiero and Nuke Studio isn't shown in the launcher for a task without a matching profile. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
+By default, one profile offers all applications for every task, and there is nothing to do. When the studio chooses the applications per task type, add the Hiero and Nuke Studio variants to the profiles of the [Applications Filters](../../../reference/addons/applications/settings.md#applications-filters) for the task types that use Hiero and Nuke Studio. Without a matching profile, Hiero and Nuke Studio aren't shown in the launcher for a task. How the profiles work is in [Applications and tools](../applications-and-tools.md#choose-which-tasks-offer-an-application).
 
 ## Open the Workfiles tool when Hiero or Nuke Studio starts
 

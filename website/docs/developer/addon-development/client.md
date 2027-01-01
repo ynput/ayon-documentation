@@ -2,7 +2,7 @@
 title: Addon client side
 sidebar_label: Client side
 description: "How the launcher finds and loads the client code of an addon, the AYONAddon class and its methods (initialize, connect_with_addons, enabled, settings, environments, process preparation, host install), the interfaces ITrayAddon, ITrayAction, ITrayService, IPluginPaths, IHostAddon and ITraits, launch hook paths, command line commands with click_wrap, tray menu items and local web server routes, Python dependencies, using ayon_api, and a minimal example."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/addon/base.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/addon/interfaces.py
@@ -31,7 +31,7 @@ The client code of an addon runs on workstations: in the launcher, in the tray, 
 5. A module is kept when it has a subclass of `AYONAddon` among its attributes. The class must therefore be importable from the package's `__init__.py`. A folder with no such module logs `Addon <name> <version> has no content to import`.
 6. The `AddonsManager` creates one object of each class that is not abstract. A class with missing abstract methods is skipped with a warning that lists them.
 
-Every AYON process that uses addons, such as the tray, a command or an application, creates its own `AddonsManager`, so the addon object exists once per process.
+Every AYON process that uses addons, such as the tray, a command or an application, has one shared `AddonsManager`, which `get_addons_manager()` from `ayon_core.addon` returns (ayon-core 1.11.0 and newer), so the addon object usually exists once per process. Creating an `AddonsManager` directly creates all addon objects again.
 
 ## The AYONAddon class
 

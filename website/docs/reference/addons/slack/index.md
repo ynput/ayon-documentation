@@ -11,7 +11,7 @@ addon_surfaces: [pipeline, settings]
 addon_requires: {core: ">=0.3.0"}
 addon_compatible: {applications: ">=0.2.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-slack/tree/1.3.1
   - https://github.com/ynput/ayon-slack/releases
@@ -56,7 +56,7 @@ The Slack addon runs inside the publishing process of any host and has no servic
 
 How a publish runs is described in [Publishing](../../pipeline/publishing.md). The Slack addon adds:
 
-- **Collect**: **Collect Slack family** finds the first profile that matches the instance, see [Profile matching](#profile-matching). On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. It also adds the instance attribute **Additional Slack message** to the [Publisher](../../pipeline/publisher.md).
+- **Collect**: **Collect Slack family** finds the profile that matches the instance most specifically, see [Profile matching](#profile-matching). On a match it adds the `slack` family to the instance and stores the channel messages and the project's token on it. It also adds the instance attribute **Additional Slack message** to the [Publisher](../../pipeline/publisher.md).
 - **Integrate**: **Integrate Slack Api**, optional, sends one message per channel of the profile for instances with the `slack` family, see [Message content](#message-content). It is skipped for instances marked to run on the farm.
 
 <!-- screenshot: a Slack notification posted by AyonNotifier, with thumbnail -->

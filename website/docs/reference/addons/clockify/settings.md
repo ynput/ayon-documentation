@@ -6,7 +6,7 @@ addon: clockify
 addon_repo: ayon-clockify
 addon_version: 0.2.2
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-clockify/tree/0.2.2/server/settings.py
 ---

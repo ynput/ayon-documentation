@@ -6,7 +6,7 @@ addon: cinema4d
 addon_repo: ayon-cinema4d
 addon_version: 0.2.2
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-cinema4d/tree/0.2.2
 ---
@@ -88,7 +88,7 @@ How a publish runs is described in [Publishing](../../pipeline/publishing.md); t
 
 - **Validate Frame Range** (camera, point cache, Redshift proxy, render, review; optional) fails when the frame start, frame end or handles of the instance differ from those of the task (or folder). The repair action resets the frame range.
 - **Validate Resolution** (render; optional) fails when the render width, height or pixel aspect of the take differ from the task's. The repair action fixes them.
-- **Validate Render Relative Paths** (render) fails when the regular image path, or the multi-pass image path when that output is saved, is relative. The scene renders from its published location, so a relative path would send the output into the publish folder.
+- **Validate Render Relative Paths** (render) fails when the regular image path, or the multi-pass image path when that output is saved, is relative. The scene renders from its published location, so a relative path would send the output into the publish folder. The repair action makes the paths absolute, starting from the folder of the workfile.
 
 ### Farm rendering
 
@@ -135,7 +135,7 @@ How AYON chooses the OCIO config and the colorspaces is described in [Color mana
   }
   ```
 
-- **Validate Render Relative Paths fails**: the regular or multi-pass image path of the take is relative. Set absolute output paths, since the farm renders the scene from its published location.
+- **Validate Render Relative Paths fails**: the regular or multi-pass image path of the take is relative. Repair it, or set absolute output paths, since the farm renders the scene from its published location.
 
 ## Related
 

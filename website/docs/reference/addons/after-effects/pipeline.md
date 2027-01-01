@@ -4,11 +4,11 @@ sidebar_label: Pipeline
 description: "How AYON works with Adobe After Effects: the AYON panel, the render and workfile products, render instances and the Render Queue, publishing locally or on the farm, loading and the Scene Inventory, workfile templates, scripts, color management and troubleshooting."
 addon: aftereffects
 addon_repo: ayon-aftereffects
-addon_version: 0.3.10
+addon_version: 0.3.12
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-aftereffects/tree/0.3.10
+  - https://github.com/ynput/ayon-aftereffects/tree/0.3.12
 ---
 
 # After Effects pipeline
@@ -70,7 +70,7 @@ The **Render** creator can make other product types on the base type `render`, l
 
 ## Creating products
 
-Products are created on the [create tab](../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON panel). A render instance is tied to one composition. The creator uses the selected compositions, or every composition when **Use selection** is off, and makes one instance per composition. The composition name goes into the product name through the `{composition}` key of the product name template; when several compositions are created at once, the composition name is always added.
+Products are created on the [create tab](../../pipeline/publisher.md#create-tab) of the Publisher (**Publish...** in the AYON panel). A render instance is tied to one composition. The creator uses the selected compositions, or every composition when **Use selection** is off, and makes one instance per composition. The composition name goes into the product name through the `{composition}` key of the product name template; **Use composition name in product** adds it also when the template has no such key, with its default from the settings; when several compositions are created at once, the composition name is always added.
 
 When an instance is created, with the defaults of the [Creator plugins](settings.md#creator-plugins) settings:
 
@@ -105,7 +105,7 @@ The render settings and the output file name come from the Output Module of the 
 
 - **Local machine rendering**: the Render Queue item is rendered into a staging folder and the files found there are published. With **Review** on, the first representation is used for review.
 - **Farm rendering**: the expected files are computed in a `renders/aftereffects/<workfile name>` folder next to the workfile, and the farm addon submits the render with `aerender` and the publish job. The audio of the composition is passed to the job. See [Farm rendering](#farm-rendering).
-- **Use existing frames**: the files already rendered from the Render Queue item are collected and published, without rendering again.
+- **Use existing frames**: the files already rendered from the Render Queue item are collected and published, without rendering again. Every frame of the range has to exist, see [Validators](#validators).
 
 The render version takes the version of the workfile, so the workfile name needs a version, such as `sh010_comp_v001.aep`.
 
@@ -115,7 +115,7 @@ The render version takes the version of the workfile, so the workfile name needs
 - **Validate Scene Settings** fails when the composition's duration, or, unless skipped for the task, its frame range, handles, frame rate or resolution, differ from the task or folder, or when the workfile doesn't exist on disk. It has a **Repair** action; what is checked is set in [Publish plugins](settings.md#publish-plugins).
 - **Validate Footage Items** fails when files of the footage used in the composition are missing on the machine, since After Effects fails silently on missing files.
 - **Validate Footage Location** (off by default) fails when footage of the project isn't under a project root, so the farm and other machines can't reach it. It has a **Select invalid footage** action.
-- **Validate Rendered Files** fails, for **Use existing frames**, when files expected from the Render Queue don't exist. It has a **Repair** action.
+- **Validate Rendered Files** fails, for **Use existing frames**, when any file expected from the Render Queue doesn't exist. It has a **Repair** action.
 - **Validate Instance in Context** fails when the folder or task of the instance isn't the current context. It has a **Repair** action.
 
 ### Farm rendering
@@ -139,7 +139,7 @@ The [Scene Inventory](../../pipeline/scene-inventory.md) (**Manage...** in the A
 
 ## Workfiles
 
-Projects are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel), which opens when After Effects starts, unless `AYON_AFTEREFFECTS_WORKFILES_ON_LAUNCH` turns it off. The launch starts After Effects through the AYON launch script, with the last workfile of the task or a given workfile when one exists; whether the last workfile opens is a core setting, see [Open last workfile on launch](../core/settings.md#workfiles-open-last-workfile-on-launch). On Windows, the After Effects console window is shown only when the launcher runs as `ayon_console`.
+Projects are opened and saved with the [Workfiles tool](../../pipeline/workfiles.md) (**Workfiles...** in the AYON panel), which opens when After Effects starts, unless `AYON_AFTEREFFECTS_WORKFILES_ON_LAUNCH` turns it off. The launch starts After Effects through the AYON launch script, with the last workfile of the task or a given workfile when one exists; whether the last workfile opens is a core setting, see [Open last workfile on launch](../core/settings.md#workfiles-open-last-workfile-on-launch). A warning is shown at the start when the project has outdated loaded items. With a **Task in-use notification** profile of the [Power Pack](../power-pack/index.md), After Effects tells the artist when somebody else is working on the same task. On Windows, the After Effects console window is shown only when the launcher runs as `ayon_console`.
 
 ### Workfile templates
 

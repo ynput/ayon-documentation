@@ -4,11 +4,11 @@ sidebar_label: Settings
 description: "Reference of the settings of the AYON Harmony addon with their default values: color management, cache conflict resolution, loader, creator and publish plugins."
 addon: harmony
 addon_repo: ayon-harmony
-addon_version: 0.5.4
+addon_version: 0.5.6
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-harmony/tree/0.5.4/server/settings
+  - https://github.com/ynput/ayon-harmony/tree/0.5.6/server/settings
 ---
 
 # Harmony addon settings
@@ -64,16 +64,16 @@ Colorspace assigned to matching files.
 </Setting>
 </Settings>
 
-## Cache conflict resolution
+## Local cache
 
 <SettingLocation uri="ayon+settings://harmony/cache_default" scope="studio project" />
 
-What happens when a local copy of the scene is newer than or as new as the stored file. By default the artist is asked in a dialog.
+The local copies of opened scenes: what happens when a local copy is newer than or as new as the stored file, by default a dialog that asks the artist, and when unused copies are deleted.
 
-<!-- screenshot: settings editor, Cache conflict resolution -->
+<!-- screenshot: settings editor, Local cache -->
 
 <Settings>
-<Setting name="Force cache conflict source" default="Disabled">
+<Setting name="Force conflict source" default="Disabled">
 
 Does not show the dialog; always uses the source chosen below.
 
@@ -81,6 +81,22 @@ Does not show the dialog; always uses the source chosen below.
 <Setting name="Conflict source" default="From Server">
 
 **From Server** unpacks the stored file again, **Use Local** keeps the local copy. Also the preselected answer of the dialog.
+
+</Setting>
+<Setting name="Cleanup of unused caches">
+
+<Settings>
+<Setting name="Cleanup on launch" default="Enabled">
+
+Delete the local copies under `~/.ayon/harmony` that were not modified for longer than the delay, when Harmony is launched.
+
+</Setting>
+<Setting name="Cleanup delay (days)" default="30">
+
+At least 1.
+
+</Setting>
+</Settings>
 
 </Setting>
 </Settings>
@@ -294,7 +310,7 @@ Checks that the scene contains an audio track.
 </Setting>
 <Setting name="Validate Scene Settings" default="Enabled, optional, active">
 
-Checks that the frame start, frame end and resolution match the shot. The fields below are lists of regex patterns that limit the checks.
+Checks that the frame rate, frame range with handles, and resolution match the task. The fields below are lists of regex patterns that limit the checks, here and in the dialog shown when a scene is opened.
 
 <Settings>
 <Setting name="Skip Frame check for Folder Paths with name containing" default="Empty list">
@@ -323,6 +339,24 @@ Checks that the folder of the instance is the current folder.
 <Setting name="Validate Palette Location" default="Disabled, optional, active">
 
 Checks that the palettes are stored inside the workfile.
+
+</Setting>
+<Setting name="Extract Render">
+
+The local render of render products.
+
+<Settings>
+<Setting name="Render chunk size" default="0">
+
+Number of frames rendered by one Harmony process. `0` renders the whole range in one process.
+
+</Setting>
+<Setting name="Render retry count" default="1">
+
+How many times missing or empty frames of a chunk are rendered again.
+
+</Setting>
+</Settings>
 
 </Setting>
 <Setting name="Extract Convert To EXR" default="Disabled">

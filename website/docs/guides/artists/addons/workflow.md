@@ -19,11 +19,11 @@ On this page you build three workflows, each a bit bigger than the last:
 
 If you'd rather start from the finished ones, open them with **File → Open**: [Hello World](./assets/workflow/hello_world.json), [render a file](./assets/workflow/render_a_blender_file.json) with its [Blender scene](./assets/workflow/example_render.blend), and [render it on the farm](./assets/workflow/render_a_blender_file_on_farm.json).
 
-If **Workflow Editor** isn't in the menu of your AYON icon, ask your admin to [set it up](../../admin/addons/workflow.md).
+If **Workflow editor** isn't in the menu of your AYON icon, ask your admin to [set it up](../../admin/addons/workflow.md).
 
 ## 1. Hello World
 
-Start AYON on your computer, click its icon in the tray, and choose **Workflow Editor**. It opens in your browser.
+Start AYON on your computer, click its icon in the tray, and choose **Workflow editor**. It opens in your browser.
 
 Press **Tab** and look for `NoOp`, a node that does nothing. Select it, and on the right, set its input to a text: `Hello World!`
 
@@ -59,8 +59,8 @@ Click **Execute**. After a while, there's a new version in your project.
 Take the same workflow. Now you only decide which steps belong in one job.
 
 1. Click **Dispatch Graph → New...**, give it a name, and choose **DeadlineThinkbox**.
-2. Select the context, the sequence and the render, and press **Ctrl+G**. That's the first job.
-3. Select **Publish** and press **Ctrl+G** again. That's the second.
+2. Select the context, the sequence and the render, press **Ctrl+G** and choose **DeadlineThinkbox**. That's the first job.
+3. Select **Publish** and do the same. That's the second.
 4. Name both, so you recognize them in Deadline. For the render, you can set how many frames go in one chunk.
 
 ![The workflow with two groups](assets/workflow/workflow-10.webp)

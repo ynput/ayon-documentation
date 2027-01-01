@@ -1,7 +1,7 @@
 ---
 title: Farm
 description: "Rendering and publishing on a render farm: how a farm publish works in AYON, where the job parameters are set, the render and publish jobs, how render nodes get the task environment, and what Deadline, AWS Deadline Cloud and Royal Render each add."
-verified: 2026-11-22
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/collect_farm_target.py
   - https://github.com/ynput/ayon-core/blob/develop/client/ayon_core/plugins/publish/collect_farm_env_variables.py
@@ -144,8 +144,8 @@ flowchart TB
 ```
 
 - **Sending to the farm:** render creators offer a render target, for example local or farm rendering.
-- **Jobs:** the submit plugin writes a metadata JSON file into the render output folder that lists the instances, the expected files, the context and the publish options. The publish job runs the launcher's `publish` command on it with the targets `farm` and `deadline` (see [Launcher command line](launcher-command-line.md#commands)); **Collect rendered frames** reads the metadata files named in `AYON_PUBLISH_DATA` and recreates the instances, and **Validate rendered files from Deadline** checks that all expected files were rendered.
-- **More job layouts:** Houdini can split a render into an export job that writes intermediate scene files (for example `.ass` or `.ifd`) and a render job that renders them with the renderer's own Deadline plugin, which saves Houdini licenses. Maya and Houdini can send the whole publish of a scene to the farm, for example to export caches there. Maya can render tiles, assembled after the render.
+- **Jobs:** the submit plugin writes a metadata JSON file into the render output folder that lists the instances, the expected files, the context and the publish options. The publish job runs the launcher's `publish` command on it with the targets `farm` and `deadline` (see [Launcher command line](launcher-command-line.md#commands)); **Collect rendered frames** reads the metadata files named in `AYON_PUBLISH_DATA` and recreates the instances, and **Validate rendered files from Deadline** checks that all expected files were rendered. Deadline shows how far the publish job is and which plugin runs.
+- **More job layouts:** Houdini can split a render into an export job that writes intermediate scene files (for example `.ass` or `.ifd`) and a render job that renders them with the renderer's own Deadline plugin, which saves Houdini licenses. Maya and Houdini can send the whole publish of a scene to the farm, for example to export caches there. Maya and the USD renders of Houdini can render tiles, assembled after the render.
 - **Job parameters:** profiles in **Render Job Settings** hold the defaults per host, task and product base type; their **Exposed Overrides** decide which of them the artist can change in the Publisher, see [Job parameters in the Publisher](../addons/deadline/index.md#job-parameters-in-the-publisher). **Publish Job Settings** hold the publish job's parameters and the filters per application that select the AOVs to make reviews from.
 - **Task environment:** `GlobalJobPreLoad.py`, part of the repository overlay of the addon, runs for every job marked as an AYON render job. It takes the launcher executable, the AYON server URL and the API key from the Deadline `AYON` plug-in configuration, runs the extraction and sets the result on the render process. When the render nodes share an `AYON_SITE_ID`, one worker extracts the environment per job and the others reuse it from a cache file next to the render output, which cuts the requests to the server when many workers start at once.
 - **On the farm:** the repository overlay of the addon (the `AYON` plug-in, with the server URL and API key, and `GlobalJobPreLoad.py`) and a Deadline web service reachable from the workstations. See [Deadline settings](../addons/deadline/settings.md).
@@ -156,7 +156,7 @@ With Core 1.10.0 or newer and a Deadline addon newer than 0.7.4 in the bundle, r
 
 | Mode | What is rendered |
 |---|---|
-| Task Frame Range | The frame range of the scene, usually the frame range of the task. |
+| Disabled | The frame range of the scene, usually the frame range of the task. |
 | Custom Frames Only | Only the frames or ranges typed in **Custom Frames**, in the Deadline frame list format (`1001,1004`, `1002-1006`, `1001-1100x5`). |
 | Reuse from Last Version | The frame range of the last published version, with the typed frames re-rendered and the other frames copied from that version. It cannot extend the range beyond the last version. |
 
@@ -201,7 +201,7 @@ flowchart TB
 
 - **Sending to the farm:** for Maya render and cache instances and Nuke render instances flagged for the farm, the addon's publish plugins create the Royal Render jobs.
 - **Jobs:** like Deadline, a render job and a publish job with a metadata JSON file. The publish job runs `publish` headless with the targets `royalrender` and `farm`; each job waits for the previous one.
-- **Job parameters:** the Publisher offers priority, frames per task, concurrency, GPU use and a few more. Their defaults are fixed in the plugins; the settings only select the RR root paths of a project. See [Job attributes in the Publisher](../addons/royal-render/index.md#job-attributes-in-the-publisher).
+- **Job parameters:** the Publisher offers priority, frames per task, concurrency, GPU use and a few more. In Royal Render addon 0.4.1, frames per task, concurrency and GPU use are not passed to the jobs. Their defaults are fixed in the plugins; the settings only select the RR root paths of a project. See [Job attributes in the Publisher](../addons/royal-render/index.md#job-attributes-in-the-publisher).
 - **Task environment:** the preprocessing script `ayon_inject_envvar.py` from the `RR_ROOT` overlay runs the extraction and writes the result as an `.rrEnv` file for the job, because the environment list of a Royal Render job is limited to 2000 characters.
 - **On the farm:** the addon's files in `RR_ROOT`, and `AYON_EXECUTABLE`, `AYON_SERVER_URL` and `AYON_API_KEY` in the render nodes' environment. See [Royal Render settings](../addons/royal-render/settings.md).
 

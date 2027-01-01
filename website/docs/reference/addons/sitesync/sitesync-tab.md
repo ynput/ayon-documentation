@@ -6,7 +6,7 @@ addon: sitesync
 addon_repo: ayon-sitesync
 addon_version: 1.4.4
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 ui_purpose: "Shows the sync status of the representations of a project between a local and a remote site."
 ui_location: "Project tab row > SiteSync"
 ui_access: "Every user who can open the project"
@@ -43,7 +43,7 @@ The columns of the representation table filter and sort the rows:
 - **Folder**, **Product** and **Version** filter by name or number.
 - **Representation** filters by representation name, one or more.
 - **Local status** and **Remote status** filter by sync state, one or more.
-- The columns can be sorted.
+- All columns can be sorted, except **Representation** and **File count**.
 
 ## Related
 

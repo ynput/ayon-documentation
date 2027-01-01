@@ -13,7 +13,7 @@ AYON turns the clips of your timeline into shots with plates, and brings publish
 
 ## Quick Start
 
-Start Resolve from the AYON launcher, on your editorial task. AYON remembers that task, and calls it your **context**. Save your project with the Workfiles tool in the **AYON** menu.
+Start Resolve from the AYON launcher, on your editorial task. AYON remembers that task, and calls it your **context**. Save your project with **Workfiles ...** in the **AYON** menu.
 
 Let's turn one clip into a shot. Put a clip on a track called `main`, and set its clip color to **Chocolate**. That's how you tell AYON which clips you mean.
 

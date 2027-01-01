@@ -33,11 +33,13 @@ Every restriction is a **list of what's allowed**. Turn it on, and everything th
 
 For folders, you can say **Assigned** for *where they have a task*, or give a path, such as `/assets/props`.
 
-Let's do three common ones.
+Let's do some common ones.
 
 **A vendor who only works on props.** Copy `artist`, turn on **Restrict folder read** and allow `/assets/props`. They don't even know the rest exists.
 
 **Artists who shouldn't move deadlines.** Turn on **Restrict attribute update** and only allow what they may change, for example status and tags. Then test it with a publish, because some publishes write attributes too.
+
+**A coordinator who cleans up the project.** AYON refuses to delete a folder that already has published products. To let a group do it anyway, turn on **Allow force delete folders** under **Project permissions**. The products and versions are deleted with the folder.
 
 **A coordinator who can staff projects, but isn't a manager.** Make a group where **Project access** is set to **Read & Write**, and turn on **List all users**.
 

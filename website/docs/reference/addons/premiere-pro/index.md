@@ -6,13 +6,13 @@ description: "The AYON integration for Adobe Premiere Pro: requirements, the AYO
 addon: premiere
 addon_repo: ayon-premiere
 addon_category: compositing-editorial-applications
-addon_version: 0.2.4
+addon_version: 0.3.0
 addon_surfaces: [pipeline, settings]
-addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
+addon_requires: {server: ">=1.1.2", core: ">=1.9.5"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-premiere/tree/0.2.4
+  - https://github.com/ynput/ayon-premiere/tree/0.3.0
   - https://github.com/ynput/ayon-premiere/releases
 ---
 

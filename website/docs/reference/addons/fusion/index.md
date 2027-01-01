@@ -6,13 +6,13 @@ description: "The AYON integration for Blackmagic Fusion: requirements, the AYON
 addon: fusion
 addon_repo: ayon-fusion
 addon_category: compositing-editorial-applications
-addon_version: 0.4.4
+addon_version: 0.4.5
 addon_surfaces: [pipeline, settings]
 addon_requires: {server: ">=1.1.2", core: ">=1.8.0"}
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
-  - https://github.com/ynput/ayon-fusion/tree/0.4.4
+  - https://github.com/ynput/ayon-fusion/tree/0.4.5
   - https://github.com/ynput/ayon-fusion/releases
 ---
 

@@ -6,7 +6,7 @@ addon: applications
 addon_repo: ayon-applications
 addon_version: 1.4.10
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-applications/tree/1.4.10/server
 ---
@@ -26,11 +26,7 @@ A switch for the application list of the Launcher window.
 <Settings prefix="general">
 <Setting name="Show only available applications" default="Enabled">
 
-Shows only the application variants whose executable is found on the machine. It is meant for the Launcher tool only; other tools and integrations are not affected.
-
-:::caution Deprecated
-This setting is deprecated since the addon version 1.2.0 and has no effect: the applications are now listed through web app actions, which can't check the files on the machine.
-:::
+Shows only the application variants with an executable that is found on the machine. It applies to the [Launcher window](../../pipeline/tray-and-launcher-window.md#application-actions) and needs Core 1.10.11 or newer. The application actions of the web app are not affected, since the web app can't check the files on the machine.
 
 </Setting>
 </Settings>

@@ -2,7 +2,7 @@
 title: Addon overview and packaging
 sidebar_label: Overview and packaging
 description: "What an AYON addon is and its parts (server code, client code, frontend, services, files), the layout of an addon repository, every key of package.py and what reads it, building a package with create_package.py, installing it on a server, and how development works day to day."
-verified: 2026-11-13
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/addon.py
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/addons/definition.py
@@ -88,7 +88,7 @@ ayon_compatible_addons = {}
 | `services` | With services | The Docker image of each service, for example `{"processor": {"image": "ynput/my-addon-processor:1.0.0"}}`. | Server, AYON Service Host |
 | `app_host_name` | Host integrations | The host name of the application the addon integrates, for example `maya`, the same as `host_name` of its [host addon](host-integration.md#the-host-addon) in the client code. When an application is launched, the Applications addon finds its host addon by that `host_name`. | Server |
 | `project_can_override_addon_version` | No | `True` lets a [project bundle](../../reference/server/bundles.md) use another version of the addon. | Server |
-| `ayon_server_version` | No | The server versions the addon works with, for example `">=1.0.7"`. | Bundle check |
+| `ayon_server_version` | No | The server versions the addon works with, for example `">=1.0.7"`. The server refuses an upload that needs another version. | Server, bundle check |
 | `ayon_launcher_version` | No | The launcher versions the addon works with. | Bundle check |
 | `ayon_required_addons` | No | Addons that must be in the same bundle, with a version range. A range of `None` means the addon must not be in the bundle. | Bundle check |
 | `ayon_soft_required_addons` | No | Addons that may be missing, but must match the range when they are in the bundle. | Bundle check |
@@ -123,10 +123,10 @@ The package contains `package.py`, `server/`, `frontend/dist/`, `private/` (with
 
 | Way | How |
 |---|---|
-| Web app | **Upload Addons** on the [Addons](../../reference/web-ui/studio/addons.md) or [Bundles](../../reference/web-ui/studio/bundles.md) tab of Studio settings. |
-| Script | `ayon_api.upload_addon_zip(<path to the zip>)` with the [Python API](../api/python.md), then `ayon_api.trigger_server_restart()`. |
+| Web app | **Upload addons** on the [Addons](../../reference/web-ui/studio/addons.md) or [Bundles](../../reference/web-ui/studio/bundles.md) tab of Studio settings. |
+| Script | `ayon_api.upload_addon_zip(<path to the zip>)` with the [Python API](../api/python.md). After uploading a version again, also `ayon_api.trigger_server_restart()`. |
 
-The server installs the package into its `addons` folder as `<name>/<version>/` and needs a restart to load it: after an upload, the app menu shows **Restart Required**, see [App header](../../reference/web-ui/app-header.md). A bundle then puts the new version into use.
+The server installs the package into its `addons` folder as `<name>/<version>/` and loads a new version at once. When a restart is needed, for example because the version was installed before, the app menu shows **Restart Required**, see [Loading a new version without a restart](server.md#loading-a-new-version-without-a-restart). A bundle then puts the new version into use.
 
 ## Develop an addon
 

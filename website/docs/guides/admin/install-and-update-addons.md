@@ -29,15 +29,17 @@ You now have a new bundle, and production hasn't changed.
 
 ## Update or add a single addon
 
-Press `M` twice to open the **Market**, find the addon and click **Install** or **Update**. Restart the server when it asks you to.
+Press `M` twice to open the **Market**, find the addon and click **Install** or **Update**. The new version is ready at once. Restart the server only if AYON asks you to.
 
-Then press `B` twice, select your production bundle and choose **Duplicate and Edit**. Set the new version, and create the bundle.
+Then press `B` twice, select your production bundle and choose **Duplicate and edit**. Set the new version, and create the bundle.
 
 AYON warns you if two versions don't go together. Take it seriously.
 
 :::tip Some addons are quicker
 
 Addons that only run on the server, and not on the workstations, can be changed right in the production bundle. AYON lets you pick another version there if it's possible.
+
+If your server is connected to Ynput Cloud, updates of these addons can also arrive by themselves during the night, right in the production bundle and with your settings. See [Automatic updates of server addons](../../reference/server/bundles.md#automatic-updates-of-server-addons).
 
 :::
 

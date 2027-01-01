@@ -1,7 +1,7 @@
 ---
 title: AYON menu
 description: "The AYON menu that the application integrations add inside the host application: its typical groups (context, AYON tools, workfile actions, workfile builder, experimental tools), the entries most integrations share, and a matrix of what each integration has."
-verified: 2026-11-28
+verified: 2026-12-31
 ui_purpose: "Opens the AYON tools in the task context and matches the open file to the project, from inside the host application."
 ui_location: "Inside the host application: a menu named AYON, or an AYON panel or tools window"
 ---
@@ -84,7 +84,7 @@ Integrations add their own entries to these groups, such as **Look assigner...**
 | [ZBrush](../addons/zbrush/index.md) | Palette | – | – | – | – |
 
 :::info Integrations without an AYON menu
-[CelAction](../addons/celaction/index.md) and [Wrap](../addons/wrap/index.md) have no AYON menu: CelAction publishes from the command line, and Wrap opens the Scene Inventory when it starts.
+[CelAction](../addons/celaction/index.md) and [Wrap](../addons/wrap/index.md) have no AYON menu: CelAction submits from its own dialog, which doesn't publish by default in the addon 0.2.5, and Wrap opens the Scene Inventory when it starts.
 :::
 
 ## Related

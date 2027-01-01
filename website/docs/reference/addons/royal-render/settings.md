@@ -6,7 +6,7 @@ addon: royalrender
 addon_repo: ayon-royalrender
 addon_version: 0.4.1
 addon_flags: []
-verified: 2026-12-01
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-royalrender/tree/0.4.1/server
 ---
@@ -85,7 +85,7 @@ Options of the publish plugins of the addon.
 <Settings>
 <Setting name="Collect Sequences from the Job" default="Generate reviews enabled">
 
-Collects the file sequences rendered by the job for publishing.
+Collects file sequences from a job folder for publishing. The plugin only runs with the publish target `rr_control`, which the publish job of the addon doesn't use, so the option has no effect on it.
 
 <Settings>
 <Setting name="Generate reviews from sequences" default="Enabled">

@@ -20,7 +20,7 @@ Start Houdini from the AYON launcher, on the task you want to work on. AYON reme
 
 Save your scene with **Work Files...** in that menu. Your task is already selected, so you only need to click save. AYON takes care of the folder and the file name.
 
-Now publish something. Make a box, select it, and open **Create...**. Pick **Model (Abc)** and click **Create**. AYON adds a ROP for your box in `/out`, and that's what gets published. Click **Publish**, and you have version 1 of your model. What you publish is called a **product**, and each publish adds a new version of it.
+Now publish something. Make a box, select it, and open **Create...**. Pick **Model (Abc)** and click **Create**. AYON adds a ROP for your box in `/out`, and that's what gets published. Click **Publish**. AYON stops, because a new box has no `path` attribute, which other applications need. Click **Add a default path attribute** in the report and publish again, and you have version 1 of your model. What you publish is called a **product**, and each publish adds a new version of it.
 
 To see what the others see, open **Load...**, find your model, and right-click it to load it into the scene. From then on, **Manage...** shows which version you're using, and lets you update it when there's a newer one.
 

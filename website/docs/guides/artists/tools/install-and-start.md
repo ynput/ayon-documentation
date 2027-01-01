@@ -17,7 +17,7 @@ You need this when you work from home, or on a new machine.
 
 ![The Launchers page](../../../reference/web-ui/assets/account/launchers.webp)
 
-- **Windows:** run the installer. You need admin rights.
+- **Windows:** run the installer. It asks if you want to install for all users, which needs admin rights, or only for you.
 - **macOS:** open the `.dmg` and drag AYON to your applications.
 - **Linux:** unpack the archive and run `ayon`.
 
@@ -43,7 +43,7 @@ Choose the project, the shot or asset, and your task. The applications for that 
 
 A few things make this faster:
 
-- Turn on **my tasks** to hide everything that isn't yours.
+- Turn on the **my tasks** button next to the folder filter to hide everything that isn't yours.
 - Pin the projects you're working on, so they stay on top.
 - If there are several versions of an application, click the icon to choose one.
 

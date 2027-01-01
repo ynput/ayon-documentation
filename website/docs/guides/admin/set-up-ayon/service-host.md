@@ -2,7 +2,7 @@
 title: Set up the AYON Service Host
 sidebar_label: "2. Service host"
 description: "Running the AYON Service Host (ASH) on premise: what it needs, running it in a separate stack or in the same Docker stack as the AYON server, its configuration, and stopping orphaned service containers."
-verified: 2026-11-06
+verified: 2026-12-31
 sources:
   - https://community.ynput.io/t/setting-up-ayon-service-host-ash/1535
   - https://github.com/ynput/ash

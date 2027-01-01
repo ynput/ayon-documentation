@@ -2,7 +2,7 @@
 title: How AYON works
 sidebar_label: How AYON works
 description: "The parts of AYON (server, launcher, service host, addons) and the ways a studio can set them up, and how AYON works for administrators: entities, settings scopes, site IDs, bundles, addon services, where files are stored, how permissions are decided, and when changes on the server take effect and which need a server restart."
-verified: 2026-10-19
+verified: 2026-12-31
 sources:
   - https://help.ayon.app/en/help/articles/0358916-ayon-on-cloud-a-complete-studio-walkthrough
   - https://github.com/ynput/ayon-backend/blob/develop/ayon_server/installer/__init__.py
@@ -84,10 +84,10 @@ Most changes on the server apply at once, without a server restart. When one nee
 
 | Change | Takes effect |
 |---|---|
-| Installing an addon version, from the [Market](../web-ui/market.md) or by upload | After a server restart. From server 1.17.9, a new version loads at once on every server instance; a restart is still needed when a version is uploaded again, or when the addon cannot load without one. |
+| Installing an addon version, from the [Market](../web-ui/market.md) or by upload | At once, on every server instance. A server restart is needed when a version is uploaded again, or when the addon cannot load without one. Before server 1.17.9, every installation needs a restart. |
 | Deleting addon versions on the [Addons](../web-ui/studio/addons.md) page | After a server restart. |
 | Changes an addon reads when the server starts, such as the providers of [SSO](../addons/sso/index.md) or the connection of [Keycloak](../addons/keycloak/index.md) | After a server restart. The addon pages say which settings these are. |
-| [Attributes](../web-ui/studio/attributes.md) | At once, from server 1.17.0. How entities get their values is in [Attributes and inheritance](entities.md#attributes-and-inheritance). |
+| [Attributes](../web-ui/studio/attributes.md) | At once. How entities get their values is in [Attributes and inheritance](entities.md#attributes-and-inheritance). |
 | [Server configuration](../web-ui/studio/global.md) | At once. |
 | Setting a bundle to Production | At once on the server, without a restart. Web app pages of addons follow the bundle of the user's mode after a page refresh, and running workstations are offered a restart. See [What changes when a bundle becomes Production](bundles.md#what-changes-when-a-bundle-becomes-production). |
 | Addon settings | At once on the server. On workstations, a running tool reads the new values the next time it asks for its settings (they are cached for 10 seconds), for example when the Publisher is refreshed. What is set up when a process starts, such as the tray or the environment of an application, changes at its next start. |

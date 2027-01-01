@@ -1,7 +1,7 @@
 ---
 title: Multi-shot workflow
 description: "Working on several shots from one shot in one timeline: a publish instance for each shot, how it compares to editorial publishing, the context validators to turn off, and the multi-shot features of the Maya and Houdini addons."
-verified: 2026-12-14
+verified: 2026-12-31
 sources:
   - https://github.com/ynput/ayon-maya/blob/develop/client/ayon_maya/plugins/create/create_multishot_layout.py
   - https://github.com/ynput/ayon-maya/blob/develop/client/ayon_maya/plugins/publish/validate_instance_in_context.py
@@ -22,7 +22,7 @@ It works like the edit task of [editorial publishing](editorial-publishing.md), 
 
 ## How it works
 
-- **One instance per shot**: each publish instance has its own folder and task, set in the context of the instance in the [Publisher](publisher.md). The workfile itself stays in the context of the shot it was opened in.
+- **One instance per shot**: each publish instance has its own folder and task, set in the context of the instance in the [Publisher](publisher.md), which highlights the folder and task that differ from the current ones. The workfile itself stays in the context of the shot it was opened in.
 - **Context validators**: several hosts check that an instance belongs to the current context, with an optional validator such as **Instance in same Context** in Maya, Houdini, 3ds Max and Fusion, **Validate Folder context** in Nuke, **Validate Instance in Context** in After Effects or **Validate Instance Folder** in Photoshop. Turn it off in the Publisher for the instances of other shots.
 
 ## Host support
